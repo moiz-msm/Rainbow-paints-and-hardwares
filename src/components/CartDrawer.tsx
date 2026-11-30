@@ -1,20 +1,42 @@
-import React from 'react';
+import React, { useState } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
-import { ShoppingCart, X, Plus, Minus, Trash2, Phone, ShieldCheck, Award, Truck, Lock } from 'lucide-react';
+import { ShoppingCart, X, Plus, Minus, Trash2, Phone, ShieldCheck, Award, Truck, Lock, MapPin, CheckCircle, AlertCircle } from 'lucide-react';
 import { useCartStore } from '../store/useCartStore';
+import { useDeliveryStore } from '../store/useDeliveryStore';
 
 import { useNavigate } from 'react-router-dom';
 
 export default function CartDrawer() {
   const { items, isOpen, toggleCart, removeItem, updateQuantity } = useCartStore();
+  const { pincode, deliveryDetails, updateLocationByPincode, loading: deliveryLoading } = useDeliveryStore();
+  const [drawerPincode, setDrawerPincode] = useState(pincode || '');
+  const [pincodeError, setPincodeError] = useState('');
+  
   const drawerRef = React.useRef<HTMLDivElement>(null);
   const navigate = useNavigate();
 
   const total = items.reduce((sum, item) => sum + (item.unitPrice * item.size * item.quantity), 0);
+  const shippingFee = deliveryDetails?.shippingFee ?? (total >= 10000 ? 0 : 149);
+  const grandTotal = total + (deliveryDetails?.serviceable ? shippingFee : 0);
+
+  const handlePincodeSubmit = async (e: React.FormEvent) => {
+    e.preventDefault();
+    if (!/^\d{6}$/.test(drawerPincode)) {
+      setPincodeError('Enter a valid 6-digit pincode');
+      return;
+    }
+    setPincodeError('');
+    await updateLocationByPincode(drawerPincode, total);
+  };
 
   const handleWhatsAppOrder = () => {
-    const phoneNumber = "918072442930"; // Assuming this from Header
-    let message = "Hello, I would like to place an order:\n\n";
+    if (!pincode || !deliveryDetails?.serviceable) {
+      setPincodeError('Please enter & verify your delivery pincode first');
+      return;
+    }
+
+    const phoneNumber = "918072442930";
+    let message = "Hello Rainbow Paints, I would like to place an order:\n\n";
     
     items.forEach((item, index) => {
       message += `${index + 1}. *${item.name}* (${item.brand})\n`;
@@ -25,8 +47,11 @@ export default function CartDrawer() {
       message += `   Price: ₹${(item.unitPrice * item.size * item.quantity).toLocaleString()}\n\n`;
     });
     
-    message += `*Total Order Value: ₹${total.toLocaleString()}*\n\n`;
-    message += "Please let me know the payment details and delivery time.";
+    message += `📍 *Delivery Pincode:* ${pincode} (${deliveryDetails.zone.name})\n`;
+    message += `⏱️ *Estimated Delivery Time:* ${deliveryDetails.eta}\n`;
+    message += `🚚 *Shipping Cost:* ${deliveryDetails.shippingFee === 0 ? 'FREE' : `₹${deliveryDetails.shippingFee}`}\n`;
+    message += `💰 *Grand Total:* *₹${grandTotal.toLocaleString()}*\n\n`;
+    message += "Please confirm availability and dispatch details.";
     
     const whatsappUrl = `https://wa.me/${phoneNumber}?text=${encodeURIComponent(message)}`;
     window.open(whatsappUrl, '_blank');
@@ -147,22 +172,62 @@ export default function CartDrawer() {
 
             {items.length > 0 && (
               <div className="p-4 sm:p-6 border-t border-zinc-200 bg-zinc-50">
+                {/* Pincode & Delivery Estimator Widget for WhatsApp / Cart */}
+                <div className="mb-4 p-3 bg-white border border-zinc-200 rounded-xl shadow-sm">
+                  <div className="flex items-center justify-between mb-2">
+                    <span className="text-xs font-bold text-zinc-800 flex items-center gap-1.5 font-serif uppercase">
+                      <MapPin className="w-3.5 h-3.5 text-gold" />
+                      Delivery Pincode & ETA
+                    </span>
+                    {pincode && deliveryDetails?.serviceable && (
+                      <span className="text-[10px] font-bold text-green-600 flex items-center gap-1">
+                        <CheckCircle className="w-3 h-3" /> Serviceable
+                      </span>
+                    )}
+                  </div>
+                  <form onSubmit={handlePincodeSubmit} className="flex gap-2">
+                    <input
+                      type="text"
+                      maxLength={6}
+                      value={drawerPincode}
+                      onChange={(e) => setDrawerPincode(e.target.value.replace(/\D/g, ''))}
+                      placeholder="Enter 6-digit Pincode"
+                      className="flex-1 px-3 py-1.5 text-xs border border-zinc-300 rounded-lg focus:outline-none focus:ring-1 focus:ring-gold font-sans text-zinc-900 bg-white"
+                    />
+                    <button
+                      type="submit"
+                      disabled={deliveryLoading || drawerPincode.length !== 6}
+                      className="px-3 py-1.5 bg-zinc-900 text-white text-xs font-bold rounded-lg hover:bg-zinc-800 disabled:opacity-50 transition-all cursor-pointer"
+                    >
+                      {deliveryLoading ? 'Checking...' : 'Apply'}
+                    </button>
+                  </form>
+                  {pincodeError && (
+                    <p className="text-[10px] text-red-500 mt-1 flex items-center gap-1">
+                      <AlertCircle className="w-3 h-3" /> {pincodeError}
+                    </p>
+                  )}
+                  {deliveryDetails && (
+                    <div className="mt-2 pt-2 border-t border-zinc-100 flex items-center justify-between text-[11px] text-zinc-600">
+                      <span>Shipping: <strong className="text-zinc-900">{shippingFee === 0 ? 'FREE' : `₹${shippingFee}`}</strong></span>
+                      <span>ETA: <strong className="text-zinc-900">{deliveryDetails.eta}</strong></span>
+                    </div>
+                  )}
+                </div>
+
                 <div className="flex items-center justify-between mb-4">
                   <span className="text-zinc-700 font-display">Subtotal</span>
                   <span className="text-xl font-bold text-ivory">₹{total.toLocaleString()}</span>
                 </div>
-                <button 
-                  disabled
-                  className="w-full mb-3 flex flex-col items-center justify-center py-2 bg-zinc-200 text-zinc-500 rounded-xl font-bold cursor-not-allowed shadow-none border border-zinc-300"
-                >
-                  <span className="flex items-center gap-2"><Lock className="w-4 h-4" /> Online Checkout Coming Soon</span>
-                  <span className="text-[9px] font-normal mt-0.5">Please place orders via WhatsApp below</span>
-                </button>
+                <div className="w-full mb-2 px-3 py-2 bg-zinc-50 border border-zinc-200 rounded-lg flex items-center justify-center gap-1.5 text-center text-[11px] text-zinc-600 select-none">
+                  <Lock className="w-3.5 h-3.5 text-zinc-400 shrink-0" />
+                  <span><strong>Online Checkout Coming Soon</strong> • Order via WhatsApp</span>
+                </div>
                 <button 
                   onClick={handleWhatsAppOrder}
-                  className="w-full flex items-center justify-center gap-2 py-3.5 bg-gradient-to-r from-green-500 to-green-600 hover:from-green-400 hover:to-green-500 text-white rounded-xl font-medium shadow-lg shadow-green-500/25 transition-all outline-none focus:ring-2 focus:ring-green-500/50"
+                  className="w-full flex items-center justify-center gap-2 py-3 bg-gradient-to-r from-green-500 to-green-600 hover:from-green-400 hover:to-green-500 text-white rounded-xl font-medium shadow-md shadow-green-500/20 transition-all outline-none focus:ring-2 focus:ring-green-500/50 text-sm"
                 >
-                  <Phone className="w-5 h-5 fill-current" />
+                  <Phone className="w-4 h-4 fill-current" />
                   Place Order via WhatsApp
                 </button>
                 <div className="flex flex-wrap items-center justify-center gap-x-4 gap-y-2 mt-4 text-[10px] text-zinc-600 font-medium">

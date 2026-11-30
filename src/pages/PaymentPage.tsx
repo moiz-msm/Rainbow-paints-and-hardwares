@@ -38,7 +38,7 @@ export default function PaymentPage() {
     setIsProcessing(true);
     setErrorStatus(null);
     try {
-      const newOrderId = `order_rp_id_${Math.floor(1000000 + Math.random() * 9000000)}`;
+      const newOrderId = `RP-${Date.now().toString().slice(-6)}-${Math.floor(1000 + Math.random() * 9000)}`;
 
       // Complete the transaction record locally in the user profile/Firestore
       // This is the most crucial part, so we do it first.

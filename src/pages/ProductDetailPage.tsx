@@ -10,6 +10,7 @@ import { mockProducts } from '../data';
 import { motion, AnimatePresence } from 'framer-motion';
 import PolicyHighlights from '../components/PolicyHighlights';
 import DeliveryEstimator from '../components/DeliveryEstimator';
+import PincodeChecker from '../components/PincodeChecker';
 import { InlineShadePicker, RalShadePicker, DEFAULT_WHITES } from '../components/ProductsSection';
 import { Shade } from '../services/shadeService';
 import SEO from '../components/SEO';
@@ -65,6 +66,8 @@ export default function ProductDetailPage() {
   const [isZoomed, setIsZoomed] = useState(false);
   const [mousePosition, setMousePosition] = useState({ x: 0, y: 0 });
   const [selectedShade, setSelectedShade] = useState<Shade | any>(null);
+
+
 
   const isPaint = useMemo(() => {
     if (!product) return false;
@@ -2789,6 +2792,7 @@ const PRODUCT_FACTUAL_SPECS: Record<string, any> = {
             
           </div>
         </div>
+
 
         {/* Rich Conversion Showcase (A+ Editorial Content, Paint Calculator, Comparison, 4-Step Guide & Rich FAQs) */}
         {richContent ? (

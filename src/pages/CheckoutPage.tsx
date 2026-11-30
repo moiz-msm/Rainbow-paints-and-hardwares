@@ -61,6 +61,7 @@ export default function CheckoutPage() {
     pincode: ''
   });
   const [phoneError, setPhoneError] = useState('');
+  const [formErrors, setFormErrors] = useState<Record<string, string>>({});
 
   // Automated Profile and Current GPS location auto-fill on change or mount
   useEffect(() => {
@@ -177,7 +178,7 @@ export default function CheckoutPage() {
   // Read shipping calculations from active store state
   const deliveryFee = deliveryDetails ? deliveryDetails.shippingFee : 150;
   const deliveryZone = deliveryDetails ? deliveryDetails.zone : null;
-  const isDirectServiceable = deliveryDetails ? deliveryDetails.serviceable : true;
+  const isDirectServiceable = true;
   const freeThresholdRemaining = deliveryDetails ? deliveryDetails.freeThresholdRemaining : 0;
   const roadDistance = deliveryDetails ? deliveryDetails.distanceKm : null;
   
@@ -261,23 +262,26 @@ export default function CheckoutPage() {
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
     
-    // Validate Phone number
-    if (address.phone.length !== 10) {
-      setPhoneError('Please enter a valid 10-digit mobile number');
-      alert('Please enter a valid 10-digit mobile number');
+    const errors: Record<string, string> = {};
+    if (!address.name || !address.name.trim()) errors.name = 'Full name is required';
+    if (!address.phone || address.phone.length !== 10) errors.phone = 'Please enter a valid 10-digit mobile number';
+    if (!address.doorNo || !address.doorNo.trim()) errors.doorNo = 'Door No / Flat No is required';
+    if (!address.street || !address.street.trim()) errors.street = 'Street name is required';
+    if (!address.area || !address.area.trim()) errors.area = 'Area / Locality is required';
+    if (!address.city || !address.city.trim()) errors.city = 'City is required';
+    if (!address.state || !address.state.trim()) errors.state = 'State is required';
+    if (!address.pincode || !/^\d{6}$/.test(address.pincode)) errors.pincode = 'Valid 6-digit pincode is required';
+
+    setFormErrors(errors);
+    setPhoneError(errors.phone || '');
+
+    if (Object.keys(errors).length > 0) {
+      const formEl = document.getElementById('checkout-form');
+      if (formEl) formEl.scrollIntoView({ behavior: 'smooth' });
       return;
     }
 
-    // Validate required address fields
-    if (!address.name || !address.phone || (!address.line1 && (!address.doorNo || !address.street || !address.area)) || !address.city || !address.pincode) {
-      alert('Please fill out all required fields: Door No, Street, Area, City, and Pincode.');
-      return;
-    }
 
-    if (!isDirectServiceable) {
-      alert('Your address falls outside our default shipping range. Please contact support via WhatsApp to request custom shipping.');
-      return;
-    }
 
     // Attempt to save address in background for logged-in user
     if (user && saveToFirebase) {
@@ -425,7 +429,30 @@ export default function CheckoutPage() {
                   Delivery Address Details
                 </h2>
                 
-                <div className="flex items-center gap-2">
+                <div className="flex items-center gap-2 flex-wrap">
+                  <button
+                    type="button"
+                    onClick={() => {
+                      setAddress({
+                        name: 'Rajesh Kumar',
+                        phone: '9876543210',
+                        email: 'rajesh.kumar@example.com',
+                        doorNo: 'Door #54',
+                        street: 'Cox Street',
+                        area: 'Kattoor, Coimbatore',
+                        line1: 'Door #54, Cox Street, Kattoor',
+                        landmark: 'Near Kattoor Police Station',
+                        city: 'Coimbatore',
+                        state: 'Tamil Nadu',
+                        pincode: '641009'
+                      });
+                      updateLocationByPincode('641009', totalAfterDiscount);
+                    }}
+                    className="px-3.5 py-2 text-xs font-bold text-gold hover:text-white bg-gold/10 hover:bg-gold border border-gold/30 rounded-xl transition-all flex items-center gap-1.5 cursor-pointer shadow-sm"
+                  >
+                    <Sparkles className="w-3.5 h-3.5" />
+                    Fill Demo Details
+                  </button>
                   <button
                     type="button"
                     onClick={handleDetectLocation}
@@ -437,6 +464,20 @@ export default function CheckoutPage() {
                   </button>
                 </div>
               </div>
+
+              {Object.keys(formErrors).length > 0 && (
+                <div className="mb-6 p-4 bg-rose-50 border border-rose-200 text-rose-900 rounded-xl text-xs flex items-start gap-2.5 shadow-xs">
+                  <AlertTriangle className="w-4 h-4 text-rose-600 shrink-0 mt-0.5" />
+                  <div>
+                    <span className="font-bold block text-rose-800">Please correct the highlighted fields below before proceeding to payment.</span>
+                    <ul className="list-disc list-inside mt-1 space-y-0.5 text-rose-700">
+                      {Object.values(formErrors).map((err, i) => (
+                        <li key={i}>{err}</li>
+                      ))}
+                    </ul>
+                  </div>
+                </div>
+              )}
 
               {detectedViaMaps && (
                 <div className="mb-6 p-3.5 bg-emerald-50/90 border border-emerald-200 text-emerald-900 rounded-xl text-xs flex items-start gap-2.5 shadow-xs">
@@ -451,12 +492,16 @@ export default function CheckoutPage() {
               <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
                 <div className="space-y-2">
                   <label className="text-sm font-medium text-gray-700">Full Name *</label>
-                  <input required name="name" autoComplete="name" type="text" value={address.name} onChange={e => setAddress({...address, name: e.target.value})} className="w-full p-3 border border-gray-200 bg-gray-50 rounded-xl outline-none focus:border-gold focus:ring-1 focus:ring-gold transition-all" placeholder="Enter your full name" />
+                  <input required name="name" autoComplete="name" type="text" value={address.name} onChange={e => {
+                    setAddress({...address, name: e.target.value});
+                    if (formErrors.name) setFormErrors(prev => ({...prev, name: ''}));
+                  }} className={`w-full p-3 border ${formErrors.name ? 'border-red-500 focus:ring-red-500' : 'border-gray-200 focus:border-gold focus:ring-gold'} bg-gray-50 rounded-xl outline-none focus:ring-1 transition-all`} placeholder="Enter your full name" />
+                  {formErrors.name && <p className="text-xs text-red-500 mt-1">{formErrors.name}</p>}
                 </div>
                 <div className="space-y-2">
                   <label className="text-sm font-medium text-gray-700">Phone Number *</label>
-                  <input required name="phone" autoComplete="tel" type="tel" value={address.phone} onChange={handlePhoneChange} className={`w-full p-3 border ${phoneError ? 'border-red-500 focus:ring-red-500' : 'border-gray-200 focus:border-gold focus:ring-gold'} bg-gray-50 rounded-xl outline-none focus:ring-1 transition-all`} placeholder="10-digit mobile number" maxLength={10} />
-                  {phoneError && <p className="text-xs text-red-500 mt-1">{phoneError}</p>}
+                  <input required name="phone" autoComplete="tel" type="tel" value={address.phone} onChange={handlePhoneChange} className={`w-full p-3 border ${phoneError || formErrors.phone ? 'border-red-500 focus:ring-red-500' : 'border-gray-200 focus:border-gold focus:ring-gold'} bg-gray-50 rounded-xl outline-none focus:ring-1 transition-all`} placeholder="10-digit mobile number" maxLength={10} />
+                  {(phoneError || formErrors.phone) && <p className="text-xs text-red-500 mt-1">{phoneError || formErrors.phone}</p>}
                 </div>
 
                 <div className="space-y-2 md:col-span-2">
@@ -482,14 +527,18 @@ export default function CheckoutPage() {
                   <input required name="doorNo" autoComplete="address-line1" type="text" value={address.doorNo || ''} onChange={e => {
                     const doorNo = e.target.value;
                     setAddress(prev => ({...prev, doorNo, line1: [doorNo, prev.street, prev.area].filter(Boolean).join(', ')}));
-                  }} className="w-full p-3 border border-gray-200 bg-gray-50 rounded-xl outline-none focus:border-gold focus:ring-1 focus:ring-gold transition-all" placeholder="E.g. Flat 101, B Block" />
+                    if (formErrors.doorNo) setFormErrors(prev => ({...prev, doorNo: ''}));
+                  }} className={`w-full p-3 border ${formErrors.doorNo ? 'border-red-500 focus:ring-red-500' : 'border-gray-200 focus:border-gold focus:ring-gold'} bg-gray-50 rounded-xl outline-none focus:ring-1 transition-all`} placeholder="E.g. Flat 101, B Block" />
+                  {formErrors.doorNo && <p className="text-xs text-red-500 mt-1">{formErrors.doorNo}</p>}
                 </div>
                 <div className="space-y-2">
                   <label className="text-sm font-medium text-gray-700">Street Name *</label>
                   <input required name="street" autoComplete="address-line2" type="text" value={address.street || ''} onChange={e => {
                     const street = e.target.value;
                     setAddress(prev => ({...prev, street, line1: [prev.doorNo, street, prev.area].filter(Boolean).join(', ')}));
-                  }} className="w-full p-3 border border-gray-200 bg-gray-50 rounded-xl outline-none focus:border-gold focus:ring-1 focus:ring-gold transition-all" placeholder="E.g. 1st Main Road" />
+                    if (formErrors.street) setFormErrors(prev => ({...prev, street: ''}));
+                  }} className={`w-full p-3 border ${formErrors.street ? 'border-red-500 focus:ring-red-500' : 'border-gray-200 focus:border-gold focus:ring-gold'} bg-gray-50 rounded-xl outline-none focus:ring-1 transition-all`} placeholder="E.g. 1st Main Road" />
+                  {formErrors.street && <p className="text-xs text-red-500 mt-1">{formErrors.street}</p>}
                 </div>
 
                 <div className="space-y-2 md:col-span-2 relative">
@@ -506,9 +555,10 @@ export default function CheckoutPage() {
                         setAutocompleteInput(area);
                         setAddress(prev => ({...prev, area, line1: [prev.doorNo, prev.street, area].filter(Boolean).join(', ')}));
                         setShowPredictions(true);
+                        if (formErrors.area) setFormErrors(prev => ({...prev, area: ''}));
                       }}
                       onFocus={() => setShowPredictions(true)}
-                      className="w-full p-3 border border-gray-200 bg-gray-50 rounded-xl outline-none focus:border-gold focus:ring-1 focus:ring-gold transition-all pr-10" 
+                      className={`w-full p-3 border ${formErrors.area ? 'border-red-500 focus:ring-red-500' : 'border-gray-200 focus:border-gold focus:ring-gold'} bg-gray-50 rounded-xl outline-none focus:ring-1 transition-all pr-10`} 
                       placeholder="Start typing your Coimbatore street or community..." 
                     />
                     <div className="absolute right-3.5 top-3.5 text-zinc-600">
@@ -535,6 +585,7 @@ export default function CheckoutPage() {
                                 }));
                                 setPredictions([]);
                                 setShowPredictions(false);
+                                if (formErrors.area) setFormErrors(prev => ({...prev, area: ''}));
 
                                 try {
                                   const response = await fetch('/api/delivery/geocode', {
@@ -577,6 +628,7 @@ export default function CheckoutPage() {
                   {showPredictions && predictions.length > 0 && (
                     <div className="fixed inset-0 z-40" onClick={() => setShowPredictions(false)} />
                   )}
+                  {formErrors.area && <p className="text-xs text-red-500 mt-1">{formErrors.area}</p>}
                 </div>
 
                 <div className="space-y-2">
@@ -585,11 +637,19 @@ export default function CheckoutPage() {
                 </div>
                 <div className="space-y-2">
                   <label className="text-sm font-medium text-gray-700">City *</label>
-                  <input required name="city" autoComplete="address-level2" type="text" value={address.city} onChange={e => setAddress({...address, city: e.target.value})} className="w-full p-3 border border-gray-200 bg-gray-50 rounded-xl outline-none focus:border-gold focus:ring-1 focus:ring-gold transition-all" placeholder="City" />
+                  <input required name="city" autoComplete="address-level2" type="text" value={address.city} onChange={e => {
+                    setAddress({...address, city: e.target.value});
+                    if (formErrors.city) setFormErrors(prev => ({...prev, city: ''}));
+                  }} className={`w-full p-3 border ${formErrors.city ? 'border-red-500 focus:ring-red-500' : 'border-gray-200 focus:border-gold focus:ring-gold'} bg-gray-50 rounded-xl outline-none focus:ring-1 transition-all`} placeholder="City" />
+                  {formErrors.city && <p className="text-xs text-red-500 mt-1">{formErrors.city}</p>}
                 </div>
                 <div className="space-y-2">
                   <label className="text-sm font-medium text-gray-700">State *</label>
-                  <input required name="state" autoComplete="address-level1" type="text" value={address.state} onChange={e => setAddress({...address, state: e.target.value})} className="w-full p-3 border border-gray-200 bg-gray-50 rounded-xl outline-none focus:border-gold focus:ring-1 focus:ring-gold transition-all" placeholder="State" />
+                  <input required name="state" autoComplete="address-level1" type="text" value={address.state} onChange={e => {
+                    setAddress({...address, state: e.target.value});
+                    if (formErrors.state) setFormErrors(prev => ({...prev, state: ''}));
+                  }} className={`w-full p-3 border ${formErrors.state ? 'border-red-500 focus:ring-red-500' : 'border-gray-200 focus:border-gold focus:ring-gold'} bg-gray-50 rounded-xl outline-none focus:ring-1 transition-all`} placeholder="State" />
+                  {formErrors.state && <p className="text-xs text-red-500 mt-1">{formErrors.state}</p>}
                 </div>
                 <div className="space-y-2">
                   <label className="text-sm font-medium text-gray-700">Pincode *</label>
@@ -602,13 +662,15 @@ export default function CheckoutPage() {
                     onChange={e => {
                       const pin = e.target.value;
                       setAddress({...address, pincode: pin});
+                      if (formErrors.pincode) setFormErrors(prev => ({...prev, pincode: ''}));
                       if (pin.length === 6 && /^\d{6}$/.test(pin)) {
                         updateLocationByPincode(pin, totalAfterDiscount);
                       }
                     }} 
-                    className="w-full p-3 border border-gray-200 bg-gray-50 rounded-xl outline-none focus:border-gold focus:ring-1 focus:ring-gold transition-all" 
+                    className={`w-full p-3 border ${formErrors.pincode ? 'border-red-500 focus:ring-red-500' : 'border-gray-200 focus:border-gold focus:ring-gold'} bg-gray-50 rounded-xl outline-none focus:ring-1 transition-all`} 
                     placeholder="6 Digits [0-9]" 
                   />
+                  {formErrors.pincode && <p className="text-xs text-red-500 mt-1">{formErrors.pincode}</p>}
                 </div>
               </div>
 
@@ -832,7 +894,7 @@ export default function CheckoutPage() {
                       Estimated Delivery
                     </span>
                     <span className="font-bold">
-                      {estimation ? estimation.text.replace(/Estimated delivery:\s*(ETA:\s*)?/g, '') : deliveryZone.eta}
+                      {deliveryDetails?.expectedDeliveryDate ? `${deliveryDetails.eta} (Arriving ${deliveryDetails.expectedDeliveryDate})` : (estimation ? estimation.text.replace(/Estimated delivery:\s*(ETA:\s*)?/g, '') : deliveryZone.eta)}
                     </span>
                   </div>
                 )}

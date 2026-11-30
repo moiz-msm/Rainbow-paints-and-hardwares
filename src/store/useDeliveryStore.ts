@@ -6,9 +6,11 @@ import {
   determineDeliveryDetails,
   EstimationResult,
   DeliveryDetails,
-  findNearestLocalPincode
+  findNearestLocalPincode,
+  estimateCartWeightAndDimensions
 } from '../utils/delivery';
 import { lookupLocalPincode } from '../utils/deliveryZones';
+import { useCartStore } from './useCartStore';
 
 // Fallback results session cache to avoid repeat API hits as requested
 const sessionFallbackCache = new Map<string, any>();
@@ -167,54 +169,16 @@ export const useDeliveryStore = create<DeliveryState>()(
           navigator.geolocation.getCurrentPosition(
             async (position) => {
               const { latitude, longitude } = position.coords;
-              
-              // Call Distance proxy
-              const roadData = await fetchRoadDistance(latitude, longitude);
               const geoDetails = await reverseGeocodeLatLng(latitude, longitude);
-
-              const activeDetails = determineDeliveryDetails(roadData.distance, subtotal, roadData.durationMin);
-              
-              // Set compatible EstimationResult for existing legacy elements
-              const legacyEstimation: EstimationResult = {
-                serviceable: activeDetails.serviceable,
-                distance: activeDetails.distanceKm,
-                durationMin: roadData.durationMin,
-                text: activeDetails.serviceable 
-                  ? `Estimated delivery: ${activeDetails.eta}`
-                  : `Outside direct coverage range.`
-              };
-
-              set({
-                latitude,
-                longitude,
-                pincode: geoDetails.pincode || '641009',
-                locationName: geoDetails.name || 'Current GPS Location',
-                formattedAddress: geoDetails.formattedAddress || null,
-                detectedArea: geoDetails.area || null,
-                detectedStreet: geoDetails.street || null,
-                detectedDoorNo: geoDetails.doorNo || null,
-                detectedCity: geoDetails.city || 'Coimbatore',
-                detectedState: geoDetails.state || 'Tamil Nadu',
-                detectedSource: geoDetails.source || 'google_maps',
-                distanceKm: roadData.distance,
-                durationText: roadData.durationText,
-                durationMin: roadData.durationMin,
-                deliveryDetails: activeDetails,
-                estimation: legacyEstimation,
-                trackingStatus: activeDetails.serviceable ? 'serviceable' : 'not-serviceable',
-                loading: false,
-                cartSubtotal: subtotal,
-                error: null
-              });
+              const targetPincode = geoDetails.pincode || '641009';
+              await get().updateLocationByPincode(targetPincode, subtotal);
+              set({ latitude, longitude });
               resolve();
             },
             async (err) => {
               console.warn('Geolocation failed:', err);
-
-              let errorMsg = 'We need your location to estimate serviceability and delivery times. Please grant permission or enter your pincode below.';
-              
               set({
-                error: errorMsg,
+                error: 'We need your location to estimate serviceability and delivery times. Please enter your pincode below.',
                 trackingStatus: 'denied',
                 loading: false
               });
@@ -228,43 +192,10 @@ export const useDeliveryStore = create<DeliveryState>()(
       updateLocationByCoordinates: async (lat: number, lon: number, customName?: string, currentSubtotal?: number) => {
         const subtotal = currentSubtotal !== undefined ? currentSubtotal : get().cartSubtotal;
         set({ loading: true, error: null });
-        
-        const roadData = await fetchRoadDistance(lat, lon);
         const geoDetails = await reverseGeocodeLatLng(lat, lon);
-        const activeDetails = determineDeliveryDetails(roadData.distance, subtotal, roadData.durationMin);
-
-        const legacyEstimation: EstimationResult = {
-          serviceable: activeDetails.serviceable,
-          distance: activeDetails.distanceKm,
-          durationMin: roadData.durationMin,
-          text: activeDetails.serviceable 
-            ? `Estimated delivery: ${activeDetails.eta}`
-            : `Outside direct coverage range.`
-        };
-
-        set({
-          latitude: lat,
-          longitude: lon,
-          pincode: geoDetails.pincode || '641001',
-          locationName: customName || geoDetails.name || 'Selected Location',
-          formattedAddress: geoDetails.formattedAddress || null,
-          detectedArea: geoDetails.area || null,
-          detectedStreet: geoDetails.street || null,
-          detectedDoorNo: geoDetails.doorNo || null,
-          detectedCity: geoDetails.city || 'Coimbatore',
-          detectedState: geoDetails.state || 'Tamil Nadu',
-          detectedSource: geoDetails.source || 'google_maps',
-          distanceKm: roadData.distance,
-          durationText: roadData.durationText,
-          durationMin: roadData.durationMin,
-          deliveryDetails: activeDetails,
-          estimation: legacyEstimation,
-          trackingStatus: activeDetails.serviceable ? 'serviceable' : 'not-serviceable',
-          loading: false,
-          cartSubtotal: subtotal,
-          error: null,
-          hasRequestedPermission: true
-        });
+        const targetPincode = geoDetails.pincode || '641009';
+        await get().updateLocationByPincode(targetPincode, subtotal);
+        set({ latitude: lat, longitude: lon, locationName: customName || geoDetails.name || 'Selected Location' });
       },
 
       updateLocationByPincode: async (pincodeStr: string, currentSubtotal?: number) => {
@@ -276,6 +207,82 @@ export const useDeliveryStore = create<DeliveryState>()(
         }
 
         set({ loading: true, error: null });
+
+        const cartItems = useCartStore.getState().items;
+        const weightEst = estimateCartWeightAndDimensions(cartItems);
+        const billableWeight = Math.max(1, weightEst.billableWeightKg);
+
+        try {
+          const res = await fetch('/api/delivery/check-delhivery', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({ pincode: cleanedPincode, weight: billableWeight, subtotal })
+          });
+          
+          if (res.ok) {
+            const data = await res.json();
+            if (data.serviceable) {
+              const isLocal = cleanedPincode.startsWith('641');
+              const isFree = isLocal && subtotal >= 10000;
+              const activeDetails = {
+                zone: {
+                  id: isLocal ? 'LOCAL' : 'PAN-INDIA',
+                  name: data.courier || 'Delhivery Express',
+                  minKm: 0,
+                  maxKm: 999999,
+                  charge: data.shippingFee,
+                  freeThreshold: 10000,
+                  eta: data.eta
+                },
+                distanceKm: isLocal ? 5 : 1200,
+                durationText: data.eta,
+                durationMin: isLocal ? 120 : 4320,
+                shippingFee: data.shippingFee,
+                isFree,
+                freeThresholdRemaining: isLocal ? Math.max(0, 10000 - subtotal) : 0,
+                eta: data.eta,
+                expectedDeliveryDate: data.expected_delivery_date,
+                serviceable: true
+              };
+
+              const legacyEstimation = {
+                serviceable: true,
+                distance: activeDetails.distanceKm,
+                durationMin: activeDetails.durationMin,
+                text: `Estimated delivery: ${activeDetails.eta}`
+              };
+
+              const locationData = await fetchGeocodeByPincode(cleanedPincode);
+
+              set({
+                pincode: cleanedPincode,
+                locationName: locationData?.address || (isLocal ? 'Coimbatore Region' : `Pincode ${cleanedPincode}`),
+                latitude: locationData?.lat || 11.00284,
+                longitude: locationData?.lon || 76.96918,
+                distanceKm: activeDetails.distanceKm,
+                durationText: activeDetails.durationText,
+                durationMin: activeDetails.durationMin,
+                deliveryDetails: activeDetails,
+                estimation: legacyEstimation,
+                trackingStatus: 'serviceable',
+                loading: false,
+                cartSubtotal: subtotal,
+                error: null,
+                hasRequestedPermission: true
+              });
+              return true;
+            } else {
+              set({
+                loading: false,
+                error: data.message || 'Delivery not available for this Pincode via Delhivery.',
+                trackingStatus: 'not-serviceable'
+              });
+              return false;
+            }
+          }
+        } catch (apiErr) {
+          console.warn("Delhivery Store check failed, falling back to local matrix:", apiErr);
+        }
 
         // --- METHOD 1: LOCAL PINCODE DATABASE LOOKUP (OFFLINE FALLBACK) ---
         const localMatch = lookupLocalPincode(cleanedPincode);

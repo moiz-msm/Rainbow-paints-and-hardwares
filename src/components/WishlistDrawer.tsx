@@ -149,6 +149,37 @@ export default function WishlistDrawer() {
               </button>
             </div>
 
+            {/* Share Entire Wishlist Bar */}
+            {items.length > 0 && (
+              <div className="px-4 py-2.5 bg-[#080B14] border-b border-zinc-800 flex items-center justify-between gap-2">
+                <div className="flex items-center gap-1.5 text-xs text-zinc-400">
+                  <Share2 className="w-3.5 h-3.5 text-gold" />
+                  <span>Share Wishlist ({items.length})</span>
+                </div>
+                <div className="flex items-center gap-2">
+                  <button
+                    onClick={() => {
+                      const shareText = `Check out my Paint & Color Wishlist on Rainbow Paints (${items.length} items)! ${window.location.origin}/buy-paint-online`;
+                      navigator.clipboard.writeText(shareText);
+                      handleCopy(shareText, 'wishlist-all-copy');
+                    }}
+                    className="px-2.5 py-1 bg-gold/10 hover:bg-gold hover:text-black text-gold text-[10px] font-bold rounded-lg transition-colors flex items-center gap-1 cursor-pointer"
+                  >
+                    {copiedId === 'wishlist-all-copy' ? <Check className="w-3 h-3" /> : <Copy className="w-3 h-3" />}
+                    {copiedId === 'wishlist-all-copy' ? 'Copied!' : 'Copy Link'}
+                  </button>
+                  <a
+                    href={`https://wa.me/?text=${encodeURIComponent(`Check out my Paint Wishlist on Rainbow Paints! (${items.length} items saved): ${window.location.origin}/buy-paint-online`)}`}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="px-2.5 py-1 bg-emerald-600 hover:bg-emerald-700 text-white text-[10px] font-bold rounded-lg transition-colors flex items-center gap-1 cursor-pointer"
+                  >
+                    WhatsApp
+                  </a>
+                </div>
+              </div>
+            )}
+
             {/* Auth status announcement banner */}
             <div className="bg-[#121625]/80 border-b border-zinc-800/80 px-4 py-3 sm:px-6">
               {user ? (

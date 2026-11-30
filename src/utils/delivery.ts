@@ -1,4 +1,5 @@
 import { SHIPPING_ZONES, ShippingZone, SHOP_DETAILS } from './deliveryConfig';
+import { useCartStore } from '../store/useCartStore';
 
 export const SHOP_COORDINATES = {
   lat: SHOP_DETAILS.coordinates.lat,
@@ -80,6 +81,56 @@ export function calculateDeliveryTime(distanceInKm: number): EstimationResult {
   };
 }
 
+export interface CartWeightEstimation {
+  totalWeightKg: number;
+  volumetricWeightKg: number;
+  billableWeightKg: number;
+  packageCount: number;
+}
+
+export function estimateCartWeightAndDimensions(items?: any[]): CartWeightEstimation {
+  const cartItems = items || (typeof window !== 'undefined' ? useCartStore.getState().items : []);
+  let totalWeightKg = 0;
+  let totalVolumeCubicCm = 0;
+  let packageCount = 0;
+
+  for (const item of cartItems) {
+    const qty = item.quantity || 1;
+    const size = item.size || 1;
+    const nameLower = (item.name || "").toLowerCase();
+
+    // Weight estimation: Paint / Primer / Waterproofing ~ 1.3 kg per Liter. Tools ~ 0.3 kg.
+    let unitWeight = 1.3 * size;
+    if (nameLower.includes("brush") || nameLower.includes("tool") || nameLower.includes("sandpaper") || nameLower.includes("roller")) {
+      unitWeight = 0.3;
+    } else if (nameLower.includes("putty") || nameLower.includes("cement")) {
+      unitWeight = 1.0 * size;
+    }
+
+    const itemTotalWeight = unitWeight * qty;
+    totalWeightKg += itemTotalWeight;
+
+    // Volume estimation (approx box volume per Liter/kg of paint container)
+    let unitVolume = 3500 * size;
+    if (size >= 10) unitVolume = 36000;
+    else if (size >= 4) unitVolume = 10000;
+    else if (size <= 1) unitVolume = 3500;
+
+    totalVolumeCubicCm += unitVolume * qty;
+    packageCount += Math.ceil(qty / (size >= 10 ? 1 : (size >= 4 ? 2 : 4)));
+  }
+
+  const volumetricWeightKg = totalVolumeCubicCm / 5000;
+  const billableWeightKg = Math.max(totalWeightKg, volumetricWeightKg);
+
+  return {
+    totalWeightKg: parseFloat(totalWeightKg.toFixed(2)),
+    volumetricWeightKg: parseFloat(volumetricWeightKg.toFixed(2)),
+    billableWeightKg: parseFloat(billableWeightKg.toFixed(2)),
+    packageCount: Math.max(1, packageCount)
+  };
+}
+
 export interface DeliveryDetails {
   zone: ShippingZone;
   distanceKm: number;
@@ -89,21 +140,67 @@ export interface DeliveryDetails {
   isFree: boolean;
   freeThresholdRemaining: number;
   eta: string;
+  expectedDeliveryDate?: string;
   serviceable: boolean;
+  weightEstimation?: CartWeightEstimation;
 }
 
 /**
- * Calculates delivery eligibility, pricing, thresholds, and ETAs based on road distance
+ * Calculates delivery eligibility, pricing, thresholds, and ETAs based on road distance and cart items
  */
-export function determineDeliveryDetails(distanceKm: number, cartSubtotal: number, apiDurationMin?: number | null): DeliveryDetails {
-  // Find Zone by thresholds
+export function determineDeliveryDetails(distanceKm: number, cartSubtotal: number, apiDurationMin?: number | null, cartItems?: any[]): DeliveryDetails {
+  const weightEst = estimateCartWeightAndDimensions(cartItems);
+
+  // If distance > 35 km (or out of local Coimbatore radius, e.g. Haldwani 236139), route via Delhivery Pan-India Courier
+  const isPanIndia = distanceKm > 35;
+
+  if (isPanIndia) {
+    const panIndiaBaseCharge = 149;
+    const extraKg = Math.max(0, weightEst.billableWeightKg - 2);
+    const weightCharge = Math.ceil(extraKg) * 35;
+    const baseShippingFee = panIndiaBaseCharge + weightCharge;
+    const isFree = false;
+    const shippingFee = baseShippingFee;
+
+    return {
+      zone: {
+        id: 'PAN-INDIA',
+        name: 'Delhivery Pan-India Express Surface',
+        minKm: 35,
+        maxKm: 999999,
+        charge: panIndiaBaseCharge,
+        freeThreshold: 10000,
+        eta: '3–5 Business Days'
+      },
+      distanceKm: parseFloat(distanceKm.toFixed(1)),
+      durationText: '3–5 Business Days',
+      durationMin: 4320, // 3 days in mins
+      shippingFee,
+      isFree,
+      freeThresholdRemaining: 0,
+      eta: '3–5 Business Days (via Delhivery)',
+      serviceable: true,
+      weightEstimation: weightEst
+    };
+  }
+
+  // Find Zone by thresholds for local Coimbatore delivery
   const zone = SHIPPING_ZONES.find(
     (z) => distanceKm >= z.minKm && distanceKm < z.maxKm
-  ) || SHIPPING_ZONES[SHIPPING_ZONES.length - 1]; // Fallback to last zone
+  ) || SHIPPING_ZONES[SHIPPING_ZONES.length - 2]; // Fallback to last local zone
 
-  const isFree = cartSubtotal >= zone.freeThreshold;
-  const shippingFee = isFree ? 0 : zone.charge;
-  const freeThresholdRemaining = Math.max(0, zone.freeThreshold - cartSubtotal);
+  let baseShippingFee = zone.charge;
+
+  // Add heavy cargo handling surcharge if billable weight > 25 kg
+  if (weightEst.billableWeightKg > 25) {
+    const extraKg = weightEst.billableWeightKg - 25;
+    baseShippingFee += Math.ceil(extraKg / 10) * 40; // ₹40 per 10kg above 25kg
+  }
+
+  const freeThreshold = 10000;
+  const isFree = cartSubtotal >= freeThreshold;
+  const shippingFee = isFree ? 0 : baseShippingFee;
+  const freeThresholdRemaining = Math.max(0, freeThreshold - cartSubtotal);
   const serviceable = zone.id !== 'F';
 
   // 1 hr processing + API provided time, OR fallback to Approx travel (25 km/h)
@@ -118,7 +215,6 @@ export function determineDeliveryDetails(distanceKm: number, cartSubtotal: numbe
     durationText = m > 0 ? `${h} hr ${m} mins` : `${h} hr`;
   }
   
-  // Return the exact calculated duration text
   const etaText = durationText;
 
   return {
@@ -130,7 +226,8 @@ export function determineDeliveryDetails(distanceKm: number, cartSubtotal: numbe
     isFree,
     freeThresholdRemaining,
     eta: etaText,
-    serviceable
+    serviceable,
+    weightEstimation: weightEst
   };
 }
 

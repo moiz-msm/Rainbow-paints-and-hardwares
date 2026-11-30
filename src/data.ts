@@ -3242,7 +3242,7 @@ const rawMockProducts = [
       "Maintains vibrant, color-fast, non-cracking grout lines"
     ],
     "popular": true,
-    "image": "https://cpimg.tistatic.com/08869313/b/4/WATERPROOFING-Flexogum.jpg"
+    "image": "/assets/aistudio/Berger_Epoxy_Tile_Grout_Bucket_a6d61114.png"
   },
   {
     "id": 4026,
@@ -3324,7 +3324,7 @@ const rawMockProducts = [
       "Optimal flexibility adapts to seasonal timber contractions"
     ],
     "popular": true,
-    "image": "https://images.bergerpaints.com/2023-10/imperia_grande_clear_2.png?format=webp&width=1080&quality=75"
+    "image": "/assets/aistudio/Berger_Imperia_Gold_Paint_Can_Packshot_bc346297.png"
   },
   {
     "id": 4030,
@@ -3441,7 +3441,11 @@ const rawMockProducts = [
   },
   {
     "id": 4033,
-    "name": "Protecton Epilux 4 Zinc Rich Primer",
+    "name": "Berger Epilux 4 Zinc Rich Epoxy Primer Industrial Grade",
+    "seoTitle": "Berger Epilux 4 Zinc Rich Epoxy Primer Industrial Grade (4L & 20L)",
+    "seoDescription": "Buy Berger Epilux 4 Zinc Rich Epoxy Primer - Industrial Grade online at wholesale prices. Two-pack epoxy zinc-rich primer containing over 85% pure metallic zinc for sacrificial cathodic corrosion protection on industrial steel, marine structures, and coastal plants.",
+    "seoKeywords": "Berger Epilux 4 Zinc Rich Primer, Protecton Epilux 4, Berger epoxy zinc rich primer 4L 20L, industrial zinc rich primer, sacrificial cathodic metal primer",
+    "slug": "berger-epilux-4-zinc-rich-epoxy-primer-industrial-grade",
     "brand": "Berger Paints",
     "topCategory": "Industrial",
     "subCategory": "Epoxy Paint",
@@ -3458,7 +3462,7 @@ const rawMockProducts = [
       "Outstanding solvent and chemical resistance profile"
     ],
     "popular": true,
-    "image": "https://ae-pic-a1.aliexpress-media.com/kf/S9fa56423132245c89f27cecf1a72e415Y.jpg"
+    "image": "/assets/aistudio/Green_Berger_Protecton_Industrial_Paint_Drum_e4ebfb0a.png"
   },
   {
     "id": 4034,
@@ -4232,7 +4236,7 @@ const rawMockProducts = [
     "isAuthorised": true,
     "rating": 4.9,
     "reviews": 34,
-    "image": "https://5.imimg.com/data5/SELLER/Default/2023/9/346440914/LA/MQ/KL/138991556/berger-dampstop-duo.jpeg"
+    "image": "/assets/aistudio/Berger_Dampstop_Duo_Waterproofing_Primer_Bucket__1__b4621b38.png"
   },
   {
     "id": 4061,
@@ -4256,7 +4260,7 @@ const rawMockProducts = [
     "isAuthorised": true,
     "rating": 4.8,
     "reviews": 29,
-    "image": "https://bergerpaints.com.sg/wp-content/uploads/2024/02/water_based-Sealer.png"
+    "image": "/assets/aistudio/Berger_Seal-O-Prime_White_Paint_Bucket_Mockup_10b3425f.png"
   },
   {
     "id": 4062,
@@ -4280,7 +4284,7 @@ const rawMockProducts = [
     "isAuthorised": true,
     "rating": 4.7,
     "reviews": 41,
-    "image": "https://images.bergerpaints.com/s3fs-public/2023-09/Walmasta%20can.png?format=webp&width=1200&quality=95"
+    "image": "/assets/aistudio/WALMASTA_Primer_Paint_Pail__1__ba227d7d.png"
   },
   {
     "id": 4063,
@@ -4304,7 +4308,7 @@ const rawMockProducts = [
     "isAuthorised": true,
     "rating": 4.9,
     "reviews": 52,
-    "image": "https://images.bergerpaints.com/s3fs-public/2023-09/Walmasta%20can.png?format=webp&width=1200&quality=95"
+    "image": "/assets/aistudio/Berger_Home_Shield_Damp_Shield_Bucket_6dcbcb7d.png"
   },
   {
     "id": 4064,
@@ -4328,7 +4332,7 @@ const rawMockProducts = [
     "isAuthorised": true,
     "rating": 4.8,
     "reviews": 65,
-    "image": "https://m.media-amazon.com/images/I/61AHShwUXoL.jpg_BO30,255,255,255_UF750,750_SR1910,1000,0,C_QL100_.jpg"
+    "image": "/assets/aistudio/Berger_Water-Thinable_Cement_Primer_Bucket_89b385b2.png"
   },
   {
     "id": 5001,
@@ -9715,3 +9719,29 @@ const rawMockProducts = [
 ];
 
 export const mockProducts = rawMockProducts.map(applyStandardEnamelIndustrialShades);
+
+export const categoryImages: Record<string, string> = {
+  "Interior Paint": "https://images.bergerpaints.com/s3fs-public/2023-08/Easy%20Clean%20can_0.png?format=webp&width=1200&quality=95",
+  "Interior Wall": "https://images.bergerpaints.com/s3fs-public/2023-08/Easy%20Clean%20can_0.png?format=webp&width=1200&quality=95",
+  "Exterior Paint": "/assets/aistudio/apex_ultima_packshot_hd.jpg",
+  "Exterior Wall": "/assets/aistudio/apex_ultima_packshot_hd.jpg",
+  "Primers": "https://www.asianpaints.com/content/dam/asian_paints/products/packshots/sc-Dampsheath-exterior-new.png",
+  "Primer": "https://www.asianpaints.com/content/dam/asian_paints/products/packshots/sc-Dampsheath-exterior-new.png",
+  "Undercoats": "https://www.asianpaints.com/content/dam/asian_paints/products/packshots/sc-Dampsheath-exterior-new.png",
+  "Waterproofing": "https://drfixit-stg.s3.ap-south-1.amazonaws.com/assets/images/products/xhdpi/1746689349681c5d4571c2f.webp",
+  "Wood Finishes": "https://www.mrfpaint.com/wp-content/uploads/2024/11/woodcoat-Ext-copy.png",
+  "Enamel Paint": "/assets/aistudio/Berger_Butterfly_Burgundy_Paint_Can_0bd8ae57.png",
+  "Synthetic Enamels": "/assets/aistudio/Berger_Butterfly_Burgundy_Paint_Can_0bd8ae57.png",
+  "Metals and Grills": "/assets/aistudio/Berger_Butterfly_Burgundy_Paint_Can_0bd8ae57.png",
+  "PU Paint": "/assets/aistudio/Berger_Green_Industrial_Paint_Drum_c47eabff.png",
+  "PU Coatings": "/assets/aistudio/Berger_Green_Industrial_Paint_Drum_c47eabff.png",
+  "Epoxy Paint": "/assets/aistudio/Green_Berger_Protecton_Industrial_Paint_Drum_e4ebfb0a.png",
+  "Epoxy Coatings": "/assets/aistudio/Green_Berger_Protecton_Industrial_Paint_Drum_e4ebfb0a.png",
+  "Industrial": "/assets/aistudio/Berger_Green_Industrial_Paint_Drum_c47eabff.png",
+  "Industrial Paint and Coatings": "/assets/aistudio/Berger_Green_Industrial_Paint_Drum_c47eabff.png",
+  "Painting Tools": "https://www.asianpaints.com/content/dam/asian_paints/products/packshots/interior-walls-undercoats-trucare-acrylic-wall-putty-asian-paints.png",
+  "Tools": "https://www.asianpaints.com/content/dam/asian_paints/products/packshots/interior-walls-undercoats-trucare-acrylic-wall-putty-asian-paints.png",
+  "Power Tools": "https://m.media-amazon.com/images/I/71w+b3K0OpL.jpg",
+  "Tile Adhesives": "https://www.asianpaints.com/content/dam/asian_paints/products/packshots/smartcare-stone-heavy-tile-adhesive-asian-paints.png",
+  "Thinners & Solvents": "/assets/aistudio/Berger_Protecton_Industrial_Thinner_Drum_b565d737.png",
+};
