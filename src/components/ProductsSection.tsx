@@ -2242,14 +2242,12 @@ export default function ProductsSection({
       pSubs.some(sub => sub.toLowerCase().includes("industrial"));
 
     const matchCat =
-      activeBrand !== "All Brands" || selectedSidebarBrands.length > 0
-        ? true
-        : activeCategoryFilter === "All Categories"
-          ? !isProductIndustrial
-          : (isIndustrialTop && isProductIndustrial) ||
-            (activeCategoryFilter.startsWith("All ") &&
-              p.topCategory === activeCategoryFilter.replace("All ", "")) ||
-            pSubs.some(sub => sub.toLowerCase() === activeCategoryFilter.toLowerCase());
+      activeCategoryFilter === "All Categories"
+        ? !isProductIndustrial
+        : (isIndustrialTop && isProductIndustrial) ||
+          (activeCategoryFilter.startsWith("All ") &&
+            p.topCategory === activeCategoryFilter.replace("All ", "")) ||
+          pSubs.some(sub => sub.toLowerCase() === activeCategoryFilter.toLowerCase());
 
     const matchBrand =
       (selectedSidebarBrands.length === 0 || selectedSidebarBrands.includes(p.brand)) &&
