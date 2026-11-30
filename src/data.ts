@@ -41,6 +41,10 @@ export const brands = [
   "Berger Paints",
   "Dr. Fixit",
   "MRF Vapocure",
+  "PPG Asian Paints",
+  "Astral Gem",
+  "Duco",
+  "Indigo Paints",
   "Sheenlac",
   "Fevicol",
   "Just Spray",
@@ -94,6 +98,42 @@ export const brandDetails: BrandDetail[] = [
     description:
       "Engineering-grade high-performance polyurethane (PU) wood, metal, wall, and specialty coatings by MRF for ultimate protection and durability.",
     tags: ["WoodCoat", "MetalCoat", "WallCoat", "Polyurethane"],
+    isAuthorised: true
+  },
+
+  {
+    name: "PPG Asian Paints",
+    logo: "/assets/aistudio/apppg_logo_1x_abef9859.png",
+    description:
+      "Joint venture between PPG Industries USA and Asian Paints offering world-class industrial, protective, automotive, and specialized wood/metal coatings.",
+    tags: ["Industrial", "Protective", "Putty", "Coatings"],
+    isAuthorised: true
+  },
+
+  {
+    name: "Astral Gem",
+    logo: "/assets/aistudio/blackLogo_697c8554.svg",
+    description:
+      "Astral Gem (by Astral Paints) offers high-performance industrial coatings, synthetic primers, hammertone finishes, floorcoat enamels, and heavy-duty protective paints for superior durability.",
+    tags: ["Industrial", "Hammertone", "Floorcoat", "Primers"],
+    isAuthorised: true
+  },
+
+  {
+    name: "Duco",
+    logo: "/assets/aistudio/7a3f9380-55d1-4f63-b73a-3bbdfd48b1c5_e61adfe1.png",
+    description:
+      "Legendary nitrocellulose (NC) automotive lacquers, enamels, thinners, and surfacer primers by Duco for mirror-gloss automotive and industrial finishing.",
+    tags: ["Automotive", "NC Lacquer", "Enamel", "Thinner", "Primer"],
+    isAuthorised: true
+  },
+
+  {
+    name: "Indigo Paints",
+    logo: "/assets/aistudio/images_020822f5.png",
+    description:
+      "One of India's fastest growing decorative paint brands offering innovative specialty products including metallic emulsions, floor coats, ceiling coats, and unique differentiators.",
+    tags: ["Specialty", "Metallic", "Floor Coat", "Ceiling Coat", "Innovative"],
     isAuthorised: true
   },
 
@@ -9715,6 +9755,319 @@ const rawMockProducts = [
     "reviews": 210,
     "image": "https://5.imimg.com/data5/SELLER/Default/2023/11/361872309/JR/UL/VP/127283796/berger-high-pressure-washer-1000x1000.jpg",
     "slug": "berger-high-pressure-washer"
+  },
+  {
+    "id": 9921,
+    "name": "ASPA Car Finish Automotive Paint",
+    "seoTitle": "ASPA Car Finish Automotive Paint 1L & 4L | Best Price Online",
+    "seoDescription": "Buy ASPA Car Finish automotive paint online at wholesale prices. Super finish high-gloss car paint for vehicles and metal with fast delivery in Coimbatore.",
+    "seoKeywords": "ASPA Car Finish, ASPA automotive paint, car paint 1L 4L price, PPG Asian Paints ASPA, vehicle paint finish, car enamel paint Coimbatore",
+    "description": "ASPA Car Finish is a premium high-gloss automotive paint engineered for superior finish on cars, commercial vehicles, and metal substrates. Features exceptional gloss retention, weather resistance, fast drying, and mirror-like smoothness ('Super Finish for Super Vehicles').",
+    "brand": "PPG Asian Paints",
+    "topCategory": "Industrial",
+    "subCategory": "Industrial Paint and Coatings",
+    "price": "₹ 490.00",
+    "sizes": [1, 4],
+    "sizePrices": { "1": 490, "4": 1850 },
+    "unit": "L",
+    "properties": [
+      "Super Finish for Super Vehicles (Car & Automotive Grade)",
+      "Exceptional high gloss retention and mirror-like shine",
+      "Weather, UV, and scratch resistant finish",
+      "Fast drying formula for automotive touch-ups and full repainting"
+    ],
+    "isAuthorised": true,
+    "rating": 4.9,
+    "reviews": 118,
+    "image": "/assets/aistudio/525e6eea-0c10-4017-b2d7-fcc4b407b4b9_ba0e2ea6.png",
+    "slug": "aspa-car-finish-automotive-paint"
+  },
+  {
+    "id": 9922,
+    "name": "PPG Asian Paints Bilux Putty (970g + 30g Hardener)",
+    "seoTitle": "PPG Asian Paints Bilux Putty 1kg Combo | Best Price Online",
+    "seoDescription": "Buy PPG Asian Paints Bilux Putty (970g base + 30g hardener tube making 1kg) online at wholesale prices. High-performance automotive and metal filling putty with fast delivery in Coimbatore.",
+    "seoKeywords": "PPG Asian Paints Bilux Putty, Bilux putty 970g, car body filler putty, automotive putty 1kg, PPG Bilux price Coimbatore, metal filling putty",
+    "description": "PPG Asian Paints Bilux Putty is a high-performance two-pack polyester/synthetic putty designed for leveling and filling surface imperfections, dents, and scratches on cars, metal, and automotive substrates. Supplied with a 970g base tin and a 30g hardener tube (making 1kg of mixed putty), it offers exceptionally fast drying, zero shrinkage, and effortless sanding smoothness.",
+    "brand": "PPG Asian Paints",
+    "topCategory": "Industrial",
+    "subCategory": "Industrial Paint and Coatings",
+    "price": "₹ 350.00",
+    "sizes": [1, 5],
+    "sizePrices": { "1": 350, "5": 1650 },
+    "unit": "kg",
+    "properties": [
+      "Two-pack polyester putty (970g base tin + 30g hardener tube = 1kg mixed)",
+      "Fills dents, scratches, and surface imperfections instantly",
+      "Zero shrinkage with rapid drying and smooth sanding",
+      "Provides an exceptionally strong foundation for automotive topcoats"
+    ],
+    "isAuthorised": true,
+    "rating": 4.8,
+    "reviews": 145,
+    "image": "/assets/aistudio/99677ee9-5a01-4ff3-b1a5-8b38262d4e2c_77d9dc70.png",
+    "slug": "ppg-asian-paints-bilux-putty"
+  },
+  {
+    "id": 9931,
+    "name": "Astral Gem Synthetic Yellow Primer",
+    "seoTitle": "Astral Gem Synthetic Yellow Metal Primer 1L, 4L & 20L | Buy Online",
+    "seoDescription": "Buy Astral Gem Synthetic Yellow Primer online at wholesale prices. Anti-corrosive alkyd metal primer for steel and iron in 1L, 4L, and 20L packs with fast Coimbatore delivery.",
+    "seoKeywords": "Astral Gem Synthetic Yellow Primer, Astral Gem metal primer, yellow primer paint, anti-corrosive primer 1L 4L 20L, steel primer Coimbatore",
+    "description": "Astral Gem Synthetic Yellow Primer is a high-performance alkyd anti-corrosive primer formulated with active zinc chrome pigments. Provides exceptional rust prevention and superior adhesion on steel and iron surfaces.",
+    "brand": "Astral Gem",
+    "topCategory": "Industrial",
+    "subCategory": "Primers",
+    "price": "₹ 340.00",
+    "sizes": [1, 4, 20],
+    "sizePrices": { "1": 340, "4": 1320, "20": 5900 },
+    "unit": "L",
+    "properties": [
+      "Active alkyd anti-corrosive metal primer",
+      "Superior rust prevention on steel and iron",
+      "Excellent adhesion and foundation for enamel topcoats",
+      "Quick drying formula for industrial fabrication"
+    ],
+    "isAuthorised": true,
+    "rating": 4.8,
+    "reviews": 92,
+    "image": "/assets/aistudio/d2e04f49-0f63-4174-bca0-200c33b5a76b_7df0c401.png",
+    "slug": "astral-gem-synthetic-yellow-primer"
+  },
+  {
+    "id": 9932,
+    "name": "Astral Gem Hammertone Finish Paint",
+    "seoTitle": "Astral Gem Hammertone Finish Paint 1L, 4L & 20L | Buy Online",
+    "seoDescription": "Buy Astral Gem Hammertone Finish textured metal paint online at wholesale prices. Hammered finish protective coating for machinery and steel in 1L, 4L, and 20L.",
+    "seoKeywords": "Astral Gem Hammertone Finish, hammertone paint, textured metal paint, hammered finish enamel, Astral Gem 1L 4L 20L, machinery paint Coimbatore",
+    "description": "Astral Gem Hammertone Finish is a specialized heavy-duty decorative and protective paint that creates a hammered metal texture. Effectively masks surface imperfections on machinery, metal cabinets, and tools while offering excellent impact and corrosion resistance.",
+    "brand": "Astral Gem",
+    "topCategory": "Industrial",
+    "subCategory": "Industrial Paint and Coatings",
+    "price": "₹ 480.00",
+    "sizes": [1, 4, 20],
+    "sizePrices": { "1": 480, "4": 1850, "20": 8400 },
+    "unit": "L",
+    "properties": [
+      "Specialized hammered metal texture finish",
+      "Effectively masks surface dents and imperfections",
+      "High impact, scratch, and corrosion resistance",
+      "Ideal for industrial machinery, electrical panels, and metal furniture"
+    ],
+    "isAuthorised": true,
+    "rating": 4.9,
+    "reviews": 110,
+    "image": "/assets/aistudio/bd32cdb8-2f63-43ab-a989-ab9656be9b53_5dfd1491.png",
+    "slug": "astral-gem-hammertone-finish-paint"
+  },
+  {
+    "id": 9933,
+    "name": "Astral Gem Aluminium Paint",
+    "seoTitle": "Astral Gem Aluminium Paint Heat Resisting 1L, 4L & 20L | Buy Online",
+    "seoDescription": "Buy Astral Gem Aluminium Paint online at wholesale prices. Heat and weather-resistant silver protective coating for tanks and pipes in 1L, 4L, and 20L packs.",
+    "seoKeywords": "Astral Gem Aluminium Paint, heat resistant aluminium paint, silver paint for pipes, Astral Gem 1L 4L 20L, boiler paint Coimbatore",
+    "description": "Astral Gem Aluminium Paint is a heat and weather-resisting metallic protective coating formulated with fine leafing aluminum flakes. Ideal for storage tanks, pipelines, boilers, and structural steel exposed to sunlight and elevated temperatures.",
+    "brand": "Astral Gem",
+    "topCategory": "Industrial",
+    "subCategory": "Industrial Paint and Coatings",
+    "price": "₹ 390.00",
+    "sizes": [1, 4, 20],
+    "sizePrices": { "1": 390, "4": 1520, "20": 6800 },
+    "unit": "L",
+    "properties": [
+      "Heat and weather-resisting silver metallic finish",
+      "Fine leafing aluminum flakes for radiant heat reflection",
+      "Excellent protection for outdoor tanks, pipelines, and structural steel",
+      "Long-lasting anti-corrosive barrier"
+    ],
+    "isAuthorised": true,
+    "rating": 4.8,
+    "reviews": 84,
+    "image": "/assets/aistudio/dce9e926-8506-479b-90c1-0ade16df4d79_880a6448.png",
+    "slug": "astral-gem-aluminium-paint"
+  },
+  {
+    "id": 9934,
+    "name": "Astral Gem Floorcoat Enamel",
+    "seoTitle": "Astral Gem Floorcoat Enamel Concrete Paint 4L & 20L | Buy Online",
+    "seoDescription": "Buy Astral Gem Floorcoat Enamel concrete paint online at wholesale prices. Heavy-duty abrasion-resistant floor coating for garages and workshops in 4L and 20L.",
+    "seoKeywords": "Astral Gem Floorcoat Enamel, concrete floor paint, workshop floor coating, Astral Gem 4L 20L, garage floor enamel Coimbatore",
+    "description": "Astral Gem Floorcoat Enamel is a tough, abrasion-resistant coating designed for concrete floors, walkways, garage bays, and industrial workshops. Resists heavy foot and vehicular traffic, oil spills, and cleaning chemicals.",
+    "brand": "Astral Gem",
+    "topCategory": "Industrial",
+    "subCategory": "Industrial Paint and Coatings",
+    "price": "₹ 520.00",
+    "sizes": [4, 20],
+    "sizePrices": { "4": 1980, "20": 8900 },
+    "unit": "L",
+    "properties": [
+      "Tough abrasion-resistant concrete floor coating",
+      "Resists heavy foot, forklift, and vehicle traffic",
+      "Withstands oil, grease, and chemical detergent spills",
+      "Ideal for warehouses, garages, and industrial walkways"
+    ],
+    "isAuthorised": true,
+    "rating": 4.9,
+    "reviews": 126,
+    "image": "/assets/aistudio/ab58b3b9-981b-4745-ba6a-5518da601b89_ba3cada8.png",
+    "slug": "astral-gem-floorcoat-enamel"
+  },
+  {
+    "id": 9935,
+    "name": "Astral Gem Steel Furniture Enamel",
+    "seoTitle": "Astral Gem Steel Furniture Enamel Paint 1L, 4L & 20L | Buy Online",
+    "seoDescription": "Buy Astral Gem Steel Furniture Enamel online at wholesale prices. High-gloss anti-scratch synthetic enamel for steel almirahs and metal furniture in 1L, 4L, and 20L.",
+    "seoKeywords": "Astral Gem Steel Furniture Enamel, steel furniture paint, almirah enamel paint, metal cupboard paint, Astral Gem 1L 4L 20L, synthetic enamel Coimbatore",
+    "description": "Astral Gem Steel Furniture Enamel is a high-gloss synthetic enamel specially formulated for steel lockers, almirahs, office furniture, and metal gates. Provides a mirror-like finish with high hardness and scratch resistance.",
+    "brand": "Astral Gem",
+    "topCategory": "Home Paint",
+    "subCategory": "Enamel Paint",
+    "price": "₹ 320.00",
+    "sizes": [1, 4, 20],
+    "sizePrices": { "1": 320, "4": 1250, "20": 5600 },
+    "unit": "L",
+    "properties": [
+      "High-gloss anti-scratch synthetic enamel",
+      "Formulated specifically for steel almirahs, lockers, and metal furniture",
+      "Smooth brush and spray flow with mirror gloss",
+      "Superior color retention and toughness"
+    ],
+    "isAuthorised": true,
+    "rating": 4.8,
+    "reviews": 104,
+    "image": "/assets/aistudio/d618f4c6-6905-43ba-8dea-83eb55cbe886_75ab1e8a.png",
+    "slug": "astral-gem-steel-furniture-enamel"
+  },
+  {
+    "id": 9939,
+    "name": "Duco Automotive Paint",
+    "seoTitle": "Duco Automotive Paint Gloss Finish 1L, 4L & 20L | Buy Online",
+    "seoDescription": "Buy Duco Automotive Paint online at wholesale prices. Premium nitrocellulose lacquer finish for cars, trucks, and metal body panels in 1L, 4L, and 20L.",
+    "seoKeywords": "Duco Automotive Paint, car paint, vehicle enamel, Duco 1L 4L 20L, auto body coating Coimbatore",
+    "description": "Duco Automotive Paint is the legendary choice for professional vehicle repainting. Formulated to provide exceptional gloss, rapid air drying, and robust weatherability for cars, commercial vehicles, and metal fabrications.",
+    "brand": "Duco",
+    "topCategory": "Home Paint",
+    "subCategory": "Enamel Paint",
+    "price": "₹ 395.00",
+    "sizes": [1, 4, 20],
+    "sizePrices": { "1": 395, "4": 1550, "20": 6900 },
+    "unit": "L",
+    "properties": [
+      "Legendary professional automotive lacquer finish",
+      "Rapid air drying with superior gloss retention",
+      "Excellent flow and leveling for spray application",
+      "High durability against harsh sunlight and weather"
+    ],
+    "isAuthorised": true,
+    "rating": 4.8,
+    "reviews": 108,
+    "image": "/assets/aistudio/587f153b-7ff5-4d52-bed7-b2a3ccccfc28_7c4e6bbe.png",
+    "slug": "duco-automotive-paint"
+  },
+  {
+    "id": 9940,
+    "name": "Duco Regent Automotive Paint",
+    "seoTitle": "Duco Regent Automotive Paint Premium Finish 1L, 4L & 20L | Buy Online",
+    "seoDescription": "Buy Duco Regent Automotive Paint online at wholesale prices. Ultra-luxurious high-gloss automotive finish for premium vehicles and touch-ups in 1L, 4L, and 20L.",
+    "seoKeywords": "Duco Regent Automotive Paint, Regent car paint, luxury vehicle enamel, Duco Regent 1L 4L 20L, auto finish Coimbatore",
+    "description": "Duco Regent Automotive Paint represents the pinnacle of vehicle finishing quality. Offers deeper color richness, mirror-like gloss reflection, and superior film hardness for high-end automotive restoration and touch-ups.",
+    "brand": "Duco",
+    "topCategory": "Home Paint",
+    "subCategory": "Enamel Paint",
+    "price": "₹ 440.00",
+    "sizes": [1, 4, 20],
+    "sizePrices": { "1": 440, "4": 1720, "20": 7600 },
+    "unit": "L",
+    "properties": [
+      "Ultra-luxurious high-gloss finish for premium vehicle restoration",
+      "Deep color richness and exceptional gloss depth",
+      "Enhanced resistance to stone chips and weathering",
+      "Smooth spray application with flawless buffing properties"
+    ],
+    "isAuthorised": true,
+    "rating": 4.9,
+    "reviews": 142,
+    "image": "/assets/aistudio/838db0e4-b012-4e39-9e2d-d5fe2df3b102_76209721.png",
+    "slug": "duco-regent-automotive-paint"
+  },
+  {
+    "id": 9942,
+    "name": "Duco Primer",
+    "seoTitle": "Duco Metal & Auto Primer Surface Undercoat 1L, 4L & 20L | Buy Online",
+    "seoDescription": "Buy Duco Primer online at wholesale prices. Fast-drying metal and automotive primer surfacer for superior topcoat adhesion in 1L, 4L, and 20L packs.",
+    "seoKeywords": "Duco Primer, automotive primer, metal surfacer, Duco undercoat 1L 4L 20L, car primer Coimbatore",
+    "description": "Duco Primer is a versatile, quick-drying surfacer primer designed to prepare metal, steel, and wooden surfaces. Provides an exceptional foundation with high rust inhibition and smooth sanding capabilities.",
+    "brand": "Duco",
+    "topCategory": "Home Paint",
+    "subCategory": "Primers",
+    "price": "₹ 310.00",
+    "sizes": [1, 4, 20],
+    "sizePrices": { "1": 310, "4": 1200, "20": 5400 },
+    "unit": "L",
+    "properties": [
+      "Fast-drying metal and automotive primer surfacer",
+      "Provides superior adhesion for Duco enamels and lacquers",
+      "Fills surface imperfections and sands to a silky smoothness",
+      "Excellent rust and corrosion protection"
+    ],
+    "isAuthorised": true,
+    "rating": 4.7,
+    "reviews": 95,
+    "image": "/assets/aistudio/7142b76c-4e8b-44c4-9099-23b896b55c8c_fc1eacd0.png",
+    "slug": "duco-primer"
+  },
+  {
+    "id": 9943,
+    "name": "Duco Thinner",
+    "seoTitle": "Duco Thinner for Automotive Paints & Lacquers 1L, 5L & 20L | Buy Online",
+    "seoDescription": "Buy professional Duco Thinner online at wholesale prices. High-grade solvent reducer for Duco automotive lacquers, enamels, and PU systems in 1L, 5L, and 20L.",
+    "seoKeywords": "Duco Thinner, automotive thinner, paint reducer, Duco solvent 1L 5L 20L, lacquer thinner Coimbatore",
+    "description": "Duco Thinner is a specially formulated premium solvent blend for diluting Duco automotive paints, lacquers, and primers. Ensures ideal spray atomization, blush control, and smooth leveling for flawless finishes.",
+    "brand": "Duco",
+    "topCategory": "Home Paint",
+    "subCategory": "Thinners & Solvents",
+    "price": "₹ 280.00",
+    "sizes": [1, 5, 20],
+    "sizePrices": { "1": 280, "5": 1300, "20": 5000 },
+    "unit": "L",
+    "properties": [
+      "Premium solvent blend formulated for Duco automotive systems",
+      "Ensures perfect viscosity and spray atomization",
+      "Controls drying rate and prevents moisture blushing",
+      "Suitable for equipment cleaning and paint thinning"
+    ],
+    "isAuthorised": true,
+    "rating": 4.9,
+    "reviews": 118,
+    "image": "/assets/aistudio/3cedc237-7d93-4c4d-ae8a-1bc80c94ea3c_b1b80c6c.png",
+    "slug": "duco-thinner"
+  },
+  {
+    "id": 9944,
+    "name": "Indigo Stone and Tile Topcoat Clear - For all stones/tiles",
+    "seoTitle": "Indigo Stone and Tile Topcoat Clear - For all stones/tiles | Glossy & Matt 1L & 4L",
+    "seoDescription": "Buy Indigo Stone and Tile Topcoat Clear online at wholesale prices. Universal protective clear coat for all stones and tiles available in glossy and matt finish in 1L and 4L.",
+    "seoKeywords": "Indigo Stone and Tile Topcoat Clear, stone sealer, tile topcoat, glossy and matt stone paint, Indigo stone tile 1L 4L Coimbatore",
+    "description": "Indigo Stone and Tile Topcoat Clear is a universal protective clear coat designed for all types of natural stones, tiles, slates, and masonry surfaces. Available in both rich glossy and elegant matt finishes, it provides superior water repellency, UV protection, and long-lasting resistance against efflorescence and fungal growth in 1L and 4L packs.",
+    "brand": "Indigo Paints",
+    "topCategory": "Home Paint",
+    "subCategory": "Waterproofing",
+    "price": "₹ 580.00",
+    "sizes": [1, 4],
+    "sizePrices": { "1": 580, "4": 2200 },
+    "unit": "L",
+    "properties": [
+      "Universal clear topcoat for all natural stones, tiles, and slates",
+      "Available in both Glossy and Matt finish variants",
+      "Provides exceptional water repellency and efflorescence defense",
+      "Prevents fungal, algal, and weather degradation on stone surfaces",
+      "Available in 1 Litre and 4 Litre pack sizes"
+    ],
+    "isAuthorised": true,
+    "rating": 4.9,
+    "reviews": 148,
+    "image": "/assets/aistudio/apex_tile_guard_packshot_hd.jpg",
+    "slug": "indigo-stone-and-tile-topcoat-clear"
   }
 ];
 

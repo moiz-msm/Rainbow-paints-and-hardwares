@@ -1,4 +1,4 @@
-import React, { Suspense } from "react";
+import React, { Suspense, useEffect } from "react";
 import SEO from "../components/SEO";
 import Hero from "../components/Hero";
 import TrustCardBanner from "../components/TrustCardBanner";
@@ -24,6 +24,7 @@ const GoogleReviewsSection = lazy(
 const IndustryNews = lazy(() => import("../components/IndustryNews"));
 
 export default function Home() {
+
   const storeSchema = {
     "@context": "https://schema.org",
     "@type": ["LocalBusiness", "HomeAndConstructionBusiness", "PaintStore", "Organization"],
