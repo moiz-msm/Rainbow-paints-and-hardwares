@@ -10066,7 +10066,7 @@ const rawMockProducts = [
     "isAuthorised": true,
     "rating": 4.9,
     "reviews": 148,
-    "image": "/assets/aistudio/apex_tile_guard_packshot_hd.jpg",
+    "image": "/assets/aistudio/4b80427d-d25a-4f2e-9191-b692a9c8fc83_192b4a08.png",
     "slug": "indigo-stone-and-tile-topcoat-clear"
   }
 ];
