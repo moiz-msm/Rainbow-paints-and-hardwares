@@ -583,7 +583,7 @@ Please output a valid JSON object matching this structure exactly:
         return res.status(400).json({ error: "Valid 6-digit pincode is required" });
       }
 
-      const apiKey = "72fc1636cbfaf87c996eefc132fa6af6ba626384";
+      const apiKey = process.env.DELHIVERY_API_KEY || "72fc1636cbfaf87c996eefc132fa6af6ba626384";
       
       const url = `https://track.delhivery.com/c/api/pin-code/json/?filter_codes=${pincode}`;
       const response = await fetch(url, {

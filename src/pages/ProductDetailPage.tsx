@@ -2393,7 +2393,7 @@ const PRODUCT_FACTUAL_SPECS: Record<string, any> = {
             animate={{ opacity: 1, y: 0 }}
             exit={{ opacity: 0, y: -5 }}
             transition={{ duration: 0.2 }}
-            className="text-sm text-zinc-600 font-sans leading-relaxed"
+            className="text-sm text-zinc-300 font-sans leading-relaxed"
           >
             {activeTab === 'desc' && productDetails && (
               <div className="space-y-4">
@@ -2559,11 +2559,11 @@ const PRODUCT_FACTUAL_SPECS: Record<string, any> = {
             </h1>
 
             {richContent ? (
-              <p className="text-xs sm:text-sm md:text-base text-zinc-600 leading-relaxed mb-4 sm:mb-5 max-w-2xl">
+              <p className="text-xs sm:text-sm md:text-base text-zinc-300 leading-relaxed mb-4 sm:mb-5 max-w-2xl">
                 {richContent.heroSummary}
               </p>
             ) : waterBasedPrimerRole ? (
-              <p className="text-xs sm:text-sm md:text-base text-zinc-600 leading-relaxed mb-4 sm:mb-5 max-w-2xl">
+              <p className="text-xs sm:text-sm md:text-base text-zinc-300 leading-relaxed mb-4 sm:mb-5 max-w-2xl">
                 {buildWaterBasedPrimerHeroSummary(product.name, product.brand, waterBasedPrimerRole, product.properties)}
               </p>
             ) : null}

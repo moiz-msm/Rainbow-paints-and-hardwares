@@ -338,19 +338,39 @@ export async function geocodePincode(pincode: string): Promise<{ lat: number; lo
       headers: { "Content-Type": "application/json" },
       body: JSON.stringify({ pincode })
     });
-    if (!response.ok) throw new Error('Pincode lookup failed');
-    const data = await response.json();
-    
-    if (data && data.lat && data.lon) {
-      return {
-        lat: parseFloat(data.lat),
-        lon: parseFloat(data.lon),
-        name: data.address || `Pincode ${pincode}`
-      };
+    if (response.ok) {
+      const data = await response.json();
+      if (data && data.lat && data.lon) {
+        return {
+          lat: parseFloat(data.lat),
+          lon: parseFloat(data.lon),
+          name: data.address || `Pincode ${pincode}`
+        };
+      }
     }
-    return null;
   } catch (error) {
-    console.error('Failed to geocode pincode:', error);
-    return null;
+    console.warn('Proxy geocode failed, trying direct public Nominatim:', error);
   }
+
+  // Direct public client-side fallback to Nominatim
+  try {
+    const directRes = await fetch(`https://nominatim.openstreetmap.org/search?postalcode=${pincode}&country=India&format=json&limit=1`, {
+      headers: { 'User-Agent': 'RainbowPaintsApp/1.0' }
+    });
+    if (directRes.ok) {
+      const directData = await directRes.json();
+      if (directData && directData.length > 0) {
+        return {
+          lat: parseFloat(directData[0].lat),
+          lon: parseFloat(directData[0].lon),
+          name: directData[0].display_name || `Pincode ${pincode}`
+        };
+      }
+    }
+  } catch (dirErr) {
+    console.warn('Direct Nominatim lookup failed:', dirErr);
+  }
+
+  // Final fallback coordinates
+  return { lat: 11.00284, lon: 76.96918, name: `Pincode ${pincode}` };
 }
