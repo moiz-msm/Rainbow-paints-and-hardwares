@@ -23,6 +23,7 @@ import {
 } from "lucide-react";
 import { motion, AnimatePresence } from "framer-motion";
 import { mockProducts, subCategories, brands, brandDetails, categoryImages } from "../data";
+import ResponsiveImage from "./ResponsiveImage";
 import { HD_PACKSHOT_IMAGES, upgradeCdnImageUrl } from "../constants/hdPackshotImages";
 import { getWaterBasedWallPrimerConfig } from "../utils/primerSeo";
 import {
@@ -1045,13 +1046,11 @@ const ProductCard = memo(({ product }: { product: any }) => {
 
         <div className="relative flex items-center justify-center bg-white shrink-0 group-hover:bg-zinc-50 transition-colors border-b border-zinc-100 overflow-hidden">
           {product.image ? (
-            <img
+            <ResponsiveImage
               src={product.image}
               alt={`${product.name} by ${product.brand} - ${product.category}`}
               title={`${product.name} - Buy online at wholesale price`}
-              referrerPolicy="no-referrer"
               className="w-full h-32 sm:h-40 object-contain object-center group-hover:scale-105 transition-transform duration-500 mix-blend-multiply block"
-              loading="lazy"
             />
           ) : (
             <div className="flex flex-col items-center justify-center text-zinc-300">
