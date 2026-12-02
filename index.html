@@ -45,8 +45,9 @@
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
 
-    <!-- Preload hero background for performance -->
+    <!-- Preload hero background for performance and LCP -->
     <link rel="preload" as="image" href="/IMG_20260630_162408.webp" fetchpriority="high" />
+    <link rel="modulepreload" href="/src/main.tsx" />
 
     <!-- Preload and Non-render-blocking Google Fonts -->
     <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;500;600;700&family=Raleway:wght@300;400;500;600&display=swap" />
@@ -62,8 +63,6 @@
         href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;500;600;700&family=Raleway:wght@300;400;500;600&display=swap"
       />
     </noscript>
-
-    
   </head>
   <body>
     <div id="root"></div>

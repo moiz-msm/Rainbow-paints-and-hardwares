@@ -152,6 +152,7 @@ export default function ProductImageGallery({
             alt={currentImage.alt}
             referrerPolicy="no-referrer"
             loading={activeIndex === 0 ? 'eager' : 'lazy'}
+            fetchPriority={activeIndex === 0 ? 'high' : 'auto'}
             decoding="async"
             onError={() => setFailedImages((prev) => ({ ...prev, [activeIndex]: true }))}
             className={`w-full h-full transition-opacity duration-200 ${
