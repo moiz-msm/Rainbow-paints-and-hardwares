@@ -2200,11 +2200,15 @@ export default function ProductsSection({
 
   const handleBrandChange = (brand: string) => {
     setActiveBrand(brand);
+    if (brand !== "All Brands") {
+      setActiveCategoryFilter("All Categories");
+    }
     const nextParams = new URLSearchParams(searchParams);
     if (brand === "All Brands") {
       nextParams.delete("brand");
     } else {
       nextParams.set("brand", brand);
+      nextParams.delete("category");
     }
     setSearchParams(nextParams, { replace: true });
   };
