@@ -6,6 +6,7 @@
 import React, { Suspense } from 'react';
 import { BrowserRouter as Router, Routes, Route, Outlet, useLocation } from 'react-router-dom';
 import { HelmetProvider } from 'react-helmet-async';
+import { Analytics } from '@vercel/analytics/react';
 import Header from './components/Header';
 import Footer from './components/Footer';
 import ScrollToTop from './components/ScrollToTop';
@@ -197,6 +198,7 @@ export default function App() {
             <ProductAssistant />
           </Suspense>
         )}
+        <Analytics />
       </Router>
     </AuthProvider>
     </HelmetProvider>
