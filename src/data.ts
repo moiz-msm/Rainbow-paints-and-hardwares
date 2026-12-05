@@ -103,7 +103,7 @@ export const brandDetails: BrandDetail[] = [
 
   {
     name: "PPG Asian Paints",
-    logo: "/assets/aistudio/apppg_logo_1x_abef9859.png",
+    logo: "/assets/aistudio/apppg_logo_1x_abef9859.webp",
     description:
       "Joint venture between PPG Industries USA and Asian Paints offering world-class industrial, protective, automotive, and specialized wood/metal coatings.",
     tags: ["Industrial", "Protective", "Putty", "Coatings"],
@@ -121,7 +121,7 @@ export const brandDetails: BrandDetail[] = [
 
   {
     name: "Duco",
-    logo: "/assets/aistudio/7a3f9380-55d1-4f63-b73a-3bbdfd48b1c5_e61adfe1.png",
+    logo: "/assets/aistudio/7a3f9380-55d1-4f63-b73a-3bbdfd48b1c5_e61adfe1.webp",
     description:
       "Legendary nitrocellulose (NC) automotive lacquers, enamels, thinners, and surfacer primers by Duco for mirror-gloss automotive and industrial finishing.",
     tags: ["Automotive", "NC Lacquer", "Enamel", "Thinner", "Primer"],
@@ -130,7 +130,7 @@ export const brandDetails: BrandDetail[] = [
 
   {
     name: "Indigo Paints",
-    logo: "/assets/aistudio/images_020822f5.png",
+    logo: "/assets/aistudio/images_020822f5.webp",
     description:
       "One of India's fastest growing decorative paint brands offering innovative specialty products including metallic emulsions, floor coats, ceiling coats, and unique differentiators.",
     tags: ["Specialty", "Metallic", "Floor Coat", "Ceiling Coat", "Innovative"],
@@ -513,7 +513,7 @@ const rawMockProducts = [
     ],
     "sizes": [1, 5],
     "popular": false,
-    "image": "/assets/aistudio/royale_play_safari_packshot_hd.jpg"
+    "image": "/assets/aistudio/royale_play_safari_packshot_hd.webp"
   },
   {
     "id": 1012,
@@ -552,7 +552,7 @@ const rawMockProducts = [
     ],
     "sizes": [1, 5],
     "popular": false,
-    "image": "/assets/aistudio/royale_play_stucco_packshot_hd.jpg"
+    "image": "/assets/aistudio/royale_play_stucco_packshot_hd.webp"
   },
   {
     "id": 1010,
@@ -591,7 +591,7 @@ const rawMockProducts = [
       20
     ],
     "popular": true,
-    "image": "/assets/aistudio/royale_glitz_reserve_packshot_hd.jpg"
+    "image": "/assets/aistudio/royale_glitz_reserve_packshot_hd.webp"
   },
   {
     "id": 1003,
@@ -612,7 +612,7 @@ const rawMockProducts = [
       20
     ],
     "popular": false,
-    "image": "/assets/aistudio/royale_glitz_ultra_matt_packshot_hd.jpg"
+    "image": "/assets/aistudio/royale_glitz_ultra_matt_packshot_hd.webp"
   },
   {
     "id": 1004,
@@ -633,7 +633,7 @@ const rawMockProducts = [
       20
     ],
     "popular": false,
-    "image": "/assets/aistudio/apcolite_all_protek_matt_packshot_hd.jpg"
+    "image": "/assets/aistudio/apcolite_all_protek_matt_packshot_hd.webp"
   },
   {
     "id": 1005,
@@ -654,7 +654,7 @@ const rawMockProducts = [
       20
     ],
     "popular": true,
-    "image": "/assets/aistudio/apcolite_all_protek_shyne_packshot_hd.jpg"
+    "image": "/assets/aistudio/apcolite_all_protek_shyne_packshot_hd.webp"
   },
   {
     "id": 1006,
@@ -696,7 +696,7 @@ const rawMockProducts = [
       20
     ],
     "popular": false,
-    "image": "/assets/aistudio/apex_floor_guard_packshot_hd.jpg"
+    "image": "/assets/aistudio/apex_floor_guard_packshot_hd.webp"
   },
   {
     "id": 1008,
@@ -717,7 +717,7 @@ const rawMockProducts = [
       20
     ],
     "popular": false,
-    "image": "/assets/aistudio/apex_tile_guard_packshot_hd.jpg"
+    "image": "/assets/aistudio/apex_tile_guard_packshot_hd.webp"
   },
   {
     "id": 1009,
@@ -738,7 +738,7 @@ const rawMockProducts = [
       20
     ],
     "popular": false,
-    "image": "/assets/aistudio/apex_tile_guard_packshot_hd.jpg"
+    "image": "/assets/aistudio/apex_tile_guard_packshot_hd.webp"
   },
   {
     "id": 1001,
@@ -759,7 +759,7 @@ const rawMockProducts = [
       20
     ],
     "popular": true,
-    "image": "/assets/aistudio/apex_ultima_packshot_hd.jpg"
+    "image": "/assets/aistudio/apex_ultima_packshot_hd.webp"
   },
   {
     "id": 10,
@@ -1584,7 +1584,7 @@ const rawMockProducts = [
       "15 years warranty*"
     ],
     "popular": true,
-    "image": "/assets/aistudio/apex_ultima_protek_duralife_packshot_hd.jpg"
+    "image": "/assets/aistudio/apex_ultima_protek_duralife_packshot_hd.webp"
   },
   {
     "id": 3,
@@ -1599,7 +1599,7 @@ const rawMockProducts = [
       "12 years Warranty*"
     ],
     "popular": true,
-    "image": "/assets/aistudio/apex_ultima_protek_packshot_hd.jpg"
+    "image": "/assets/aistudio/apex_ultima_protek_packshot_hd.webp"
   },
   {
     "id": 5,
@@ -1614,7 +1614,7 @@ const rawMockProducts = [
       "8 Years Performance Warranty"
     ],
     "popular": true,
-    "image": "/assets/aistudio/royale_glitz_packshot_hd.jpg"
+    "image": "/assets/aistudio/royale_glitz_packshot_hd.webp"
   },
   {
     "id": 6,
@@ -1636,7 +1636,7 @@ const rawMockProducts = [
       "Official 8-Year Asian Paints Performance Warranty (Colour Retention & Film Integrity)"
     ],
     "popular": true,
-    "image": "/assets/aistudio/royale_luxury_emulsion_packshot_hd.jpg"
+    "image": "/assets/aistudio/royale_luxury_emulsion_packshot_hd.webp"
   },
   {
     "id": 7,
@@ -1653,7 +1653,7 @@ const rawMockProducts = [
       "5 Years Performance Warranty*"
     ],
     "popular": true,
-    "image": "/assets/aistudio/apcolite_premium_emulsion_packshot_hd.jpg"
+    "image": "/assets/aistudio/apcolite_premium_emulsion_packshot_hd.webp"
   },
   {
     "id": 50,
@@ -1668,7 +1668,7 @@ const rawMockProducts = [
       "8 Years Performance Warranty"
     ],
     "popular": true,
-    "image": "/assets/aistudio/royale_aspira_packshot_hd.jpg"
+    "image": "/assets/aistudio/royale_aspira_packshot_hd.webp"
   },
   {
     "id": 51,
@@ -1685,7 +1685,7 @@ const rawMockProducts = [
       "8 Years Performance Warranty"
     ],
     "popular": true,
-    "image": "/assets/aistudio/royale_shyne_packshot_hd.jpg"
+    "image": "/assets/aistudio/royale_shyne_packshot_hd.webp"
   },
   {
     "id": 52,
@@ -1702,7 +1702,7 @@ const rawMockProducts = [
       "8 Years Performance Warranty"
     ],
     "popular": false,
-    "image": "/assets/aistudio/royale_matt_emulsion_packshot_hd.jpg"
+    "image": "/assets/aistudio/royale_matt_emulsion_packshot_hd.webp"
   },
   {
     "id": 53,
@@ -1734,7 +1734,7 @@ const rawMockProducts = [
       "10 Years Warranty"
     ],
     "popular": true,
-    "image": "/assets/aistudio/nilaya_arc_matt_packshot_hd.jpg"
+    "image": "/assets/aistudio/nilaya_arc_matt_packshot_hd.webp"
   },
   {
     "id": 60,
@@ -1749,7 +1749,7 @@ const rawMockProducts = [
       "10 Years Warranty"
     ],
     "popular": true,
-    "image": "/assets/aistudio/nilaya_arc_pearlescent_packshot_hd.jpg"
+    "image": "/assets/aistudio/nilaya_arc_pearlescent_packshot_hd.webp"
   },
   {
     "id": 17,
@@ -1764,7 +1764,7 @@ const rawMockProducts = [
       "6-years Warranty*"
     ],
     "popular": true,
-    "image": "/assets/aistudio/apex_dust_proof_packshot_hd.jpg"
+    "image": "/assets/aistudio/apex_dust_proof_packshot_hd.webp"
   },
   {
     "id": 21,
@@ -1844,7 +1844,7 @@ const rawMockProducts = [
       "Value For Money Smart Upgrade"
     ],
     "popular": true,
-    "image": "/assets/aistudio/tractor_emulsion_packshot_hd.jpg"
+    "image": "/assets/aistudio/tractor_emulsion_packshot_hd.webp"
   },
   {
     "id": 30,
@@ -1859,7 +1859,7 @@ const rawMockProducts = [
       "Water Resistance"
     ],
     "popular": false,
-    "image": "/assets/aistudio/ace_exterior_emulsion_packshot_hd.jpg"
+    "image": "/assets/aistudio/ace_exterior_emulsion_packshot_hd.webp"
   },
   {
     "id": 31,
@@ -1878,7 +1878,7 @@ const rawMockProducts = [
       "Available in 8 Standard Colors & Custom RAL Shade Codes"
     ],
     "popular": true,
-    "image": "/assets/aistudio/Lewis_Berger_LUXOL_Red_Paint_Can_98daa79b.png"
+    "image": "/assets/aistudio/Lewis_Berger_LUXOL_Red_Paint_Can_98daa79b.webp"
   },
   {
     "id": 32,
@@ -2055,48 +2055,48 @@ const rawMockProducts = [
       "Interior/Exterior Multi-Surface Protection"
     ],
     "popular": true,
-    "image": "/assets/aistudio/JUST_Thailand_Acrylic_Paint_Collection_72d74a65.png",
+    "image": "/assets/aistudio/JUST_Thailand_Acrylic_Paint_Collection_72d74a65.webp",
     "shades": [
       {
         "name": "Glossy Black",
         "code": "No. 40",
         "hex": "#121212",
-        "image": "/assets/aistudio/JUST_Thailand_Acrylic_Paint_Collection_72d74a65.png",
+        "image": "/assets/aistudio/JUST_Thailand_Acrylic_Paint_Collection_72d74a65.webp",
         "price": "₹ 240.00"
       },
       {
         "name": "Glossy White",
         "code": "No. 39",
         "hex": "#FFFFFF",
-        "image": "/assets/aistudio/JUST_Thailand_Acrylic_Paint_Collection_72d74a65.png",
+        "image": "/assets/aistudio/JUST_Thailand_Acrylic_Paint_Collection_72d74a65.webp",
         "price": "₹ 240.00"
       },
       {
         "name": "Signal Red",
         "code": "No. 6",
         "hex": "#E60000",
-        "image": "/assets/aistudio/JUST_Thailand_Acrylic_Paint_Collection_72d74a65.png",
+        "image": "/assets/aistudio/JUST_Thailand_Acrylic_Paint_Collection_72d74a65.webp",
         "price": "₹ 240.00"
       },
       {
         "name": "Matt Black",
         "code": "No. 33",
         "hex": "#1C1C1C",
-        "image": "/assets/aistudio/JUST_Thailand_Acrylic_Paint_Collection_72d74a65.png",
+        "image": "/assets/aistudio/JUST_Thailand_Acrylic_Paint_Collection_72d74a65.webp",
         "price": "₹ 240.00"
       },
       {
         "name": "Medium Yellow",
         "code": "No. 15",
         "hex": "#FFCC00",
-        "image": "/assets/aistudio/JUST_Thailand_Acrylic_Paint_Collection_72d74a65.png",
+        "image": "/assets/aistudio/JUST_Thailand_Acrylic_Paint_Collection_72d74a65.webp",
         "price": "₹ 240.00"
       },
       {
         "name": "Forest Green",
         "code": "No. 36",
         "hex": "#1E3B20",
-        "image": "/assets/aistudio/JUST_Thailand_Acrylic_Paint_Collection_72d74a65.png",
+        "image": "/assets/aistudio/JUST_Thailand_Acrylic_Paint_Collection_72d74a65.webp",
         "price": "₹ 240.00"
       }
     ]
@@ -2434,7 +2434,7 @@ const rawMockProducts = [
       "Aromatic Hydrocarbon Solvent with Controlled Evaporation Rate"
     ],
     "popular": false,
-    "image": "/assets/aistudio/Clear_Ribbed_Water_Bottle_52311ca2.png"
+    "image": "/assets/aistudio/Clear_Ribbed_Water_Bottle_52311ca2.webp"
   },
   {
     "id": 3009,
@@ -3082,7 +3082,7 @@ const rawMockProducts = [
       "Available in 8 Standard Colors & Custom RAL Shade Codes"
     ],
     "popular": false,
-    "image": "/assets/aistudio/Berger_Luxol_PU_Enamel_Paint_Can_fe1cf491.png"
+    "image": "/assets/aistudio/Berger_Luxol_PU_Enamel_Paint_Can_fe1cf491.webp"
   },
   {
     "id": 4015,
@@ -3282,7 +3282,7 @@ const rawMockProducts = [
       "Maintains vibrant, color-fast, non-cracking grout lines"
     ],
     "popular": true,
-    "image": "/assets/aistudio/Berger_Epoxy_Tile_Grout_Bucket_a6d61114.png"
+    "image": "/assets/aistudio/Berger_Epoxy_Tile_Grout_Bucket_a6d61114.webp"
   },
   {
     "id": 4026,
@@ -3364,7 +3364,7 @@ const rawMockProducts = [
       "Optimal flexibility adapts to seasonal timber contractions"
     ],
     "popular": true,
-    "image": "/assets/aistudio/Berger_Imperia_Gold_Paint_Can_Packshot_bc346297.png"
+    "image": "/assets/aistudio/Berger_Imperia_Gold_Paint_Can_Packshot_bc346297.webp"
   },
   {
     "id": 4030,
@@ -3477,7 +3477,7 @@ const rawMockProducts = [
       "Available in 4L & 20L packs — White, Black, Dark Grey, Smoke Grey, Golden Yellow, Signal Red, Blue, Green & RAL codes"
     ],
     "popular": false,
-    "image": "/assets/aistudio/Green_Berger_Epilux_Industrial_Paint_Drum_9548146d.png"
+    "image": "/assets/aistudio/Green_Berger_Epilux_Industrial_Paint_Drum_9548146d.webp"
   },
   {
     "id": 4033,
@@ -3502,7 +3502,7 @@ const rawMockProducts = [
       "Outstanding solvent and chemical resistance profile"
     ],
     "popular": true,
-    "image": "/assets/aistudio/Green_Berger_Protecton_Industrial_Paint_Drum_e4ebfb0a.png"
+    "image": "/assets/aistudio/Green_Berger_Protecton_Industrial_Paint_Drum_e4ebfb0a.webp"
   },
   {
     "id": 4034,
@@ -3553,7 +3553,7 @@ const rawMockProducts = [
       "Resistant to Industrial Chemical Fumes, Salt Air & Solvents (4L & 18L Combo Packs)"
     ],
     "popular": true,
-    "image": "/assets/aistudio/Berger_Epilux_610_Protective_Coating_Drum_7d1fa625.png"
+    "image": "/assets/aistudio/Berger_Epilux_610_Protective_Coating_Drum_7d1fa625.webp"
   },
   {
     "id": 4036,
@@ -3598,7 +3598,7 @@ const rawMockProducts = [
       "Ideal foundation coat for synthetic enamels, alkyd, and industrial topcoats"
     ],
     "popular": false,
-    "image": "/assets/aistudio/berger_protection_br_rozc_prim_2074_pq_zinc_chroma_1789721975_19d96e46.png"
+    "image": "/assets/aistudio/berger_protection_br_rozc_prim_2074_pq_zinc_chroma_1789721975_19d96e46.webp"
   },
   {
     "id": 4038,
@@ -3629,7 +3629,7 @@ const rawMockProducts = [
     "isAuthorised": true,
     "rating": 4.9,
     "reviews": 41,
-    "image": "/assets/aistudio/Berger_Protecton_Epoxy_Paint_Drum_caad1fa1.png"
+    "image": "/assets/aistudio/Berger_Protecton_Epoxy_Paint_Drum_caad1fa1.webp"
   },
   {
     "id": 4039,
@@ -3659,7 +3659,7 @@ const rawMockProducts = [
       "Available in 8 Standard Colors & Custom RAL Classic Shade Codes"
     ],
     "popular": true,
-    "image": "/assets/aistudio/Berger_Protecton_Industrial_Paint_Pail_ee70a210.png"
+    "image": "/assets/aistudio/Berger_Protecton_Industrial_Paint_Pail_ee70a210.webp"
   },
   {
     "id": 4040,
@@ -3746,7 +3746,7 @@ const rawMockProducts = [
       "Ensures high build foundation and excellent topcoat adhesion"
     ],
     "popular": false,
-    "image": "/assets/aistudio/5a50c524-2a35-4a96-8e39-799a97d1c66a_02114f07.png"
+    "image": "/assets/aistudio/5a50c524-2a35-4a96-8e39-799a97d1c66a_02114f07.webp"
   },
   {
     "id": 4045,
@@ -3769,7 +3769,7 @@ const rawMockProducts = [
       "Superb bonding properties for polyurethane and epoxy coatings"
     ],
     "popular": false,
-    "image": "/assets/aistudio/Berger_Industrial_Zinc_Primer_Drum_2b7eeb0c.png"
+    "image": "/assets/aistudio/Berger_Industrial_Zinc_Primer_Drum_2b7eeb0c.webp"
   },
   {
     "id": 4046,
@@ -3803,7 +3803,7 @@ const rawMockProducts = [
     "isAuthorised": true,
     "rating": 4.8,
     "reviews": 64,
-    "image": "/assets/aistudio/Lewis_Berger_Luxol_Anti-Rust_Primer_187bd4e7.png",
+    "image": "/assets/aistudio/Lewis_Berger_Luxol_Anti-Rust_Primer_187bd4e7.webp",
     "slug": "luxol-anti-rust-1k-qd-epoxy-primer-grey"
   },
   {
@@ -3836,7 +3836,7 @@ const rawMockProducts = [
     "isAuthorised": true,
     "rating": 4.8,
     "reviews": 92,
-    "image": "/assets/aistudio/Berger_Red_Oxide_Primer_Tin_2bba15c7.png",
+    "image": "/assets/aistudio/Berger_Red_Oxide_Primer_Tin_2bba15c7.webp",
     "slug": "berger-red-oxide-primer"
   },
   {
@@ -3869,7 +3869,7 @@ const rawMockProducts = [
     "isAuthorised": true,
     "rating": 4.8,
     "reviews": 47,
-    "image": "/assets/aistudio/Berger_BP_Zinc_Yellow_Primer_Tin_147c7eea.png",
+    "image": "/assets/aistudio/Berger_BP_Zinc_Yellow_Primer_Tin_147c7eea.webp",
     "slug": "berger-bp-zinc-yellow-primer"
   },
   {
@@ -3913,7 +3913,7 @@ const rawMockProducts = [
     "isAuthorised": true,
     "rating": 4.9,
     "reviews": 38,
-    "image": "/assets/aistudio/Berger_Protecton_Green_Paint_Drum_823bd727.png",
+    "image": "/assets/aistudio/Berger_Protecton_Green_Paint_Drum_823bd727.webp",
     "slug": "berger-industrial-epilux-78-high-build-tank-liner"
   },
   {
@@ -3946,7 +3946,7 @@ const rawMockProducts = [
     "isAuthorised": true,
     "rating": 4.8,
     "reviews": 44,
-    "image": "/assets/aistudio/Berger_Ferrotol_HR_Aluminium_Paint_Drum_b3ed3008.png",
+    "image": "/assets/aistudio/Berger_Ferrotol_HR_Aluminium_Paint_Drum_b3ed3008.webp",
     "slug": "berger-industrial-ferrotol-heat-resistant-aluminium-paint-upto-250c"
   },
   {
@@ -3977,7 +3977,7 @@ const rawMockProducts = [
     "isAuthorised": true,
     "rating": 4.8,
     "reviews": 53,
-    "image": "/assets/aistudio/Berger_Butterfly_Burgundy_Paint_Can_0bd8ae57.png",
+    "image": "/assets/aistudio/Berger_Butterfly_Burgundy_Paint_Can_0bd8ae57.webp",
     "slug": "berger-gp-synthetic-enamel-paint-industrial-grade"
   },
   {
@@ -4008,7 +4008,7 @@ const rawMockProducts = [
     "isAuthorised": true,
     "rating": 4.9,
     "reviews": 46,
-    "image": "/assets/aistudio/Berger_Protecton_Green_Paint_Drum__1__0566f887.png",
+    "image": "/assets/aistudio/Berger_Protecton_Green_Paint_Drum__1__0566f887.webp",
     "slug": "berger-torpedo-quick-drying-enamel-paint-industrial-grade"
   },
   {
@@ -4039,7 +4039,7 @@ const rawMockProducts = [
     "isAuthorised": true,
     "rating": 4.8,
     "reviews": 37,
-    "image": "/assets/aistudio/Berger_Protecton_Industrial_Thinner_Drum_b565d737.png",
+    "image": "/assets/aistudio/Berger_Protecton_Industrial_Thinner_Drum_b565d737.webp",
     "slug": "berger-epoxy-thinner-844-industrial-grade"
   },
   {
@@ -4071,7 +4071,7 @@ const rawMockProducts = [
     "isAuthorised": true,
     "rating": 4.9,
     "reviews": 32,
-    "image": "/assets/aistudio/Berger_Black_Bituminous_Paint_Drum_4a05332e.png"
+    "image": "/assets/aistudio/Berger_Black_Bituminous_Paint_Drum_4a05332e.webp"
   },
   {
     "id": 4055,
@@ -4102,7 +4102,7 @@ const rawMockProducts = [
     "isAuthorised": true,
     "rating": 4.9,
     "reviews": 29,
-    "image": "/assets/aistudio/Berger_Protecton_Green_Paint_Drum__2__9f8732f4.png"
+    "image": "/assets/aistudio/Berger_Protecton_Green_Paint_Drum__2__9f8732f4.webp"
   },
   {
     "id": 4056,
@@ -4133,7 +4133,7 @@ const rawMockProducts = [
     "isAuthorised": true,
     "rating": 4.9,
     "reviews": 36,
-    "image": "/assets/aistudio/Berger_Green_Industrial_Paint_Drum_c47eabff.png"
+    "image": "/assets/aistudio/Berger_Green_Industrial_Paint_Drum_c47eabff.webp"
   },
   {
     "id": 4057,
@@ -4164,7 +4164,7 @@ const rawMockProducts = [
     "isAuthorised": true,
     "rating": 4.9,
     "reviews": 31,
-    "image": "/assets/aistudio/Berger_Ferrotol_Industrial_Paint_Drum_628fd187.png"
+    "image": "/assets/aistudio/Berger_Ferrotol_Industrial_Paint_Drum_628fd187.webp"
   },
   {
     "id": 4058,
@@ -4208,7 +4208,7 @@ const rawMockProducts = [
     "isAuthorised": true,
     "rating": 4.9,
     "reviews": 28,
-    "image": "/assets/aistudio/Berger_Pro_Epishield_Golden_Yellow_Drum_4b354320.png"
+    "image": "/assets/aistudio/Berger_Pro_Epishield_Golden_Yellow_Drum_4b354320.webp"
   },
   {
     "id": 4059,
@@ -4252,7 +4252,7 @@ const rawMockProducts = [
     "isAuthorised": true,
     "rating": 4.8,
     "reviews": 22,
-    "image": "/assets/aistudio/Berger_Guideline_Road_Marking_Paint_Bucket_f35b7aa2.png"
+    "image": "/assets/aistudio/Berger_Guideline_Road_Marking_Paint_Bucket_f35b7aa2.webp"
   },
   {
     "id": 4060,
@@ -4276,7 +4276,7 @@ const rawMockProducts = [
     "isAuthorised": true,
     "rating": 4.9,
     "reviews": 34,
-    "image": "/assets/aistudio/Berger_Dampstop_Duo_Waterproofing_Primer_Bucket__1__b4621b38.png"
+    "image": "/assets/aistudio/Berger_Dampstop_Duo_Waterproofing_Primer_Bucket__1__b4621b38.webp"
   },
   {
     "id": 4061,
@@ -4300,7 +4300,7 @@ const rawMockProducts = [
     "isAuthorised": true,
     "rating": 4.8,
     "reviews": 29,
-    "image": "/assets/aistudio/Berger_Seal-O-Prime_White_Paint_Bucket_Mockup_10b3425f.png"
+    "image": "/assets/aistudio/Berger_Seal-O-Prime_White_Paint_Bucket_Mockup_10b3425f.webp"
   },
   {
     "id": 4062,
@@ -4324,7 +4324,7 @@ const rawMockProducts = [
     "isAuthorised": true,
     "rating": 4.7,
     "reviews": 41,
-    "image": "/assets/aistudio/WALMASTA_Primer_Paint_Pail__1__ba227d7d.png"
+    "image": "/assets/aistudio/WALMASTA_Primer_Paint_Pail__1__ba227d7d.webp"
   },
   {
     "id": 4063,
@@ -4348,7 +4348,7 @@ const rawMockProducts = [
     "isAuthorised": true,
     "rating": 4.9,
     "reviews": 52,
-    "image": "/assets/aistudio/Berger_Home_Shield_Damp_Shield_Bucket_6dcbcb7d.png"
+    "image": "/assets/aistudio/Berger_Home_Shield_Damp_Shield_Bucket_6dcbcb7d.webp"
   },
   {
     "id": 4064,
@@ -4372,7 +4372,7 @@ const rawMockProducts = [
     "isAuthorised": true,
     "rating": 4.8,
     "reviews": 65,
-    "image": "/assets/aistudio/Berger_Water-Thinable_Cement_Primer_Bucket_89b385b2.png"
+    "image": "/assets/aistudio/Berger_Water-Thinable_Cement_Primer_Bucket_89b385b2.webp"
   },
   {
     "id": 5001,
@@ -5896,7 +5896,7 @@ const rawMockProducts = [
     "isAuthorised": true,
     "rating": 4.8,
     "reviews": 58,
-    "image": "/assets/aistudio/MRF_Vapocure_SPEP_Epoxy_Primer_Tin_671ab43b.png",
+    "image": "/assets/aistudio/MRF_Vapocure_SPEP_Epoxy_Primer_Tin_671ab43b.webp",
     "slug": "mrf-single-pack-epoxy-primer-grey"
   },
   {
@@ -5929,7 +5929,7 @@ const rawMockProducts = [
     "isAuthorised": true,
     "rating": 4.8,
     "reviews": 41,
-    "image": "/assets/aistudio/MRF_Vapocure_Xuper_Yellow_Primer_Can_117fa5e0.png",
+    "image": "/assets/aistudio/MRF_Vapocure_Xuper_Yellow_Primer_Can_117fa5e0.webp",
     "slug": "mrf-xuper-yellow-primer"
   },
   {
@@ -5965,7 +5965,7 @@ const rawMockProducts = [
     "isAuthorised": true,
     "rating": 4.9,
     "reviews": 47,
-    "image": "/assets/aistudio/Thinner_for_Finish_Product_Can_14e3833f.png"
+    "image": "/assets/aistudio/Thinner_for_Finish_Product_Can_14e3833f.webp"
   },
   {
     "id": 5021,
@@ -6000,7 +6000,7 @@ const rawMockProducts = [
     "isAuthorised": true,
     "rating": 4.8,
     "reviews": 34,
-    "image": "/assets/aistudio/Blue_Vapocure_Paints_Thinner_Can_82b1b978.png"
+    "image": "/assets/aistudio/Blue_Vapocure_Paints_Thinner_Can_82b1b978.webp"
   },
   {
     "id": 5022,
@@ -6035,7 +6035,7 @@ const rawMockProducts = [
     "isAuthorised": true,
     "rating": 4.9,
     "reviews": 39,
-    "image": "/assets/aistudio/MRF_Vapocure_Thinner_3830_Can_8b24fe26.png"
+    "image": "/assets/aistudio/MRF_Vapocure_Thinner_3830_Can_8b24fe26.webp"
   },
   {
     "id": 5023,
@@ -6068,7 +6068,7 @@ const rawMockProducts = [
     "isAuthorised": true,
     "rating": 4.9,
     "reviews": 43,
-    "image": "/assets/aistudio/MRF_Vapocure_Paints_Product_Set_c2f2bd85.png"
+    "image": "/assets/aistudio/MRF_Vapocure_Paints_Product_Set_c2f2bd85.webp"
   },
 
   {
@@ -6997,7 +6997,7 @@ const rawMockProducts = [
     "isAuthorised": true,
     "rating": 4.8,
     "reviews": Math.floor(Math.random() * 200) + 50,
-    "image": "/assets/aistudio/smartcare_damp_proof_packshot_hd.jpg",
+    "image": "/assets/aistudio/smartcare_damp_proof_packshot_hd.webp",
     "slug": "smartcare-damp-proof"
   },
   {
@@ -7039,7 +7039,7 @@ const rawMockProducts = [
     "isAuthorised": true,
     "rating": 4.8,
     "reviews": Math.floor(Math.random() * 200) + 50,
-    "image": "/assets/aistudio/smartcare_damp_proof_ultra_packshot_hd.jpg",
+    "image": "/assets/aistudio/smartcare_damp_proof_ultra_packshot_hd.webp",
     "slug": "smartcare-damp-proof-ultra"
   },
   {
@@ -7399,7 +7399,7 @@ const rawMockProducts = [
     "isAuthorised": true,
     "rating": 4.8,
     "reviews": Math.floor(Math.random() * 200) + 50,
-    "image": "/assets/aistudio/smartcare_damp_sheath_interior_packshot_hd.jpg",
+    "image": "/assets/aistudio/smartcare_damp_sheath_interior_packshot_hd.webp",
     "slug": "smartcare-damp-sheath-interior"
   },
   {
@@ -9779,7 +9779,7 @@ const rawMockProducts = [
     "isAuthorised": true,
     "rating": 4.9,
     "reviews": 118,
-    "image": "/assets/aistudio/525e6eea-0c10-4017-b2d7-fcc4b407b4b9_ba0e2ea6.png",
+    "image": "/assets/aistudio/525e6eea-0c10-4017-b2d7-fcc4b407b4b9_ba0e2ea6.webp",
     "slug": "aspa-car-finish-automotive-paint"
   },
   {
@@ -9805,7 +9805,7 @@ const rawMockProducts = [
     "isAuthorised": true,
     "rating": 4.8,
     "reviews": 145,
-    "image": "/assets/aistudio/99677ee9-5a01-4ff3-b1a5-8b38262d4e2c_77d9dc70.png",
+    "image": "/assets/aistudio/99677ee9-5a01-4ff3-b1a5-8b38262d4e2c_77d9dc70.webp",
     "slug": "ppg-asian-paints-bilux-putty"
   },
   {
@@ -9831,7 +9831,7 @@ const rawMockProducts = [
     "isAuthorised": true,
     "rating": 4.8,
     "reviews": 92,
-    "image": "/assets/aistudio/d2e04f49-0f63-4174-bca0-200c33b5a76b_7df0c401.png",
+    "image": "/assets/aistudio/d2e04f49-0f63-4174-bca0-200c33b5a76b_7df0c401.webp",
     "slug": "astral-gem-synthetic-yellow-primer"
   },
   {
@@ -9857,7 +9857,7 @@ const rawMockProducts = [
     "isAuthorised": true,
     "rating": 4.9,
     "reviews": 110,
-    "image": "/assets/aistudio/bd32cdb8-2f63-43ab-a989-ab9656be9b53_5dfd1491.png",
+    "image": "/assets/aistudio/bd32cdb8-2f63-43ab-a989-ab9656be9b53_5dfd1491.webp",
     "slug": "astral-gem-hammertone-finish-paint"
   },
   {
@@ -9883,7 +9883,7 @@ const rawMockProducts = [
     "isAuthorised": true,
     "rating": 4.8,
     "reviews": 84,
-    "image": "/assets/aistudio/dce9e926-8506-479b-90c1-0ade16df4d79_880a6448.png",
+    "image": "/assets/aistudio/dce9e926-8506-479b-90c1-0ade16df4d79_880a6448.webp",
     "slug": "astral-gem-aluminium-paint"
   },
   {
@@ -9909,7 +9909,7 @@ const rawMockProducts = [
     "isAuthorised": true,
     "rating": 4.9,
     "reviews": 126,
-    "image": "/assets/aistudio/ab58b3b9-981b-4745-ba6a-5518da601b89_ba3cada8.png",
+    "image": "/assets/aistudio/ab58b3b9-981b-4745-ba6a-5518da601b89_ba3cada8.webp",
     "slug": "astral-gem-floorcoat-enamel"
   },
   {
@@ -9935,7 +9935,7 @@ const rawMockProducts = [
     "isAuthorised": true,
     "rating": 4.8,
     "reviews": 104,
-    "image": "/assets/aistudio/d618f4c6-6905-43ba-8dea-83eb55cbe886_75ab1e8a.png",
+    "image": "/assets/aistudio/d618f4c6-6905-43ba-8dea-83eb55cbe886_75ab1e8a.webp",
     "slug": "astral-gem-steel-furniture-enamel"
   },
   {
@@ -9961,7 +9961,7 @@ const rawMockProducts = [
     "isAuthorised": true,
     "rating": 4.8,
     "reviews": 108,
-    "image": "/assets/aistudio/587f153b-7ff5-4d52-bed7-b2a3ccccfc28_7c4e6bbe.png",
+    "image": "/assets/aistudio/587f153b-7ff5-4d52-bed7-b2a3ccccfc28_7c4e6bbe.webp",
     "slug": "duco-automotive-paint"
   },
   {
@@ -9987,7 +9987,7 @@ const rawMockProducts = [
     "isAuthorised": true,
     "rating": 4.9,
     "reviews": 142,
-    "image": "/assets/aistudio/838db0e4-b012-4e39-9e2d-d5fe2df3b102_76209721.png",
+    "image": "/assets/aistudio/838db0e4-b012-4e39-9e2d-d5fe2df3b102_76209721.webp",
     "slug": "duco-regent-automotive-paint"
   },
   {
@@ -10013,7 +10013,7 @@ const rawMockProducts = [
     "isAuthorised": true,
     "rating": 4.7,
     "reviews": 95,
-    "image": "/assets/aistudio/7142b76c-4e8b-44c4-9099-23b896b55c8c_fc1eacd0.png",
+    "image": "/assets/aistudio/7142b76c-4e8b-44c4-9099-23b896b55c8c_fc1eacd0.webp",
     "slug": "duco-primer"
   },
   {
@@ -10039,7 +10039,7 @@ const rawMockProducts = [
     "isAuthorised": true,
     "rating": 4.9,
     "reviews": 118,
-    "image": "/assets/aistudio/3cedc237-7d93-4c4d-ae8a-1bc80c94ea3c_b1b80c6c.png",
+    "image": "/assets/aistudio/3cedc237-7d93-4c4d-ae8a-1bc80c94ea3c_b1b80c6c.webp",
     "slug": "duco-thinner"
   },
   {
@@ -10066,7 +10066,7 @@ const rawMockProducts = [
     "isAuthorised": true,
     "rating": 4.9,
     "reviews": 148,
-    "image": "/assets/aistudio/4b80427d-d25a-4f2e-9191-b692a9c8fc83_192b4a08.png",
+    "image": "/assets/aistudio/4b80427d-d25a-4f2e-9191-b692a9c8fc83_192b4a08.webp",
     "slug": "indigo-stone-and-tile-topcoat-clear"
   }
 ];
@@ -10076,25 +10076,25 @@ export const mockProducts = rawMockProducts.map(applyStandardEnamelIndustrialSha
 export const categoryImages: Record<string, string> = {
   "Interior Paint": "https://images.bergerpaints.com/s3fs-public/2023-08/Easy%20Clean%20can_0.png?format=webp&width=1200&quality=95",
   "Interior Wall": "https://images.bergerpaints.com/s3fs-public/2023-08/Easy%20Clean%20can_0.png?format=webp&width=1200&quality=95",
-  "Exterior Paint": "/assets/aistudio/apex_ultima_packshot_hd.jpg",
-  "Exterior Wall": "/assets/aistudio/apex_ultima_packshot_hd.jpg",
+  "Exterior Paint": "/assets/aistudio/apex_ultima_packshot_hd.webp",
+  "Exterior Wall": "/assets/aistudio/apex_ultima_packshot_hd.webp",
   "Primers": "https://www.asianpaints.com/content/dam/asian_paints/products/packshots/sc-Dampsheath-exterior-new.png",
   "Primer": "https://www.asianpaints.com/content/dam/asian_paints/products/packshots/sc-Dampsheath-exterior-new.png",
   "Undercoats": "https://www.asianpaints.com/content/dam/asian_paints/products/packshots/sc-Dampsheath-exterior-new.png",
   "Waterproofing": "https://drfixit-stg.s3.ap-south-1.amazonaws.com/assets/images/products/xhdpi/1746689349681c5d4571c2f.webp",
   "Wood Finishes": "https://www.mrfpaint.com/wp-content/uploads/2024/11/woodcoat-Ext-copy.png",
-  "Enamel Paint": "/assets/aistudio/Berger_Butterfly_Burgundy_Paint_Can_0bd8ae57.png",
-  "Synthetic Enamels": "/assets/aistudio/Berger_Butterfly_Burgundy_Paint_Can_0bd8ae57.png",
-  "Metals and Grills": "/assets/aistudio/Berger_Butterfly_Burgundy_Paint_Can_0bd8ae57.png",
-  "PU Paint": "/assets/aistudio/Berger_Green_Industrial_Paint_Drum_c47eabff.png",
-  "PU Coatings": "/assets/aistudio/Berger_Green_Industrial_Paint_Drum_c47eabff.png",
-  "Epoxy Paint": "/assets/aistudio/Green_Berger_Protecton_Industrial_Paint_Drum_e4ebfb0a.png",
-  "Epoxy Coatings": "/assets/aistudio/Green_Berger_Protecton_Industrial_Paint_Drum_e4ebfb0a.png",
-  "Industrial": "/assets/aistudio/Berger_Green_Industrial_Paint_Drum_c47eabff.png",
-  "Industrial Paint and Coatings": "/assets/aistudio/Berger_Green_Industrial_Paint_Drum_c47eabff.png",
+  "Enamel Paint": "/assets/aistudio/Berger_Butterfly_Burgundy_Paint_Can_0bd8ae57.webp",
+  "Synthetic Enamels": "/assets/aistudio/Berger_Butterfly_Burgundy_Paint_Can_0bd8ae57.webp",
+  "Metals and Grills": "/assets/aistudio/Berger_Butterfly_Burgundy_Paint_Can_0bd8ae57.webp",
+  "PU Paint": "/assets/aistudio/Berger_Green_Industrial_Paint_Drum_c47eabff.webp",
+  "PU Coatings": "/assets/aistudio/Berger_Green_Industrial_Paint_Drum_c47eabff.webp",
+  "Epoxy Paint": "/assets/aistudio/Green_Berger_Protecton_Industrial_Paint_Drum_e4ebfb0a.webp",
+  "Epoxy Coatings": "/assets/aistudio/Green_Berger_Protecton_Industrial_Paint_Drum_e4ebfb0a.webp",
+  "Industrial": "/assets/aistudio/Berger_Green_Industrial_Paint_Drum_c47eabff.webp",
+  "Industrial Paint and Coatings": "/assets/aistudio/Berger_Green_Industrial_Paint_Drum_c47eabff.webp",
   "Painting Tools": "https://www.asianpaints.com/content/dam/asian_paints/products/packshots/interior-walls-undercoats-trucare-acrylic-wall-putty-asian-paints.png",
   "Tools": "https://www.asianpaints.com/content/dam/asian_paints/products/packshots/interior-walls-undercoats-trucare-acrylic-wall-putty-asian-paints.png",
   "Power Tools": "https://m.media-amazon.com/images/I/71w+b3K0OpL.jpg",
   "Tile Adhesives": "https://www.asianpaints.com/content/dam/asian_paints/products/packshots/smartcare-stone-heavy-tile-adhesive-asian-paints.png",
-  "Thinners & Solvents": "/assets/aistudio/Berger_Protecton_Industrial_Thinner_Drum_b565d737.png",
+  "Thinners & Solvents": "/assets/aistudio/Berger_Protecton_Industrial_Thinner_Drum_b565d737.webp",
 };

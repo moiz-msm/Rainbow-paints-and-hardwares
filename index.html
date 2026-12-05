@@ -45,9 +45,8 @@
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
 
-    <!-- Preload hero background for performance and LCP -->
-    <link rel="preload" as="image" href="/IMG_20260630_162408.webp" fetchpriority="high" />
-    <link rel="modulepreload" href="/src/main.tsx" />
+    <!-- Preload hero LCP image for homepage performance (replaced per route in post_build/server) -->
+    <link rel="preload" as="image" href="/assets/aistudio/779ae9cc-47b0-43a1-8427-d07c913a49cd_c3eb3e9e.webp" imagesrcset="/assets/aistudio/779ae9cc-47b0-43a1-8427-d07c913a49cd_c3eb3e9e-480.webp 480w, /assets/aistudio/779ae9cc-47b0-43a1-8427-d07c913a49cd_c3eb3e9e.webp 1000w" imagesizes="(max-width: 640px) 380px, (max-width: 1024px) 440px, 860px" fetchpriority="high" />
 
     <!-- Preload and Non-render-blocking Google Fonts -->
     <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;500;600;700&family=Raleway:wght@300;400;500;600&display=swap" />

@@ -482,7 +482,7 @@ export default function CalculatorSection() {
         brand: productInfo.brand,
         price: `₹ ${productInfo.price}.00`,
         image:
-          "/assets/aistudio/royale_luxury_emulsion_packshot_hd.jpg", // fallback image
+          "/assets/aistudio/royale_luxury_emulsion_packshot_hd.webp", // fallback image
       } as any;
     }
 
@@ -515,7 +515,7 @@ export default function CalculatorSection() {
         brand: matchedProduct!.brand,
         image:
           matchedProduct!.image ||
-          "/assets/aistudio/royale_luxury_emulsion_packshot_hd.jpg",
+          "/assets/aistudio/royale_luxury_emulsion_packshot_hd.webp",
         size: pack.size,
         quantity: pack.qty,
         unitPrice: effectiveUnitPrice / pack.size,

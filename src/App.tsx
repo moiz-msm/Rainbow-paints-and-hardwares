@@ -12,10 +12,11 @@ import ScrollToTop from './components/ScrollToTop';
 import AuthProvider from './components/AuthProvider';
 import NavigationProgress from './components/NavigationProgress';
 import Home from './pages/Home';
-import UniversalSearchModal from './components/UniversalSearchModal';
+import { useUniversalSearchStore } from './store/useUniversalSearchStore';
 import { lazyWithRetry as lazy } from './utils/lazyWithRetry';
 
 // Lazy load global popups, modals, and drawers
+const UniversalSearchModal = lazy(() => import('./components/UniversalSearchModal'));
 const CartDrawer = lazy(() => import('./components/CartDrawer'));
 const OfferPopup = lazy(() => import('./components/OfferPopup'));
 const AuthModal = lazy(() => import('./components/AuthModal'));
@@ -141,6 +142,24 @@ function AnimatedRoutes() {
 
 export default function App() {
   const [loadOverlays, setLoadOverlays] = React.useState(false);
+  const isSearchOpen = useUniversalSearchStore((s) => s.isOpen);
+  const openSearch = useUniversalSearchStore((s) => s.openSearch);
+  const closeSearch = useUniversalSearchStore((s) => s.closeSearch);
+
+  React.useEffect(() => {
+    const onKeyDown = (e: KeyboardEvent) => {
+      if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === 'k') {
+        e.preventDefault();
+        if (useUniversalSearchStore.getState().isOpen) {
+          closeSearch();
+        } else {
+          openSearch();
+        }
+      }
+    };
+    window.addEventListener('keydown', onKeyDown);
+    return () => window.removeEventListener('keydown', onKeyDown);
+  }, [openSearch, closeSearch]);
 
   React.useEffect(() => {
     let loaded = false;
@@ -184,7 +203,11 @@ export default function App() {
           </main>
           <Footer />
         </div>
-        <UniversalSearchModal />
+        {(isSearchOpen || loadOverlays) && (
+          <Suspense fallback={null}>
+            <UniversalSearchModal />
+          </Suspense>
+        )}
         {loadOverlays && (
           <Suspense fallback={null}>
             <OfferPopup />

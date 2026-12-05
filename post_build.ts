@@ -6,6 +6,7 @@ import { getRichProductContent } from './src/data/richProductContent';
 import { getProductSeoData } from './src/utils/productSeo';
 import { buildWaterBasedPrimerHeroSummary, getWaterBasedWallPrimerRole } from './src/utils/primerSeo';
 import { HD_PACKSHOT_IMAGES, upgradeCdnImageUrl } from './src/constants/hdPackshotImages';
+import { getOptimizedImageUrl, generateSrcSet } from './src/utils/imageUtils';
 
 const distPath = path.join(process.cwd(), 'dist');
 if (!fs.existsSync(distPath)) {
@@ -19,13 +20,25 @@ function escapeHtmlAttr(val: string): string {
   return val.replace(/&/g, '&amp;').replace(/"/g, '&quot;');
 }
 
+function buildPreloadTag(imageSrc?: string): string {
+  if (!imageSrc) return '';
+  const href = getOptimizedImageUrl(imageSrc, 800);
+  const srcSet = generateSrcSet(imageSrc);
+  const escapedHref = escapeHtmlAttr(href);
+  if (srcSet) {
+    return `<link rel="preload" as="image" href="${escapedHref}" imagesrcset="${escapeHtmlAttr(srcSet)}" imagesizes="(max-width: 768px) 92vw, 500px" fetchpriority="high" />`;
+  }
+  return `<link rel="preload" as="image" href="${escapedHref}" fetchpriority="high" />`;
+}
+
 function generateHtml(
   urlPath: string,
   title: string,
   desc: string,
   img: string = "https://www.rainbowpaint.in/IMG_20260630_162408.webp",
   schemaJson?: any,
-  keywords?: string
+  keywords?: string,
+  preloadImageSrc?: string
 ) {
   const safeTitle = escapeHtmlAttr(title);
   const safeDesc = escapeHtmlAttr(desc);
@@ -47,7 +60,15 @@ function generateHtml(
   html = html.replace(/<meta\s+property="twitter:title"\s+content="[^"]*"/g, `<meta property="twitter:title" content="${safeTitle}"`);
   html = html.replace(/<meta\s+property="twitter:description"\s+content="[^"]*"/g, `<meta property="twitter:description" content="${safeDesc}"`);
   html = html.replace(/<meta\s+property="twitter:image"\s+content="[^"]*"/g, `<meta property="twitter:image" content="${img}"`);
-  html = html.replace(/<link\s+rel="canonical"\s+href="[^"]*"/g, `<link rel="canonical" href="${canonicalUrl}"`);
+  if (/<link\s+rel="canonical"/i.test(html)) {
+    html = html.replace(/<link\s+rel="canonical"\s+href="[^"]*"/g, `<link rel="canonical" href="${canonicalUrl}"`);
+  } else {
+    html = html.replace('</head>', `<link rel="canonical" href="${canonicalUrl}" />\n</head>`);
+  }
+
+  // Replace the homepage hero image preload with either the product's own LCP image or nothing
+  const preloadTag = buildPreloadTag(preloadImageSrc);
+  html = html.replace(/<link\s+rel="preload"\s+as="image"[^>]*>/i, preloadTag);
 
   if (schemaJson) {
     const schemaList = Array.isArray(schemaJson) ? schemaJson.filter(Boolean) : [schemaJson];
@@ -284,7 +305,8 @@ mockProducts.forEach((product: any) => {
     });
   }
 
-  generateHtml(`p/${slug}`, title, desc, img, schemas, keywords);
+  const lcpImageSrc = richContent?.gallery?.[0]?.src || finalImage;
+  generateHtml(`p/${slug}`, title, desc, img, schemas, keywords, lcpImageSrc);
 });
 
 console.log("Generating static HTML for categories...");
@@ -344,7 +366,10 @@ Object.keys(subCategories).forEach(cat => {
           "item": {
             "@type": "Product",
             "name": p.name,
-            "image": p.image ? (p.image.startsWith('http') ? p.image : `https://www.rainbowpaint.in${p.image.startsWith('/') ? '' : '/'}${p.image}`) : undefined,
+            "image": p.image ? (() => {
+              const norm = upgradeCdnImageUrl(p.image);
+              return norm.startsWith('http') ? norm : `https://www.rainbowpaint.in${norm.startsWith('/') ? '' : '/'}${norm}`;
+            })() : undefined,
             "url": `https://www.rainbowpaint.in/p/${p.slug || p.name.replace(/\s+/g, '-').toLowerCase()}`,
             "offers": {
               "@type": "Offer",
@@ -465,7 +490,10 @@ brands.filter(b => b !== "All Brands").forEach(brand => {
         "item": {
           "@type": "Product",
           "name": p.name,
-          "image": p.image ? (p.image.startsWith('http') ? p.image : `https://www.rainbowpaint.in${p.image.startsWith('/') ? '' : '/'}${p.image}`) : undefined,
+          "image": p.image ? (() => {
+            const norm = upgradeCdnImageUrl(p.image);
+            return norm.startsWith('http') ? norm : `https://www.rainbowpaint.in${norm.startsWith('/') ? '' : '/'}${norm}`;
+          })() : undefined,
           "url": `https://www.rainbowpaint.in/p/${p.slug || p.name.replace(/\s+/g, '-').toLowerCase()}`,
           "offers": {
             "@type": "Offer",

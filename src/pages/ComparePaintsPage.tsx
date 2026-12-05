@@ -100,7 +100,7 @@ const ALL_PAINTS: PaintModel[] = [
     description:
       "The classic choice for premium interiors, offering a soothing, soft pearl-like glow and easy washability.",
     image:
-      "/assets/aistudio/royale_luxury_emulsion_packshot_hd.jpg",
+      "/assets/aistudio/royale_luxury_emulsion_packshot_hd.webp",
   },
   {
     id: "ap-apcolite-premium",
@@ -131,7 +131,7 @@ const ALL_PAINTS: PaintModel[] = [
     description:
       "A highly dependable matte finish emulsion known for its rich appearance and tough durability.",
     image:
-      "/assets/aistudio/apcolite_premium_emulsion_packshot_hd.jpg",
+      "/assets/aistudio/apcolite_premium_emulsion_packshot_hd.webp",
   },
   {
     id: "ap-tractor-emulsion",
@@ -162,7 +162,7 @@ const ALL_PAINTS: PaintModel[] = [
     description:
       "The perfect upgrade from distemper, offering a smooth finish and excellent coverage for budget projects.",
     image:
-      "/assets/aistudio/tractor_emulsion_packshot_hd.jpg",
+      "/assets/aistudio/tractor_emulsion_packshot_hd.webp",
   },
   {
     id: "bp-silk-glamor",
@@ -282,7 +282,7 @@ const ALL_PAINTS: PaintModel[] = [
     description:
       "The ultimate exterior armor, providing lamination-like protection against harsh weather, algae, and cracks.",
     image:
-      "/assets/aistudio/apex_ultima_protek_packshot_hd.jpg",
+      "/assets/aistudio/apex_ultima_protek_packshot_hd.webp",
   },
   {
     id: "ap-apex-ultima",
@@ -314,7 +314,7 @@ const ALL_PAINTS: PaintModel[] = [
     description:
       "A high-performance exterior emulsion that keeps walls looking vibrant and protected from algae for years.",
     image:
-      "/assets/aistudio/apex_ultima_packshot_hd.jpg",
+      "/assets/aistudio/apex_ultima_packshot_hd.webp",
   },
   {
     id: "bp-weathercoat-longlife",

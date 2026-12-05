@@ -7,6 +7,7 @@ import { Resend } from "resend";
 import { mockProducts, brands, topCategories, subCategories } from "./src/data";
 import { getProductSeoData } from "./src/utils/productSeo";
 import { HD_PACKSHOT_IMAGES, upgradeCdnImageUrl } from "./src/constants/hdPackshotImages";
+import { getOptimizedImageUrl, generateSrcSet } from "./src/utils/imageUtils";
 
 let allShades: any[] = [];
 try {
@@ -1389,6 +1390,16 @@ Please output a valid JSON object matching this structure exactly:
             
             img = finalImage ? (finalImage.startsWith('http') ? finalImage : `https://www.rainbowpaint.in${finalImage.startsWith('/') ? '' : '/'}${finalImage}`) : img;
 
+            let lcpPreloadSrc = seoData.richContent?.gallery?.[0]?.src || finalImage;
+            if (lcpPreloadSrc) {
+              const href = getOptimizedImageUrl(lcpPreloadSrc, 800).replace(/"/g, '&quot;');
+              const srcSet = generateSrcSet(lcpPreloadSrc);
+              const preloadTag = srcSet
+                ? `<link rel="preload" as="image" href="${href}" imagesrcset="${srcSet.replace(/"/g, '&quot;')}" imagesizes="(max-width: 768px) 92vw, 500px" fetchpriority="high" />`
+                : `<link rel="preload" as="image" href="${href}" fetchpriority="high" />`;
+              html = html.replace(/<link\s+rel="preload"\s+as="image"[^>]*>/i, preloadTag);
+            }
+
             const ssrSchemas: any[] = [];
             if (seoData.faqs.length) {
               ssrSchemas.push({
@@ -1420,6 +1431,8 @@ Please output a valid JSON object matching this structure exactly:
               const scripts = ssrSchemas.map((s) => `<script type="application/ld+json">${JSON.stringify(s)}</script>`).join('\n');
               html = html.replace('</head>', `${scripts}\n</head>`);
             }
+          } else {
+            html = html.replace(/<link\s+rel="preload"\s+as="image"[^>]*>/i, '');
           }
         } else if (url.startsWith('/color/')) {
            const parts = url.split('/');
@@ -1430,6 +1443,9 @@ Please output a valid JSON object matching this structure exactly:
              desc = `${shade.brand} ${shade.name} ${shade.shadeCode}. See harmonious pairings and the closest matching shades in other paint brands. Available at Rainbow Paints & Hardwares, Coimbatore.`;
              img = `https://placehold.co/1200x630/${shade.hex.replace('#', '')}/${shade.hex.replace('#', '')}.png?text=%20`;
            }
+           html = html.replace(/<link\s+rel="preload"\s+as="image"[^>]*>/i, '');
+        } else if (url !== '/' && url !== '/index.html') {
+          html = html.replace(/<link\s+rel="preload"\s+as="image"[^>]*>/i, '');
         }
 
         const safeTitle = title.replace(/"/g, '&quot;');

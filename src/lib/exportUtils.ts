@@ -1,5 +1,3 @@
-import html2canvas from 'html2canvas';
-
 export const exportElementAsImage = async (elementId: string, filename: string = 'rainbowpaint-export.png') => {
   try {
     const element = document.getElementById(elementId);
@@ -8,6 +6,7 @@ export const exportElementAsImage = async (elementId: string, filename: string =
       return;
     }
 
+    const { default: html2canvas } = await import('html2canvas');
     const canvas = await html2canvas(element, { 
       useCORS: true, 
       allowTaint: true, 

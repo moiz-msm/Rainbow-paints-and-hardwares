@@ -6,6 +6,7 @@ interface ResponsiveImageProps extends React.ImgHTMLAttributes<HTMLImageElement>
   alt: string;
   className?: string;
   priority?: boolean; // If true, loads eagerly with high fetchPriority for LCP
+  sizes?: string;
   width?: number;
   height?: number;
 }
@@ -15,18 +16,19 @@ export default function ResponsiveImage({
   alt,
   className = '',
   priority = false,
-  width,
-  height,
+  sizes = '(max-width: 640px) 180px, (max-width: 1024px) 240px, 300px',
+  width = 300,
+  height = 300,
   ...props
 }: ResponsiveImageProps) {
-  const optimizedSrc = getOptimizedImageUrl(src, width);
+  const optimizedSrc = getOptimizedImageUrl(src, priority ? Math.max(width, 640) : Math.min(width, 480));
   const srcSet = generateSrcSet(src);
 
   return (
     <img
       src={optimizedSrc}
       srcSet={srcSet || undefined}
-      sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw"
+      sizes={srcSet ? sizes : undefined}
       alt={alt}
       loading={priority ? 'eager' : 'lazy'}
       fetchPriority={priority ? 'high' : 'auto'}

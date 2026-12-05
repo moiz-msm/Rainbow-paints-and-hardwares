@@ -130,7 +130,7 @@ export const RICH_PRODUCT_CONTENT: Record<string, RichProductContent> = {
       'Asian Paints’ flagship water-based luxury interior emulsion offering a smooth soft sheen, Teflon™ Surface Protector for easy stain removal, JIS Z-2801 anti-bacterial protection, Low VOC Green Assure formulation, and an official 8-year performance warranty.',
     gallery: [
       {
-        src: '/assets/aistudio/royale_luxury_emulsion_packshot_hd.jpg',
+        src: '/assets/aistudio/royale_luxury_emulsion_packshot_hd.webp',
         alt: 'Asian Paints Royale Luxury Emulsion Original Factory Pack with Teflon Surface Protector',
         label: 'Packshot',
         caption: 'Official Asian Paints Pack · Available in 1L, 4L, 10L & 20L Sealed Packs',
@@ -138,7 +138,7 @@ export const RICH_PRODUCT_CONTENT: Record<string, RichProductContent> = {
         enableZoom: true,
       },
       {
-        src: '/assets/aistudio/royale_luxury_living_room.jpg',
+        src: '/assets/aistudio/royale_luxury_living_room.webp',
         alt: 'Modern living room interior illustrating a smooth soft sheen wall finish',
         label: 'Living Room',
         caption: 'Finish Reference · Soft Sheen Interior Look Reflecting Natural Daylight',
@@ -146,7 +146,7 @@ export const RICH_PRODUCT_CONTENT: Record<string, RichProductContent> = {
         enableZoom: false,
       },
       {
-        src: '/assets/aistudio/royale_luxury_teflon_wipe.jpg',
+        src: '/assets/aistudio/royale_luxury_teflon_wipe.webp',
         alt: 'Illustration of wiping a coffee spill off a smooth painted interior wall with a damp cloth',
         label: 'Stain Guard',
         caption: 'Teflon™ Surface Protector · Easy Removal of Hydrophilic & Hydrophobic Household Stains',
@@ -154,7 +154,7 @@ export const RICH_PRODUCT_CONTENT: Record<string, RichProductContent> = {
         enableZoom: false,
       },
       {
-        src: '/assets/aistudio/royale_luxury_sheen_macro.jpg',
+        src: '/assets/aistudio/royale_luxury_sheen_macro.webp',
         alt: 'Close-up surface study illustrating a smooth silky soft sheen wall texture',
         label: 'Sheen Finish',
         caption: 'Finish Texture Reference · Smooth, Silky Soft Sheen Appearance',
@@ -162,7 +162,7 @@ export const RICH_PRODUCT_CONTENT: Record<string, RichProductContent> = {
         enableZoom: true,
       },
       {
-        src: '/assets/aistudio/royale_luxury_bedroom.jpg',
+        src: '/assets/aistudio/royale_luxury_bedroom.webp',
         alt: 'Modern bedroom interior illustrating a calm low-odor painted wall environment',
         label: 'Bedroom',
         caption: 'Green Assure · Low VOC (ASTM D 6886), Low Odor & JIS Z-2801 Anti-Bacterial Shield',
@@ -213,7 +213,7 @@ export const RICH_PRODUCT_CONTENT: Record<string, RichProductContent> = {
           'High washability and dirt-removal performance on fully cured walls',
           'Ideal for dining spaces, living rooms, hallways, and family bedrooms',
         ],
-        image: '/assets/aistudio/royale_luxury_teflon_wipe.jpg',
+        image: '/assets/aistudio/royale_luxury_teflon_wipe.webp',
         imageAlt: 'Wiping a spilled coffee mark cleanly from an interior painted wall',
         imageCaption: 'Official Asian Paints guideline: allow freshly painted walls to dry thoroughly before gentle cleaning with a soft damp cloth and mild soap solution.',
         stainMatrix: [
@@ -231,7 +231,7 @@ export const RICH_PRODUCT_CONTENT: Record<string, RichProductContent> = {
           'Theoretical spreading rate of 270–310 sq.ft/L (1 coat) and 140–160 sq.ft/L (2 coats)',
           'Backed by Asian Paints’ 8-year warranty covering colour retention and film integrity',
         ],
-        image: '/assets/aistudio/royale_luxury_living_room.jpg',
+        image: '/assets/aistudio/royale_luxury_living_room.webp',
         imageAlt: 'Sunlit modern living room illustrating soft sheen wall finish',
         imageCaption: 'Finish reference illustrating how soft sheen gently diffuses ambient daylight across interior masonry walls.',
       },
@@ -244,7 +244,7 @@ export const RICH_PRODUCT_CONTENT: Record<string, RichProductContent> = {
           'Manufactured without added lead, mercury, arsenic, or chromium',
           'Anti-bacterial shield conforming to JIS Z-2801 plus anti-fungal protection',
         ],
-        image: '/assets/aistudio/royale_luxury_bedroom.jpg',
+        image: '/assets/aistudio/royale_luxury_bedroom.webp',
         imageAlt: 'Master bedroom interior painted with low-VOC interior emulsion',
         imageCaption: 'Surface dry in 30 minutes (at 30°C & 50–60% RH) with very low painting odor.',
       },
@@ -254,7 +254,7 @@ export const RICH_PRODUCT_CONTENT: Record<string, RichProductContent> = {
       title: 'Verified Asian Paints Application & Film Specifications',
       description:
         'Follow Asian Paints’ official dilution, recoating, and surface-preparation ratios for consistent coverage, smooth leveling, and full 8-year performance warranty eligibility.',
-      image: '/assets/aistudio/royale_luxury_sheen_macro.jpg',
+      image: '/assets/aistudio/royale_luxury_sheen_macro.webp',
       imageAlt: 'Close-up surface study illustrating smooth soft sheen wall finish',
       specs: [
         { label: 'Brush / Roller Dilution', value: '40%–45% water' },
@@ -406,7 +406,7 @@ export const RICH_PRODUCT_CONTENT: Record<string, RichProductContent> = {
       'Berger Protection Pro Epishield Mark 100 is a two-pack aliphatic amine-cured high-gloss epoxy floor coating and floor marking paint designed for concrete and plastered surfaces. Supplied as a matched 6L kit (5L Base + 1L Catalyst R62CI2, 5:1 v/v) in Golden Yellow (R6236) and White with 54 ± 2% volume solids, chemical resistance, and heavy-duty abrasion durability.',
     gallery: [
       {
-        src: '/assets/aistudio/Berger_Pro_Epishield_Golden_Yellow_Drum_4b354320.png',
+        src: '/assets/aistudio/Berger_Pro_Epishield_Golden_Yellow_Drum_4b354320.webp',
         alt: 'Berger Protection Pro Epishield Mark 100 Epoxy Floor Paint 6L Kit (5L Base + 1L Catalyst R62CI2)',
         label: 'Packshot',
         caption: 'Official Berger Protection 6L Kit (5L Base + 1L Catalyst R62CI2) · Available in Golden Yellow (R6236) & White',
@@ -638,7 +638,7 @@ export const RICH_PRODUCT_CONTENT: Record<string, RichProductContent> = {
       'Berger Guideline RM 164 is a single-pack, air-drying, 100% water-based acrylic road, kerb, and floor marking paint conforming to IS-164 specifications. Formulated with low VOC (< 30 g/L), rapid 20-minute surface dry, UV and weather resistance, and tough vehicular abrasion durability on concrete, asphalt/bitumen roads, kerbs, parking lots, and industrial walkways. Supplied in 20L packs in White and Yellow.',
     gallery: [
       {
-        src: '/assets/aistudio/Berger_Guideline_Road_Marking_Paint_Bucket_f35b7aa2.png',
+        src: '/assets/aistudio/Berger_Guideline_Road_Marking_Paint_Bucket_f35b7aa2.webp',
         alt: 'Berger Guideline RM 164 Water Based Road and Kerb Marking Paint 20L Bucket',
         label: 'Packshot',
         caption: 'Official Berger Guideline RM 164 20L Bucket (Code P34/000) · Available in White & Yellow',

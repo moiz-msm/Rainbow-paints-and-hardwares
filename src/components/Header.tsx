@@ -34,7 +34,7 @@ export default function Header() {
     const handleScroll = () => {
       setIsScrolled(window.scrollY > 50);
     };
-    window.addEventListener('scroll', handleScroll);
+    window.addEventListener('scroll', handleScroll, { passive: true });
     return () => window.removeEventListener('scroll', handleScroll);
   }, []);
 
@@ -90,10 +90,9 @@ export default function Header() {
                   src="/mascot.webp" 
                   alt="Rainbow Paint and Hardwares" 
                   referrerPolicy="no-referrer"
-                  fetchPriority="high"
                   loading="eager"
                   decoding="async"
-                  width="100"
+                  width="64"
                   height="80"
                   className="w-auto h-12 sm:h-16 lg:h-20 object-contain rounded-lg shrink-0" 
                 />

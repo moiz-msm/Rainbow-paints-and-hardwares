@@ -11,7 +11,7 @@ import { motion, AnimatePresence } from 'framer-motion';
 import PolicyHighlights from '../components/PolicyHighlights';
 import DeliveryEstimator from '../components/DeliveryEstimator';
 import PincodeChecker from '../components/PincodeChecker';
-import { InlineShadePicker, RalShadePicker, DEFAULT_WHITES } from '../components/ProductsSection';
+import { InlineShadePicker, RalShadePicker, DEFAULT_WHITES } from '../components/ShadePickers';
 import { Shade } from '../services/shadeService';
 import SEO from '../components/SEO';
 import Breadcrumb from '../components/Breadcrumb';
@@ -19,6 +19,7 @@ import ProductImageGallery from '../components/ProductImageGallery';
 import RichProductShowcase from '../components/RichProductShowcase';
 import { getRichProductContent } from '../data/richProductContent';
 import { getProductSeoData } from '../utils/productSeo';
+import { getOptimizedImageUrl, generateSrcSet } from '../utils/imageUtils';
 import {
   buildWaterBasedPrimerHeroSummary,
   getWaterBasedWallPrimerConfig,
@@ -31,6 +32,72 @@ import {
 import { HD_PACKSHOT_IMAGES, upgradeCdnImageUrl } from '../constants/hdPackshotImages';
 
 const SIZES = [1, 4, 10, 20];
+
+const REMOVED_PRODUCT_NAMES = [
+  'Tractor Sparc Emulsion',
+  'Tractor Uno Acrylic Distemper',
+  'Tractor Emulsion Shyne',
+  'Apcolite Premium Satin Emulsion',
+  'Apcolite Advanced Emulsion',
+  'Apcolite Premium Enamel',
+  'Apex Advanced',
+  'Floor Epoxy Coating',
+  'Food Grade Epoxy',
+  'MIO Coatings',
+  'BP Red Oxide Primer',
+  'Luxol Metal Primer',
+  'Protecton Red Oxide Metal Primer IS 2339'
+].map((n) => n.toLowerCase());
+
+const BLACKLISTED_PRODUCT_IDS = [
+  'FtYxbQJggWPGiFQmCZqU',
+  'cfC16vcJc7Y6SuG8I0io',
+  'urWWhE0zkeCmRzBcTHqw',
+  'KQsvJ6kbraBWrRqaiLPB'
+];
+
+const ACCURATE_IMAGES_MAP: Record<string, string> = {
+  "royale health shield": "https://5.imimg.com/data5/SELLER/Default/2023/7/326440889/MP/SF/RA/22649264/asian-paints-royale-health-shield-500x500.jpg",
+  "apex tile guard matt": "https://static.asianpaints.com/content/dam/asian_paints/products/packshots/exterior-walls-apex-tile-guard.png",
+  "apex ultima stretch": "https://static.asianpaints.com/content/dam/asian_paints/products/packshots/ultima-stretch-packshot-asian-paints.png",
+  "weathercoat glow": "https://5.imimg.com/data5/SELLER/Default/2021/7/OI/YW/AW/102796245/berger-weathercoat-glow-exterior-emulsion.jpg",
+  ...HD_PACKSHOT_IMAGES
+};
+
+const normalizeSlugStr = (str: string) => str.toLowerCase().replace(/[^a-z0-9]/g, '');
+
+const resolveEffectiveSlug = (targetSlugNormalized: string): string => {
+  if (
+    targetSlugNormalized === 'protectonepilux4miocoating' ||
+    targetSlugNormalized === 'protectonredoxidemetalprimeris2339'
+  ) return 'bergerpaintsredoxidezincchromatemetalprimeris2074';
+  if (targetSlugNormalized === 'protectonyellowzincchromateprimer') return 'bergerindustrialzincyellowprimer';
+  if (targetSlugNormalized === 'protectongreyoxidezincchromateprimer') return 'bergerpaintsindustrialbisonzincphosphategreyprimer';
+  if (targetSlugNormalized === 'protectonepilux155hbcoating') return 'bergerindustrialepoxypaintepilux155hbenamelpaint';
+  if (targetSlugNormalized === 'luxolhighglossenamel') return 'luxolhighglossenamelpaint';
+  if (targetSlugNormalized === 'justsprayjs1acrylicspraypaintclassicshades') return 'acrylicspraypaintjustsprayclassicshades';
+  if (
+    targetSlugNormalized === 'mrfmetalcoatpolyurethanefinish' ||
+    targetSlugNormalized === 'mrfmetalcoatluxury2kpupaintfinishformetalandwood'
+  ) return 'mrfmetalcoatluxury2kpupaintmetalandwoodfinish';
+  if (targetSlugNormalized === 'mrfdurothanepuwoodfinish') return 'mrfdurothane2kpupaintmetalandwoodfinish';
+  if (targetSlugNormalized === 'puenamel') return 'luxolpuenamelpaintformetalandwoodfinishes';
+  if (targetSlugNormalized === 'apcolitepremiumenamel') return 'apcolitepremiumglossenamel';
+  if (targetSlugNormalized === 'mrfzameenfloorcoat') return 'mrfzameen2kpufloorpaintforconcreteandpaverblockssurfaces';
+  if (targetSlugNormalized === 'pureturpentineoillocalbrand') return 'turpentineoilforthinningdryingoilpaints';
+  if (targetSlugNormalized === 'bergerzincyellowprimer') return 'bergerbpzincyellowprimer';
+  if (targetSlugNormalized === 'protectonbergethanepufinish') return 'industrial2kbergerthanepuenamelpaint';
+  if (targetSlugNormalized === 'protectonepilux610epoxyprimer') return 'bergerepilux610coatinggreyepoxyprimerindustrialgrade';
+  if (
+    targetSlugNormalized === 'protectonepilux5coaltarepoxy' ||
+    targetSlugNormalized === 'epilux5coaltarepoxyblack'
+  ) return 'bergerepilux5coaltarepoxyblack';
+  if (
+    targetSlugNormalized === 'bergerlumeroushotoilresistantcoatingwhite' ||
+    targetSlugNormalized === 'lumeroshorcoatingwhite'
+  ) return 'bergerlumeroshotoilresistantcoatingwhite';
+  return targetSlugNormalized;
+};
 
 const getCategoryBadgeStyle = (category: string) => {
   if (!category) return "bg-zinc-100 text-zinc-600 border-zinc-200 hover:bg-zinc-200";
@@ -46,130 +113,70 @@ const getCategoryBadgeStyle = (category: string) => {
   return "bg-zinc-100 text-zinc-600 border-zinc-200 hover:bg-zinc-200";
 };
 
-export default function ProductDetailPage() {
-  const { productSlug } = useParams<{ productSlug: string }>();
-  const [searchParams, setSearchParams] = useSearchParams();
-  const sizeParam = searchParams.get('size');
-  const navigate = useNavigate();
-  const addItem = useCartStore((state) => state.addItem);
-  const toggleCart = useCartStore((state) => state.toggleCart);
-  const { items: wishlistItems, addItem: addToWishlist, removeItem: removeFromWishlist } = useWishlistStore();
-  const { user } = useAuthStore();
-  
-  const [product, setProduct] = useState<any>(null);
-  const [relatedProducts, setRelatedProducts] = useState<any[]>([]);
-  const [boughtTogether, setBoughtTogether] = useState<any[]>([]);
-  const [loading, setLoading] = useState(true);
-  const [selectedSize, setSelectedSize] = useState(1);
-  const [quantity, setQuantity] = useState(1);
-  const [activeTab, setActiveTab] = useState<'desc' | 'specs' | 'reviews'>('desc');
-  const [isZoomed, setIsZoomed] = useState(false);
-  const [mousePosition, setMousePosition] = useState({ x: 0, y: 0 });
-  const [selectedShade, setSelectedShade] = useState<Shade | any>(null);
+const mapCatalogProduct = (p: any) => {
+  let updatedP = { ...p };
+  const primerCfg = getWaterBasedWallPrimerConfig(updatedP.name);
+  if (primerCfg) {
+    updatedP = {
+      ...updatedP,
+      name: primerCfg.productName,
+      slug: updatedP.slug || primerCfg.canonicalSlug,
+    };
+  }
+  let key = updatedP.name ? updatedP.name.trim().toLowerCase() : '';
+  return { updatedP, key };
+};
 
-
-
-  const isPaint = useMemo(() => {
-    if (!product) return false;
-    return product.subCategory?.toLowerCase().includes('wall') || 
-           product.subCategory?.toLowerCase().includes('interior') || 
-           product.subCategory?.toLowerCase().includes('exterior') ||
-           product.topCategory?.toLowerCase() === 'decorative' && (
-             product.name?.toLowerCase().includes('emulsion') || 
-             product.name?.toLowerCase().includes('paint')
-           );
-  }, [product]);
-
-  const hasShades = useMemo(() => {
-    return !!(product && product.shades && product.shades.length > 0);
-  }, [product]);
-
-  useEffect(() => {
-    if (product) {
-      if (product.shades && product.shades.length > 0) {
-        setSelectedShade({
-          id: `custom-shade-${product.id}-${product.shades[0].code}`,
-          name: product.shades[0].name,
-          shadeCode: product.shades[0].code,
-          hex: product.shades[0].hex,
-          brand: product.brand
-        });
-      } else if (isPaint) {
-        const def = DEFAULT_WHITES[product.brand] || DEFAULT_WHITES.default;
-        setSelectedShade({
-          id: `default-${product.brand}-${def.code}`,
-          name: def.name,
-          shadeCode: def.code,
-          hex: def.hex,
-          brand: product.brand
-        });
-      } else {
-        setSelectedShade(null);
-      }
+const finalizeCatalogProduct = (updatedP: any, key: string) => {
+  if (ACCURATE_IMAGES_MAP[key]) {
+    updatedP.image = ACCURATE_IMAGES_MAP[key];
+  } else {
+    const mockProductFallback = mockProducts.find((mp) => mp.name && mp.name.trim().toLowerCase() === key);
+    if (mockProductFallback && (!updatedP.image || updatedP.image === '' || mockProductFallback.brand === 'Berger Paints')) {
+      updatedP.image = mockProductFallback.image;
     }
-  }, [isPaint, product]);
+  }
+  if (updatedP.image) {
+    updatedP.image = upgradeCdnImageUrl(updatedP.image);
+  }
 
-  useEffect(() => {
-    const fetchProduct = async () => {
-      setLoading(true);
-      try {
-        const normalizeStr = (str: string) => str.toLowerCase().replace(/[^a-z0-9]/g, '');
-        const targetSlugNormalized = productSlug ? normalizeStr(productSlug) : '';
-        let found: any = null;
+  let subs = updatedP.subCategory ? [updatedP.subCategory] : [];
+  subs = subs.map((sub: string) => {
+    if (sub === 'Primer' || sub === 'Undercoats') return 'Primers';
+    if (sub === 'Interior Wall') return 'Interior Paint';
+    if (sub === 'Exterior Wall') return 'Exterior Paint';
+    if (sub === 'Metals and Grills' || sub === 'Metal and Grills') return 'Enamel Paint';
+    if (sub === 'PU Coatings') return 'PU Paint';
+    if (sub === 'Epoxy Coatings') return 'Epoxy Paint';
+    if (sub === 'Color Oxides' || sub === 'Colour Oxide') {
+      return key.includes('gorila') ? 'Wood Finishes' : sub;
+    }
+    if (sub === 'Abrasives & Sandpapers' || sub === 'Abrasives and Sandpapers') return 'Painting Tools';
+    return sub;
+  });
 
-        // 1. Fetch from Firebase and find a case-insensitive match (with cache/offline fallback)
-        let snapshotDocs: any[] = [];
-        try {
-          const snapshot = await getDocs(collection(db, 'products'));
-          snapshotDocs = snapshot.docs;
-        } catch (firestoreErr) {
-          try {
-            const cachedSnapshot = await getDocsFromCache(collection(db, 'products'));
-            snapshotDocs = cachedSnapshot.docs;
-          } catch {
-            snapshotDocs = [];
-          }
-        }
-        const removedNames = [
-          'Tractor Sparc Emulsion',
-          'Tractor Uno Acrylic Distemper',
-          'Tractor Emulsion Shyne',
-          'Apcolite Premium Satin Emulsion',
-          'Apcolite Advanced Emulsion',
-          'Apcolite Premium Enamel',
-          'Apex Advanced',
-          'Floor Epoxy Coating',
-          'Food Grade Epoxy',
-          'MIO Coatings',
-          'BP Red Oxide Primer',
-          'Luxol Metal Primer',
-          'Protecton Red Oxide Metal Primer IS 2339'
-        ].map(n => n.toLowerCase());
+  if (key.includes('putty') || key.includes('white cement')) {
+    subs = ['Primers'];
+  }
+  if (key.includes('2 in 1') || key.includes('2-in-1') || key.includes('two in one')) {
+    subs.push('Interior Paint', 'Exterior Paint');
+  }
+  if (key.includes('exterior primer')) {
+    subs.push('Exterior Paint', 'Primers');
+  }
+  if (key.includes('epoxy primer')) {
+    subs.push('Primers', 'Epoxy Paint');
+  }
 
-        const blacklistedIds = ['FtYxbQJggWPGiFQmCZqU', 'cfC16vcJc7Y6SuG8I0io', 'urWWhE0zkeCmRzBcTHqw', 'KQsvJ6kbraBWrRqaiLPB'];
+  updatedP.subCategories = Array.from(new Set(subs));
+  if (updatedP.subCategories.length > 0) {
+    updatedP.subCategory = updatedP.subCategories[0];
+  }
+  return applyStandardEnamelIndustrialShades(updatedP);
+};
 
-        let dbProducts = snapshotDocs.map(doc => ({ id: doc.id, ...doc.data() }))
-          .filter((p: any) => !removedNames.includes(p.name?.toLowerCase()) && !blacklistedIds.includes(p.id));
-          
-        const accurateImagesMap: Record<string, string> = {
-          "royale health shield": "https://5.imimg.com/data5/SELLER/Default/2023/7/326440889/MP/SF/RA/22649264/asian-paints-royale-health-shield-500x500.jpg",
-          "apex tile guard matt": "https://static.asianpaints.com/content/dam/asian_paints/products/packshots/exterior-walls-apex-tile-guard.png",
-          "apex ultima stretch": "https://static.asianpaints.com/content/dam/asian_paints/products/packshots/ultima-stretch-packshot-asian-paints.png",
-          "weathercoat glow": "https://5.imimg.com/data5/SELLER/Default/2021/7/OI/YW/AW/102796245/berger-weathercoat-glow-exterior-emulsion.jpg",
-          ...HD_PACKSHOT_IMAGES
-        };
-        
-        dbProducts = dbProducts.map((p: any) => {
-          let updatedP = { ...p };
-          const primerCfg = getWaterBasedWallPrimerConfig(updatedP.name);
-          if (primerCfg) {
-            updatedP = {
-              ...updatedP,
-              name: primerCfg.productName,
-              slug: updatedP.slug || primerCfg.canonicalSlug,
-            };
-          }
-          let key = updatedP.name ? updatedP.name.trim().toLowerCase() : '';
+const normalizeRawCatalogProduct = (p: any) => {
+  let { updatedP, key } = mapCatalogProduct(p);
 
           if (key === 'protecton epilux 4 mio coating' || key === 'berger paints red oxide zinc chromate metal primer is2074') {
             updatedP = {
@@ -187,7 +194,7 @@ export default function ProductDetailPage() {
                 'Excellent adhesion, leveling, and barrier resistance in industrial environments',
                 'Ideal foundation coat for synthetic enamels, alkyd, and industrial topcoats'
               ],
-              image: '/assets/aistudio/berger_protection_br_rozc_prim_2074_pq_zinc_chroma_1789721975_19d96e46.png'
+              image: '/assets/aistudio/berger_protection_br_rozc_prim_2074_pq_zinc_chroma_1789721975_19d96e46.webp'
             };
             key = updatedP.name.toLowerCase();
           } else if (key === 'protecton yellow zinc chromate primer' || key === 'berger industrial zinc yellow primer') {
@@ -195,7 +202,7 @@ export default function ProductDetailPage() {
               ...updatedP,
               name: 'Berger Industrial Zinc Yellow Primer',
               seoTitle: 'Berger Industrial Zinc Yellow Primer',
-              image: '/assets/aistudio/Berger_Industrial_Zinc_Primer_Drum_2b7eeb0c.png'
+              image: '/assets/aistudio/Berger_Industrial_Zinc_Primer_Drum_2b7eeb0c.webp'
             };
             key = updatedP.name.toLowerCase();
           } else if (key === 'protecton grey oxide zinc chromate primer' || key === 'berger paints industrial bison zinc phosphate grey primer') {
@@ -209,7 +216,7 @@ export default function ProductDetailPage() {
                 'Outstanding adhesion on steel sheets and structural trusses',
                 'Ensures high build foundation and excellent topcoat adhesion'
               ],
-              image: '/assets/aistudio/5a50c524-2a35-4a96-8e39-799a97d1c66a_02114f07.png'
+              image: '/assets/aistudio/5a50c524-2a35-4a96-8e39-799a97d1c66a_02114f07.webp'
             };
             key = updatedP.name.toLowerCase();
           } else if (key === 'protecton epilux 155 hb coating' || key === 'berger industrial epoxy paint - epilux 155 hb enamel paint') {
@@ -232,7 +239,7 @@ export default function ProductDetailPage() {
                 'Hard, abrasion-resistant gloss/semi-gloss topcoat for structural steel & machinery',
                 'Available in 4L & 20L packs — White, Black, Dark Grey, Smoke Grey, Golden Yellow, Signal Red, Blue, Green & RAL codes'
               ],
-              image: '/assets/aistudio/Green_Berger_Epilux_Industrial_Paint_Drum_9548146d.png'
+              image: '/assets/aistudio/Green_Berger_Epilux_Industrial_Paint_Drum_9548146d.webp'
             };
             key = updatedP.name.toLowerCase();
           } else if (key === 'luxol high gloss enamel' || key === 'luxol high gloss enamel paint') {
@@ -248,7 +255,7 @@ export default function ProductDetailPage() {
                 'Anti-Corrosive Shield for Wood, Metal Grills & Doors',
                 'Available in 8 Standard Colors & Custom RAL Shade Codes'
               ],
-              image: '/assets/aistudio/Lewis_Berger_LUXOL_Red_Paint_Can_98daa79b.png'
+              image: '/assets/aistudio/Lewis_Berger_LUXOL_Red_Paint_Can_98daa79b.webp'
             };
             key = updatedP.name.toLowerCase();
           } else if (key === 'just spray js1 acrylic spray paint - classic shades' || key === 'acrylic spray paint just spray classic shades') {
@@ -258,11 +265,11 @@ export default function ProductDetailPage() {
               seoTitle: 'Acrylic Spray Paint Just Spray Classic Shades | Buy Online',
               seoDescription: 'Buy Acrylic Spray Paint Just Spray Classic Shades (400ml Aerosol Can) online at wholesale prices. Fast-drying 100% pure acrylic spray paint in Glossy Black, Glossy White, Signal Red, Matt Black, Medium Yellow & Forest Green.',
               seoKeywords: 'Acrylic Spray Paint Just Spray Classic Shades, Just Spray Acrylic Spray Paint, Just Spray Thailand 400ml, aerosol spray paint, fast dry acrylic spray paint, classic shades spray paint',
-              image: '/assets/aistudio/JUST_Thailand_Acrylic_Paint_Collection_72d74a65.png',
+              image: '/assets/aistudio/JUST_Thailand_Acrylic_Paint_Collection_72d74a65.webp',
               shades: Array.isArray(updatedP.shades)
                 ? updatedP.shades.map((s: any) => ({
                     ...s,
-                    image: '/assets/aistudio/JUST_Thailand_Acrylic_Paint_Collection_72d74a65.png'
+                    image: '/assets/aistudio/JUST_Thailand_Acrylic_Paint_Collection_72d74a65.webp'
                   }))
                 : updatedP.shades
             };
@@ -310,7 +317,7 @@ export default function ProductDetailPage() {
                 'Maintains High Gloss and Color without Yellowing in UV',
                 'Available in 8 Standard Colors & Custom RAL Shade Codes'
               ],
-              image: '/assets/aistudio/Berger_Luxol_PU_Enamel_Paint_Can_fe1cf491.png'
+              image: '/assets/aistudio/Berger_Luxol_PU_Enamel_Paint_Can_fe1cf491.webp'
             };
             key = updatedP.name.toLowerCase();
           } else if (key === 'mrf zameen floor coat' || key === 'mrf zameen 2k pu floor paint - for concrete and paver blocks surfaces') {
@@ -339,7 +346,7 @@ export default function ProductDetailPage() {
               sizes: [1, 4, 20],
               sizePrices: { 1: 440, 4: 1550, 20: 6900 },
               unit: 'L',
-              image: '/assets/aistudio/Lewis_Berger_Luxol_Anti-Rust_Primer_187bd4e7.png'
+              image: '/assets/aistudio/Lewis_Berger_Luxol_Anti-Rust_Primer_187bd4e7.webp'
             };
             key = updatedP.name.toLowerCase();
           } else if (key === 'mrf single pack epoxy primer grey' || key === 'mrf vapocure spep single pack epoxy primer grey') {
@@ -353,7 +360,7 @@ export default function ProductDetailPage() {
               sizes: [1, 4],
               sizePrices: { 1: 420, 4: 1560 },
               unit: 'L',
-              image: '/assets/aistudio/MRF_Vapocure_SPEP_Epoxy_Primer_Tin_671ab43b.png'
+              image: '/assets/aistudio/MRF_Vapocure_SPEP_Epoxy_Primer_Tin_671ab43b.webp'
             };
             key = updatedP.name.toLowerCase();
           } else if (key === 'pure turpentine oil (local brand)' || key === 'turpentine oil - for thinning/drying oil paints') {
@@ -370,7 +377,7 @@ export default function ProductDetailPage() {
                 'Effective for Cleansing Paint Brushes, Rollers & Spray Equipment',
                 'Aromatic Hydrocarbon Solvent with Controlled Evaporation Rate'
               ],
-              image: '/assets/aistudio/Clear_Ribbed_Water_Bottle_52311ca2.png'
+              image: '/assets/aistudio/Clear_Ribbed_Water_Bottle_52311ca2.webp'
             };
             key = updatedP.name.toLowerCase();
           } else if (key === 'berger red oxide primer' || key === 'berger red oxide metal primer') {
@@ -385,7 +392,7 @@ export default function ProductDetailPage() {
               sizes: [1, 4],
               sizePrices: { 1: 210, 4: 820 },
               unit: 'L',
-              image: '/assets/aistudio/Berger_Red_Oxide_Primer_Tin_2bba15c7.png'
+              image: '/assets/aistudio/Berger_Red_Oxide_Primer_Tin_2bba15c7.webp'
             };
             key = updatedP.name.toLowerCase();
           } else if (key === 'berger bp zinc yellow primer' || key === 'berger zinc yellow primer') {
@@ -400,7 +407,7 @@ export default function ProductDetailPage() {
               sizes: [1, 4],
               sizePrices: { 1: 290, 4: 1120 },
               unit: 'L',
-              image: '/assets/aistudio/Berger_BP_Zinc_Yellow_Primer_Tin_147c7eea.png'
+              image: '/assets/aistudio/Berger_BP_Zinc_Yellow_Primer_Tin_147c7eea.webp'
             };
             key = updatedP.name.toLowerCase();
           } else if (key === 'mrf xuper yellow primer' || key === 'mrf vapocure xuper yellow primer') {
@@ -415,7 +422,7 @@ export default function ProductDetailPage() {
               sizes: [1, 4],
               sizePrices: { 1: 360, 4: 1420 },
               unit: 'L',
-              image: '/assets/aistudio/MRF_Vapocure_Xuper_Yellow_Primer_Can_117fa5e0.png'
+              image: '/assets/aistudio/MRF_Vapocure_Xuper_Yellow_Primer_Can_117fa5e0.webp'
             };
             key = updatedP.name.toLowerCase();
           } else if (key === 'protecton bergethane pu finish' || key === 'industrial 2k bergerthane pu enamel paint') {
@@ -436,7 +443,7 @@ export default function ProductDetailPage() {
                 'Available in 11L (10L Base + 1L Catalyst) & 20L Industrial Packs',
                 'Available in 8 Standard Colors & Custom RAL Classic Shade Codes'
               ],
-              image: '/assets/aistudio/Berger_Protecton_Industrial_Paint_Pail_ee70a210.png'
+              image: '/assets/aistudio/Berger_Protecton_Industrial_Paint_Pail_ee70a210.webp'
             };
             key = updatedP.name.toLowerCase();
           } else if (key === 'berger industrial epilux 78 high build tank liner' || key === 'epilux 78 hbtl' || key === 'protecton epilux 78 hbtl') {
@@ -456,7 +463,7 @@ export default function ProductDetailPage() {
                 { name: 'Grey', code: 'GREY', hex: '#8D9296' }
               ],
               allowRalShades: false,
-              image: '/assets/aistudio/Berger_Protecton_Green_Paint_Drum_823bd727.png'
+              image: '/assets/aistudio/Berger_Protecton_Green_Paint_Drum_823bd727.webp'
             };
             key = updatedP.name.toLowerCase();
           } else if (
@@ -475,7 +482,7 @@ export default function ProductDetailPage() {
               sizes: [4, 20],
               sizePrices: { 4: 1620, 20: 7880 },
               unit: 'L',
-              image: '/assets/aistudio/Berger_Ferrotol_HR_Aluminium_Paint_Drum_b3ed3008.png'
+              image: '/assets/aistudio/Berger_Ferrotol_HR_Aluminium_Paint_Drum_b3ed3008.webp'
             };
             key = updatedP.name.toLowerCase();
           } else if (
@@ -494,7 +501,7 @@ export default function ProductDetailPage() {
               sizes: [20],
               sizePrices: { 20: 4530 },
               unit: 'L',
-              image: '/assets/aistudio/Berger_Butterfly_Burgundy_Paint_Can_0bd8ae57.png'
+              image: '/assets/aistudio/Berger_Butterfly_Burgundy_Paint_Can_0bd8ae57.webp'
             };
             key = updatedP.name.toLowerCase();
           } else if (
@@ -513,7 +520,7 @@ export default function ProductDetailPage() {
               sizes: [20],
               sizePrices: { 20: 5390 },
               unit: 'L',
-              image: '/assets/aistudio/Berger_Protecton_Green_Paint_Drum__1__0566f887.png'
+              image: '/assets/aistudio/Berger_Protecton_Green_Paint_Drum__1__0566f887.webp'
             };
             key = updatedP.name.toLowerCase();
           } else if (
@@ -533,7 +540,7 @@ export default function ProductDetailPage() {
               sizes: [4, 18],
               sizePrices: { 4: 1150, 18: 4140 },
               unit: 'L',
-              image: '/assets/aistudio/Berger_Epilux_610_Protective_Coating_Drum_7d1fa625.png'
+              image: '/assets/aistudio/Berger_Epilux_610_Protective_Coating_Drum_7d1fa625.webp'
             };
             key = updatedP.name.toLowerCase();
           } else if (
@@ -554,7 +561,7 @@ export default function ProductDetailPage() {
               sizes: [20],
               sizePrices: { 20: 4200 },
               unit: 'L',
-              image: '/assets/aistudio/Berger_Protecton_Industrial_Thinner_Drum_b565d737.png'
+              image: '/assets/aistudio/Berger_Protecton_Industrial_Thinner_Drum_b565d737.webp'
             };
             key = updatedP.name.toLowerCase();
           } else if (
@@ -575,7 +582,7 @@ export default function ProductDetailPage() {
               sizes: [20],
               sizePrices: { 20: 5150 },
               unit: 'L',
-              image: '/assets/aistudio/Berger_Protecton_Epoxy_Paint_Drum_caad1fa1.png'
+              image: '/assets/aistudio/Berger_Protecton_Epoxy_Paint_Drum_caad1fa1.webp'
             };
             key = updatedP.name.toLowerCase();
           } else if (
@@ -595,7 +602,7 @@ export default function ProductDetailPage() {
               sizes: [1, 5, 20],
               sizePrices: { 1: 390, 5: 1920, 20: 7450 },
               unit: 'L',
-              image: '/assets/aistudio/Thinner_for_Finish_Product_Can_14e3833f.png'
+              image: '/assets/aistudio/Thinner_for_Finish_Product_Can_14e3833f.webp'
             };
             key = updatedP.name.toLowerCase();
           } else if (
@@ -615,7 +622,7 @@ export default function ProductDetailPage() {
               sizes: [1, 5, 20],
               sizePrices: { 1: 400, 5: 1960, 20: 7650 },
               unit: 'L',
-              image: '/assets/aistudio/Blue_Vapocure_Paints_Thinner_Can_82b1b978.png'
+              image: '/assets/aistudio/Blue_Vapocure_Paints_Thinner_Can_82b1b978.webp'
             };
             key = updatedP.name.toLowerCase();
           } else if (
@@ -635,7 +642,7 @@ export default function ProductDetailPage() {
               sizes: [1, 5, 20],
               sizePrices: { 1: 340, 5: 1650, 20: 6450 },
               unit: 'L',
-              image: '/assets/aistudio/MRF_Vapocure_Thinner_3830_Can_8b24fe26.png'
+              image: '/assets/aistudio/MRF_Vapocure_Thinner_3830_Can_8b24fe26.webp'
             };
             key = updatedP.name.toLowerCase();
           } else if (
@@ -656,7 +663,7 @@ export default function ProductDetailPage() {
               sizes: [1, 4],
               sizePrices: { 1: 520, 4: 1980 },
               unit: 'L',
-              image: '/assets/aistudio/MRF_Vapocure_Paints_Product_Set_c2f2bd85.png'
+              image: '/assets/aistudio/MRF_Vapocure_Paints_Product_Set_c2f2bd85.webp'
             };
             key = updatedP.name.toLowerCase();
           } else if (
@@ -677,7 +684,7 @@ export default function ProductDetailPage() {
               sizes: [20],
               sizePrices: { 20: 5100 },
               unit: 'L',
-              image: '/assets/aistudio/Berger_Black_Bituminous_Paint_Drum_4a05332e.png'
+              image: '/assets/aistudio/Berger_Black_Bituminous_Paint_Drum_4a05332e.webp'
             };
             key = updatedP.name.toLowerCase();
           } else if (
@@ -698,7 +705,7 @@ export default function ProductDetailPage() {
               sizes: [20],
               sizePrices: { 20: 7980 },
               unit: 'L',
-              image: '/assets/aistudio/Berger_Protecton_Green_Paint_Drum__2__9f8732f4.png'
+              image: '/assets/aistudio/Berger_Protecton_Green_Paint_Drum__2__9f8732f4.webp'
             };
             key = updatedP.name.toLowerCase();
           } else if (
@@ -719,7 +726,7 @@ export default function ProductDetailPage() {
               sizes: [20],
               sizePrices: { 20: 6695 },
               unit: 'L',
-              image: '/assets/aistudio/Berger_Green_Industrial_Paint_Drum_c47eabff.png'
+              image: '/assets/aistudio/Berger_Green_Industrial_Paint_Drum_c47eabff.webp'
             };
             key = updatedP.name.toLowerCase();
           } else if (
@@ -741,7 +748,7 @@ export default function ProductDetailPage() {
               sizes: [20],
               sizePrices: { 20: 5590 },
               unit: 'L',
-              image: '/assets/aistudio/Berger_Ferrotol_Industrial_Paint_Drum_628fd187.png'
+              image: '/assets/aistudio/Berger_Ferrotol_Industrial_Paint_Drum_628fd187.webp'
             };
             key = updatedP.name.toLowerCase();
           } else if (key === 'royale luxury emulsion') {
@@ -758,142 +765,221 @@ export default function ProductDetailPage() {
                 'Coverage: 140–160 sq.ft/L (2 Coats) | Surface Dry 30 Mins | Recoat 3–4 Hrs | 40–45% Dilution',
                 'Official 8-Year Asian Paints Performance Warranty (Colour Retention & Film Integrity)'
               ],
-              image: '/assets/aistudio/royale_luxury_emulsion_packshot_hd.jpg'
+              image: '/assets/aistudio/royale_luxury_emulsion_packshot_hd.webp'
             };
             key = updatedP.name.toLowerCase();
           }
           
-          if (accurateImagesMap[key]) {
-            updatedP.image = accurateImagesMap[key];
-          } else {
-            const mockProductFallback = mockProducts.find(mp => mp.name && mp.name.trim().toLowerCase() === key);
-            if (mockProductFallback && (!updatedP.image || updatedP.image === '' || mockProductFallback.brand === "Berger Paints")) {
-              updatedP.image = mockProductFallback.image;
-            }
-          }
-          if (updatedP.image) {
-            updatedP.image = upgradeCdnImageUrl(updatedP.image);
-          }
+  return finalizeCatalogProduct(updatedP, key);
+};
 
-          let subs = updatedP.subCategory ? [updatedP.subCategory] : [];
+const resolveInitialSize = (found: any, sizeParam: string | null): number => {
+  const parsedSizeParam = sizeParam ? parseInt(sizeParam, 10) : null;
+  if (parsedSizeParam && found?.sizes && found.sizes.includes(parsedSizeParam)) {
+    return parsedSizeParam;
+  }
+  if (found?.sizes && found.sizes.length > 0) {
+    return found.sizes[0];
+  }
+  return 1;
+};
 
-          subs = subs.map((sub: string) => {
-            if (sub === "Primer" || sub === "Undercoats") return "Primers";
-            if (sub === "Interior Wall") return "Interior Paint";
-            if (sub === "Exterior Wall") return "Exterior Paint";
-            if (sub === "Metals and Grills" || sub === "Metal and Grills") return "Enamel Paint";
-            if (sub === "PU Coatings") return "PU Paint";
-            if (sub === "Epoxy Coatings") return "Epoxy Paint";
-            if (sub === "Color Oxides" || sub === "Colour Oxide") {
-              return key.includes("gorila") ? "Wood Finishes" : sub;
-            }
-            if (sub === "Abrasives & Sandpapers" || sub === "Abrasives and Sandpapers") return "Painting Tools";
-            return sub;
-          });
+const computeRelatedAndBought = (found: any, pool: any[]) => {
+  const related = pool
+    .filter((p: any) => p.subCategory === found?.subCategory && p.id !== found?.id)
+    .slice(0, 6);
+  const bought = pool
+    .filter((p: any) => p.topCategory !== found?.topCategory || p.subCategory !== found?.subCategory)
+    .slice(0, 4);
+  return { related, bought };
+};
 
-          if (key.includes("putty") || key.includes("white cement")) {
-            subs = ["Primers"];
+const resolveLocalProductData = (productSlug: string | undefined, sizeParam: string | null) => {
+  const targetSlugNormalized = productSlug ? normalizeSlugStr(productSlug) : '';
+  const effectiveSlugNormalized = resolveEffectiveSlug(targetSlugNormalized);
+
+  const normalizedMockPool = mockProducts
+    .filter((p: any) => !REMOVED_PRODUCT_NAMES.includes(p.name?.toLowerCase()) && !BLACKLISTED_PRODUCT_IDS.includes(p.id))
+    .map((p: any) => normalizeRawCatalogProduct(p))
+    .filter((p: any) => !p.subCategories.includes('Color Oxides') && !p.subCategories.includes('Colour Oxide'));
+
+  let found: any = normalizedMockPool.find(
+    (p: any) =>
+      (p.name && normalizeSlugStr(p.name) === effectiveSlugNormalized) ||
+      (p.slug && normalizeSlugStr(p.slug) === effectiveSlugNormalized)
+  );
+
+  if (found) {
+    const primerCfg = getWaterBasedWallPrimerConfig(found.name);
+    if (primerCfg && found.name !== primerCfg.productName) {
+      const mockMatch = mockProducts.find((m) => m.name === primerCfg.productName);
+      found = {
+        ...found,
+        name: primerCfg.productName,
+        slug: found.slug || (mockMatch as any)?.slug || primerCfg.canonicalSlug,
+      };
+    }
+    const { related, bought } = computeRelatedAndBought(found, normalizedMockPool);
+    return {
+      product: found,
+      related,
+      bought,
+      selectedSize: resolveInitialSize(found, sizeParam),
+      normalizedMockPool,
+      effectiveSlugNormalized,
+    };
+  }
+
+  return {
+    product: null,
+    related: [] as any[],
+    bought: [] as any[],
+    selectedSize: 1,
+    normalizedMockPool,
+    effectiveSlugNormalized,
+  };
+};
+
+export default function ProductDetailPage() {
+  const { productSlug } = useParams<{ productSlug: string }>();
+  const [searchParams, setSearchParams] = useSearchParams();
+  const sizeParam = searchParams.get('size');
+  const navigate = useNavigate();
+  const addItem = useCartStore((state) => state.addItem);
+  const toggleCart = useCartStore((state) => state.toggleCart);
+  const { items: wishlistItems, addItem: addToWishlist, removeItem: removeFromWishlist } = useWishlistStore();
+  const { user } = useAuthStore();
+
+  const initialLocal = useMemo(
+    () => resolveLocalProductData(productSlug, sizeParam),
+    [productSlug, sizeParam]
+  );
+
+  const [product, setProduct] = useState<any>(() => initialLocal.product);
+  const [relatedProducts, setRelatedProducts] = useState<any[]>(() => initialLocal.related);
+  const [boughtTogether, setBoughtTogether] = useState<any[]>(() => initialLocal.bought);
+  const [loading, setLoading] = useState<boolean>(() => !initialLocal.product);
+  const [selectedSize, setSelectedSize] = useState<number>(() => initialLocal.selectedSize);
+  const [quantity, setQuantity] = useState(1);
+  const [activeTab, setActiveTab] = useState<'desc' | 'specs' | 'reviews'>('desc');
+  const [isZoomed, setIsZoomed] = useState(false);
+  const [mousePosition, setMousePosition] = useState({ x: 0, y: 0 });
+  const [selectedShade, setSelectedShade] = useState<Shade | any>(() => {
+    const p = initialLocal.product;
+    if (!p) return null;
+    if (p.shades && p.shades.length > 0) {
+      return {
+        id: `custom-shade-${p.id}-${p.shades[0].code}`,
+        name: p.shades[0].name,
+        shadeCode: p.shades[0].code,
+        hex: p.shades[0].hex,
+        brand: p.brand,
+      };
+    }
+    const paintLike =
+      p.subCategory?.toLowerCase().includes('wall') ||
+      p.subCategory?.toLowerCase().includes('interior') ||
+      p.subCategory?.toLowerCase().includes('exterior') ||
+      (p.topCategory?.toLowerCase() === 'decorative' &&
+        (p.name?.toLowerCase().includes('emulsion') || p.name?.toLowerCase().includes('paint')));
+    if (paintLike) {
+      const def = DEFAULT_WHITES[p.brand] || DEFAULT_WHITES.default;
+      return {
+        id: `default-${p.brand}-${def.code}`,
+        name: def.name,
+        shadeCode: def.code,
+        hex: def.hex,
+        brand: p.brand,
+      };
+    }
+    return null;
+  });
+
+  const isPaint = useMemo(() => {
+    if (!product) return false;
+    return product.subCategory?.toLowerCase().includes('wall') ||
+           product.subCategory?.toLowerCase().includes('interior') ||
+           product.subCategory?.toLowerCase().includes('exterior') ||
+           (product.topCategory?.toLowerCase() === 'decorative' && (
+             product.name?.toLowerCase().includes('emulsion') ||
+             product.name?.toLowerCase().includes('paint')
+           ));
+  }, [product]);
+
+  const hasShades = useMemo(() => {
+    return !!(product && product.shades && product.shades.length > 0);
+  }, [product]);
+
+  useEffect(() => {
+    if (product) {
+      if (product.shades && product.shades.length > 0) {
+        setSelectedShade({
+          id: `custom-shade-${product.id}-${product.shades[0].code}`,
+          name: product.shades[0].name,
+          shadeCode: product.shades[0].code,
+          hex: product.shades[0].hex,
+          brand: product.brand
+        });
+      } else if (isPaint) {
+        const def = DEFAULT_WHITES[product.brand] || DEFAULT_WHITES.default;
+        setSelectedShade({
+          id: `default-${product.brand}-${def.code}`,
+          name: def.name,
+          shadeCode: def.code,
+          hex: def.hex,
+          brand: product.brand
+        });
+      } else {
+        setSelectedShade(null);
+      }
+    }
+  }, [isPaint, product]);
+
+  useEffect(() => {
+    let cancelled = false;
+    const localSnapshot = resolveLocalProductData(productSlug, sizeParam);
+
+    if (localSnapshot.product) {
+      // Immediately render from local catalog without blocking on Firestore network/long-polling
+      setProduct(localSnapshot.product);
+      setRelatedProducts(localSnapshot.related);
+      setBoughtTogether(localSnapshot.bought);
+      setSelectedSize(localSnapshot.selectedSize);
+      setLoading(false);
+    } else {
+      setLoading(true);
+    }
+
+    const syncFirestoreProduct = async () => {
+      try {
+        let snapshotDocs: any[] = [];
+        try {
+          const snapshot = await getDocs(collection(db, 'products'));
+          snapshotDocs = snapshot.docs;
+        } catch {
+          try {
+            const cachedSnapshot = await getDocsFromCache(collection(db, 'products'));
+            snapshotDocs = cachedSnapshot.docs;
+          } catch {
+            snapshotDocs = [];
           }
+        }
+        if (cancelled) return;
 
-          if (key.includes("2 in 1") || key.includes("2-in-1") || key.includes("two in one")) {
-             subs.push("Interior Paint", "Exterior Paint");
-          }
-          if (key.includes("exterior primer")) {
-             subs.push("Exterior Paint", "Primers");
-          }
-          if (key.includes("epoxy primer")) {
-             subs.push("Primers", "Epoxy Paint");
-          }
+        const dbProducts = snapshotDocs
+          .map((doc) => ({ id: doc.id, ...doc.data() }))
+          .filter((p: any) => !REMOVED_PRODUCT_NAMES.includes(p.name?.toLowerCase()) && !BLACKLISTED_PRODUCT_IDS.includes(p.id))
+          .map((p: any) => normalizeRawCatalogProduct(p))
+          .filter((p: any) => !p.subCategories.includes('Color Oxides') && !p.subCategories.includes('Colour Oxide'));
 
-          updatedP.subCategories = Array.from(new Set(subs));
-          if (updatedP.subCategories.length > 0) {
-            updatedP.subCategory = updatedP.subCategories[0];
-          }
-          
-          return applyStandardEnamelIndustrialShades(updatedP);
-        }).filter((p: any) => !p.subCategories.includes("Color Oxides") && !p.subCategories.includes("Colour Oxide"));
-
-        const effectiveSlugNormalized =
-          targetSlugNormalized === 'protectonepilux4miocoating' ||
-          targetSlugNormalized === 'protectonredoxidemetalprimeris2339'
-            ? 'bergerpaintsredoxidezincchromatemetalprimeris2074'
-            : targetSlugNormalized === 'protectonyellowzincchromateprimer'
-            ? 'bergerindustrialzincyellowprimer'
-            : targetSlugNormalized === 'protectongreyoxidezincchromateprimer'
-            ? 'bergerpaintsindustrialbisonzincphosphategreyprimer'
-            : targetSlugNormalized === 'protectonepilux155hbcoating'
-            ? 'bergerindustrialepoxypaintepilux155hbenamelpaint'
-            : targetSlugNormalized === 'luxolhighglossenamel'
-            ? 'luxolhighglossenamelpaint'
-            : targetSlugNormalized === 'justsprayjs1acrylicspraypaintclassicshades'
-            ? 'acrylicspraypaintjustsprayclassicshades'
-            : targetSlugNormalized === 'mrfmetalcoatpolyurethanefinish' ||
-              targetSlugNormalized === 'mrfmetalcoatluxury2kpupaintfinishformetalandwood'
-            ? 'mrfmetalcoatluxury2kpupaintmetalandwoodfinish'
-            : targetSlugNormalized === 'mrfdurothanepuwoodfinish'
-            ? 'mrfdurothane2kpupaintmetalandwoodfinish'
-            : targetSlugNormalized === 'puenamel'
-            ? 'luxolpuenamelpaintformetalandwoodfinishes'
-            : targetSlugNormalized === 'apcolitepremiumenamel'
-            ? 'apcolitepremiumglossenamel'
-            : targetSlugNormalized === 'mrfzameenfloorcoat'
-            ? 'mrfzameen2kpufloorpaintforconcreteandpaverblockssurfaces'
-            : targetSlugNormalized === 'pureturpentineoillocalbrand'
-            ? 'turpentineoilforthinningdryingoilpaints'
-            : targetSlugNormalized === 'bergerzincyellowprimer'
-            ? 'bergerbpzincyellowprimer'
-            : targetSlugNormalized === 'protectonbergethanepufinish'
-            ? 'industrial2kbergerthanepuenamelpaint'
-            : targetSlugNormalized === 'protectonepilux610epoxyprimer'
-            ? 'bergerepilux610coatinggreyepoxyprimerindustrialgrade'
-            : targetSlugNormalized === 'protectonepilux5coaltarepoxy' ||
-              targetSlugNormalized === 'epilux5coaltarepoxyblack'
-            ? 'bergerepilux5coaltarepoxyblack'
-            : targetSlugNormalized === 'bergerlumeroushotoilresistantcoatingwhite' ||
-              targetSlugNormalized === 'lumeroshorcoatingwhite'
-            ? 'bergerlumeroshotoilresistantcoatingwhite'
-            : targetSlugNormalized;
-
-        found = dbProducts.find(
+        let found: any = dbProducts.find(
           (p: any) =>
-            (p.name && normalizeStr(p.name) === effectiveSlugNormalized) ||
-            (p.slug && normalizeStr(p.slug) === effectiveSlugNormalized)
+            (p.name && normalizeSlugStr(p.name) === localSnapshot.effectiveSlugNormalized) ||
+            (p.slug && normalizeSlugStr(p.slug) === localSnapshot.effectiveSlugNormalized)
         );
 
-        // 2. Fallback to mock data if not in Firebase
         if (!found) {
-          let processedMockProducts = mockProducts.map(p => {
-            let updatedP = { ...p };
-            const key = p.name ? p.name.trim().toLowerCase() : '';
-            let subs = updatedP.subCategory ? [updatedP.subCategory] : [];
-            subs = subs.map((sub: string) => {
-              if (sub === "Primer" || sub === "Undercoats") return "Primers";
-              if (sub === "Interior Wall") return "Interior Paint";
-              if (sub === "Exterior Wall") return "Exterior Paint";
-              if (sub === "Metals and Grills" || sub === "Metal and Grills") return "Enamel Paint";
-              if (sub === "PU Coatings") return "PU Paint";
-              if (sub === "Epoxy Coatings") return "Epoxy Paint";
-              if (sub === "Color Oxides" || sub === "Colour Oxide") return key.includes("gorila") ? "Wood Finishes" : sub;
-              if (sub === "Abrasives & Sandpapers" || sub === "Abrasives and Sandpapers") return "Painting Tools";
-              return sub;
-            });
-            if (key.includes("putty") || key.includes("white cement")) subs = ["Primers"];
-            if (key.includes("2 in 1") || key.includes("2-in-1") || key.includes("two in one")) subs.push("Interior Paint", "Exterior Paint");
-            if (key.includes("exterior primer")) subs.push("Exterior Paint", "Primers");
-            if (key.includes("epoxy primer")) subs.push("Primers", "Epoxy Paint");
-            
-            (updatedP as any).subCategories = Array.from(new Set(subs));
-            if ((updatedP as any).subCategories.length > 0) updatedP.subCategory = (updatedP as any).subCategories[0];
-            return applyStandardEnamelIndustrialShades(updatedP);
-          });
-          found = processedMockProducts.find(
-            p =>
-              (p.name && normalizeStr(p.name) === effectiveSlugNormalized) ||
-              ((p as any).slug && normalizeStr((p as any).slug) === effectiveSlugNormalized)
-          );
-          if (found && (found as any).subCategories && ((found as any).subCategories.includes("Color Oxides") || (found as any).subCategories.includes("Colour Oxide"))) {
-             found = undefined;
-          }
+          found = localSnapshot.product;
         }
 
         if (found) {
@@ -907,48 +993,33 @@ export default function ProductDetailPage() {
             };
           }
           setProduct(found);
-          const parsedSizeParam = sizeParam ? parseInt(sizeParam, 10) : null;
-          if (parsedSizeParam && found.sizes && found.sizes.includes(parsedSizeParam)) {
-            setSelectedSize(parsedSizeParam);
-          } else if (found.sizes && found.sizes.length > 0) {
-            setSelectedSize(found.sizes[0]);
-          } else {
-            setSelectedSize(1);
+          if (!localSnapshot.product) {
+            setSelectedSize(resolveInitialSize(found, sizeParam));
           }
-          // Get related from DB first, then mock
-          let related: any[] = dbProducts.filter((p: any) => p.subCategory === found?.subCategory && p.id !== found?.id).slice(0, 6);
-          if (related.length === 0) {
-            related = mockProducts.filter(p => p.subCategory === found?.subCategory && p.id !== found?.id).slice(0, 6);
-          }
-          setRelatedProducts(related);
-
-          let bought: any[] = dbProducts.filter((p: any) => p.topCategory !== found?.topCategory || p.subCategory !== found?.subCategory).sort(() => 0.5 - Math.random()).slice(0, 4);
-          if (bought.length === 0) {
-            bought = mockProducts.filter((p: any) => p.topCategory !== found?.topCategory || p.subCategory !== found?.subCategory).sort(() => 0.5 - Math.random()).slice(0, 4);
-          }
-          setBoughtTogether(bought);
-        } else {
-          // Fallback to first if not found (or handle 404)
-          setProduct(mockProducts[0]);
-          const parsedSizeParam = sizeParam ? parseInt(sizeParam, 10) : null;
-          if (parsedSizeParam && mockProducts[0].sizes && mockProducts[0].sizes.includes(parsedSizeParam)) {
-            setSelectedSize(parsedSizeParam);
-          } else if (mockProducts[0].sizes && mockProducts[0].sizes.length > 0) {
-            setSelectedSize(mockProducts[0].sizes[0]);
-          } else {
-            setSelectedSize(1);
-          }
-          setRelatedProducts(mockProducts.slice(1, 7));
-          setBoughtTogether(mockProducts.slice(7, 11));
+          const pool = dbProducts.length > 0 ? dbProducts : localSnapshot.normalizedMockPool;
+          const { related, bought } = computeRelatedAndBought(found, pool);
+          if (related.length > 0) setRelatedProducts(related);
+          if (!localSnapshot.product && bought.length > 0) setBoughtTogether(bought);
+        } else if (!localSnapshot.product) {
+          const fallbackPool = localSnapshot.normalizedMockPool.length > 0 ? localSnapshot.normalizedMockPool : mockProducts;
+          const first = fallbackPool[0];
+          setProduct(first);
+          setSelectedSize(resolveInitialSize(first, sizeParam));
+          setRelatedProducts(fallbackPool.slice(1, 7));
+          setBoughtTogether(fallbackPool.slice(7, 11));
         }
-
       } catch (err) {
-        console.error("Failed to load product:", err);
+        console.error('Failed to load product:', err);
       } finally {
-        setLoading(false);
+        if (!cancelled) {
+          setLoading(false);
+        }
       }
     };
-    fetchProduct();
+    syncFirestoreProduct();
+    return () => {
+      cancelled = true;
+    };
   }, [productSlug]);
 
   const productSizes = product?.sizes || SIZES;
@@ -2510,8 +2581,10 @@ const PRODUCT_FACTUAL_SPECS: Record<string, any> = {
                   <Heart className={`w-4 h-4 ${isWishlisted ? 'fill-rose-500 text-rose-500' : ''}`} />
                 </button>
 
-                <motion.img 
-                  src={displayImage || product.image} 
+                <img 
+                  src={getOptimizedImageUrl(displayImage || product.image, 800)} 
+                  srcSet={generateSrcSet(displayImage || product.image)}
+                  sizes="(max-width: 768px) 92vw, 500px"
                   alt={`${product.name} by ${product.brand} - ${product.category}`}
                   title={`${product.name} - ${product.brand} Paint`}
                   referrerPolicy="no-referrer"
@@ -2525,9 +2598,9 @@ const PRODUCT_FACTUAL_SPECS: Record<string, any> = {
                 
                 {/* Zoom Layer */}
                 <div 
-                  className={`absolute inset-0 bg-white bg-no-repeat pointer-events-none transition-opacity duration-200 ${isZoomed ? 'opacity-100' : 'opacity-0'}`}
+                  className={`hidden md:block absolute inset-0 bg-white bg-no-repeat pointer-events-none transition-opacity duration-200 ${isZoomed ? 'opacity-100' : 'opacity-0'}`}
                   style={{
-                    backgroundImage: `url(${displayImage || product.image})`,
+                    backgroundImage: isZoomed ? `url(${getOptimizedImageUrl(displayImage || product.image, 1000)})` : undefined,
                     backgroundPosition: `${mousePosition.x}% ${mousePosition.y}%`,
                     backgroundSize: '150%',
                   }}
@@ -2854,7 +2927,7 @@ const PRODUCT_FACTUAL_SPECS: Record<string, any> = {
               {boughtTogether.map(rp => (
                 <Link to={`/p/${rp.slug || rp.name.replace(/\s+/g, '-').toLowerCase()}`} key={rp.id} className="group flex flex-col bg-royale-surface border border-zinc-200 hover:border-gold/30 rounded-2xl overflow-hidden transition-all duration-500 hover:shadow-[0_8px_30px_rgba(184,151,90,0.1)]">
                   <div className="relative bg-white aspect-[4/3] p-4 sm:p-6 flex items-center justify-center">
-                    <img src={rp.image} alt={rp.name} loading="lazy" decoding="async" className="w-full h-full object-contain group-hover:scale-105 transition-transform duration-500" />
+                    <img src={getOptimizedImageUrl(rp.image, 480)} srcSet={generateSrcSet(rp.image)} sizes="(max-width: 768px) 45vw, 220px" width={220} height={165} alt={rp.name} loading="lazy" decoding="async" className="w-full h-full object-contain group-hover:scale-105 transition-transform duration-500" />
                   </div>
                   <div className="p-4 sm:p-5 flex flex-col flex-1">
                     <span className="text-[9px] uppercase tracking-wider text-gold font-display font-bold mb-1">{rp.brand}</span>
@@ -2875,7 +2948,7 @@ const PRODUCT_FACTUAL_SPECS: Record<string, any> = {
               {relatedProducts.map(rp => (
                 <Link to={`/p/${rp.slug || rp.name.replace(/\s+/g, '-').toLowerCase()}`} key={rp.id} className="group flex flex-col bg-royale-surface border border-zinc-200 hover:border-gold/30 rounded-2xl overflow-hidden transition-all duration-500 hover:shadow-[0_8px_30px_rgba(184,151,90,0.1)]">
                   <div className="relative bg-white aspect-[4/3] p-4 sm:p-6 flex items-center justify-center">
-                    <img src={rp.image} alt={rp.name} loading="lazy" decoding="async" className="w-full h-full object-contain group-hover:scale-105 transition-transform duration-500" />
+                    <img src={getOptimizedImageUrl(rp.image, 480)} srcSet={generateSrcSet(rp.image)} sizes="(max-width: 768px) 45vw, 220px" width={220} height={165} alt={rp.name} loading="lazy" decoding="async" className="w-full h-full object-contain group-hover:scale-105 transition-transform duration-500" />
                   </div>
                   <div className="p-4 sm:p-5 flex flex-col flex-1">
                     <span className="text-[9px] uppercase tracking-wider text-gold font-display font-bold mb-1">{rp.brand}</span>

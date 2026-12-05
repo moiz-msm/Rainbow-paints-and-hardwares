@@ -3,6 +3,7 @@ import { Link } from 'react-router-dom';
 import { ChevronLeft, ChevronRight } from 'lucide-react';
 import { motion } from 'framer-motion';
 
+import ResponsiveImage from './ResponsiveImage';
 import { mockProducts, categoryImages } from '../data';
 
 const baseCategories = [
@@ -113,11 +114,12 @@ export default function ShopByCategory() {
                 className="flex-shrink-0 flex flex-col items-center gap-3 w-[110px] sm:w-[130px] lg:w-[150px] group/cat"
               >
                 <div className="w-full aspect-square rounded-2xl overflow-hidden shadow-sm border border-zinc-200/50 group-hover/cat:shadow-[0_12px_30px_rgba(184,151,90,0.2)] group-hover/cat:border-gold/50 transition-all duration-300 relative bg-white">
-                  <img 
-                    src={category.image} 
-                    alt={category.name} 
-                    loading="lazy"
-                    decoding="async"
+                  <ResponsiveImage
+                    src={category.image}
+                    alt={category.name}
+                    width={150}
+                    height={150}
+                    sizes="(max-width: 640px) 110px, 150px"
                     className="w-full h-full object-contain p-2 group-hover/cat:scale-110 transition-transform duration-700 ease-out"
                   />
                   <div className="absolute inset-0 bg-gradient-to-t from-black/40 via-transparent to-transparent opacity-0 group-hover/cat:opacity-100 transition-opacity duration-300" />

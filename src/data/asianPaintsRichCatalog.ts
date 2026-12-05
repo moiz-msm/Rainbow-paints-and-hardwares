@@ -1666,7 +1666,7 @@ export function buildAsianPaintsRichContent(product: CatalogProductLike): RichPr
   const props = (product.properties || []).map((p) => p.trim()).filter(Boolean);
 
   // Authentic packshot image (HD restored if available, otherwise official CDN upgraded)
-  const rawImage = HD_PACKSHOT_IMAGES[normalized] || upgradeCdnImageUrl(product.image) || '/assets/aistudio/royale_luxury_emulsion_packshot_hd.jpg';
+  const rawImage = HD_PACKSHOT_IMAGES[normalized] || upgradeCdnImageUrl(product.image) || '/assets/aistudio/royale_luxury_emulsion_packshot_hd.webp';
 
   const gallery: ProductGalleryImage[] = [
     {

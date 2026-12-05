@@ -48,19 +48,11 @@ import { useAuthStore } from "../store/useAuthStore";
 import DeliveryEstimator from "./DeliveryEstimator";
 import { db } from "../lib/firebase";
 import { collection, onSnapshot } from "firebase/firestore";
+import { InlineShadePicker, RalShadePicker, DEFAULT_WHITES } from "./ShadePickers";
+
+export { InlineShadePicker, RalShadePicker, DEFAULT_WHITES };
 
 const SIZES = [1, 4, 10, 20];
-
-export const DEFAULT_WHITES: Record<
-  string,
-  { name: string; code: string; hex: string }
-> = {
-  "Asian Paints": { name: "White", code: "", hex: "#FFFFFF" },
-  "Berger Paints": { name: "White", code: "", hex: "#FFFFFF" },
-  "MRF Paints": { name: "White", code: "", hex: "#FFFFFF" },
-  "MRF Vapocure": { name: "White", code: "", hex: "#FFFFFF" },
-  default: { name: "White", code: "", hex: "#FFFFFF" },
-};
 
 const ShadeSelector = ({
   brand,
@@ -207,383 +199,6 @@ const ShadeSelector = ({
         )}
       </div>
     </motion.div>
-  );
-};
-
-export const InlineShadePicker = ({
-  brand,
-  onSelect,
-  currentShade,
-}: {
-  brand: string;
-  onSelect: (shade: Shade) => void;
-  currentShade?: Shade | null;
-}) => {
-  const [isSearching, setIsSearching] = useState(false);
-  const [search, setSearch] = useState("");
-  const [results, setResults] = useState<Shade[]>([]);
-  const [loading, setLoading] = useState(false);
-  const debounced = useDebounce(search, 300);
-  const ref = useRef<HTMLDivElement>(null);
-
-  useEffect(() => {
-    const click = (e: MouseEvent) => {
-      if (ref.current && !ref.current.contains(e.target as Node))
-        setIsSearching(false);
-    };
-    document.addEventListener("mousedown", click);
-    return () => document.removeEventListener("mousedown", click);
-  }, []);
-
-  useEffect(() => {
-    if (debounced.length < 1) {
-      setResults([]);
-      return;
-    }
-    setLoading(true);
-    shadeService
-      .getShades({ brand, search: debounced, limit: 5 })
-      .then((res) => setResults(res.shades))
-      .finally(() => setLoading(false));
-  }, [debounced, brand]);
-
-  return (
-    <div ref={ref} className="relative w-full flex flex-col gap-2 sm:gap-2.5">
-      {/* Selected Shade Display */}
-      <div className="flex items-center justify-between gap-2 w-full bg-zinc-50/50 p-2 sm:p-2.5 rounded-lg border border-zinc-100 mb-1">
-        <span className="text-[10px] sm:text-xs text-zinc-600 font-bold uppercase tracking-wider shrink-0 mt-0.5">
-          Shade:
-        </span>
-        <div className="flex flex-wrap items-center gap-x-2 gap-y-0.5 min-w-0 flex-1">
-          <span className="text-xs sm:text-sm font-bold text-ivory break-words leading-tight">
-            {currentShade?.name || "White"}
-          </span>
-          {currentShade?.shadeCode && (
-            <span className="text-[10px] sm:text-xs text-gold font-bold font-mono shrink-0">
-              {currentShade.shadeCode}
-            </span>
-          )}
-          {currentShade && currentShade.shadeCode && (
-            <Link
-              to={shadeService.getShadeUrl(currentShade)}
-              className="text-[9.5px] text-gold hover:underline flex items-center gap-0.5 ml-1 select-none font-semibold shrink-0"
-              title="View full shade details"
-            >
-              (View Details)
-            </Link>
-          )}
-        </div>
-        <div className="flex items-center gap-2 shrink-0">
-          <div
-            className="w-6 h-6 sm:w-7 sm:h-7 rounded-md border border-black/20 shadow-sm"
-            style={{ backgroundColor: currentShade?.hex || "#FFFFFF" }}
-          />
-          {currentShade?.shadeCode && (
-            <button
-              onClick={() => {
-                const def = DEFAULT_WHITES[brand] || DEFAULT_WHITES.default;
-                onSelect({
-                  id: `default-${brand}-${def.code}`,
-                  name: def.name,
-                  shadeCode: def.code,
-                  hex: def.hex,
-                  brand: brand,
-                  family: "whites",
-                } as Shade);
-              }}
-              className="p-1 text-zinc-600 hover:text-red-500 hover:bg-red-50 rounded transition-colors"
-              title="Reset to default white"
-            >
-              <X className="w-4 h-4" />
-            </button>
-          )}
-        </div>
-      </div>
-
-      <div className="relative w-full">
-        {isSearching ? (
-          <div className="flex items-center gap-2 px-3 py-2 rounded-lg bg-zinc-100 border border-zinc-300 w-full shadow-inner animate-in fade-in zoom-in-[0.99] duration-300">
-            <Search className="w-3.5 h-3.5 text-zinc-600 shrink-0" />
-            <input
-              autoFocus
-              value={search}
-              onChange={(e) => setSearch(e.target.value)}
-              placeholder="Name / Code"
-              className="bg-transparent border-none outline-none text-xs text-zinc-900 placeholder:text-zinc-600 w-full font-medium"
-            />
-            {loading ? (
-              <div className="w-3.5 h-3.5 border-2 border-gold border-t-transparent rounded-full animate-spin shrink-0" />
-            ) : (
-              <X
-                className="w-3.5 h-3.5 text-zinc-600 cursor-pointer hover:text-zinc-700 shrink-0"
-                onClick={() => setIsSearching(false)}
-              />
-            )}
-          </div>
-        ) : (
-          <button
-            onClick={() => setIsSearching(true)}
-            className="flex items-center gap-2 px-3 py-2 rounded-lg bg-zinc-50/80 border border-zinc-200 shadow-[inset_0_1px_2px_rgba(0,0,0,0.02)] hover:border-gold/30 hover:bg-zinc-50 transition-all group w-full justify-between cursor-text"
-          >
-            <div className="flex items-center gap-2 overflow-hidden flex-1 text-left">
-              <Search className="w-3.5 h-3.5 text-zinc-600 group-hover:text-gold/70 shrink-0 transition-colors" />
-              <p className="text-[10px] sm:text-xs text-zinc-600 font-medium whitespace-nowrap truncate tracking-tight">
-                Search name or code...
-              </p>
-            </div>
-          </button>
-        )}
-      </div>
-
-      <AnimatePresence>
-        {isSearching &&
-          (results.length > 0 || (search.length > 0 && !loading)) && (
-            <motion.div
-              initial={{ opacity: 0, scale: 0.95, y: -5 }}
-              animate={{ opacity: 1, scale: 1, y: 0 }}
-              exit={{ opacity: 0, scale: 0.95, y: -5 }}
-              className="absolute top-full left-0 sm:left-1/2 sm:-translate-x-1/2 w-[calc(100%+16px)] -ml-2 sm:ml-0 sm:w-[280px] mt-1 bg-[#ffffff]/95 border border-zinc-200 rounded-lg shadow-2xl z-[100] overflow-hidden backdrop-blur-md"
-            >
-              {results.length > 0 ? (
-                <div className="p-1 max-h-[220px] overflow-y-auto custom-scrollbar">
-                  {results.map((shade) => (
-                    <div
-                      key={shade.id}
-                      className="w-full flex items-center gap-1.5 px-1 py-0.5"
-                    >
-                      <button
-                        onClick={() => {
-                          onSelect(shade);
-                          setIsSearching(false);
-                          setSearch("");
-                        }}
-                        className="flex-1 flex items-center gap-3 p-1.5 rounded hover:bg-black/5 transition-colors text-left group min-w-0"
-                      >
-                        <div
-                          className="w-6 h-6 sm:w-8 sm:h-8 rounded border border-zinc-200 shadow-sm shrink-0"
-                          style={{ backgroundColor: shade.hex }}
-                        />
-                        <div className="min-w-0 flex-1">
-                          <p className="text-[10px] sm:text-xs font-medium text-zinc-900 group-hover:text-gold truncate">
-                            {shade.name}
-                          </p>
-                          <p className="text-[8px] sm:text-[10px] text-gold font-bold font-mono">
-                            {shade.shadeCode}
-                          </p>
-                        </div>
-                      </button>
-                      <Link
-                        to={shadeService.getShadeUrl(shade)}
-                        onClick={(e) => e.stopPropagation()}
-                        className="p-2 text-zinc-400 hover:text-gold transition-colors shrink-0"
-                        title="View Color Details & Buy Options"
-                      >
-                        <Info className="w-3.5 h-3.5" />
-                      </Link>
-                    </div>
-                  ))}
-                </div>
-              ) : (
-                <div className="p-4 text-center">
-                  <p className="text-[10px] text-gold uppercase tracking-widest font-bold">
-                    No Match
-                  </p>
-                </div>
-              )}
-            </motion.div>
-          )}
-      </AnimatePresence>
-    </div>
-  );
-};
-
-export const RalShadePicker = ({
-  onSelect,
-  currentShade,
-}: {
-  onSelect: (shade: Shade) => void;
-  currentShade?: Shade | null;
-}) => {
-  const [ralQuery, setRalQuery] = useState("");
-  const [results, setResults] = useState<Shade[]>([]);
-  const [loading, setLoading] = useState(false);
-  const [showDropdown, setShowDropdown] = useState(false);
-  const debounced = useDebounce(ralQuery, 200);
-  const containerRef = useRef<HTMLDivElement>(null);
-
-  useEffect(() => {
-    const handleClickOutside = (e: MouseEvent) => {
-      if (containerRef.current && !containerRef.current.contains(e.target as Node)) {
-        setShowDropdown(false);
-      }
-    };
-    document.addEventListener("mousedown", handleClickOutside);
-    return () => document.removeEventListener("mousedown", handleClickOutside);
-  }, []);
-
-  useEffect(() => {
-    const q = debounced.trim();
-    if (!q) {
-      setResults([]);
-      return;
-    }
-    setLoading(true);
-    shadeService
-      .getShades({ brand: "ral", search: q, limit: 8 })
-      .then((res) => setResults(res.shades))
-      .finally(() => setLoading(false));
-  }, [debounced]);
-
-  const formatRalCode = (code: string) => {
-    const trimmed = code.trim();
-    return /^ral\b/i.test(trimmed) ? trimmed.toUpperCase() : `RAL ${trimmed.toUpperCase()}`;
-  };
-
-  const selectOfficialRalShade = (shade: Shade) => {
-    const formattedCode = formatRalCode(shade.shadeCode);
-    onSelect({
-      ...shade,
-      shadeCode: formattedCode,
-    });
-    setRalQuery("");
-    setShowDropdown(false);
-  };
-
-  const handleApplyCustomRal = async (e?: React.FormEvent) => {
-    if (e) e.preventDefault();
-    const raw = ralQuery.trim();
-    if (!raw) return;
-
-    const cleanedCode = raw.replace(/^ral\s*/i, "").trim().toLowerCase();
-    const res = await shadeService.getShades({ brand: "ral", search: cleanedCode, limit: 20 });
-    const exactMatch = res.shades.find(
-      (s) =>
-        s.shadeCode.toLowerCase() === cleanedCode ||
-        s.shadeCode.toLowerCase() === raw.toLowerCase() ||
-        `ral ${s.shadeCode.toLowerCase()}` === raw.toLowerCase()
-    );
-
-    if (exactMatch) {
-      selectOfficialRalShade(exactMatch);
-      return;
-    }
-
-    const formattedCode = formatRalCode(raw);
-    onSelect({
-      id: `custom-ral-${formattedCode.replace(/\s+/g, "-").toLowerCase()}`,
-      name: `Custom ${formattedCode}`,
-      shadeCode: formattedCode,
-      hex: "#6B7280",
-      rgb: "107, 114, 128",
-      brand: "RAL Classic",
-      category: "RAL Shade",
-      finish: "Industrial Epoxy",
-      popular: false,
-      family: "custom",
-    });
-    setRalQuery("");
-    setShowDropdown(false);
-  };
-
-  return (
-    <div ref={containerRef} className="relative mt-3 pt-3 border-t border-zinc-200/70">
-      <div className="flex items-center justify-between gap-2 mb-2">
-        <span className="text-[10px] font-bold uppercase tracking-wider text-zinc-600">
-          Or Enter / Search RAL Shade Code
-        </span>
-        {currentShade?.shadeCode?.startsWith("RAL") && (
-          <span className="text-[10px] font-mono font-bold text-gold bg-gold/10 px-2 py-0.5 rounded-full">
-            {currentShade.name} ({currentShade.shadeCode})
-          </span>
-        )}
-      </div>
-
-      <form onSubmit={handleApplyCustomRal} className="flex items-center gap-2">
-        <div className="relative flex-1">
-          <Search className="w-3.5 h-3.5 text-zinc-400 absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none" />
-          <input
-            type="text"
-            value={ralQuery}
-            onFocus={() => setShowDropdown(true)}
-            onChange={(e) => {
-              setRalQuery(e.target.value);
-              setShowDropdown(true);
-            }}
-            placeholder="e.g. RAL 7035, 9005, Light Grey..."
-            className="w-full bg-white border border-zinc-200 rounded-lg py-2 pl-8 pr-7 text-xs text-zinc-900 placeholder:text-zinc-400 focus:outline-none focus:border-gold focus:ring-1 focus:ring-gold/30"
-          />
-          {ralQuery && (
-            <button
-              type="button"
-              onClick={() => {
-                setRalQuery("");
-                setResults([]);
-              }}
-              className="absolute right-2 top-1/2 -translate-y-1/2 text-zinc-400 hover:text-zinc-700"
-            >
-              <X className="w-3.5 h-3.5" />
-            </button>
-          )}
-        </div>
-        <button
-          type="submit"
-          disabled={!ralQuery.trim()}
-          className="px-3 py-2 rounded-lg bg-zinc-900 text-white text-[10px] sm:text-xs font-bold uppercase tracking-wider hover:bg-zinc-800 transition-colors disabled:opacity-40 shrink-0"
-        >
-          Apply RAL
-        </button>
-      </form>
-
-      <p className="text-[10px] text-zinc-500 mt-1.5">
-        Pick from RAL Classic suggestions or apply any custom RAL shade code.
-      </p>
-
-      <AnimatePresence>
-        {showDropdown && ralQuery.trim().length > 0 && (
-          <motion.div
-            initial={{ opacity: 0, y: -4 }}
-            animate={{ opacity: 1, y: 0 }}
-            exit={{ opacity: 0, y: -4 }}
-            className="absolute left-0 right-0 mt-1.5 bg-white border border-zinc-200 rounded-xl shadow-xl z-[120] overflow-hidden"
-          >
-            {loading ? (
-              <div className="p-3 text-center text-[11px] text-zinc-500">Searching RAL shades...</div>
-            ) : results.length > 0 ? (
-              <div className="max-h-48 overflow-y-auto custom-scrollbar divide-y divide-zinc-100">
-                {results.map((shade) => (
-                  <button
-                    key={shade.id}
-                    type="button"
-                    onClick={() => selectOfficialRalShade(shade)}
-                    className="w-full flex items-center gap-2.5 px-3 py-2 hover:bg-zinc-50 text-left transition-colors"
-                  >
-                    <span
-                      className="w-6 h-6 rounded-md border border-zinc-300 shrink-0 shadow-xs"
-                      style={{ backgroundColor: shade.hex }}
-                    />
-                    <div className="min-w-0 flex-1">
-                      <p className="text-xs font-semibold text-zinc-900 truncate">{shade.name}</p>
-                      <p className="text-[10px] font-mono font-bold text-gold">RAL {shade.shadeCode}</p>
-                    </div>
-                  </button>
-                ))}
-              </div>
-            ) : (
-              <button
-                type="button"
-                onClick={() => handleApplyCustomRal()}
-                className="w-full px-3 py-2.5 text-left text-xs text-zinc-700 hover:bg-zinc-50 flex items-center justify-between"
-              >
-                <span>
-                  Use custom RAL code: <strong className="text-zinc-900">{formatRalCode(ralQuery)}</strong>
-                </span>
-                <span className="text-[10px] font-bold text-gold uppercase">Apply</span>
-              </button>
-            )}
-          </motion.div>
-        )}
-      </AnimatePresence>
-    </div>
   );
 };
 
@@ -1433,7 +1048,7 @@ export default function ProductsSection({
             "Excellent adhesion, leveling, and barrier resistance in industrial environments",
             "Ideal foundation coat for synthetic enamels, alkyd, and industrial topcoats"
           ],
-          image: "/assets/aistudio/berger_protection_br_rozc_prim_2074_pq_zinc_chroma_1789721975_19d96e46.png"
+          image: "/assets/aistudio/berger_protection_br_rozc_prim_2074_pq_zinc_chroma_1789721975_19d96e46.webp"
         };
         key = mergedProduct.name.toLowerCase();
       } else if (key === "protecton yellow zinc chromate primer" || key === "berger industrial zinc yellow primer") {
@@ -1441,7 +1056,7 @@ export default function ProductsSection({
           ...mergedProduct,
           name: "Berger Industrial Zinc Yellow Primer",
           seoTitle: "Berger Industrial Zinc Yellow Primer",
-          image: "/assets/aistudio/Berger_Industrial_Zinc_Primer_Drum_2b7eeb0c.png"
+          image: "/assets/aistudio/Berger_Industrial_Zinc_Primer_Drum_2b7eeb0c.webp"
         };
         key = mergedProduct.name.toLowerCase();
       } else if (key === "protecton grey oxide zinc chromate primer" || key === "berger paints industrial bison zinc phosphate grey primer") {
@@ -1455,7 +1070,7 @@ export default function ProductsSection({
             "Outstanding adhesion on steel sheets and structural trusses",
             "Ensures high build foundation and excellent topcoat adhesion"
           ],
-          image: "/assets/aistudio/5a50c524-2a35-4a96-8e39-799a97d1c66a_02114f07.png"
+          image: "/assets/aistudio/5a50c524-2a35-4a96-8e39-799a97d1c66a_02114f07.webp"
         };
         key = mergedProduct.name.toLowerCase();
       } else if (key === "protecton epilux 155 hb coating" || key === "berger industrial epoxy paint - epilux 155 hb enamel paint") {
@@ -1478,7 +1093,7 @@ export default function ProductsSection({
             "Hard, abrasion-resistant gloss/semi-gloss topcoat for structural steel & machinery",
             "Available in 4L & 20L packs — White, Black, Dark Grey, Smoke Grey, Golden Yellow, Signal Red, Blue, Green & RAL codes"
           ],
-          image: "/assets/aistudio/Green_Berger_Epilux_Industrial_Paint_Drum_9548146d.png"
+          image: "/assets/aistudio/Green_Berger_Epilux_Industrial_Paint_Drum_9548146d.webp"
         };
         key = mergedProduct.name.toLowerCase();
       } else if (key === "luxol high gloss enamel" || key === "luxol high gloss enamel paint") {
@@ -1494,7 +1109,7 @@ export default function ProductsSection({
             "Anti-Corrosive Shield for Wood, Metal Grills & Doors",
             "Available in 8 Standard Colors & Custom RAL Shade Codes"
           ],
-          image: "/assets/aistudio/Lewis_Berger_LUXOL_Red_Paint_Can_98daa79b.png"
+          image: "/assets/aistudio/Lewis_Berger_LUXOL_Red_Paint_Can_98daa79b.webp"
         };
         key = mergedProduct.name.toLowerCase();
       } else if (key === "just spray js1 acrylic spray paint - classic shades" || key === "acrylic spray paint just spray classic shades") {
@@ -1504,11 +1119,11 @@ export default function ProductsSection({
           seoTitle: "Acrylic Spray Paint Just Spray Classic Shades | Buy Online",
           seoDescription: "Buy Acrylic Spray Paint Just Spray Classic Shades (400ml Aerosol Can) online at wholesale prices. Fast-drying 100% pure acrylic spray paint in Glossy Black, Glossy White, Signal Red, Matt Black, Medium Yellow & Forest Green.",
           seoKeywords: "Acrylic Spray Paint Just Spray Classic Shades, Just Spray Acrylic Spray Paint, Just Spray Thailand 400ml, aerosol spray paint, fast dry acrylic spray paint, classic shades spray paint",
-          image: "/assets/aistudio/JUST_Thailand_Acrylic_Paint_Collection_72d74a65.png",
+          image: "/assets/aistudio/JUST_Thailand_Acrylic_Paint_Collection_72d74a65.webp",
           shades: Array.isArray(mergedProduct.shades)
             ? mergedProduct.shades.map((s: any) => ({
                 ...s,
-                image: "/assets/aistudio/JUST_Thailand_Acrylic_Paint_Collection_72d74a65.png"
+                image: "/assets/aistudio/JUST_Thailand_Acrylic_Paint_Collection_72d74a65.webp"
               }))
             : mergedProduct.shades
         };
@@ -1556,7 +1171,7 @@ export default function ProductsSection({
             "Maintains High Gloss and Color without Yellowing in UV",
             "Available in 8 Standard Colors & Custom RAL Shade Codes"
           ],
-          image: "/assets/aistudio/Berger_Luxol_PU_Enamel_Paint_Can_fe1cf491.png"
+          image: "/assets/aistudio/Berger_Luxol_PU_Enamel_Paint_Can_fe1cf491.webp"
         };
         key = mergedProduct.name.toLowerCase();
       } else if (key === "mrf zameen floor coat" || key === "mrf zameen 2k pu floor paint - for concrete and paver blocks surfaces") {
@@ -1585,7 +1200,7 @@ export default function ProductsSection({
           sizes: [1, 4, 20],
           sizePrices: { 1: 440, 4: 1550, 20: 6900 },
           unit: "L",
-          image: "/assets/aistudio/Lewis_Berger_Luxol_Anti-Rust_Primer_187bd4e7.png"
+          image: "/assets/aistudio/Lewis_Berger_Luxol_Anti-Rust_Primer_187bd4e7.webp"
         };
         key = mergedProduct.name.toLowerCase();
       } else if (key === "mrf single pack epoxy primer grey" || key === "mrf vapocure spep single pack epoxy primer grey") {
@@ -1599,7 +1214,7 @@ export default function ProductsSection({
           sizes: [1, 4],
           sizePrices: { 1: 420, 4: 1560 },
           unit: "L",
-          image: "/assets/aistudio/MRF_Vapocure_SPEP_Epoxy_Primer_Tin_671ab43b.png"
+          image: "/assets/aistudio/MRF_Vapocure_SPEP_Epoxy_Primer_Tin_671ab43b.webp"
         };
         key = mergedProduct.name.toLowerCase();
       } else if (key === "pure turpentine oil (local brand)" || key === "turpentine oil - for thinning/drying oil paints") {
@@ -1616,7 +1231,7 @@ export default function ProductsSection({
             "Effective for Cleansing Paint Brushes, Rollers & Spray Equipment",
             "Aromatic Hydrocarbon Solvent with Controlled Evaporation Rate"
           ],
-          image: "/assets/aistudio/Clear_Ribbed_Water_Bottle_52311ca2.png"
+          image: "/assets/aistudio/Clear_Ribbed_Water_Bottle_52311ca2.webp"
         };
         key = mergedProduct.name.toLowerCase();
       } else if (key === "berger red oxide primer" || key === "berger red oxide metal primer") {
@@ -1631,7 +1246,7 @@ export default function ProductsSection({
           sizes: [1, 4],
           sizePrices: { 1: 210, 4: 820 },
           unit: "L",
-          image: "/assets/aistudio/Berger_Red_Oxide_Primer_Tin_2bba15c7.png"
+          image: "/assets/aistudio/Berger_Red_Oxide_Primer_Tin_2bba15c7.webp"
         };
         key = mergedProduct.name.toLowerCase();
       } else if (key === "berger bp zinc yellow primer" || key === "berger zinc yellow primer") {
@@ -1646,7 +1261,7 @@ export default function ProductsSection({
           sizes: [1, 4],
           sizePrices: { 1: 290, 4: 1120 },
           unit: "L",
-          image: "/assets/aistudio/Berger_BP_Zinc_Yellow_Primer_Tin_147c7eea.png"
+          image: "/assets/aistudio/Berger_BP_Zinc_Yellow_Primer_Tin_147c7eea.webp"
         };
         key = mergedProduct.name.toLowerCase();
       } else if (key === "mrf xuper yellow primer" || key === "mrf vapocure xuper yellow primer") {
@@ -1661,7 +1276,7 @@ export default function ProductsSection({
           sizes: [1, 4],
           sizePrices: { 1: 360, 4: 1420 },
           unit: "L",
-          image: "/assets/aistudio/MRF_Vapocure_Xuper_Yellow_Primer_Can_117fa5e0.png"
+          image: "/assets/aistudio/MRF_Vapocure_Xuper_Yellow_Primer_Can_117fa5e0.webp"
         };
         key = mergedProduct.name.toLowerCase();
       } else if (key === "protecton bergethane pu finish" || key === "industrial 2k bergerthane pu enamel paint") {
@@ -1682,7 +1297,7 @@ export default function ProductsSection({
             "Available in 11L (10L Base + 1L Catalyst) & 20L Industrial Packs",
             "Available in 8 Standard Colors & Custom RAL Classic Shade Codes"
           ],
-          image: "/assets/aistudio/Berger_Protecton_Industrial_Paint_Pail_ee70a210.png"
+          image: "/assets/aistudio/Berger_Protecton_Industrial_Paint_Pail_ee70a210.webp"
         };
         key = mergedProduct.name.toLowerCase();
       } else if (key === "berger industrial epilux 78 high build tank liner" || key === "epilux 78 hbtl" || key === "protecton epilux 78 hbtl") {
@@ -1702,7 +1317,7 @@ export default function ProductsSection({
             { name: "Grey", code: "GREY", hex: "#8D9296" }
           ],
           allowRalShades: false,
-          image: "/assets/aistudio/Berger_Protecton_Green_Paint_Drum_823bd727.png"
+          image: "/assets/aistudio/Berger_Protecton_Green_Paint_Drum_823bd727.webp"
         };
         key = mergedProduct.name.toLowerCase();
       } else if (
@@ -1721,7 +1336,7 @@ export default function ProductsSection({
           sizes: [4, 20],
           sizePrices: { 4: 1620, 20: 7880 },
           unit: "L",
-          image: "/assets/aistudio/Berger_Ferrotol_HR_Aluminium_Paint_Drum_b3ed3008.png"
+          image: "/assets/aistudio/Berger_Ferrotol_HR_Aluminium_Paint_Drum_b3ed3008.webp"
         };
         key = mergedProduct.name.toLowerCase();
       } else if (
@@ -1740,7 +1355,7 @@ export default function ProductsSection({
           sizes: [20],
           sizePrices: { 20: 4530 },
           unit: "L",
-          image: "/assets/aistudio/Berger_Butterfly_Burgundy_Paint_Can_0bd8ae57.png"
+          image: "/assets/aistudio/Berger_Butterfly_Burgundy_Paint_Can_0bd8ae57.webp"
         };
         key = mergedProduct.name.toLowerCase();
       } else if (
@@ -1759,7 +1374,7 @@ export default function ProductsSection({
           sizes: [20],
           sizePrices: { 20: 5390 },
           unit: "L",
-          image: "/assets/aistudio/Berger_Protecton_Green_Paint_Drum__1__0566f887.png"
+          image: "/assets/aistudio/Berger_Protecton_Green_Paint_Drum__1__0566f887.webp"
         };
         key = mergedProduct.name.toLowerCase();
       } else if (
@@ -1779,7 +1394,7 @@ export default function ProductsSection({
           sizes: [4, 18],
           sizePrices: { 4: 1150, 18: 4140 },
           unit: "L",
-          image: "/assets/aistudio/Berger_Epilux_610_Protective_Coating_Drum_7d1fa625.png"
+          image: "/assets/aistudio/Berger_Epilux_610_Protective_Coating_Drum_7d1fa625.webp"
         };
         key = mergedProduct.name.toLowerCase();
       } else if (
@@ -1800,7 +1415,7 @@ export default function ProductsSection({
           sizes: [20],
           sizePrices: { 20: 4200 },
           unit: "L",
-          image: "/assets/aistudio/Berger_Protecton_Industrial_Thinner_Drum_b565d737.png"
+          image: "/assets/aistudio/Berger_Protecton_Industrial_Thinner_Drum_b565d737.webp"
         };
         key = mergedProduct.name.toLowerCase();
       } else if (
@@ -1821,7 +1436,7 @@ export default function ProductsSection({
           sizes: [20],
           sizePrices: { 20: 5150 },
           unit: "L",
-          image: "/assets/aistudio/Berger_Protecton_Epoxy_Paint_Drum_caad1fa1.png"
+          image: "/assets/aistudio/Berger_Protecton_Epoxy_Paint_Drum_caad1fa1.webp"
         };
         key = mergedProduct.name.toLowerCase();
       } else if (
@@ -1841,7 +1456,7 @@ export default function ProductsSection({
           sizes: [1, 5, 20],
           sizePrices: { 1: 390, 5: 1920, 20: 7450 },
           unit: "L",
-          image: "/assets/aistudio/Thinner_for_Finish_Product_Can_14e3833f.png"
+          image: "/assets/aistudio/Thinner_for_Finish_Product_Can_14e3833f.webp"
         };
         key = mergedProduct.name.toLowerCase();
       } else if (
@@ -1861,7 +1476,7 @@ export default function ProductsSection({
           sizes: [1, 5, 20],
           sizePrices: { 1: 400, 5: 1960, 20: 7650 },
           unit: "L",
-          image: "/assets/aistudio/Blue_Vapocure_Paints_Thinner_Can_82b1b978.png"
+          image: "/assets/aistudio/Blue_Vapocure_Paints_Thinner_Can_82b1b978.webp"
         };
         key = mergedProduct.name.toLowerCase();
       } else if (
@@ -1881,7 +1496,7 @@ export default function ProductsSection({
           sizes: [1, 5, 20],
           sizePrices: { 1: 340, 5: 1650, 20: 6450 },
           unit: "L",
-          image: "/assets/aistudio/MRF_Vapocure_Thinner_3830_Can_8b24fe26.png"
+          image: "/assets/aistudio/MRF_Vapocure_Thinner_3830_Can_8b24fe26.webp"
         };
         key = mergedProduct.name.toLowerCase();
       } else if (
@@ -1902,7 +1517,7 @@ export default function ProductsSection({
           sizes: [1, 4],
           sizePrices: { 1: 520, 4: 1980 },
           unit: "L",
-          image: "/assets/aistudio/MRF_Vapocure_Paints_Product_Set_c2f2bd85.png"
+          image: "/assets/aistudio/MRF_Vapocure_Paints_Product_Set_c2f2bd85.webp"
         };
         key = mergedProduct.name.toLowerCase();
       } else if (
@@ -1923,7 +1538,7 @@ export default function ProductsSection({
           sizes: [20],
           sizePrices: { 20: 5100 },
           unit: "L",
-          image: "/assets/aistudio/Berger_Black_Bituminous_Paint_Drum_4a05332e.png"
+          image: "/assets/aistudio/Berger_Black_Bituminous_Paint_Drum_4a05332e.webp"
         };
         key = mergedProduct.name.toLowerCase();
       } else if (
@@ -1944,7 +1559,7 @@ export default function ProductsSection({
           sizes: [20],
           sizePrices: { 20: 7980 },
           unit: "L",
-          image: "/assets/aistudio/Berger_Protecton_Green_Paint_Drum__2__9f8732f4.png"
+          image: "/assets/aistudio/Berger_Protecton_Green_Paint_Drum__2__9f8732f4.webp"
         };
         key = mergedProduct.name.toLowerCase();
       } else if (
@@ -1965,7 +1580,7 @@ export default function ProductsSection({
           sizes: [20],
           sizePrices: { 20: 6695 },
           unit: "L",
-          image: "/assets/aistudio/Berger_Green_Industrial_Paint_Drum_c47eabff.png"
+          image: "/assets/aistudio/Berger_Green_Industrial_Paint_Drum_c47eabff.webp"
         };
         key = mergedProduct.name.toLowerCase();
       } else if (
@@ -1987,7 +1602,7 @@ export default function ProductsSection({
           sizes: [20],
           sizePrices: { 20: 5590 },
           unit: "L",
-          image: "/assets/aistudio/Berger_Ferrotol_Industrial_Paint_Drum_628fd187.png"
+          image: "/assets/aistudio/Berger_Ferrotol_Industrial_Paint_Drum_628fd187.webp"
         };
         key = mergedProduct.name.toLowerCase();
       }
@@ -1997,14 +1612,14 @@ export default function ProductsSection({
         "apex tile guard matt": "https://static.asianpaints.com/content/dam/asian_paints/products/packshots/exterior-walls-apex-tile-guard.png",
         "apex ultima stretch": "https://static.asianpaints.com/content/dam/asian_paints/products/packshots/ultima-stretch-packshot-asian-paints.png",
         "weathercoat glow": "https://5.imimg.com/data5/SELLER/Default/2021/7/OI/YW/AW/102796245/berger-weathercoat-glow-exterior-emulsion.jpg",
-        "dampstop duo interior and exterior waterproof primer": "/assets/aistudio/Berger_Dampstop_Duo_Waterproofing_Primer_Bucket__1__b4621b38.png",
-        "seal o prime interior and exterior waterproof primer": "/assets/aistudio/Berger_Seal-O-Prime_White_Paint_Bucket_Mockup_10b3425f.png",
-        "walmasta primer - interior and exterior primer": "/assets/aistudio/WALMASTA_Primer_Paint_Pail__1__ba227d7d.png",
-        "dampshield exterior primer": "/assets/aistudio/Berger_Home_Shield_Damp_Shield_Bucket_6dcbcb7d.png",
-        "bp white primer": "/assets/aistudio/Berger_Water-Thinable_Cement_Primer_Bucket_89b385b2.png",
-        "home shield epoxy tile grout": "/assets/aistudio/Berger_Epoxy_Tile_Grout_Bucket_a6d61114.png",
-        "imperia gold pu wood finish": "/assets/aistudio/Berger_Imperia_Gold_Paint_Can_Packshot_bc346297.png",
-        "protecton epilux 4 zinc rich primer": "/assets/aistudio/Green_Berger_Protecton_Industrial_Paint_Drum_e4ebfb0a.png",
+        "dampstop duo interior and exterior waterproof primer": "/assets/aistudio/Berger_Dampstop_Duo_Waterproofing_Primer_Bucket__1__b4621b38.webp",
+        "seal o prime interior and exterior waterproof primer": "/assets/aistudio/Berger_Seal-O-Prime_White_Paint_Bucket_Mockup_10b3425f.webp",
+        "walmasta primer - interior and exterior primer": "/assets/aistudio/WALMASTA_Primer_Paint_Pail__1__ba227d7d.webp",
+        "dampshield exterior primer": "/assets/aistudio/Berger_Home_Shield_Damp_Shield_Bucket_6dcbcb7d.webp",
+        "bp white primer": "/assets/aistudio/Berger_Water-Thinable_Cement_Primer_Bucket_89b385b2.webp",
+        "home shield epoxy tile grout": "/assets/aistudio/Berger_Epoxy_Tile_Grout_Bucket_a6d61114.webp",
+        "imperia gold pu wood finish": "/assets/aistudio/Berger_Imperia_Gold_Paint_Can_Packshot_bc346297.webp",
+        "protecton epilux 4 zinc rich primer": "/assets/aistudio/Green_Berger_Protecton_Industrial_Paint_Drum_e4ebfb0a.webp",
         ...HD_PACKSHOT_IMAGES
       };
 

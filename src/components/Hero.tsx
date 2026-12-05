@@ -127,7 +127,7 @@ export default function Hero() {
 
             {/* EST. 2001 • 25+ years of trust badge */}
             <motion.div
-              initial={{ opacity: 0, y: -10 }}
+              initial={false}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.5 }}
               className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-[#C59B47]/10 border border-[#C59B47]/40 mb-3"
@@ -139,7 +139,7 @@ export default function Hero() {
 
             {/* Main Headline */}
             <motion.div
-              initial={{ opacity: 0, y: 15 }}
+              initial={false}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.6, delay: 0.1 }}
               className="flex flex-col items-center lg:items-start"
@@ -189,7 +189,7 @@ export default function Hero() {
 
             {/* Subheadline */}
             <motion.p
-              initial={{ opacity: 0, y: 12 }}
+              initial={false}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.6, delay: 0.2 }}
               className="mt-3 sm:mt-4 text-xs sm:text-sm lg:text-base xl:text-[17px] text-slate-700 font-sans font-normal leading-relaxed max-w-md sm:max-w-lg lg:max-w-xl px-2 sm:px-0"
@@ -199,7 +199,7 @@ export default function Hero() {
 
             {/* 3-Column Value Proposition Strip with Hairline Dividers */}
             <motion.div
-              initial={{ opacity: 0, y: 12 }}
+              initial={false}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.6, delay: 0.25 }}
               className="mt-4 sm:mt-5 w-full max-w-sm sm:max-w-md lg:max-w-lg"
@@ -295,7 +295,7 @@ export default function Hero() {
 
             {/* 2 CTA Pill Buttons */}
             <motion.div
-              initial={{ opacity: 0, y: 12 }}
+              initial={false}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.6, delay: 0.3 }}
               className="mt-4 sm:mt-5 flex flex-row items-center flex-nowrap gap-2 sm:gap-3 w-full sm:w-auto whitespace-nowrap"
@@ -326,48 +326,42 @@ export default function Hero() {
             </p>
 
             {/* Mobile Product Showcase Image (renders directly under CTA buttons) */}
-            <motion.div 
-              initial={{ opacity: 0, scale: 0.98 }}
-              animate={{ opacity: 1, scale: 1 }}
-              transition={{ duration: 0.7, delay: 0.35 }}
-              className="w-full mt-3 sm:mt-4 flex flex-col items-center lg:hidden"
-            >
+            <div className="w-full mt-3 sm:mt-4 flex flex-col items-center lg:hidden">
               <img
                 src="/assets/aistudio/779ae9cc-47b0-43a1-8427-d07c913a49cd_c3eb3e9e.webp"
+                srcSet="/assets/aistudio/779ae9cc-47b0-43a1-8427-d07c913a49cd_c3eb3e9e-480.webp 480w, /assets/aistudio/779ae9cc-47b0-43a1-8427-d07c913a49cd_c3eb3e9e.webp 1000w"
+                sizes="(max-width: 640px) 380px, 440px"
                 alt="60 Mins Delivery in Coimbatore - Paint Delivery Truck and Products"
                 loading="eager"
                 fetchPriority="high"
                 decoding="async"
-                width="1024"
-                height="768"
+                width="480"
+                height="360"
                 className="w-full max-w-[380px] sm:max-w-[440px] h-auto object-contain select-none pointer-events-none drop-shadow-md"
               />
               <p className="text-[9px] sm:text-[10px] text-slate-500 font-sans text-center mt-1.5 px-2">
                 *For eligible locations and products, subject to availability.
               </p>
-            </motion.div>
+            </div>
 
           </div>
 
           {/* ================= RIGHT COLUMN (Desktop): Premium Paint Buckets Showcase Image ================= */}
           <div className="hidden lg:flex lg:col-span-6 xl:col-span-6 relative w-full h-full items-end justify-end">
-            <motion.div
-              initial={{ opacity: 0, x: 15 }}
-              animate={{ opacity: 1, x: 0 }}
-              transition={{ duration: 0.8, delay: 0.2 }}
-              className="w-full relative flex items-end justify-end"
-            >
+            <div className="w-full relative flex items-end justify-end">
               <img
                 src="/assets/aistudio/779ae9cc-47b0-43a1-8427-d07c913a49cd_c3eb3e9e.webp"
+                srcSet="/assets/aistudio/779ae9cc-47b0-43a1-8427-d07c913a49cd_c3eb3e9e-480.webp 480w, /assets/aistudio/779ae9cc-47b0-43a1-8427-d07c913a49cd_c3eb3e9e.webp 1000w"
+                sizes="(max-width: 1280px) 760px, 980px"
                 alt="60 Mins Delivery in Coimbatore - Paint Delivery Truck and Products"
                 loading="eager"
                 fetchPriority="high"
                 decoding="async"
-                width="1024"
-                height="768"
+                width="1000"
+                height="750"
                 className="w-full max-w-[760px] lg:max-w-[860px] xl:max-w-[980px] h-auto object-contain object-bottom select-none pointer-events-none drop-shadow-xl"
               />
-            </motion.div>
+            </div>
           </div>
 
         </div>

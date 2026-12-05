@@ -3,6 +3,7 @@ import { Link } from 'react-router-dom';
 import { ChevronLeft, ChevronRight } from 'lucide-react';
 import { motion } from 'framer-motion';
 import { brandDetails } from '../data';
+import ResponsiveImage from './ResponsiveImage';
 
 export default function ShopByBrand() {
   const scrollRef = useRef<HTMLDivElement>(null);
@@ -87,11 +88,13 @@ export default function ShopByBrand() {
                 className="flex-shrink-0 w-24 h-24 sm:w-32 sm:h-32 lg:w-40 lg:h-40 flex items-center justify-center p-3 sm:p-4 rounded-xl sm:rounded-2xl bg-white border border-ivory/10 shadow-[0_4px_15px_rgb(0,0,0,0.03)] hover:shadow-[0_8px_25px_rgb(0,0,0,0.06)] hover:border-gold/30 hover:-translate-y-1 transition-all duration-300 group/brand"
               >
                 {brand.logo ? (
-                  <img 
-                    src={brand.logo} 
-                    alt={`${brand.name} logo`} 
-                    loading="lazy"
-                    className="w-full h-full object-contain transition-all duration-300" 
+                  <ResponsiveImage
+                    src={brand.logo}
+                    alt={`${brand.name} logo`}
+                    width={128}
+                    height={128}
+                    sizes="(max-width: 640px) 96px, 160px"
+                    className="w-full h-full object-contain transition-all duration-300"
                   />
                 ) : (
                   <span className="text-ivory font-serif font-bold text-xs text-center">{brand.name}</span>

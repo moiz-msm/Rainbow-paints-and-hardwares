@@ -67,7 +67,7 @@ export const blogPosts: BlogPost[] = [
     "date": "November 20, 2026",
     "category": "Industrial Coatings",
     "readTime": "7 min read",
-    "image": "/assets/aistudio/industrial_thinner_coating_hero.jpg",
+    "image": "/assets/aistudio/industrial_thinner_coating_hero.webp",
     "seoKeywords": [
       "Industrial Paint Thinner",
       "Berger Epoxy Thinner 844",
@@ -155,7 +155,7 @@ export const blogPosts: BlogPost[] = [
         "brand": "Berger Paints",
         "packSizes": "20L Drum",
         "price": "₹ 4,200",
-        "image": "/assets/aistudio/Berger_Protecton_Industrial_Thinner_Drum_b565d737.png",
+        "image": "/assets/aistudio/Berger_Protecton_Industrial_Thinner_Drum_b565d737.webp",
         "badge": "2K Epoxy OEM",
         "bestFor": "Official Protecton solvent (EP-4/5) for Epilux 4, 5, 78 & 610 epoxy primers and liners."
       },
@@ -165,7 +165,7 @@ export const blogPosts: BlogPost[] = [
         "brand": "MRF Vapocure",
         "packSizes": "1L, 5L & 20L",
         "price": "₹ 390",
-        "image": "/assets/aistudio/Thinner_for_Finish_Product_Can_14e3833f.png",
+        "image": "/assets/aistudio/Thinner_for_Finish_Product_Can_14e3833f.webp",
         "badge": "Urethane Grade",
         "bestFor": "Moisture-free slow-evaporating 2K PU thinner for MRF MetalCoat, WoodCoat & Durothane."
       },
@@ -175,7 +175,7 @@ export const blogPosts: BlogPost[] = [
         "brand": "MRF Vapocure",
         "packSizes": "1L, 5L & 20L",
         "price": "₹ 400",
-        "image": "/assets/aistudio/Blue_Vapocure_Paints_Thinner_Can_82b1b978.png",
+        "image": "/assets/aistudio/Blue_Vapocure_Paints_Thinner_Can_82b1b978.webp",
         "badge": "Epoxy Active",
         "bestFor": "Precision industrial thinner for MRF Epidec epoxy primers, mid-coats & spray flushing."
       },
@@ -185,7 +185,7 @@ export const blogPosts: BlogPost[] = [
         "brand": "MRF Vapocure",
         "packSizes": "1L, 5L & 20L",
         "price": "₹ 340",
-        "image": "/assets/aistudio/MRF_Vapocure_Thinner_3830_Can_8b24fe26.png",
+        "image": "/assets/aistudio/MRF_Vapocure_Thinner_3830_Can_8b24fe26.webp",
         "badge": "Medium Dry",
         "bestFor": "Balanced wood & PU sealer solvent for MRF Melamine Aura gloss and matt finishes."
       }

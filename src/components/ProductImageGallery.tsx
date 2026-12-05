@@ -1,6 +1,7 @@
 import React, { useState, useEffect, useCallback, useRef } from 'react';
 import { ChevronLeft, ChevronRight, Expand, Heart, X, ImageOff } from 'lucide-react';
 import { ProductGalleryImage } from '../data/richProductContent';
+import { getOptimizedImageUrl, generateSrcSet } from '../utils/imageUtils';
 
 interface ProductImageGalleryProps {
   images: ProductGalleryImage[];
@@ -148,12 +149,16 @@ export default function ProductImageGallery({
           </div>
         ) : (
           <img
-            src={currentImage.src}
+            src={getOptimizedImageUrl(currentImage.src, 800)}
+            srcSet={generateSrcSet(currentImage.src)}
+            sizes="(max-width: 768px) 92vw, 500px"
             alt={currentImage.alt}
             referrerPolicy="no-referrer"
             loading={activeIndex === 0 ? 'eager' : 'lazy'}
             fetchPriority={activeIndex === 0 ? 'high' : 'auto'}
             decoding="async"
+            width={500}
+            height={500}
             onError={() => setFailedImages((prev) => ({ ...prev, [activeIndex]: true }))}
             className={`w-full h-full transition-opacity duration-200 ${
               currentImage.objectFit === 'contain' ? 'object-contain p-3 sm:p-5 lg:p-6' : 'object-cover'
@@ -168,7 +173,7 @@ export default function ProductImageGallery({
               isZoomed ? 'opacity-100' : 'opacity-0'
             }`}
             style={{
-              backgroundImage: `url(${currentImage.src})`,
+              backgroundImage: isZoomed ? `url(${getOptimizedImageUrl(currentImage.src, 1000)})` : undefined,
               backgroundPosition: `${mousePos.x}% ${mousePos.y}%`,
               backgroundSize: currentImage.objectFit === 'contain' ? '165%' : '185%',
             }}
@@ -248,11 +253,15 @@ export default function ProductImageGallery({
                   }`}
                 >
                   <img
-                    src={img.src}
+                    src={getOptimizedImageUrl(img.src, 320)}
+                    srcSet={generateSrcSet(img.src)}
+                    sizes="(max-width: 640px) 18vw, 90px"
                     alt={img.label}
                     referrerPolicy="no-referrer"
                     loading="lazy"
                     decoding="async"
+                    width={90}
+                    height={90}
                     className={`w-full h-full ${
                       img.objectFit === 'contain' ? 'object-contain p-1 sm:p-1.5' : 'object-cover'
                     }`}
@@ -351,9 +360,13 @@ export default function ProductImageGallery({
                   }`}
                 >
                   <img
-                    src={img.src}
+                    src={getOptimizedImageUrl(img.src, 200)}
                     alt={img.label}
                     referrerPolicy="no-referrer"
+                    loading="lazy"
+                    decoding="async"
+                    width={64}
+                    height={64}
                     className={`w-full h-full ${
                       img.objectFit === 'contain' ? 'object-contain p-1 bg-white' : 'object-cover'
                     }`}
