@@ -7313,13 +7313,18 @@ const rawMockProducts = [
     "brand": "Asian Paints",
     "topCategory": "Home Paint",
     "subCategory": "Waterproofing",
-    "price": "₹ 590.00",
+    "price": "₹ 464.00",
     "properties": [
       "Reduced Shrinkage",
       "Reduces Cracking",
       "Mortar Modifier"
     ],
-    "sizes": [1, 4, 10, 20],
+    "sizes": [1, 4, 10],
+    "sizePrices": {
+      "1": 464,
+      "4": 1678,
+      "10": 4012
+    },
     "unit": "L",
     "isAuthorised": true,
     "rating": 4.8,
