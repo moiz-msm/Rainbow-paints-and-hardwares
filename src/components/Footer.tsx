@@ -119,10 +119,12 @@ export default function Footer() {
               <li><Link to="/about" className="text-sm font-light text-ivory/70 hover:text-gold transition-colors flex items-center gap-2"><span className="w-1 h-1 rounded-full bg-gold/30"></span>About Us</Link></li>
               <li><Link to="/painting-services" className="text-sm font-light text-ivory/70 hover:text-gold transition-colors flex items-center gap-2"><span className="w-1 h-1 rounded-full bg-gold/30"></span>Painting Services</Link></li>
               <li><Link to="/buy-paint-online" className="text-sm font-light text-ivory/70 hover:text-gold transition-colors flex items-center gap-2"><span className="w-1 h-1 rounded-full bg-gold/30"></span>Products</Link></li>
-              <li><Link to="/visualizer" className="text-sm font-light text-ivory/70 hover:text-gold transition-colors flex items-center gap-2"><span className="w-1 h-1 rounded-full bg-gold/30"></span>Colors & Visualizer</Link></li>
+              <li><Link to="/colours" className="text-sm font-light text-ivory/70 hover:text-gold transition-colors flex items-center gap-2"><span className="w-1 h-1 rounded-full bg-gold/30"></span>Browse Colours</Link></li>
+              <li><Link to="/textures" className="text-sm font-light text-ivory/70 hover:text-gold transition-colors flex items-center gap-2"><span className="w-1 h-1 rounded-full bg-gold/30"></span>Wall Textures &amp; Effects</Link></li>
+              <li><Link to="/visualizer" className="text-sm font-light text-ivory/70 hover:text-gold transition-colors flex items-center gap-2"><span className="w-1 h-1 rounded-full bg-gold/30"></span>Free AI Paint Visualiser</Link></li>
               <li><Link to="/calculator" className="text-sm font-light text-ivory/70 hover:text-gold transition-colors flex items-center gap-2"><span className="w-1 h-1 rounded-full bg-gold/30"></span>Estimator</Link></li>
               <li><Link to="/compare-paints" className="text-sm font-light text-ivory/70 hover:text-gold transition-colors flex items-center gap-2"><span className="w-1 h-1 rounded-full bg-gold/30"></span>Compare Paints</Link></li>
-              <li><Link to="/blog" className="text-sm font-light text-ivory/70 hover:text-gold transition-colors flex items-center gap-2"><span className="w-1 h-1 rounded-full bg-gold/30"></span>Blog & Guides</Link></li>
+              <li><Link to="/blog" className="text-sm font-light text-ivory/70 hover:text-gold transition-colors flex items-center gap-2"><span className="w-1 h-1 rounded-full bg-gold/30"></span>Blog &amp; Guides</Link></li>
               <li><Link to="/faqs" className="text-sm font-light text-ivory/70 hover:text-gold transition-colors flex items-center gap-2"><span className="w-1 h-1 rounded-full bg-gold/30"></span>FAQs</Link></li>
             </ul>
           </div>
@@ -183,6 +185,39 @@ export default function Footer() {
               <Link to="/c/primers" className="hover:text-gold transition">Metal Primers</Link>
               <span className="opacity-30">&bull;</span>
               <Link to="/c/waterproofing" className="hover:text-gold transition">Waterproofing</Link>
+            </div>
+          </div>
+
+          <div>
+            <h4 className="text-gold/60 font-display text-[10px] uppercase tracking-[0.2em] mb-3 text-center">
+              Paint Colour Catalogues &amp; Families
+            </h4>
+            <div className="flex flex-wrap justify-center gap-x-4 gap-y-2 text-[10px] text-ivory/50 uppercase tracking-widest font-light">
+              <Link to="/colours" className="hover:text-gold transition">All 5,850+ Shades</Link>
+              <span className="opacity-30">&bull;</span>
+              <Link to="/colours/asian-paints" className="hover:text-gold transition">Asian Paints Colours</Link>
+              <span className="opacity-30">&bull;</span>
+              <Link to="/colours/berger-paints" className="hover:text-gold transition">Berger Colours</Link>
+              <span className="opacity-30">&bull;</span>
+              <Link to="/colours/mrf-paints" className="hover:text-gold transition">MRF Colours</Link>
+              <span className="opacity-30">&bull;</span>
+              <Link to="/colours/ral-classic" className="hover:text-gold transition">RAL Classic</Link>
+              <span className="opacity-30">&bull;</span>
+              <Link to="/colours/family/whites" className="hover:text-gold transition">Whites</Link>
+              <span className="opacity-30">&bull;</span>
+              <Link to="/colours/family/neutrals" className="hover:text-gold transition">Creams</Link>
+              <span className="opacity-30">&bull;</span>
+              <Link to="/colours/family/blues" className="hover:text-gold transition">Blues</Link>
+              <span className="opacity-30">&bull;</span>
+              <Link to="/colours/family/greens" className="hover:text-gold transition">Greens</Link>
+              <span className="opacity-30">&bull;</span>
+              <Link to="/colours/family/greys" className="hover:text-gold transition">Greys</Link>
+              <span className="opacity-30">&bull;</span>
+              <Link to="/textures/interior-wall-textures" className="hover:text-gold transition">Interior Wall Textures</Link>
+              <span className="opacity-30">&bull;</span>
+              <Link to="/textures/metallic-pearl-finishes" className="hover:text-gold transition">Metallic Wall Finishes</Link>
+              <span className="opacity-30">&bull;</span>
+              <Link to="/textures/exterior-wall-textures" className="hover:text-gold transition">Exterior Wall Textures</Link>
             </div>
           </div>
 

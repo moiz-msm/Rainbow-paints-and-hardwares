@@ -30,6 +30,8 @@ const AddedToCartBanner = lazy(() => import('./components/AddedToCartBanner'));
 const ProductsPage = lazy(() => import('./pages/ProductsPage'));
 const ProductDetailPage = lazy(() => import('./pages/ProductDetailPage'));
 const ColorDetailsPage = lazy(() => import('./pages/ColorDetailsPage'));
+const ColoursPage = lazy(() => import('./pages/ColoursPage'));
+const TexturesPage = lazy(() => import('./pages/TexturesPage'));
 const VisualizerPage = lazy(() => import('./pages/VisualizerPage'));
 const CalculatorPage = lazy(() => import('./pages/CalculatorPage'));
 const FaqPage = lazy(() => import('./pages/FaqPage'));
@@ -104,7 +106,13 @@ function AnimatedRoutes() {
         <Route path="/color/:brandSlug/:familySlug/:shadeSlug" element={<ColorDetailsPage />} />
         <Route path="/color/:shadeSlug" element={<ColorDetailsPage />} />
 
-        {/* Tools */}
+        {/* Colour & Texture Browsing + Tools */}
+        <Route path="/colours" element={<ColoursPage />} />
+        <Route path="/colours/family/:familySlug" element={<ColoursPage />} />
+        <Route path="/colours/:brandSlug" element={<ColoursPage />} />
+        <Route path="/colours/:brandSlug/:familySlug" element={<ColoursPage />} />
+        <Route path="/textures" element={<TexturesPage />} />
+        <Route path="/textures/:textureSlug" element={<TexturesPage />} />
         <Route path="/visualizer" element={<VisualizerPage />} />
         <Route path="/calculator" element={<CalculatorPage />} />
         <Route path="/compare-paints" element={<ComparePaintsPage />} />

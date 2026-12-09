@@ -7,6 +7,15 @@ import { getProductSeoData } from './src/utils/productSeo';
 import { buildWaterBasedPrimerHeroSummary, getWaterBasedWallPrimerRole } from './src/utils/primerSeo';
 import { HD_PACKSHOT_IMAGES, upgradeCdnImageUrl } from './src/constants/hdPackshotImages';
 import { getOptimizedImageUrl, generateSrcSet } from './src/utils/imageUtils';
+import {
+  getColoursSeoData,
+  getTextureFinishSeoData,
+  getTexturesMainSeoData,
+  getVisualizerSeoData,
+  TEXTURE_CATEGORY_META,
+  TEXTURE_FINISH_SEO_LIST,
+} from './src/utils/toolSeo';
+import { COLOR_BRAND_META, COLOR_FAMILY_META } from './src/services/shadeService';
 
 const distPath = path.join(process.cwd(), 'dist');
 if (!fs.existsSync(distPath)) {
@@ -57,9 +66,9 @@ function generateHtml(
   html = html.replace(/<meta\s+property="og:description"\s+content="[^"]*"/g, `<meta property="og:description" content="${safeDesc}"`);
   html = html.replace(/<meta\s+property="og:image"\s+content="[^"]*"/g, `<meta property="og:image" content="${img}"`);
   html = html.replace(/<meta\s+property="og:url"\s+content="[^"]*"/g, `<meta property="og:url" content="${canonicalUrl}"`);
-  html = html.replace(/<meta\s+property="twitter:title"\s+content="[^"]*"/g, `<meta property="twitter:title" content="${safeTitle}"`);
-  html = html.replace(/<meta\s+property="twitter:description"\s+content="[^"]*"/g, `<meta property="twitter:description" content="${safeDesc}"`);
-  html = html.replace(/<meta\s+property="twitter:image"\s+content="[^"]*"/g, `<meta property="twitter:image" content="${img}"`);
+  html = html.replace(/<meta\s+(?:name|property)="twitter:title"\s+content="[^"]*"/g, `<meta name="twitter:title" content="${safeTitle}"`);
+  html = html.replace(/<meta\s+(?:name|property)="twitter:description"\s+content="[^"]*"/g, `<meta name="twitter:description" content="${safeDesc}"`);
+  html = html.replace(/<meta\s+(?:name|property)="twitter:image"\s+content="[^"]*"/g, `<meta name="twitter:image" content="${img}"`);
   if (/<link\s+rel="canonical"/i.test(html)) {
     html = html.replace(/<link\s+rel="canonical"\s+href="[^"]*"/g, `<link rel="canonical" href="${canonicalUrl}"`);
   } else {
@@ -507,6 +516,162 @@ brands.filter(b => b !== "All Brands").forEach(brand => {
   }
   
   generateHtml(`brands/${slug}`, title, desc, "https://www.rainbowpaint.in/IMG_20260630_162408.webp", schemaJson);
+});
+
+console.log("Generating static HTML for Visualizer, Textures, Colours & Utility routes...");
+
+// 1. /visualizer
+{
+  const visSeo = getVisualizerSeoData();
+  generateHtml(
+    'visualizer',
+    visSeo.title,
+    visSeo.description,
+    'https://www.rainbowpaint.in/IMG_20260630_162408.webp',
+    visSeo.schemas,
+    visSeo.keywords
+  );
+}
+
+// 2. /textures & category pages & all 35 finish pages
+{
+  const texMainSeo = getTexturesMainSeoData();
+  generateHtml(
+    'textures',
+    texMainSeo.title,
+    texMainSeo.description,
+    'https://www.rainbowpaint.in/textures/ap_royale_play_stucco/v-1.jpg',
+    texMainSeo.schemas,
+    texMainSeo.keywords
+  );
+
+  TEXTURE_CATEGORY_META.forEach((cat) => {
+    const catSeo = getTexturesMainSeoData(cat.slug);
+    const firstFinish = TEXTURE_FINISH_SEO_LIST.find((f) => f.category === cat.id);
+    const img = firstFinish
+      ? `https://www.rainbowpaint.in${firstFinish.previewImage}`
+      : 'https://www.rainbowpaint.in/IMG_20260630_162408.webp';
+    generateHtml(
+      `textures/${cat.slug}`,
+      catSeo.title,
+      catSeo.description,
+      img,
+      catSeo.schemas,
+      catSeo.keywords
+    );
+  });
+
+  TEXTURE_FINISH_SEO_LIST.forEach((finishMeta) => {
+    const fSeo = getTextureFinishSeoData(finishMeta);
+    generateHtml(
+      `textures/${finishMeta.productSlug}`,
+      fSeo.title,
+      fSeo.description,
+      fSeo.image,
+      fSeo.schemas,
+      fSeo.keywords
+    );
+  });
+}
+
+// 3. /colours & brand/family catalogue routes
+{
+  const rootColoursSeo = getColoursSeoData({ isRootIndex: true, shadeCount: 5850 });
+  generateHtml(
+    'colours',
+    rootColoursSeo.title,
+    rootColoursSeo.description,
+    'https://www.rainbowpaint.in/IMG_20260630_162408.webp',
+    rootColoursSeo.schemas,
+    rootColoursSeo.keywords
+  );
+
+  COLOR_FAMILY_META.forEach((fam) => {
+    const famSeo = getColoursSeoData({
+      isFamilyOnly: true,
+      familySlug: fam.slug,
+      familyLabel: fam.label,
+    });
+    generateHtml(
+      `colours/family/${fam.slug}`,
+      famSeo.title,
+      famSeo.description,
+      'https://www.rainbowpaint.in/IMG_20260630_162408.webp',
+      famSeo.schemas,
+      famSeo.keywords
+    );
+  });
+
+  COLOR_BRAND_META.forEach((brand) => {
+    const bSeo = getColoursSeoData({
+      brandSlug: brand.slug,
+      brandName: brand.name,
+    });
+    generateHtml(
+      `colours/${brand.slug}`,
+      bSeo.title,
+      bSeo.description,
+      'https://www.rainbowpaint.in/IMG_20260630_162408.webp',
+      bSeo.schemas,
+      bSeo.keywords
+    );
+
+    COLOR_FAMILY_META.forEach((fam) => {
+      const bfSeo = getColoursSeoData({
+        brandSlug: brand.slug,
+        brandName: brand.name,
+        familySlug: fam.slug,
+        familyLabel: fam.label,
+      });
+      generateHtml(
+        `colours/${brand.slug}/${fam.slug}`,
+        bfSeo.title,
+        bfSeo.description,
+        'https://www.rainbowpaint.in/IMG_20260630_162408.webp',
+        bfSeo.schemas,
+        bfSeo.keywords
+      );
+    });
+  });
+}
+
+// 4. Utility tools & content routes
+generateHtml(
+  'calculator',
+  'Paint Cost Calculator & Estimator | Asian Paints | Rainbow Paints',
+  'Use our free home painting price calculator to estimate paint quantity and cost. Calculate exact Asian Paints & Berger costs for interior and exterior painting.',
+  'https://www.rainbowpaint.in/IMG_20260630_162408.webp',
+  undefined,
+  'paint cost calculator, home painting price calculator, asian paints cost calculator, wall paint quantity estimator, putty primer calculator'
+);
+
+generateHtml(
+  'compare-paints',
+  'Compare Paints – Asian Paints vs Berger vs MRF | Rainbow Paints',
+  'Compare Asian Paints Royale, Apex Ultima, Berger Silk & WeatherCoat side by side on coverage, washability, sheen, warranty, and price per litre.',
+  'https://www.rainbowpaint.in/IMG_20260630_162408.webp',
+  undefined,
+  'compare paints, asian paints royale vs berger silk, exterior paint comparison, best washable interior paint india'
+);
+
+generateHtml(
+  'faqs',
+  'Painting & Ordering FAQs – Expert Paint Guide | Rainbow Paints',
+  'Got questions on paint coverage, color tinting, drying times, waterproofing or delivery? Read expert answers from Rainbow Paints & Hardwares in Coimbatore.'
+);
+
+blogPosts.forEach((post: any) => {
+  const postImg = post.image
+    ? post.image.startsWith('http')
+      ? post.image
+      : `https://www.rainbowpaint.in${post.image.startsWith('/') ? '' : '/'}${post.image}`
+    : 'https://www.rainbowpaint.in/IMG_20260630_162408.webp';
+  generateHtml(
+    `blog/${post.slug}`,
+    `${post.title} | Rainbow Paints Blog`,
+    post.excerpt || post.description || 'Expert painting tips, colour guides, and waterproofing advice from Rainbow Paints Coimbatore.',
+    postImg
+  );
 });
 
 console.log("Finished generating static HTML.");

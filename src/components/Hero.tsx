@@ -312,7 +312,7 @@ export default function Hero() {
 
               {/* Secondary CTA: Explore Colours */}
               <Link
-                to="/visualizer"
+                to="/colours"
                 className="bg-white hover:bg-slate-50 text-[#0B2847] border-2 border-[#0B2847] font-sans font-bold rounded-full px-4 sm:px-6 py-2.5 sm:py-3 shadow-xs hover:shadow-md flex items-center justify-center gap-1.5 sm:gap-2 transition-all duration-300 hover:scale-[1.02] active:scale-[0.98] text-xs sm:text-sm shrink-0"
               >
                 <Palette className="w-3.5 h-3.5 sm:w-4 sm:h-4 shrink-0" />

@@ -59,12 +59,13 @@ export default function Header() {
 
   const navLinks = [
     { name: 'Shop', href: '/buy-paint-online' },
-    { name: 'Painting Services', href: '/painting-services' },
-    { name: 'Colors & Visualizer', href: '/visualizer' },
+    { name: 'Services', href: '/painting-services' },
+    { name: 'Colours', href: '/colours' },
+    { name: 'Textures', href: '/textures' },
+    { name: 'Visualizer', href: '/visualizer' },
     { name: 'Calculator', href: '/calculator' },
     { name: 'Compare', href: '/compare-paints' },
     { name: 'Blog', href: '/blog' },
-    { name: 'FAQs', href: '/#faqs' },
     { name: 'About Us', href: '/about' },
     { name: 'Contact', href: '/#contact' },
   ];
@@ -105,7 +106,7 @@ export default function Header() {
 
             {/* Desktop Nav - Inline for non-products page */}
             {!isProductsPage && (
-              <nav aria-label="Main Navigation" className="hidden lg:flex items-center gap-1.5 xl:gap-5">
+              <nav aria-label="Main Navigation" className="hidden lg:flex items-center gap-1.5 xl:gap-3.5">
                 {navLinks.map((link) => (
                   link.href.startsWith('/') ? (
                     <Link key={link.name} to={link.href} className="text-[8px] xl:text-[9.5px] font-display font-semibold text-gold/80 hover:text-gold transition-colors tracking-[0.05em] xl:tracking-[0.15em] uppercase whitespace-nowrap">

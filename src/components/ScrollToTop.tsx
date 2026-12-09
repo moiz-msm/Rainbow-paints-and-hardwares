@@ -269,9 +269,12 @@ export default function ScrollToTop() {
       return cleanupRestoration;
     }
 
-    // Only scroll to top when pathname changes (or on fresh PUSH to a new entry).
-    // Replacing query params on the same pathname (e.g. brand filter) keeps scroll steady.
-    if (pathnameChanged || navigationType === 'PUSH') {
+    // Only scroll to top when pathname changes (or on fresh PUSH to a new entry),
+    // unless the navigation explicitly requests preserving scroll (e.g. brand/category tabs).
+    const preserveScroll = Boolean(
+      (location.state as { preserveScroll?: boolean } | null)?.preserveScroll
+    );
+    if (!preserveScroll && (pathnameChanged || navigationType === 'PUSH')) {
       window.scrollTo({ top: 0, left: 0, behavior: 'instant' as ScrollBehavior });
     }
 
@@ -280,7 +283,7 @@ export default function ScrollToTop() {
     });
 
     return cleanupRestoration;
-  }, [location.key, location.pathname, location.hash, routeKey, navigationType]);
+  }, [location.key, location.pathname, location.hash, location.state, routeKey, navigationType]);
 
   return null;
 }

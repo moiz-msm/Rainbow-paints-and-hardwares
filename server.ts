@@ -1,20 +1,30 @@
 import express from "express";
 import path from "path";
 import * as fs from "fs";
-import { GoogleGenAI } from "@google/genai";
+import { GoogleGenAI, Type, ThinkingLevel } from "@google/genai";
 import { Resend } from "resend";
 
 import { mockProducts, brands, topCategories, subCategories } from "./src/data";
 import { getProductSeoData } from "./src/utils/productSeo";
 import { HD_PACKSHOT_IMAGES, upgradeCdnImageUrl } from "./src/constants/hdPackshotImages";
 import { getOptimizedImageUrl, generateSrcSet } from "./src/utils/imageUtils";
+import {
+  findTextureMetaBySlugOrId,
+  getColoursSeoData,
+  getTextureFinishSeoData,
+  getTexturesMainSeoData,
+  getVisualizerSeoData,
+  TEXTURE_CATEGORY_META,
+} from "./src/utils/toolSeo";
+import { COLOR_BRAND_META, COLOR_FAMILY_META } from "./src/services/shadeService";
 
 let allShades: any[] = [];
 try {
   const asianShades = JSON.parse(fs.readFileSync(path.join(process.cwd(), 'src/data/shades/asian-paints.json'), 'utf-8'));
   const bergerShades = JSON.parse(fs.readFileSync(path.join(process.cwd(), 'src/data/shades/berger-paints.json'), 'utf-8'));
   const mrfShades = JSON.parse(fs.readFileSync(path.join(process.cwd(), 'src/data/shades/mrf-paints.json'), 'utf-8'));
-  allShades = [...asianShades, ...bergerShades, ...mrfShades];
+  const ralShades = JSON.parse(fs.readFileSync(path.join(process.cwd(), 'src/data/shades/ral-classic.json'), 'utf-8'));
+  allShades = [...asianShades, ...bergerShades, ...mrfShades, ...ralShades];
 } catch(e) {
   console.log("Error loading shades in server:", e);
 }
@@ -906,6 +916,332 @@ Please output a valid JSON object matching this structure exactly:
     }
   });
 
+  // --- AI ONE-TAP ARCHITECTURAL MULTI-SURFACE WALL DETECTION FOR UPLOADED PHOTOS ---
+  const ALLOWED_SURFACE_CATEGORIES = new Set([
+    "main_wall",
+    "accent_wall",
+    "secondary_wall",
+    "ceiling",
+    "body_wall",
+    "trim_border",
+    "pillar",
+    "compound_wall",
+    "roof_tiles",
+    "woodwork",
+    "architectural_detail",
+  ]);
+  const ALLOWED_EXCLUSION_TYPES = new Set([
+    "window",
+    "furniture",
+    "floor",
+    "curtain",
+    "decor",
+    "sky",
+    "foliage",
+    "appliance",
+    "other",
+  ]);
+  const ALLOWED_IMAGE_MIMES = new Set(["image/jpeg", "image/png", "image/webp"]);
+
+  app.post("/api/visualizer/detect-surfaces", async (req, res) => {
+    try {
+      if (!process.env.GEMINI_API_KEY) {
+        return res.status(503).json({
+          error: "AI_NOT_CONFIGURED",
+          message: "AI wall detection is currently unavailable because the API key is not configured on the server.",
+        });
+      }
+
+      const rawBase64 = typeof req.body?.imageBase64 === "string" ? req.body.imageBase64.trim() : "";
+      const rawMime = typeof req.body?.mimeType === "string" ? req.body.mimeType.trim().toLowerCase() : "image/jpeg";
+      const sceneHint =
+        req.body?.sceneHint === "interior" || req.body?.sceneHint === "exterior"
+          ? req.body.sceneHint
+          : "auto";
+
+      if (!ALLOWED_IMAGE_MIMES.has(rawMime)) {
+        return res.status(400).json({
+          error: "INVALID_MIME_TYPE",
+          message: "Please upload a JPEG, PNG, or WebP photo.",
+        });
+      }
+
+      const cleanBase64 = rawBase64.replace(/^data:image\/[a-zA-Z0-9.+-]+;base64,/, "");
+      if (!cleanBase64 || cleanBase64.length < 100 || cleanBase64.length > 5_500_000) {
+        return res.status(400).json({
+          error: "INVALID_IMAGE_SIZE",
+          message: "Photo payload is empty or exceeds the 4 MB processing limit.",
+        });
+      }
+      if (!/^[A-Za-z0-9+/=\r\n]+$/.test(cleanBase64)) {
+        return res.status(400).json({
+          error: "INVALID_IMAGE_DATA",
+          message: "Invalid base64 image payload.",
+        });
+      }
+
+      const prompt = `You are a precision architectural computer-vision segmentation engine for a professional paint visualizer.
+Analyze this real ${sceneHint === "auto" ? "interior or exterior architectural" : sceneHint} photograph and detect EVERY distinct paintable architectural surface PLUS every non-paintable obstacle/opening to exclude.
+
+COORDINATE SYSTEM:
+- Use normalized integer coordinates on a 0..1000 grid where (0,0) is top-left and (1000,1000) is bottom-right.
+- Trace perspective corners and architectural junctions (wall-to-wall corners, wall-to-ceiling cornices, wall-to-floor baseboards, pillar edges, roof lines) accurately.
+
+RULES FOR PAINTABLE SURFACES (return 2 to 16 distinct surfaces):
+1. Separate walls meeting at a corner or on different architectural planes into INDIVIDUAL named surfaces (e.g. "Left Wall", "Back Main Wall", "Right Wall", "TV Feature Wall", "Upper Floor Body Wall", "Lower Floor Elevation").
+2. ALWAYS separate the ceiling ("Main Ceiling", "False Ceiling", "Ceiling Border") from walls — never merge ceilings with walls.
+3. Separate pillars/columns individually where practical ("Left Entrance Pillar", "Right Pillar", "Balcony Column").
+4. Separate decorative trims, window/door borders, horizontal bands, and parapets ("Window Trim Border", "Fascia Band", "Parapet Border") using category "trim_border".
+5. Include paintable wooden doors, frames, pergolas, soffits, or cabinetry under category "woodwork" if prominent.
+6. For exteriors, include compound walls under "compound_wall" and sloped clay/shingle roofs under "roof_tiles".
+7. For each surface provide:
+   - "polygon": 4 to 20 ordered vertices outlining the architectural plane (can follow the outer architectural wall outline even behind furniture, since foreground furniture will be listed in exclusions).
+   - "seedPoints": 1 to 3 (x, y) points strictly inside the CLEAN, UNOBSTRUCTED painted surface (NOT on windows, paintings, sofas, beds, or curtains).
+   - "layerOrder": 1 for broad background walls/ceilings/body walls, 2 for accent/secondary/compound walls, 3 for narrower trims, pillars, woodwork, and roof tiles that sit in front of walls.
+
+RULES FOR EXCLUSIONS (CRITICAL — automatically exclude non-paintable areas):
+- Trace polygons for EVERY visible:
+  - "window": glass windows, glass sliding doors, balcony glass railings
+  - "furniture": sofas, beds, headboards, dining tables, chairs, wardrobes, TV consoles, shelves
+  - "floor": entire visible floor, tiles, carpet, driveway, ground/lawn
+  - "curtain": drapes, blinds, curtains
+  - "decor": framed paintings, mirrors, TV screens, wall clocks, air conditioners, wall-mounted lamps
+  - "sky": exterior sky
+  - "foliage": trees, plants, bushes, potted plants
+  - "appliance": refrigerators, stoves, chimney hoods, ceiling fans, chandeliers
+- Be thorough on windows, curtains, sofas, beds, TVs, artwork, and floors so paint NEVER bleeds onto them.`;
+
+      const pointSchema = {
+        type: Type.OBJECT,
+        properties: {
+          x: { type: Type.NUMBER, description: "Normalized X coordinate 0..1000" },
+          y: { type: Type.NUMBER, description: "Normalized Y coordinate 0..1000" },
+        },
+        required: ["x", "y"],
+      };
+
+      const responseSchema = {
+        type: Type.OBJECT,
+        properties: {
+          sceneType: {
+            type: Type.STRING,
+            description: "Whether the photo is 'interior' or 'exterior'",
+          },
+          surfaces: {
+            type: Type.ARRAY,
+            items: {
+              type: Type.OBJECT,
+              properties: {
+                label: {
+                  type: Type.STRING,
+                  description: "Clear architectural name, e.g. 'Main Back Wall', 'Left Accent Wall', 'Main Ceiling', 'Entrance Pillar'",
+                },
+                category: {
+                  type: Type.STRING,
+                  description: "One of: main_wall, accent_wall, secondary_wall, ceiling, body_wall, trim_border, pillar, compound_wall, roof_tiles, woodwork, architectural_detail",
+                },
+                layerOrder: {
+                  type: Type.INTEGER,
+                  description: "1 for broad walls/ceiling, 2 for accent/secondary/compound, 3 for trims/pillars/woodwork/roof tiles",
+                },
+                polygon: {
+                  type: Type.ARRAY,
+                  items: pointSchema,
+                },
+                seedPoints: {
+                  type: Type.ARRAY,
+                  items: pointSchema,
+                },
+              },
+              required: ["label", "category", "polygon", "seedPoints"],
+            },
+          },
+          exclusions: {
+            type: Type.ARRAY,
+            items: {
+              type: Type.OBJECT,
+              properties: {
+                label: { type: Type.STRING },
+                type: {
+                  type: Type.STRING,
+                  description: "One of: window, furniture, floor, curtain, decor, sky, foliage, appliance, other",
+                },
+                polygon: {
+                  type: Type.ARRAY,
+                  items: pointSchema,
+                },
+              },
+              required: ["label", "type", "polygon"],
+            },
+          },
+        },
+        required: ["sceneType", "surfaces", "exclusions"],
+      };
+
+      let response: any = null;
+      let lastErr: any = null;
+      for (let attempt = 0; attempt < 2; attempt++) {
+        try {
+          response = await getAI().models.generateContent({
+            model: "gemini-4-hydrogen",
+            contents: {
+              parts: [
+                {
+                  inlineData: {
+                    mimeType: rawMime,
+                    data: cleanBase64,
+                  },
+                },
+                { text: prompt },
+              ],
+            },
+            config: {
+              thinkingConfig: { thinkingLevel: ThinkingLevel.LOW },
+              responseMimeType: "application/json",
+              responseSchema,
+            },
+          });
+          break;
+        } catch (err: any) {
+          lastErr = err;
+          const status = err?.status || err?.code;
+          if (status === 503 && attempt === 0) {
+            await new Promise((r) => setTimeout(r, 900));
+            continue;
+          }
+          throw err;
+        }
+      }
+
+      if (!response?.text) {
+        throw lastErr || new Error("Empty response from AI vision model");
+      }
+
+      const parsed = JSON.parse(response.text);
+      const clampCoord = (v: unknown) => {
+        const n = Number(v);
+        if (!Number.isFinite(n)) return 0;
+        return Math.max(0, Math.min(1000, Math.round(n)));
+      };
+
+      const sanitizePolygon = (poly: unknown): { x: number; y: number }[] => {
+        if (!Array.isArray(poly)) return [];
+        const pts: { x: number; y: number }[] = [];
+        for (const p of poly.slice(0, 32)) {
+          if (p && typeof p === "object" && "x" in p && "y" in p) {
+            pts.push({ x: clampCoord((p as any).x), y: clampCoord((p as any).y) });
+          }
+        }
+        return pts.length >= 3 ? pts : [];
+      };
+
+      const sanitizeSeeds = (seeds: unknown): { x: number; y: number }[] => {
+        if (!Array.isArray(seeds)) return [];
+        const pts: { x: number; y: number }[] = [];
+        for (const p of seeds.slice(0, 6)) {
+          if (p && typeof p === "object" && "x" in p && "y" in p) {
+            pts.push({ x: clampCoord((p as any).x), y: clampCoord((p as any).y) });
+          }
+        }
+        return pts;
+      };
+
+      const sceneType: "interior" | "exterior" =
+        parsed?.sceneType === "exterior"
+          ? "exterior"
+          : parsed?.sceneType === "interior"
+          ? "interior"
+          : sceneHint === "exterior"
+          ? "exterior"
+          : "interior";
+
+      const rawSurfaces = Array.isArray(parsed?.surfaces) ? parsed.surfaces : [];
+      const surfaces = rawSurfaces
+        .slice(0, 20)
+        .map((s: any, idx: number) => {
+          const polygon = sanitizePolygon(s?.polygon);
+          if (polygon.length < 3) return null;
+          const catRaw = typeof s?.category === "string" ? s.category.trim().toLowerCase() : "";
+          const category = ALLOWED_SURFACE_CATEGORIES.has(catRaw)
+            ? catRaw
+            : sceneType === "exterior"
+            ? "body_wall"
+            : "main_wall";
+          const label =
+            typeof s?.label === "string" && s.label.trim().length > 0
+              ? s.label.trim().slice(0, 48)
+              : `Surface ${idx + 1}`;
+          const layerOrder =
+            typeof s?.layerOrder === "number" && Number.isFinite(s.layerOrder)
+              ? Math.max(1, Math.min(3, Math.round(s.layerOrder)))
+              : category === "trim_border" || category === "pillar" || category === "woodwork" || category === "roof_tiles"
+              ? 3
+              : category === "accent_wall" || category === "secondary_wall" || category === "compound_wall"
+              ? 2
+              : 1;
+          return {
+            label,
+            category,
+            layerOrder,
+            polygon,
+            seedPoints: sanitizeSeeds(s?.seedPoints),
+          };
+        })
+        .filter(Boolean);
+
+      const rawExclusions = Array.isArray(parsed?.exclusions) ? parsed.exclusions : [];
+      const exclusions = rawExclusions
+        .slice(0, 30)
+        .map((ex: any) => {
+          const polygon = sanitizePolygon(ex?.polygon);
+          if (polygon.length < 3) return null;
+          const typeRaw = typeof ex?.type === "string" ? ex.type.trim().toLowerCase() : "other";
+          const type = ALLOWED_EXCLUSION_TYPES.has(typeRaw) ? typeRaw : "other";
+          const label =
+            typeof ex?.label === "string" && ex.label.trim().length > 0
+              ? ex.label.trim().slice(0, 40)
+              : "Obstacle";
+          return { label, type, polygon };
+        })
+        .filter(Boolean);
+
+      return res.json({
+        sceneType,
+        surfaces,
+        exclusions,
+      });
+    } catch (error: any) {
+      const errorMsg = error?.message || String(error);
+      const status = error?.status || error?.code;
+      const isQuota =
+        status === 429 ||
+        errorMsg.toLowerCase().includes("quota") ||
+        errorMsg.toLowerCase().includes("resource_exhausted");
+      const isAuth =
+        status === 403 ||
+        errorMsg.toLowerCase().includes("permission_denied") ||
+        errorMsg.toLowerCase().includes("api_key_invalid");
+
+      if (isQuota) {
+        return res.status(429).json({
+          error: "QUOTA_EXCEEDED",
+          message: "AI wall detection is temporarily busy. Please try again in a moment, or use Tap Wall / Manual Mask.",
+        });
+      }
+      if (isAuth) {
+        return res.status(403).json({
+          error: "API_KEY_INVALID",
+          message: "AI wall detection could not authenticate with the server API key.",
+        });
+      }
+      console.error("Visualizer surface detection error:", error);
+      return res.status(500).json({
+        error: "DETECTION_FAILED",
+        message: "Could not automatically detect walls on this photo. You can try again or use Tap Wall / Manual Mask.",
+      });
+    }
+  });
+
   // --- PREMIUM PAYMENT INTENT & WEBHOOK SIGNATURE SYSTEM (RAZORPAY EMULATOR) ---
   app.post("/api/transaction/init", (req, res) => {
     try {
@@ -1340,9 +1676,89 @@ Please output a valid JSON object matching this structure exactly:
             title = `Buy ${brandName} in Coimbatore – Wholesale Paint Dealer | Rainbow`;
             desc = `Buy genuine ${brandName} products in Coimbatore at direct wholesale prices. Authorised dealer offering fast local delivery and 100% genuine stock.`;
           }
-        } else if (url === '/faqs') {
+        }
+
+        const cleanPath = url === '/' ? '/' : url.replace(/\/+$/, '');
+        let canonicalUrl = `https://www.rainbowpaint.in${cleanPath === '/' ? '' : cleanPath}`;
+        let routeKeywords: string | undefined;
+        let extraSchemas: any[] = [];
+
+        if (url === '/faqs') {
           title = 'Painting & Ordering FAQs – Expert Paint Guide | Rainbow Paints';
           desc = 'Got questions on paint coverage, color tinting, drying times, waterproofing or delivery? Read expert answers from Rainbow Paints & Hardwares in Coimbatore.';
+        } else if (cleanPath === '/visualizer') {
+          const visSeo = getVisualizerSeoData();
+          title = visSeo.title;
+          desc = visSeo.description;
+          routeKeywords = visSeo.keywords;
+          canonicalUrl = visSeo.canonical;
+          extraSchemas = visSeo.schemas;
+          html = html.replace(/<link\s+rel="preload"\s+as="image"[^>]*>/i, '');
+        } else if (cleanPath === '/textures' || cleanPath.startsWith('/textures/')) {
+          const subSlug = cleanPath.startsWith('/textures/') ? cleanPath.slice('/textures/'.length) : '';
+          const queryFinish = typeof req.query.finish === 'string' ? req.query.finish : '';
+          const finishMeta =
+            (subSlug ? findTextureMetaBySlugOrId(subSlug) : undefined) ||
+            (queryFinish ? findTextureMetaBySlugOrId(queryFinish) : undefined);
+          const catMeta = subSlug
+            ? TEXTURE_CATEGORY_META.find((c) => c.slug === subSlug)
+            : undefined;
+
+          if (finishMeta) {
+            const fSeo = getTextureFinishSeoData(finishMeta);
+            title = fSeo.title;
+            desc = fSeo.description;
+            routeKeywords = fSeo.keywords;
+            canonicalUrl = fSeo.canonical;
+            img = fSeo.image;
+            extraSchemas = fSeo.schemas;
+          } else {
+            const tSeo = getTexturesMainSeoData(catMeta?.slug);
+            title = tSeo.title;
+            desc = tSeo.description;
+            routeKeywords = tSeo.keywords;
+            canonicalUrl = tSeo.canonical;
+            extraSchemas = tSeo.schemas;
+          }
+          html = html.replace(/<link\s+rel="preload"\s+as="image"[^>]*>/i, '');
+        } else if (cleanPath === '/colours' || cleanPath.startsWith('/colours/')) {
+          const segs = cleanPath.split('/').filter(Boolean); // ['colours', ...]
+          let cSeo;
+          if (segs.length === 1) {
+            cSeo = getColoursSeoData({ isRootIndex: true, shadeCount: 5850 });
+          } else if (segs[1] === 'family' && segs[2]) {
+            const fam = COLOR_FAMILY_META.find((f) => f.slug === segs[2]);
+            cSeo = getColoursSeoData({
+              isFamilyOnly: true,
+              familySlug: fam?.slug || segs[2],
+              familyLabel: fam?.label || segs[2],
+            });
+          } else {
+            const brand = COLOR_BRAND_META.find((b) => b.slug === segs[1]) || COLOR_BRAND_META[0];
+            const fam = segs[2] ? COLOR_FAMILY_META.find((f) => f.slug === segs[2]) : undefined;
+            cSeo = getColoursSeoData({
+              brandSlug: brand.slug,
+              brandName: brand.name,
+              familySlug: fam?.slug,
+              familyLabel: fam?.label,
+            });
+          }
+          title = cSeo.title;
+          desc = cSeo.description;
+          routeKeywords = cSeo.keywords;
+          canonicalUrl = cSeo.canonical;
+          extraSchemas = cSeo.schemas;
+          html = html.replace(/<link\s+rel="preload"\s+as="image"[^>]*>/i, '');
+        } else if (cleanPath === '/calculator') {
+          title = 'Paint Cost Calculator & Estimator | Asian Paints | Rainbow Paints';
+          desc = 'Use our free home painting price calculator to estimate paint quantity and cost. Calculate exact Asian Paints & Berger costs for interior and exterior painting.';
+          routeKeywords = 'paint cost calculator, home painting price calculator, asian paints cost calculator, wall paint quantity estimator';
+          html = html.replace(/<link\s+rel="preload"\s+as="image"[^>]*>/i, '');
+        } else if (cleanPath === '/compare-paints') {
+          title = 'Compare Paints – Asian Paints vs Berger vs MRF | Rainbow Paints';
+          desc = 'Compare Asian Paints Royale, Apex Ultima, Berger Silk & WeatherCoat side by side on coverage, washability, sheen, warranty, and price per litre.';
+          routeKeywords = 'compare paints, asian paints royale vs berger silk, exterior paint comparison, best washable interior paint india';
+          html = html.replace(/<link\s+rel="preload"\s+as="image"[^>]*>/i, '');
         } else if (url.startsWith('/p/')) {
           const slug = decodeURIComponent(url.split('/')[2]);
           const product: any = mockProducts.find(p => ((p as any).slug || p.name.replace(/\s+/g, '-').toLowerCase()) === slug);
@@ -1366,12 +1782,7 @@ Please output a valid JSON object matching this structure exactly:
             title = seoData.title;
             desc = seoData.description;
             if (seoData.keywords) {
-              const safeKw = seoData.keywords.replace(/"/g, '&quot;');
-              if (/<meta\s+name="keywords"/i.test(html)) {
-                html = html.replace(/<meta\s+name="keywords"\s+content="[^"]*"/g, `<meta name="keywords" content="${safeKw}"`);
-              } else {
-                html = html.replace('</head>', `<meta name="keywords" content="${safeKw}" />\n</head>`);
-              }
+              routeKeywords = seoData.keywords;
             }
             let finalImage = product.image;
             
@@ -1428,8 +1839,7 @@ Please output a valid JSON object matching this structure exactly:
               });
             }
             if (ssrSchemas.length > 0) {
-              const scripts = ssrSchemas.map((s) => `<script type="application/ld+json">${JSON.stringify(s)}</script>`).join('\n');
-              html = html.replace('</head>', `${scripts}\n</head>`);
+              extraSchemas = ssrSchemas;
             }
           } else {
             html = html.replace(/<link\s+rel="preload"\s+as="image"[^>]*>/i, '');
@@ -1439,13 +1849,33 @@ Please output a valid JSON object matching this structure exactly:
            const shadeSlug = parts[parts.length - 1]; // last part
            const shade = allShades.find(s => `${s.name}-${s.shadeCode}`.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/(^-|-$)/g, '') === shadeSlug);
            if (shade) {
-             title = `${shade.name} ${shade.shadeCode} | ${shade.brand} ${shade.family || 'Colors'} | Rainbow Paints`;
-             desc = `${shade.brand} ${shade.name} ${shade.shadeCode}. See harmonious pairings and the closest matching shades in other paint brands. Available at Rainbow Paints & Hardwares, Coimbatore.`;
-             img = `https://placehold.co/1200x630/${shade.hex.replace('#', '')}/${shade.hex.replace('#', '')}.png?text=%20`;
+             const cleanHex = String(shade.hex || '#F5F0E6').replace('#', '');
+             const r = parseInt(cleanHex.slice(0, 2), 16) || 200;
+             const g = parseInt(cleanHex.slice(2, 4), 16) || 200;
+             const b = parseInt(cleanHex.slice(4, 6), 16) || 200;
+             const lum = (0.2126 * r + 0.7152 * g + 0.0722 * b) / 255;
+             const inkHex = lum > 0.56 ? '182230' : 'FFFFFF';
+             const cardLabel = encodeURIComponent(`${shade.name}\n${shade.shadeCode} · ${shade.brand}`);
+             title = `${shade.name} (${shade.shadeCode}) | ${shade.brand} | Rainbow Paints`;
+             desc = `${shade.brand} ${shade.name} (${shade.shadeCode}) — explore harmonious pairings and preview this shade in your room at Rainbow Paints.`;
+             img = `https://placehold.co/1200x630/${cleanHex}/${inkHex}.png?text=${cardLabel}`;
            }
            html = html.replace(/<link\s+rel="preload"\s+as="image"[^>]*>/i, '');
         } else if (url !== '/' && url !== '/index.html') {
           html = html.replace(/<link\s+rel="preload"\s+as="image"[^>]*>/i, '');
+        }
+
+        if (routeKeywords) {
+          const safeKw = routeKeywords.replace(/"/g, '&quot;');
+          if (/<meta\s+name="keywords"/i.test(html)) {
+            html = html.replace(/<meta\s+name="keywords"\s+content="[^"]*"/g, `<meta name="keywords" content="${safeKw}"`);
+          } else {
+            html = html.replace('</head>', `<meta name="keywords" content="${safeKw}" />\n</head>`);
+          }
+        }
+        if (extraSchemas.length > 0) {
+          const scripts = extraSchemas.map((s) => `<script type="application/ld+json">${JSON.stringify(s)}</script>`).join('\n');
+          html = html.replace('</head>', `${scripts}\n</head>`);
         }
 
         const safeTitle = title.replace(/"/g, '&quot;');
@@ -1455,9 +1885,15 @@ Please output a valid JSON object matching this structure exactly:
         html = html.replace(/<meta\s+property="og:title"\s+content="[^"]*"/g, `<meta property="og:title" content="${safeTitle}"`);
         html = html.replace(/<meta\s+property="og:description"\s+content="[^"]*"/g, `<meta property="og:description" content="${safeDesc}"`);
         html = html.replace(/<meta\s+property="og:image"\s+content="[^"]*"/g, `<meta property="og:image" content="${img}"`);
-        html = html.replace(/<meta\s+property="twitter:title"\s+content="[^"]*"/g, `<meta property="twitter:title" content="${safeTitle}"`);
-        html = html.replace(/<meta\s+property="twitter:description"\s+content="[^"]*"/g, `<meta property="twitter:description" content="${safeDesc}"`);
-        html = html.replace(/<meta\s+property="twitter:image"\s+content="[^"]*"/g, `<meta property="twitter:image" content="${img}"`);
+        html = html.replace(/<meta\s+property="og:url"\s+content="[^"]*"/g, `<meta property="og:url" content="${canonicalUrl}"`);
+        html = html.replace(/<meta\s+(?:name|property)="twitter:title"\s+content="[^"]*"/g, `<meta name="twitter:title" content="${safeTitle}"`);
+        html = html.replace(/<meta\s+(?:name|property)="twitter:description"\s+content="[^"]*"/g, `<meta name="twitter:description" content="${safeDesc}"`);
+        html = html.replace(/<meta\s+(?:name|property)="twitter:image"\s+content="[^"]*"/g, `<meta name="twitter:image" content="${img}"`);
+        if (/<link\s+rel="canonical"/i.test(html)) {
+          html = html.replace(/<link\s+rel="canonical"\s+href="[^"]*"/g, `<link rel="canonical" href="${canonicalUrl}"`);
+        } else {
+          html = html.replace('</head>', `<link rel="canonical" href="${canonicalUrl}" />\n</head>`);
+        }
         
 
         

@@ -1,55 +1,94 @@
 import React, { useEffect } from 'react';
+import { Link } from 'react-router-dom';
 import VisualizerSection from '../components/VisualizerSection';
 import UtilitySeoBlock from '../components/UtilitySeoBlock';
-import { Sparkles, Info } from 'lucide-react';
+import { Info, ChevronRight } from 'lucide-react';
 import SEO from '../components/SEO';
 import { analytics, db } from '../lib/firebase';
 import { logEvent } from 'firebase/analytics';
 import { collection, addDoc, serverTimestamp } from 'firebase/firestore';
 import { useAuthStore } from '../store/useAuthStore';
+import { getVisualizerSeoData } from '../utils/toolSeo';
 
 export default function VisualizerPage() {
+  const seo = getVisualizerSeoData();
+
   useEffect(() => {
     if (analytics) {
       logEvent(analytics, 'view_visualizer', {
         page_path: '/visualizer',
-        page_title: 'Color Visualizer'
+        page_title: 'Color Visualizer',
       });
     }
-    
-    // Also record in Firestore for Admin Dashboard real-time view
+
     const user = useAuthStore.getState().user;
     addDoc(collection(db, 'analytics_events'), {
       type: 'view_visualizer',
       userId: user ? user.uid : null,
-      timestamp: serverTimestamp()
+      timestamp: serverTimestamp(),
     }).catch(console.warn);
   }, []);
 
   return (
-    <div className="pt-20 pb-12 bg-royale-bg min-h-screen">
-      <SEO 
-        title="Color Visualizer | Preview Paint Colors | Rainbow Paints & Hardwares"
-        description="Virtually paint your room with our 2D Color Visualizer. Buy premium paint online from Rainbow Paints, Coimbatore's authorized dealer for top brands offering fast local delivery."
-        url="https://www.rainbowpaint.in/visualizer"
+    <div className="pt-16 sm:pt-22 pb-16 bg-royale-bg min-h-screen text-ivory">
+      <SEO
+        title={seo.title}
+        description={seo.description}
+        keywords={seo.keywords}
+        url={seo.canonical}
+        schema={seo.schemas}
       />
-      <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 mb-6">
-        <div className="flex flex-col items-center justify-center text-center max-w-3xl mx-auto gap-4">
-          <div className="flex flex-row items-center justify-center gap-3">
-            <div className="inline-flex justify-center items-center p-2 rounded-xl glass-panel bg-royale-surface/30">
-              <Sparkles className="w-5 h-5 text-gold" />
-            </div>
-            <h1 className="text-2xl sm:text-3xl lg:text-4xl font-serif font-medium uppercase tracking-tight">Colour <span className="text-gradient italic">Visualizer</span></h1>
-          </div>
-          <div className="inline-flex items-start sm:items-center gap-2 px-3 sm:px-4 py-2 rounded-lg bg-gold/5 border border-gold/20 shadow-sm leading-snug">
-            <Info className="w-3.5 h-3.5 text-gold/60 shrink-0 mt-0.5 sm:mt-0" />
-            <p className="text-[10px] sm:text-[11px] text-gold/80 font-medium italic text-left sm:text-center">
-              Digital shade preview is for visualization only. Actual shade may vary due to screen settings, lighting, surface texture and paint finish. Please verify with shade card/sample before final purchase.
+
+      <div className="max-w-7xl mx-auto px-3 sm:px-6 lg:px-8 mb-5">
+        {/* Clean Unboxed Breadcrumb */}
+        <nav
+          aria-label="Breadcrumb"
+          className="flex items-center gap-1.5 text-xs text-ivory/55 mb-3"
+        >
+          <Link to="/" className="hover:text-ivory transition-colors">
+            Home
+          </Link>
+          <ChevronRight className="w-3.5 h-3.5 shrink-0 opacity-50" />
+          <span className="font-semibold text-ivory">Colour Visualiser</span>
+        </nav>
+
+        <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-3">
+          <div>
+            <h1 className="text-2xl sm:text-3xl font-serif font-medium tracking-tight text-ivory leading-tight">
+              Free AI Home Paint &amp; Colour Visualiser
+            </h1>
+            <p className="text-xs sm:text-sm text-ivory/70 mt-1">
+              Paint your house online free — upload your own photo, test any #HEX colour code, or preview 32 interiors, facades, woodwork &amp; roof tiles with Asian Paints &amp; Berger shades and wall textures.
             </p>
+          </div>
+          <div className="flex items-center gap-2.5 shrink-0">
+            <Link
+              to="/colours"
+              className="min-h-[40px] px-4 rounded-xl border border-royale-accent bg-white hover:border-gold/60 hover:bg-royale-surface text-xs font-semibold text-ivory flex items-center whitespace-nowrap transition-colors"
+            >
+              Browse Colours
+            </Link>
+            <Link
+              to="/textures"
+              className="min-h-[40px] px-4 rounded-xl border border-royale-accent bg-white hover:border-gold/60 hover:bg-royale-surface text-xs font-semibold text-ivory flex items-center whitespace-nowrap transition-colors"
+            >
+              Texture Catalogue
+            </Link>
           </div>
         </div>
       </div>
+
       <VisualizerSection />
+
+      <div className="max-w-7xl mx-auto px-3 sm:px-6 lg:px-8 mt-6">
+        <div className="flex items-start gap-2 px-4 py-3 rounded-xl bg-royale-surface border border-royale-accent text-xs text-ivory/75">
+          <Info className="w-4 h-4 text-gold shrink-0 mt-0.5" />
+          <p>
+            Screen colours vary with brightness and wall texture. Confirm your final choice with a physical shade card before ordering.
+          </p>
+        </div>
+      </div>
+
       <UtilitySeoBlock page="visualizer" />
     </div>
   );

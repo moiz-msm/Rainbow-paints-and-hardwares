@@ -1676,7 +1676,15 @@ const rawMockProducts = [
     "brand": "Asian Paints",
     "topCategory": "Home Paint",
     "subCategory": "Interior Paint",
-    "price": "₹ 850.00",
+    "price": "₹ 696.00",
+    "sizes": [1, 4, 10, 20],
+    "sizePrices": {
+      "1": 696,
+      "4": 2752,
+      "10": 6843,
+      "20": 13578
+    },
+    "unit": "L",
     "properties": [
       "High Intensity Lustre Sheen",
       "Excellent Stain Resistance with Teflon™",
@@ -1727,7 +1735,15 @@ const rawMockProducts = [
     "brand": "Asian Paints",
     "topCategory": "Home Paint",
     "subCategory": "Interior Paint",
-    "price": "₹ 1,050.00",
+    "price": "₹ 841.00",
+    "sizes": [1, 4, 10, 20],
+    "sizePrices": {
+      "1": 841,
+      "4": 3311,
+      "10": 8161,
+      "20": 16050
+    },
+    "unit": "L",
     "properties": [
       "Lime-Based Finish",
       "Artisanal Matt Finish",
@@ -1742,7 +1758,13 @@ const rawMockProducts = [
     "brand": "Asian Paints",
     "topCategory": "Home Paint",
     "subCategory": "Interior Paint",
-    "price": "₹ 1,200.00",
+    "price": "₹ 959.00",
+    "sizes": [1, 4],
+    "sizePrices": {
+      "1": 959,
+      "4": 3775
+    },
+    "unit": "L",
     "properties": [
       "Lime-Based Finish",
       "Alluring Pearl Finish",
@@ -1835,7 +1857,15 @@ const rawMockProducts = [
     "brand": "Asian Paints",
     "topCategory": "Home Paint",
     "subCategory": "Interior Paint",
-    "price": "₹ 210.00",
+    "price": "₹ 203.00",
+    "sizes": [1, 4, 10, 20],
+    "sizePrices": {
+      "1": 203,
+      "4": 774,
+      "10": 1840,
+      "20": 3560
+    },
+    "unit": "L",
     "properties": [
       "Smart Choice Economy Matt",
       "1.5x More Coverage than Distempers",
@@ -8733,13 +8763,19 @@ const rawMockProducts = [
     "brand": "Asian Paints",
     "topCategory": "Home Paint",
     "subCategory": "Synthetic Enamels",
-    "price": "₹ 300.00",
+    "price": "₹ 173.00",
     "properties": [
       "No Primer Required",
       "Quick Drying",
       "4 Years Warranty"
     ],
-    "sizes": [1, 4, 10, 20],
+    "sizes": [0.5, 1, 4, 20],
+    "sizePrices": {
+      "0.5": 173,
+      "1": 316,
+      "4": 1234,
+      "20": 5842
+    },
     "unit": "L",
     "isAuthorised": true,
     "rating": 4.8,
@@ -9110,13 +9146,17 @@ const rawMockProducts = [
     "brand": "Asian Paints",
     "topCategory": "Home Paint",
     "subCategory": "Primers",
-    "price": "₹ 150.00",
+    "price": "₹ 526.00",
     "properties": [
       "Adhesion",
       "Flexibility",
       "Hybrid Technology"
     ],
-    "sizes": [1, 4, 10, 20],
+    "sizes": [1, 5],
+    "sizePrices": {
+      "1": 526,
+      "5": 2499
+    },
     "unit": "L",
     "isAuthorised": true,
     "rating": 4.8,
@@ -9131,13 +9171,18 @@ const rawMockProducts = [
     "brand": "Asian Paints",
     "topCategory": "Home Paint",
     "subCategory": "Primers",
-    "price": "₹ 150.00",
+    "price": "₹ 248.00",
     "properties": [
       "Applicable on multiple surfaces",
       "Excellent sealing property",
       "Higher top coat coverage"
     ],
-    "sizes": [1, 4, 10, 20],
+    "sizes": [1, 4, 20],
+    "sizePrices": {
+      "1": 248,
+      "4": 927,
+      "20": 4110
+    },
     "unit": "L",
     "isAuthorised": true,
     "rating": 4.8,
@@ -9257,13 +9302,19 @@ const rawMockProducts = [
     "brand": "Asian Paints",
     "topCategory": "Home Paint",
     "subCategory": "Primers",
-    "price": "₹ 150.00",
+    "price": "₹ 405.00",
     "properties": [
       "Has overcoating property",
       "Excellent adhesion property",
       "Dual coat system with high performance"
     ],
     "sizes": [1, 4, 10, 20],
+    "sizePrices": {
+      "1": 405,
+      "4": 1493,
+      "10": 3796,
+      "20": 7169
+    },
     "unit": "L",
     "isAuthorised": true,
     "rating": 4.8,

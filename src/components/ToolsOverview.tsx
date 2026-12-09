@@ -1,12 +1,24 @@
 import React, { useRef, useState, useEffect } from "react";
 import { motion } from "framer-motion";
-import { Palette, Calculator, ArrowRight, Sparkles, Scale } from "lucide-react";
+import { Palette, Calculator, ArrowRight, Sparkles, Scale, Layers } from "lucide-react";
 import { Link } from "react-router-dom";
 
 const tools = [
   {
+    title: "Browse 5,850+ Colours",
+    desc: "Explore Asian Paints, Berger, MRF & RAL shade cards by brand or colour family.",
+    icon: Palette,
+    link: "/colours",
+    actionText: "Browse Shades",
+    bgClass: "bg-gradient-to-br from-[#F7EEDD] to-[#E6D3B3]",
+    textClass: "text-[#3D2C12]",
+    descClass: "text-[#5C4420]",
+    iconColor: "text-[#997736]",
+    emoji: "🎨",
+  },
+  {
     title: "Colour Visualizer",
-    desc: "See colours on your walls before you buy.",
+    desc: "Tap any wall on sample rooms, 3D scenes, or your own photo to preview colours.",
     icon: Sparkles,
     link: "/visualizer",
     actionText: "Try Now",
@@ -15,6 +27,18 @@ const tools = [
     descClass: "text-[#2D4432]",
     iconColor: "text-[#4A644D]",
     emoji: "🛋️",
+  },
+  {
+    title: "Textures & Effects",
+    desc: "Preview Stucco, Velvet, Concrete, Stone Grit & Metallic wall finishes.",
+    icon: Layers,
+    link: "/textures",
+    actionText: "View Finishes",
+    bgClass: "bg-gradient-to-br from-[#EDE9F6] to-[#D6CCEB]",
+    textClass: "text-[#2A2042]",
+    descClass: "text-[#423463]",
+    iconColor: "text-[#634D94]",
+    emoji: "✨",
   },
   {
     title: "Paint Cost Calculator",
@@ -90,7 +114,7 @@ export default function ToolsOverview() {
         <div 
           ref={scrollRef}
           onScroll={handleScroll}
-          className="flex md:grid md:grid-cols-3 gap-4 sm:gap-6 overflow-x-auto md:overflow-visible snap-x snap-mandatory px-4 md:px-0 -mx-4 md:mx-0 no-scrollbar pb-2 md:pb-0 max-w-5xl mx-auto"
+          className="flex md:grid md:grid-cols-3 lg:grid-cols-5 gap-4 overflow-x-auto md:overflow-visible snap-x snap-mandatory px-4 md:px-0 -mx-4 md:mx-0 no-scrollbar pb-2 md:pb-0 max-w-7xl mx-auto"
         >
           {tools.map((tool, idx) => (
             <motion.div

@@ -2,6 +2,7 @@ import fs from 'fs';
 import path from 'path';
 import { mockProducts, brands, subCategories } from './src/data';
 import { blogPosts } from './src/data/blogPosts';
+import { TEXTURE_CATEGORY_META, TEXTURE_FINISH_SEO_LIST } from './src/utils/toolSeo';
 
 const APP_URL = 'https://www.rainbowpaint.in';
 
@@ -11,12 +12,35 @@ function generateSitemap() {
     '/about',
     '/contact',
     '/faqs',
+    '/colours',
+    '/textures',
     '/visualizer',
     '/calculator',
     '/compare-paints',
     '/blog',
     '/painting-services'
   ];
+
+  // Add texture category & per-finish catalogue routes
+  TEXTURE_CATEGORY_META.forEach((cat) => {
+    urls.push(`/textures/${cat.slug}`);
+  });
+  TEXTURE_FINISH_SEO_LIST.forEach((tex) => {
+    urls.push(`/textures/${tex.productSlug}`);
+  });
+
+  // Add colour brand & family catalogue routes
+  const colorBrands = ['asian-paints', 'berger-paints', 'mrf-paints', 'ral-classic'];
+  const colorFamilies = ['whites', 'neutrals', 'greys', 'blues', 'greens', 'yellows', 'oranges', 'pinks', 'reds', 'purples', 'browns'];
+  colorFamilies.forEach((fam) => {
+    urls.push(`/colours/family/${fam}`);
+  });
+  colorBrands.forEach((b) => {
+    urls.push(`/colours/${b}`);
+    colorFamilies.forEach((fam) => {
+      urls.push(`/colours/${b}/${fam}`);
+    });
+  });
 
   // Add category routes (filtering out 'All ...' placeholders)
   Object.keys(subCategories).forEach(cat => {

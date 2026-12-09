@@ -1,4 +1,6 @@
 import React from 'react';
+import { Link } from 'react-router-dom';
+import { VISUALIZER_FAQS } from '../utils/toolSeo';
 
 interface UtilitySeoBlockProps {
   page: 'visualizer' | 'calculator' | 'compare';
@@ -8,23 +10,61 @@ export default function UtilitySeoBlock({ page }: UtilitySeoBlockProps) {
   const contentMap = {
     visualizer: (
       <>
-        <h2 className="text-2xl sm:text-3xl font-serif font-medium text-[#1A365D] mb-6">
-          Interactive <span className="text-gold">Paint Color Visualizer</span> Online
+        <h2 className="text-2xl sm:text-3xl font-serif font-medium text-[#1A365D] mb-4">
+          Free AI <span className="text-gold">Home Paint &amp; Colour Visualiser</span> Online
         </h2>
         <p className="mb-4">
-          Take the guesswork out of choosing the right shade with our advanced <strong>virtual room painter</strong> and color visualization tool. Deciding on the perfect color for your home can be overwhelming, but our <strong>paint color visualizer</strong> allows you to see exactly how different hues will look in real living spaces before you buy.
+          Paint your house online free before buying a single tin. Our browser-based{' '}
+          <strong>AI paint colour visualiser</strong> lets homeowners, architects, and interior designers preview real paint shades and wall textures across 32 high-resolution living rooms, bedrooms, kitchens, home exteriors, compound walls, woodwork doors, and pitched roof tiles — with zero app download required.
         </p>
-        <h3 className="text-xl font-serif font-medium text-[#1A365D] mt-8 mb-4">
-          Explore the <span className="text-gold">Asian Paints & Berger Shade Cards</span>
+
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-6 my-6 not-prose">
+          <div className="rounded-xl border border-royale-accent/60 bg-royale-surface/40 p-5">
+            <h3 className="text-base font-serif font-semibold text-[#1A365D] mb-2">
+              Upload Your Room Photo &amp; Mask Surfaces
+            </h3>
+            <p className="text-xs sm:text-sm text-ivory/75 leading-relaxed">
+              Use the <strong>Upload Photo</strong> studio to test colours directly on your own wall photos. Drop smart surface pins on living room walls, ceilings, pillars, or house elevations and switch shades in real time while preserving natural shadows and lighting.
+            </p>
+          </div>
+          <div className="rounded-xl border border-royale-accent/60 bg-royale-surface/40 p-5">
+            <h3 className="text-base font-serif font-semibold text-[#1A365D] mb-2">
+              Colour Visualizer from HEX &amp; Official Shade Cards
+            </h3>
+            <p className="text-xs sm:text-sm text-ivory/75 leading-relaxed">
+              Preview any custom <strong>#HEX colour code</strong> alongside 5,850+ official{' '}
+              <Link to="/colours/asian-paints" className="underline hover:text-gold">
+                Asian Paints
+              </Link>
+              ,{' '}
+              <Link to="/colours/berger-paints" className="underline hover:text-gold">
+                Berger Paints
+              </Link>
+              , MRF, and RAL Classic shades, plus 35+{' '}
+              <Link to="/textures" className="underline hover:text-gold">
+                wall texture designs
+              </Link>{' '}
+              including Royale Play Stucco, Dune, Velvet, and Apex Duracast.
+            </p>
+          </div>
+        </div>
+
+        <h3 className="text-lg sm:text-xl font-serif font-medium text-[#1A365D] mt-8 mb-3">
+          Frequently Asked Questions — Online Paint Colour Visualiser
         </h3>
-        <p className="mb-4">
-          Browse thousands of colors from the official catalogs, including the <strong>Asian Paints shade card</strong> and Berger's Color Bank. Whether you are looking for a calming "Weathered White" for your exterior or a bold "Parisian Purple" for an accent wall, our tool lets you instantly apply these shades to digital room mockups. 
-        </p>
-        <ul className="list-disc pl-5 space-y-2 mb-6">
-          <li><strong>Try Wall Colors Online:</strong> Test combinations for living rooms, bedrooms, and exteriors instantly.</li>
-          <li><strong>Find Color Codes:</strong> Instantly look up specific color codes (like Asian Paints 8442 or L126).</li>
-          <li><strong>Digital Swatches:</strong> Compare subtle differences in shades before purchasing sample pots.</li>
-        </ul>
+        <div className="space-y-4 not-prose">
+          {VISUALIZER_FAQS.map((faq) => (
+            <div
+              key={faq.question}
+              className="rounded-xl border border-royale-accent/60 bg-royale-surface/25 p-4"
+            >
+              <h4 className="text-sm font-semibold text-[#1A365D]">{faq.question}</h4>
+              <p className="text-xs sm:text-sm text-ivory/75 mt-1.5 leading-relaxed">
+                {faq.answer}
+              </p>
+            </div>
+          ))}
+        </div>
       </>
     ),
     calculator: (
