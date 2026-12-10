@@ -133,6 +133,7 @@ export default function LeadCaptureForm({ locationName, defaultService = '' }: L
               className="w-full pl-10 pr-4 py-3 bg-zinc-50 border border-zinc-200 rounded-xl focus:ring-2 focus:ring-gold focus:border-transparent outline-none transition-all text-sm font-medium text-zinc-800 appearance-none"
             >
               <option value="Interior Wall Painting">Interior Wall Painting</option>
+              <option value="Texture Design Painting">Texture Design Painting (Royale Play / Limewash / Stucco)</option>
               <option value="Exterior Wall Painting">Exterior Wall Painting</option>
               <option value="Wall / Terrace Waterproofing">Wall & Terrace Waterproofing</option>
               <option value="Wood & Metal Polish/Painting">Wood & Metal Polish / Painting</option>

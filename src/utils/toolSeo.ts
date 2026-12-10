@@ -928,3 +928,443 @@ export function getColorPickerSeoData() {
   return { title, description, keywords, canonical, schemas, faqs: COLOR_PICKER_FAQS };
 }
 
+export interface HyperLocalNeighborhood {
+  slug: string;
+  label: string;
+  fullName: string;
+  postalCode: string;
+  localContext: string;
+}
+
+export const TEXTURE_SERVICE_NEIGHBORHOODS: HyperLocalNeighborhood[] = [
+  {
+    slug: 'coimbatore',
+    label: 'Coimbatore',
+    fullName: 'Coimbatore',
+    postalCode: '641009',
+    localContext: 'homes, luxury villas, apartments, and commercial showrooms across Coimbatore',
+  },
+  {
+    slug: 'rs-puram-coimbatore',
+    label: 'RS Puram',
+    fullName: 'RS Puram, Coimbatore',
+    postalCode: '641002',
+    localContext: 'heritage bungalows, luxury residences, and boutique showrooms in RS Puram',
+  },
+  {
+    slug: 'race-course-coimbatore',
+    label: 'Race Course',
+    fullName: 'Race Course, Coimbatore',
+    postalCode: '641018',
+    localContext: 'architectural villas, premium penthouses, and executive spaces along Race Course Road',
+  },
+  {
+    slug: 'peelamedu-coimbatore',
+    label: 'Peelamedu',
+    fullName: 'Peelamedu, Coimbatore',
+    postalCode: '641004',
+    localContext: 'modern high-rise apartments, designer homes, and offices in Peelamedu & Hopes',
+  },
+  {
+    slug: 'saravanampatti-coimbatore',
+    label: 'Saravanampatti',
+    fullName: 'Saravanampatti, Coimbatore',
+    postalCode: '641035',
+    localContext: 'gated community villas, IT corridor apartments, and contemporary interiors in Saravanampatti',
+  },
+  {
+    slug: 'saibaba-colony-coimbatore',
+    label: 'Saibaba Colony',
+    fullName: 'Saibaba Colony, Coimbatore',
+    postalCode: '641011',
+    localContext: 'independent houses, renovated living rooms, and duplex homes in Saibaba Colony',
+  },
+  {
+    slug: 'gandhipuram-coimbatore',
+    label: 'Gandhipuram',
+    fullName: 'Gandhipuram, Coimbatore',
+    postalCode: '641012',
+    localContext: 'central Coimbatore residences, retail studios, and commercial offices around Gandhipuram & Kattoor',
+  },
+  {
+    slug: 'vadavalli-coimbatore',
+    label: 'Vadavalli',
+    fullName: 'Vadavalli, Coimbatore',
+    postalCode: '641041',
+    localContext: 'foothill independent villas, courtyard homes, and weather-exposed exteriors in Vadavalli',
+  },
+  {
+    slug: 'ramanathapuram-coimbatore',
+    label: 'Ramanathapuram',
+    fullName: 'Ramanathapuram, Coimbatore',
+    postalCode: '641045',
+    localContext: 'family homes, modern apartments, and commercial fronts across Ramanathapuram & Trichy Road',
+  },
+  {
+    slug: 'singanallur-coimbatore',
+    label: 'Singanallur',
+    fullName: 'Singanallur, Coimbatore',
+    postalCode: '641005',
+    localContext: 'residential communities, new builds, and renovated apartments in Singanallur',
+  },
+  {
+    slug: 'thudiyalur-coimbatore',
+    label: 'Thudiyalur',
+    fullName: 'Thudiyalur, Coimbatore',
+    postalCode: '641034',
+    localContext: 'newly built villas, gated layouts, and duplex homes along Mettupalayam Road & Thudiyalur',
+  },
+  {
+    slug: 'kovaipudur-coimbatore',
+    label: 'Kovaipudur',
+    fullName: 'Kovaipudur, Coimbatore',
+    postalCode: '641042',
+    localContext: 'breezy hillside villas, retirement homes, and weatherproof facades in Kovaipudur',
+  },
+  {
+    slug: 'avinashi-road-coimbatore',
+    label: 'Avinashi Road',
+    fullName: 'Avinashi Road, Coimbatore',
+    postalCode: '641014',
+    localContext: 'flagship showrooms, corporate offices, and luxury residential towers on Avinashi Road',
+  },
+  {
+    slug: 'pollachi',
+    label: 'Pollachi',
+    fullName: 'Pollachi, Coimbatore',
+    postalCode: '642001',
+    localContext: 'farmhouse villas, heritage bungalows, and modern residences across Pollachi',
+  },
+  {
+    slug: 'mettupalayam',
+    label: 'Mettupalayam',
+    fullName: 'Mettupalayam, Coimbatore',
+    postalCode: '641301',
+    localContext: 'independent houses, resort estates, and exterior villa elevations in Mettupalayam',
+  },
+  {
+    slug: 'tiruppur',
+    label: 'Tiruppur',
+    fullName: 'Tiruppur',
+    postalCode: '641601',
+    localContext: 'designer residences, export offices, and luxury bungalows across Tiruppur',
+  },
+];
+
+export function resolveTextureServiceLocation(locationSlug?: string): {
+  slug?: string;
+  shortLabel: string;
+  locationName: string;
+  postalCode: string;
+  localContext: string;
+} {
+  if (!locationSlug) {
+    const def = TEXTURE_SERVICE_NEIGHBORHOODS[0];
+    return {
+      slug: undefined,
+      shortLabel: def.label,
+      locationName: def.fullName,
+      postalCode: def.postalCode,
+      localContext: def.localContext,
+    };
+  }
+  const cleanSlug = locationSlug.toLowerCase().trim();
+  const matched = TEXTURE_SERVICE_NEIGHBORHOODS.find((n) => n.slug === cleanSlug);
+  if (matched) {
+    return {
+      slug: matched.slug,
+      shortLabel: matched.label,
+      locationName: matched.fullName,
+      postalCode: matched.postalCode,
+      localContext: matched.localContext,
+    };
+  }
+  const rawName = cleanSlug.replace(/-/g, ' ').replace(/\b\w/g, (l) => l.toUpperCase());
+  const shortLabel = rawName.replace(/\s*Coimbatore$/i, '').trim() || 'Coimbatore';
+  const locationName = rawName.toLowerCase().includes('coimbatore')
+    ? rawName
+    : `${rawName}, Coimbatore`;
+  return {
+    slug: cleanSlug,
+    shortLabel,
+    locationName,
+    postalCode: '641009',
+    localContext: `homes, villas, apartments, and offices in ${locationName}`,
+  };
+}
+
+export function getTextureServiceSeoData(locationSlug?: string) {
+  const loc = resolveTextureServiceLocation(locationSlug);
+  const canonical = loc.slug
+    ? `${SITE_ORIGIN}/services/texture-design-painting/${loc.slug}`
+    : `${SITE_ORIGIN}/services/texture-design-painting`;
+
+  const title =
+    loc.shortLabel === 'Coimbatore'
+      ? 'Texture Design Painting Services in Coimbatore | Rainbow'
+      : `Wall Texture Painters in ${loc.shortLabel}, Coimbatore | Rainbow`;
+
+  const rawDesc = `Expert wall texture painting services in ${loc.locationName}. Limewash, Venetian stucco, Royale Play, raw concrete & exterior textures from ₹45/sq.ft. Free visit!`;
+  const description = rawDesc.length > 160 ? rawDesc.slice(0, 157).trimEnd() + '...' : rawDesc;
+
+  const keywords = [
+    `wall texture painting services in ${loc.locationName}`,
+    `texture design painting ${loc.shortLabel}`,
+    `wall texture painters near me ${loc.shortLabel}`,
+    `Asian Paints Royale Play painters ${loc.shortLabel}`,
+    `limewash wall texture ${loc.shortLabel}`,
+    `Venetian stucco marble texture painters Coimbatore`,
+    `concrete finish accent wall ${loc.shortLabel}`,
+    `wabi sabi lime plaster wall paint Coimbatore`,
+    `living room TV unit accent wall texture design`,
+    `Berger Silk GlamArt applicators Coimbatore`,
+    `exterior wall texture DholpurTex Apex Duracast Coimbatore`,
+    `texture painting price per sq ft Coimbatore`,
+  ].join(', ');
+
+  const faqs: SeoFaqItem[] = [
+    {
+      question: `What is the wall texture painting cost per sq.ft in ${loc.locationName}?`,
+      answer: `In ${loc.locationName}, standard interior texture designs and Asian Paints Royale Play effects start at ₹45–₹110 per sq.ft, trending Limewash & Wabi-Sabi matte finishes range from ₹70–₹120 per sq.ft, Raw Concrete & Velvet Suede finishes cost ₹65–₹130 per sq.ft, and multi-layer Italian Venetian Stucco / Mirror Marble finishes range from ₹95–₹160 per sq.ft (including genuine dealer materials and certified artisan labor).`,
+    },
+    {
+      question: `Which wall texture designs are trending for living rooms and bedrooms in ${loc.shortLabel}?`,
+      answer: `For living room TV unit backdrops and main sofa accent walls in ${loc.shortLabel}, Raw Architectural Concrete, Royale Play Dune/Safari Metallics, and Italian Stucco Marble are the top choices. For calm, breathable bedrooms, organic Limewash (Calcecruda & Nilaya Arc Pearlescent) and Velvet Suede textures in warm beige, greige, and sage tones are heavily preferred.`,
+    },
+    {
+      question: `Do you provide trained Asian Paints Royale Play and Berger Silk GlamArt applicators in ${loc.locationName}?`,
+      answer: `Yes. Rainbow Paints & Hardwares connects you with brand-trained texture artisans who specialize in trowel stucco, limewash brushwork, metallic glazing, and exterior stone relief—backed by 100% genuine factory-sealed materials supplied directly from our Kattoor, Coimbatore dealership.`,
+    },
+    {
+      question: `Can I see physical texture sample swatches or preview designs on my room wall before starting?`,
+      answer: `Yes. During our free on-site visit in ${loc.locationName}, our supervisor brings physical texture boards and fan decks, and can also arrange a sample wall patch. You can also preview 35+ Royale Play, Nilaya Arc, and Berger textures live on your own photo using our free online Room Visualiser.`,
+    },
+    {
+      question: `Which exterior texture paints resist Coimbatore sun and monsoon rain best?`,
+      answer: `For exterior villa elevations, pillars, and compound walls in ${loc.locationName}, we recommend high-build acrylic quartz systems such as Asian Paints Apex Duracast (FineTex, DholpurTex, PebbleTex, SwirlTex), Ultima Allura Italian stone finishes, and Berger WeatherCoat Florentina Sandstone—over-coated with weatherproof exterior emulsion for crack-bridging and 7–10 year UV durability.`,
+    },
+    {
+      question: `How long does it take to paint a living room accent wall or full villa texture project?`,
+      answer: `A single living room or bedroom accent wall (100–250 sq.ft) is typically completed in 2 to 3 days, including dust-free putty leveling, primer drying, multi-coat trowel/brush texture application, and protective topcoat curing. Larger villa exteriors or multi-room texture projects take 4 to 7 days.`,
+    },
+  ];
+
+  const breadcrumbItems = [
+    { '@type': 'ListItem', position: 1, name: 'Home', item: `${SITE_ORIGIN}/` },
+    { '@type': 'ListItem', position: 2, name: 'Painting Services', item: `${SITE_ORIGIN}/painting-services` },
+    {
+      '@type': 'ListItem',
+      position: 3,
+      name: 'Texture Design Painting',
+      item: `${SITE_ORIGIN}/services/texture-design-painting`,
+    },
+  ];
+  if (loc.slug) {
+    breadcrumbItems.push({
+      '@type': 'ListItem',
+      position: 4,
+      name: loc.locationName,
+      item: canonical,
+    });
+  }
+
+  const image = `${SITE_ORIGIN}/textures/ap_royale_play_stucco/v-1.jpg`;
+
+  const schemas = [
+    {
+      '@context': 'https://schema.org',
+      '@type': 'Service',
+      name: `Wall Texture Design Painting Services in ${loc.locationName}`,
+      serviceType: 'Wall Texture Design & Decorative Painting Service',
+      url: canonical,
+      image,
+      description,
+      provider: {
+        '@type': ['LocalBusiness', 'HomeAndConstructionBusiness', 'PaintStore'],
+        '@id': `${SITE_ORIGIN}/#organization`,
+        name: 'Rainbow Paints & Hardwares',
+        image: `${SITE_ORIGIN}/store-front.webp`,
+        telephone: '+918072442930',
+        priceRange: '₹₹',
+        address: {
+          '@type': 'PostalAddress',
+          streetAddress: '54 Cox Street, Kattoor',
+          addressLocality: 'Coimbatore',
+          addressRegion: 'Tamil Nadu',
+          postalCode: '641009',
+          addressCountry: 'IN',
+        },
+        geo: {
+          '@type': 'GeoCoordinates',
+          latitude: 11.0168,
+          longitude: 76.9558,
+        },
+        openingHoursSpecification: [
+          {
+            '@type': 'OpeningHoursSpecification',
+            dayOfWeek: ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'],
+            opens: '08:30',
+            closes: '20:30',
+          },
+        ],
+        aggregateRating: {
+          '@type': 'AggregateRating',
+          ratingValue: '4.8',
+          reviewCount: '284',
+        },
+      },
+      areaServed: [
+        { '@type': 'Place', name: loc.locationName },
+        { '@type': 'City', name: 'Coimbatore' },
+      ],
+      hasOfferCatalog: {
+        '@type': 'OfferCatalog',
+        name: `Trending Wall Texture Finishes in ${loc.locationName}`,
+        itemListElement: [
+          {
+            '@type': 'Offer',
+            itemOffered: {
+              '@type': 'Service',
+              name: 'Asian Paints Royale Play & Metallic Accent Wall Texture',
+            },
+            priceSpecification: {
+              '@type': 'UnitPriceSpecification',
+              priceCurrency: 'INR',
+              minPrice: 55,
+              maxPrice: 115,
+              unitText: 'sq.ft',
+            },
+          },
+          {
+            '@type': 'Offer',
+            itemOffered: {
+              '@type': 'Service',
+              name: 'Organic Limewash & Wabi-Sabi Mineral Plaster Wall Finish',
+            },
+            priceSpecification: {
+              '@type': 'UnitPriceSpecification',
+              priceCurrency: 'INR',
+              minPrice: 70,
+              maxPrice: 120,
+              unitText: 'sq.ft',
+            },
+          },
+          {
+            '@type': 'Offer',
+            itemOffered: {
+              '@type': 'Service',
+              name: 'Italian Venetian Stucco & Mirror Marble Wall Texture',
+            },
+            priceSpecification: {
+              '@type': 'UnitPriceSpecification',
+              priceCurrency: 'INR',
+              minPrice: 95,
+              maxPrice: 160,
+              unitText: 'sq.ft',
+            },
+          },
+          {
+            '@type': 'Offer',
+            itemOffered: {
+              '@type': 'Service',
+              name: 'Raw Architectural Concrete & Micro-Cement Accent Wall',
+            },
+            priceSpecification: {
+              '@type': 'UnitPriceSpecification',
+              priceCurrency: 'INR',
+              minPrice: 75,
+              maxPrice: 130,
+              unitText: 'sq.ft',
+            },
+          },
+          {
+            '@type': 'Offer',
+            itemOffered: {
+              '@type': 'Service',
+              name: 'Exterior Elevation Stone, DholpurTex & Rustic Grit Texture',
+            },
+            priceSpecification: {
+              '@type': 'UnitPriceSpecification',
+              priceCurrency: 'INR',
+              minPrice: 45,
+              maxPrice: 140,
+              unitText: 'sq.ft',
+            },
+          },
+        ],
+      },
+      offers: {
+        '@type': 'AggregateOffer',
+        priceCurrency: 'INR',
+        lowPrice: '45',
+        highPrice: '160',
+        offerCount: '6',
+      },
+    },
+    {
+      '@context': 'https://schema.org',
+      '@type': 'BreadcrumbList',
+      itemListElement: breadcrumbItems,
+    },
+    {
+      '@context': 'https://schema.org',
+      '@type': 'FAQPage',
+      mainEntity: faqs.map((faq) => ({
+        '@type': 'Question',
+        name: faq.question,
+        acceptedAnswer: { '@type': 'Answer', text: faq.answer },
+      })),
+    },
+    {
+      '@context': 'https://schema.org',
+      '@type': 'HowTo',
+      name: `How Our Wall Texture Painting Process Works in ${loc.locationName}`,
+      description: `Five-step professional texture wall painting workflow in ${loc.locationName} with genuine Asian Paints and Berger materials.`,
+      step: [
+        {
+          '@type': 'HowToStep',
+          position: 1,
+          name: 'Free Laser Site Visit & Physical Swatch Selection',
+          text: `Our Coimbatore supervisor visits your site in ${loc.locationName} for exact laser measurement, dampness check, and physical texture board & shade consultation.`,
+        },
+        {
+          '@type': 'HowToStep',
+          position: 2,
+          name: 'Furniture Masking & Dust-Free Wall Preparation',
+          text: 'Full floor and furniture protection followed by mechanized dust-free sanding, 2 coats of Birla/Asian Paints wall putty, and alkali-resistant primer.',
+        },
+        {
+          '@type': 'HowToStep',
+          position: 3,
+          name: 'Artisan Base Coat & Handcrafted Texture Layering',
+          text: 'Brand-trained texture applicators apply precision Venetian steel-trowel stucco, cross-brushed limewash, concrete relief, or Royale Play metallic weaves.',
+        },
+        {
+          '@type': 'HowToStep',
+          position: 4,
+          name: 'Protective Topcoat, Burnishing & Glaze',
+          text: 'Optional metallic glaze, beeswax/clear sealer burnishing, or weatherproof exterior emulsion topcoat to lock in sheen, stain resistance, and UV durability.',
+        },
+        {
+          '@type': 'HowToStep',
+          position: 5,
+          name: 'Lighting Inspection & Spotless Handover',
+          text: 'Final finish check under natural and warm cove lighting followed by complete unmasking and post-painting cleanup.',
+        },
+      ],
+    },
+  ];
+
+  return {
+    loc,
+    title,
+    description,
+    keywords,
+    canonical,
+    image,
+    schemas,
+    faqs,
+  };
+}
+
+

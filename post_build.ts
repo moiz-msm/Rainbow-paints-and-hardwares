@@ -11,10 +11,12 @@ import {
   getColorPickerSeoData,
   getColoursSeoData,
   getTextureFinishSeoData,
+  getTextureServiceSeoData,
   getTexturesMainSeoData,
   getVisualizerSeoData,
   TEXTURE_CATEGORY_META,
   TEXTURE_FINISH_SEO_LIST,
+  TEXTURE_SERVICE_NEIGHBORHOODS,
 } from './src/utils/toolSeo';
 import { COLOR_BRAND_META, COLOR_FAMILY_META } from './src/services/shadeService';
 
@@ -684,8 +686,34 @@ generateHtml(
 generateHtml(
   'painting-services',
   'Professional House Painting Services in Coimbatore | Rainbow Paints',
-  'Book expert interior, exterior, waterproofing, wood polish & industrial floor painting services in Coimbatore with genuine Asian Paints & Berger materials.'
+  'Book expert interior, exterior, texture design, waterproofing, wood polish & industrial floor painting services in Coimbatore with genuine Asian Paints & Berger materials.'
 );
+
+// Hyper-local Texture Design Painting Service pages (city hub + all Coimbatore neighborhoods)
+{
+  const rootTexSvc = getTextureServiceSeoData();
+  generateHtml(
+    'services/texture-design-painting',
+    rootTexSvc.title,
+    rootTexSvc.description,
+    rootTexSvc.image,
+    rootTexSvc.schemas,
+    rootTexSvc.keywords
+  );
+
+  TEXTURE_SERVICE_NEIGHBORHOODS.forEach((hood) => {
+    if (hood.slug === 'coimbatore') return;
+    const localSeo = getTextureServiceSeoData(hood.slug);
+    generateHtml(
+      `services/texture-design-painting/${hood.slug}`,
+      localSeo.title,
+      localSeo.description,
+      localSeo.image,
+      localSeo.schemas,
+      localSeo.keywords
+    );
+  });
+}
 
 generateHtml(
   'calculator',

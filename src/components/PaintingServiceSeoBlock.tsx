@@ -1,14 +1,19 @@
 import React from 'react';
+import { Link } from 'react-router-dom';
 
 export default function PaintingServiceSeoBlock() {
   return (
     <div className="max-w-[1400px] mx-auto px-4 sm:px-8 py-16 bg-white border-t border-royale-accent/30">
       <div className="prose prose-sm sm:prose-base max-w-none text-royale-text/80">
         <h2 className="text-2xl sm:text-3xl font-serif font-medium text-[#1A365D] mb-6">
-          Professional <span className="text-gold">Home Painting Services</span> in Coimbatore
+          Professional <span className="text-gold">Home &amp; Texture Painting Services</span> in Coimbatore
         </h2>
         <p className="mb-4">
-          Upgrade your home's aesthetic with the <strong>best painting contractors in Coimbatore</strong>. At Rainbow Paints, we offer an end-to-end painting solution—from expert color consultation and digital visualization to mechanized, dust-free sanding and professional execution. Whether you need an <strong>interior wall painting service</strong> for your living room or a complete <strong>exterior painting and waterproofing</strong> overhaul, our trained painters deliver flawless results.
+          Upgrade your home's aesthetic with the <strong>best painting contractors in Coimbatore</strong>. At Rainbow Paints, we offer an end-to-end painting solution—from expert color consultation and digital visualization to mechanized, dust-free sanding and professional execution. Whether you need an <strong>interior wall painting service</strong> for your living room, bespoke{' '}
+          <Link to="/services/texture-design-painting" className="text-gold font-semibold hover:underline">
+            wall texture design painting (Limewash, Venetian Stucco, Royale Play &amp; Raw Concrete)
+          </Link>
+          , or a complete <strong>exterior painting and waterproofing</strong> overhaul, our trained painters deliver flawless results.
         </p>
         
         <h3 className="text-xl font-serif font-medium text-[#1A365D] mt-8 mb-4">
@@ -24,10 +29,10 @@ export default function PaintingServiceSeoBlock() {
         </ul>
 
         <h3 className="text-xl font-serif font-medium text-[#1A365D] mt-8 mb-4">
-          Comprehensive <span className="text-gold">Painting & Waterproofing</span>
+          Comprehensive <span className="text-gold">Texture, Painting &amp; Waterproofing</span>
         </h3>
         <p className="mb-4">
-          From residential to commercial spaces, our team handles intricate <strong>wood and metal polishing</strong>, heavy-duty <strong>industrial flooring coatings</strong>, and advanced dampness treatments. Book a free site visit today, and let our experts provide a transparent estimate and digital color previews for your project.
+          From residential to commercial spaces, our team handles designer <strong>accent wall textures and exterior stone finishes</strong>, intricate <strong>wood and metal polishing</strong>, heavy-duty <strong>industrial flooring coatings</strong>, and advanced dampness treatments. Book a free site visit today, and let our experts provide a transparent estimate and digital color previews for your project.
         </p>
       </div>
     </div>

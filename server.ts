@@ -13,6 +13,7 @@ import {
   getColorPickerSeoData,
   getColoursSeoData,
   getTextureFinishSeoData,
+  getTextureServiceSeoData,
   getTexturesMainSeoData,
   getVisualizerSeoData,
   TEXTURE_CATEGORY_META,
@@ -1968,7 +1969,22 @@ RULES FOR EXCLUSIONS (CRITICAL — automatically exclude non-paintable areas):
           html = html.replace(/<link\s+rel="preload"\s+as="image"[^>]*>/i, '');
         } else if (cleanPath === '/painting-services') {
           title = 'Professional House Painting Services in Coimbatore | Rainbow Paints';
-          desc = 'Book expert interior, exterior, waterproofing, wood polish & industrial floor painting services in Coimbatore with genuine Asian Paints & Berger materials.';
+          desc = 'Book expert interior, exterior, texture design, waterproofing, wood polish & industrial floor painting services in Coimbatore with genuine Asian Paints & Berger materials.';
+          html = html.replace(/<link\s+rel="preload"\s+as="image"[^>]*>/i, '');
+        } else if (
+          cleanPath === '/services/texture-design-painting' ||
+          cleanPath.startsWith('/services/texture-design-painting/')
+        ) {
+          const locSlug = cleanPath.startsWith('/services/texture-design-painting/')
+            ? cleanPath.slice('/services/texture-design-painting/'.length)
+            : undefined;
+          const texSvcSeo = getTextureServiceSeoData(locSlug);
+          title = texSvcSeo.title;
+          desc = texSvcSeo.description;
+          routeKeywords = texSvcSeo.keywords;
+          canonicalUrl = texSvcSeo.canonical;
+          img = texSvcSeo.image;
+          extraSchemas = texSvcSeo.schemas;
           html = html.replace(/<link\s+rel="preload"\s+as="image"[^>]*>/i, '');
         } else if (cleanPath === '/calculator') {
           title = 'Paint Cost Calculator & Estimator | Asian Paints | Rainbow Paints';

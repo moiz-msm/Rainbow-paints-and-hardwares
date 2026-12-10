@@ -188,11 +188,17 @@ export default function PaintingServiceSEOPage() {
             <Link to={`/services/exterior-wall-painting${locationSlug ? `/${locationSlug}` : ""}`} className="px-4 py-2 bg-royale-bg rounded-full border border-royale-accent/50 hover:border-gold/50 hover:bg-white text-ivory/90 font-bold transition-all text-[10px] sm:text-xs uppercase tracking-wider">
               Exterior Wall Painting
             </Link>
+            <Link to={`/services/texture-design-painting${locationSlug ? `/${locationSlug}` : ""}`} className="px-4 py-2 bg-royale-bg rounded-full border border-royale-accent/50 hover:border-gold/50 hover:bg-white text-ivory/90 font-bold transition-all text-[10px] sm:text-xs uppercase tracking-wider">
+              Texture Design Painting
+            </Link>
             <Link to={`/services/wood-metal-painting${locationSlug ? `/${locationSlug}` : ""}`} className="px-4 py-2 bg-royale-bg rounded-full border border-royale-accent/50 hover:border-gold/50 hover:bg-white text-ivory/90 font-bold transition-all text-[10px] sm:text-xs uppercase tracking-wider">
               Wood & Metal Painting
             </Link>
             <Link to={`/services/waterproofing${locationSlug ? `/${locationSlug}` : ""}`} className="px-4 py-2 bg-royale-bg rounded-full border border-royale-accent/50 hover:border-gold/50 hover:bg-white text-ivory/90 font-bold transition-all text-[10px] sm:text-xs uppercase tracking-wider">
               Waterproofing Services
+            </Link>
+            <Link to={`/services/industrial-flooring${locationSlug ? `/${locationSlug}` : ""}`} className="px-4 py-2 bg-royale-bg rounded-full border border-royale-accent/50 hover:border-gold/50 hover:bg-white text-ivory/90 font-bold transition-all text-[10px] sm:text-xs uppercase tracking-wider">
+              Industrial Flooring
             </Link>
           </div>
         </div>

@@ -29,6 +29,18 @@ const services = [
     link: '/services/exterior-wall-painting',
   },
   {
+    title: 'Texture Design Painting',
+    description: 'Limewash, Venetian Stucco, Royale Play, Raw Concrete & Exterior Stone textures.',
+    icon: (
+      <svg className="w-7 h-7 text-gold" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round">
+        <polygon points="12 2 2 7 12 12 22 7 12 2"></polygon>
+        <polyline points="2 17 12 22 22 17"></polyline>
+        <polyline points="2 12 12 17 22 12"></polyline>
+      </svg>
+    ),
+    link: '/services/texture-design-painting',
+  },
+  {
     title: 'Wood & Metal Painting',
     description: 'PU finishes, Melamine polish, and Enamel for doors and grills.',
     icon: (

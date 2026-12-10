@@ -83,6 +83,7 @@ function generateSitemap() {
   const serviceRoutes = [
     '/services/interior-wall-painting',
     '/services/exterior-wall-painting',
+    '/services/texture-design-painting',
     '/services/waterproofing',
     '/services/wood-metal-painting',
     '/services/industrial-flooring'
@@ -94,6 +95,7 @@ function generateSitemap() {
   const neighborhoods = [
     'coimbatore',
     'rs-puram-coimbatore',
+    'race-course-coimbatore',
     'gandhipuram-coimbatore',
     'peelamedu-coimbatore',
     'saibaba-colony-coimbatore',
@@ -103,6 +105,7 @@ function generateSitemap() {
     'vadavalli-coimbatore',
     'singanallur-coimbatore',
     'kovaipudur-coimbatore',
+    'avinashi-road-coimbatore',
     'pollachi',
     'mettupalayam',
     'tiruppur'
@@ -126,7 +129,8 @@ function generateSitemap() {
 
   const getPriorityAndFreq = (url: string): { priority: string; changefreq: string } => {
     if (url === '/') return { priority: '1.0', changefreq: 'daily' };
-    if (url === '/buy-paint-online' || url === '/visualizer' || url === '/textures' || url === '/colours' || url === '/color-picker') return { priority: '0.9', changefreq: 'daily' };
+    if (url === '/buy-paint-online' || url === '/visualizer' || url === '/textures' || url === '/colours' || url === '/color-picker' || url === '/services/texture-design-painting') return { priority: '0.9', changefreq: 'daily' };
+    if (url.startsWith('/services/texture-design-painting/')) return { priority: '0.85', changefreq: 'weekly' };
     if (url.startsWith('/c/') || url.startsWith('/brands/')) return { priority: '0.9', changefreq: 'weekly' };
     if (url.startsWith('/p/')) return { priority: '0.8', changefreq: 'weekly' };
     if (url.startsWith('/store/') || url.startsWith('/painting-services') || url.startsWith('/services/')) return { priority: '0.8', changefreq: 'weekly' };

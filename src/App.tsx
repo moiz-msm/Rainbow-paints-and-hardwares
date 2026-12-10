@@ -55,6 +55,7 @@ const ExteriorPaintingPage = lazy(() => import('./pages/ExteriorPaintingPage'));
 const WaterproofingPage = lazy(() => import('./pages/WaterproofingPage'));
 const WoodPaintingPage = lazy(() => import('./pages/WoodPaintingPage'));
 const IndustrialFlooringPage = lazy(() => import('./pages/IndustrialFlooringPage'));
+const TexturePaintingPage = lazy(() => import('./pages/TexturePaintingPage'));
 const TrackOrderPage = lazy(() => import('./pages/TrackOrderPage'));
 const ComparePaintsPage = lazy(() => import('./pages/ComparePaintsPage'));
 const BlogPage = lazy(() => import('./pages/BlogPage'));
@@ -104,6 +105,8 @@ function AnimatedRoutes() {
         <Route path="/services/wood-metal-painting/:locationSlug" element={<WoodPaintingPage />} />
         <Route path="/services/industrial-flooring" element={<IndustrialFlooringPage />} />
         <Route path="/services/industrial-flooring/:locationSlug" element={<IndustrialFlooringPage />} />
+        <Route path="/services/texture-design-painting" element={<TexturePaintingPage />} />
+        <Route path="/services/texture-design-painting/:locationSlug" element={<TexturePaintingPage />} />
         <Route path="/color/:brandSlug/:familySlug/:shadeSlug" element={<ColorDetailsPage />} />
         <Route path="/color/:shadeSlug" element={<ColorDetailsPage />} />
 

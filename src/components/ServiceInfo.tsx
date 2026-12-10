@@ -34,6 +34,15 @@ export default function ServiceInfo({ serviceType }: { serviceType: string }) {
       { type: 'Terrace Waterproofing (Advanced 5-Layer / PU Membrane)', rate: '₹55 - ₹85 / sq.ft' },
       { type: 'Bathroom & Sunken Area Waterproofing', rate: '₹60 - ₹95 / sq.ft' },
     ];
+  } else if (serviceType === 'texture') {
+    rates = [
+      { type: 'Exterior Stone & Rustic Grit Texture (Duracast FineTex / PebbleTex / DholpurTex)', rate: '₹45 - ₹95 / sq.ft' },
+      { type: 'Royale Play Designer & Metallic Accent Wall (Dune / Safari / Special Effects)', rate: '₹55 - ₹115 / sq.ft' },
+      { type: 'Italian Suede Velvet & Vintage Trowel Finish (Velluto / Velour / GlamArt)', rate: '₹65 - ₹110 / sq.ft' },
+      { type: 'Organic Limewash & Wabi-Sabi Mineral Plaster (Calcecruda / Nilaya Arc)', rate: '₹70 - ₹120 / sq.ft' },
+      { type: 'Raw Architectural Concrete & Micro-Cement Accent Wall (Archi Concrete / Lithos)', rate: '₹75 - ₹130 / sq.ft' },
+      { type: 'Italian Venetian Stucco & Mirror Marble Polish (Multi-Layer Burnished)', rate: '₹95 - ₹160 / sq.ft' },
+    ];
   } else if (serviceType === 'flooring') {
     rates = [
       { type: 'Standard Epoxy Floor Coating (500 micron - 1mm)', rate: '₹45 - ₹75 / sq.ft' },
@@ -47,6 +56,7 @@ export default function ServiceInfo({ serviceType }: { serviceType: string }) {
       { type: 'Interior Wall Repainting', rate: '₹12 - ₹18 / sq.ft' },
       { type: 'New Wall Painting (Full Putty + Primer + Paint)', rate: '₹25 - ₹35 / sq.ft' },
       { type: 'Exterior Wall Painting & Weatherproofing', rate: '₹18 - ₹32 / sq.ft' },
+      { type: 'Texture Design Painting (Royale Play / Limewash / Concrete / Venetian Stucco)', rate: '₹45 - ₹160 / sq.ft' },
       { type: 'Wall Waterproofing & Seepage Treatment', rate: '₹25 - ₹50 / sq.ft' },
       { type: 'Industrial & Commercial Floor Coating (Epoxy / PU)', rate: '₹45 - ₹110 / sq.ft' },
       { type: 'Terrace Waterproofing (3 to 5 Layers)', rate: '₹35 - ₹85 / sq.ft' },
