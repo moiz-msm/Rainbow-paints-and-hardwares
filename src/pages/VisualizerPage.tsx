@@ -58,7 +58,7 @@ export default function VisualizerPage() {
               Free AI Home Paint &amp; Colour Visualiser
             </h1>
             <p className="text-xs sm:text-sm text-ivory/70 mt-1">
-              Paint your house online free — upload your own photo, test any #HEX colour code, or preview 32 interiors, facades, woodwork &amp; roof tiles with Asian Paints &amp; Berger shades and wall textures.
+              Paint your house online free — upload your own photo for one-tap AI wall detection with unlimited surfaces, test any #HEX colour code, or preview 32 interiors, facades, woodwork &amp; roof tiles with Asian Paints &amp; Berger shades and wall textures.
             </p>
           </div>
           <div className="flex items-center gap-2.5 shrink-0">

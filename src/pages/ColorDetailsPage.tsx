@@ -4,6 +4,7 @@ import { useParams, Link, useNavigate } from "react-router-dom";
 import SEO from "../components/SEO";
 import { shadeService, Shade } from "../services/shadeService";
 import { buildArchitecturalHarmonies } from "../lib/visualizer/colorScience";
+import { findCrossBrandMatches, type BrandMatchGroup } from "../utils/colorMatcher";
 import { useWishlistStore } from "../store/useWishlistStore";
 import { useAuthStore } from "../store/useAuthStore";
 import { shouldUseDarkInk, buildShadeShareCardBlob } from "../utils/shadeCardUtils";
@@ -18,6 +19,7 @@ import {
   Check,
   Copy,
   ArrowRight,
+  Pipette,
 } from "lucide-react";
 
 export default function ColorDetailsPage() {
@@ -157,20 +159,17 @@ export default function ColorDetailsPage() {
     });
   };
 
-  // Determine complementary and similar colors (mock logic or simple family filtering could be used)
+  // Determine cross-brand equivalents, harmonious pairings, and perceptually similar shades
   const [similarShades, setSimilarShades] = useState<Shade[]>([]);
   const [pairedShades, setPairedShades] = useState<Shade[]>([]);
+  const [otherBrandMatches, setOtherBrandMatches] = useState<BrandMatchGroup[]>([]);
   useEffect(() => {
     if (!shade) return;
-    shadeService
-      .getShades({ brand: shade.brand, family: shade.family, limit: 15 })
-      .then((res) => {
-        setSimilarShades(
-          res.shades.filter((s) => s.id !== shade.id).slice(0, 10),
-        );
-      });
+    let active = true;
 
     shadeService.getShades({ brand: 'all', limit: 30000 }).then(({ shades: pool }) => {
+      if (!active) return;
+
       const harmonies = buildArchitecturalHarmonies(shade.hex, pool);
       const unique = new Map<string, Shade>();
       for (const h of harmonies) {
@@ -182,7 +181,39 @@ export default function ColorDetailsPage() {
         }
       }
       setPairedShades(Array.from(unique.values()).slice(0, 5));
+
+      const crossResult = findCrossBrandMatches(shade.hex, pool, {
+        perBrandLimit: 10,
+        overallLimit: 10,
+        excludeShadeId: shade.id,
+      });
+
+      const currentBrandLower = shade.brand.toLowerCase();
+      const sameBrandGroup = crossResult.byBrand.find((g) =>
+        currentBrandLower.includes(g.brandId)
+      );
+      if (sameBrandGroup && sameBrandGroup.matches.length > 0) {
+        setSimilarShades(sameBrandGroup.matches.slice(0, 10).map((m) => m.shade));
+      } else {
+        setSimilarShades(
+          pool
+            .filter((s) => s.brand === shade.brand && s.id !== shade.id && s.family === shade.family)
+            .slice(0, 10)
+        );
+      }
+
+      const otherBrands = crossResult.byBrand
+        .filter((g) => !currentBrandLower.includes(g.brandId) && g.matches.length > 0)
+        .map((g) => ({
+          ...g,
+          matches: g.matches.slice(0, 2),
+        }));
+      setOtherBrandMatches(otherBrands);
     });
+
+    return () => {
+      active = false;
+    };
   }, [shade]);
 
   const seoTitle = shade ? `${shade.name} ${shade.shadeCode} | ${shade.brand} Colour Shade Card 2026` : "Paint Shade Details | Rainbow Paints";
@@ -783,7 +814,15 @@ export default function ColorDetailsPage() {
                 </Link>
               </div>
 
-              <div className="grid grid-cols-3 gap-2">
+              <div className="grid grid-cols-2 sm:grid-cols-4 gap-2">
+                <Link
+                  to={`/color-picker?shade=${encodeURIComponent(shade.id)}`}
+                  className="h-9 px-3 rounded-xl border border-royale-accent bg-white hover:border-gold/60 text-ivory/80 hover:text-ivory text-xs font-medium flex items-center justify-center gap-1.5 transition-all whitespace-nowrap"
+                >
+                  <Pipette className="w-3.5 h-3.5 shrink-0 text-gold" />
+                  <span>Match Brands</span>
+                </Link>
+
                 <button
                   type="button"
                   onClick={handleShareShade}
@@ -841,6 +880,113 @@ export default function ColorDetailsPage() {
             </div>
           </div>
         </div>
+
+        {/* Closest Equivalent Shades in Other Brands */}
+        {otherBrandMatches.length > 0 && (
+          <section className="mt-16 pt-14 border-t border-royale-accent">
+            <div className="flex flex-wrap items-baseline justify-between gap-3 mb-6">
+              <div>
+                <span className="text-[11px] font-semibold uppercase tracking-[0.14em] text-gold block mb-1">
+                  Cross-Brand Shade Equivalence
+                </span>
+                <h2 className="text-2xl sm:text-[28px] font-serif font-medium text-ivory">
+                  Closest Matches for {shade.name} in Other Brands
+                </h2>
+              </div>
+              <Link
+                to={`/color-picker?shade=${encodeURIComponent(shade.id)}`}
+                className="text-xs font-medium text-ivory hover:text-gold hover:underline flex items-center gap-1 whitespace-nowrap transition-colors"
+              >
+                <span>Open Full Colour Picker &amp; Matcher</span>
+                <ArrowRight className="w-3.5 h-3.5" />
+              </Link>
+            </div>
+
+            <div className="grid grid-cols-1 md:grid-cols-3 gap-5">
+              {otherBrandMatches.map((group) => (
+                <div
+                  key={group.brandId}
+                  className="bg-white border border-royale-accent rounded-2xl p-4 sm:p-5 flex flex-col gap-3.5"
+                >
+                  <div className="flex items-center justify-between gap-2 pb-2.5 border-b border-royale-accent/70">
+                    <h3 className="text-sm font-semibold text-ivory">{group.brandName}</h3>
+                    <span className="text-[10px] uppercase tracking-[0.1em] text-ivory/50">
+                      Closest Matches
+                    </span>
+                  </div>
+
+                  <div className="space-y-3">
+                    {group.matches.map((m) => {
+                      const matchDark = shouldUseDarkInk(m.shade.hex);
+                      return (
+                        <Link
+                          key={m.shade.id}
+                          to={shadeService.getShadeUrl(m.shade)}
+                          className="group/card block rounded-xl overflow-hidden border border-royale-accent/80 hover:border-gold/60 transition-all hover:shadow-[0_12px_26px_-14px_rgba(26,54,93,0.2)]"
+                        >
+                          <div className="flex h-20 w-full">
+                            <div
+                              className="w-[30%] h-full p-2 flex items-end"
+                              style={{ backgroundColor: shade.hex }}
+                              title={`${shade.brand} ${shade.name}`}
+                            >
+                              <span
+                                className={`text-[9px] font-semibold uppercase tracking-[0.08em] truncate ${
+                                  darkInk ? "text-ivory/65" : "text-white/75"
+                                }`}
+                              >
+                                Current
+                              </span>
+                            </div>
+                            <div
+                              className="flex-1 h-full p-2.5 flex flex-col justify-between"
+                              style={{ backgroundColor: m.shade.hex }}
+                            >
+                              <div className="flex items-center justify-end">
+                                <span
+                                  className={`text-[10px] font-mono font-semibold tabular-nums ${
+                                    matchDark ? "text-ivory/85" : "text-white/90"
+                                  }`}
+                                >
+                                  {m.matchPercent}%
+                                </span>
+                              </div>
+                              <div className="min-w-0">
+                                <p
+                                  className={`text-xs font-semibold leading-tight truncate ${
+                                    matchDark ? "text-ivory" : "text-white"
+                                  }`}
+                                >
+                                  {m.shade.name}
+                                </p>
+                                <p
+                                  className={`text-[10px] font-mono tabular-nums truncate ${
+                                    matchDark ? "text-ivory/75" : "text-white/80"
+                                  }`}
+                                >
+                                  {m.shade.shadeCode}
+                                </p>
+                              </div>
+                            </div>
+                          </div>
+                          <div className="px-3 py-2 bg-white flex items-center justify-between text-[11px] text-ivory/65">
+                            <span>
+                              {m.matchLabel} <span className="opacity-40">·</span>{" "}
+                              <span className="font-mono tabular-nums">ΔE {m.deltaE.toFixed(1)}</span>
+                            </span>
+                            <span className="font-mono text-[10px] text-ivory/50">
+                              {m.shade.hex.toUpperCase()}
+                            </span>
+                          </div>
+                        </Link>
+                      );
+                    })}
+                  </div>
+                </div>
+              ))}
+            </div>
+          </section>
+        )}
 
         {/* Room Inspiration */}
         <section className="mt-16 pt-14 border-t border-royale-accent">

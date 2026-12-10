@@ -224,10 +224,12 @@ export const useDeliveryStore = create<DeliveryState>()(
             if (data.serviceable) {
               const isLocal = cleanedPincode.startsWith('641');
               const isFree = isLocal && subtotal >= 10000;
-              const activeDetails = {
+              const tatDays = typeof data.tatDays === 'number' ? data.tatDays : (isLocal ? 1 : undefined);
+              const durationMin = isLocal ? 120 : (tatDays ? tatDays * 1440 : 7200);
+              const activeDetails: DeliveryDetails = {
                 zone: {
                   id: isLocal ? 'LOCAL' : 'PAN-INDIA',
-                  name: data.courier || 'Delhivery Express',
+                  name: data.courier || 'Delhivery Surface',
                   minKm: 0,
                   maxKm: 999999,
                   charge: data.shippingFee,
@@ -236,16 +238,21 @@ export const useDeliveryStore = create<DeliveryState>()(
                 },
                 distanceKm: isLocal ? 5 : 1200,
                 durationText: data.eta,
-                durationMin: isLocal ? 120 : 4320,
+                durationMin,
                 shippingFee: data.shippingFee,
                 isFree,
                 freeThresholdRemaining: isLocal ? Math.max(0, 10000 - subtotal) : 0,
                 eta: data.eta,
                 expectedDeliveryDate: data.expected_delivery_date,
+                tatDays,
+                tatSource: data.tatSource,
+                city: data.city,
+                state: data.state,
+                isOda: Boolean(data.isOda),
                 serviceable: true
               };
 
-              const legacyEstimation = {
+              const legacyEstimation: EstimationResult = {
                 serviceable: true,
                 distance: activeDetails.distanceKm,
                 durationMin: activeDetails.durationMin,
@@ -253,10 +260,15 @@ export const useDeliveryStore = create<DeliveryState>()(
               };
 
               const locationData = await fetchGeocodeByPincode(cleanedPincode);
+              const delhiveryLocationLabel = data.city
+                ? [data.city, data.state].filter(Boolean).join(', ')
+                : null;
 
               set({
                 pincode: cleanedPincode,
-                locationName: locationData?.address || (isLocal ? 'Coimbatore Region' : `Pincode ${cleanedPincode}`),
+                locationName: delhiveryLocationLabel || locationData?.address || (isLocal ? 'Coimbatore Region' : `Pincode ${cleanedPincode}`),
+                detectedCity: data.city || null,
+                detectedState: data.state || null,
                 latitude: locationData?.lat || 11.00284,
                 longitude: locationData?.lon || 76.96918,
                 distanceKm: activeDetails.distanceKm,
@@ -340,8 +352,26 @@ export const useDeliveryStore = create<DeliveryState>()(
       },
 
       updateCartSubtotal: (subtotal: number) => {
-        const currentDistance = get().distanceKm;
+        const { distanceKm: currentDistance, deliveryDetails: currentDetails, pincode: currentPincode } = get();
         set({ cartSubtotal: subtotal });
+
+        // Preserve live Delhivery / regional TAT details; only update local free-shipping threshold
+        if (currentDetails && (currentDetails.tatSource || currentDetails.expectedDeliveryDate || currentDetails.zone?.id === 'PAN-INDIA' || currentDetails.zone?.id === 'LOCAL')) {
+          const isLocal = Boolean(currentPincode && currentPincode.startsWith('641'));
+          if (isLocal) {
+            const isFree = subtotal >= 10000;
+            const freeThresholdRemaining = Math.max(0, 10000 - subtotal);
+            set({
+              deliveryDetails: {
+                ...currentDetails,
+                isFree,
+                freeThresholdRemaining,
+                shippingFee: isFree ? 0 : currentDetails.zone.charge,
+              }
+            });
+          }
+          return;
+        }
 
         if (currentDistance !== null) {
           const activeDetails = determineDeliveryDetails(currentDistance, subtotal, get().durationMin);
@@ -368,6 +398,20 @@ export const useDeliveryStore = create<DeliveryState>()(
     }),
     {
       name: 'delivery-location-storage',
+      version: 2,
+      migrate: (persistedState: any, version: number) => {
+        if (version < 2 && persistedState) {
+          // Clear legacy hardcoded '3-5 Business Days' cached entries so users get live Delhivery TAT
+          return {
+            ...persistedState,
+            deliveryDetails: null,
+            estimation: null,
+            durationText: null,
+            trackingStatus: 'idle',
+          };
+        }
+        return persistedState;
+      },
       partialize: (state) => ({
         pincode: state.pincode,
         locationName: state.locationName,
@@ -377,6 +421,7 @@ export const useDeliveryStore = create<DeliveryState>()(
         durationText: state.durationText,
         durationMin: state.durationMin,
         deliveryDetails: state.deliveryDetails,
+        estimation: state.estimation,
         trackingStatus: state.trackingStatus,
         hasRequestedPermission: state.hasRequestedPermission,
         cartSubtotal: state.cartSubtotal

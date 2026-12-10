@@ -8,6 +8,7 @@ import { buildWaterBasedPrimerHeroSummary, getWaterBasedWallPrimerRole } from '.
 import { HD_PACKSHOT_IMAGES, upgradeCdnImageUrl } from './src/constants/hdPackshotImages';
 import { getOptimizedImageUrl, generateSrcSet } from './src/utils/imageUtils';
 import {
+  getColorPickerSeoData,
   getColoursSeoData,
   getTextureFinishSeoData,
   getTexturesMainSeoData,
@@ -214,9 +215,10 @@ mockProducts.forEach((product: any) => {
     const vPrice = product.sizePrices && product.sizePrices[sizeVal]
       ? product.sizePrices[sizeVal]
       : Math.round(basePrice * sizeVal * sizeDiscount);
+    const sizeLabel = sizeVal < 1 && unitSymbol === 'L' ? `${Math.round(sizeVal * 1000)}ml` : `${sizeVal}${unitSymbol}`;
     return {
       "@type": "Offer",
-      "name": `${product.name} - ${sizeVal}${unitSymbol} Pack`,
+      "name": `${product.name} - ${sizeLabel} Pack`,
       "sku": `RP-PG-${product.id || slug}_rp-${product.id || slug}-${String(sizeVal).toLowerCase()}${unitSymbol.toLowerCase()}`,
       "mpn": `MPN-${product.id || slug}-${sizeVal}${unitSymbol}`,
       "price": String(vPrice),
@@ -383,7 +385,13 @@ Object.keys(subCategories).forEach(cat => {
             "offers": {
               "@type": "Offer",
               "priceCurrency": "INR",
-              "price": String(p.basePrice || (p.sizes && p.sizes[0] ? p.sizes[0] * 850 : 850)),
+              "price": String((() => {
+                const firstSz = p.sizes && p.sizes.length ? p.sizes[0] : 1;
+                if (p.sizePrices && p.sizePrices[firstSz]) return p.sizePrices[firstSz];
+                const parsed = typeof p.price === 'string' ? parseFloat(p.price.replace(/[^0-9.]/g, '')) : Number(p.price);
+                if (Number.isFinite(parsed) && parsed > 0) return Math.round(parsed);
+                return p.basePrice || 850;
+              })()),
               "availability": "https://schema.org/InStock"
             }
           }
@@ -507,7 +515,13 @@ brands.filter(b => b !== "All Brands").forEach(brand => {
           "offers": {
             "@type": "Offer",
             "priceCurrency": "INR",
-            "price": String(p.basePrice || (p.sizes && p.sizes[0] ? p.sizes[0] * 850 : 850)),
+            "price": String((() => {
+              const firstSz = p.sizes && p.sizes.length ? p.sizes[0] : 1;
+              if (p.sizePrices && p.sizePrices[firstSz]) return p.sizePrices[firstSz];
+              const parsed = typeof p.price === 'string' ? parseFloat(p.price.replace(/[^0-9.]/g, '')) : Number(p.price);
+              if (Number.isFinite(parsed) && parsed > 0) return Math.round(parsed);
+              return p.basePrice || 850;
+            })()),
             "availability": "https://schema.org/InStock"
           }
         }
@@ -520,7 +534,7 @@ brands.filter(b => b !== "All Brands").forEach(brand => {
 
 console.log("Generating static HTML for Visualizer, Textures, Colours & Utility routes...");
 
-// 1. /visualizer
+// 1. /visualizer & /color-picker
 {
   const visSeo = getVisualizerSeoData();
   generateHtml(
@@ -530,6 +544,16 @@ console.log("Generating static HTML for Visualizer, Textures, Colours & Utility 
     'https://www.rainbowpaint.in/IMG_20260630_162408.webp',
     visSeo.schemas,
     visSeo.keywords
+  );
+
+  const pickerSeo = getColorPickerSeoData();
+  generateHtml(
+    'color-picker',
+    pickerSeo.title,
+    pickerSeo.description,
+    'https://www.rainbowpaint.in/IMG_20260630_162408.webp',
+    pickerSeo.schemas,
+    pickerSeo.keywords
   );
 }
 
@@ -635,7 +659,34 @@ console.log("Generating static HTML for Visualizer, Textures, Colours & Utility 
   });
 }
 
-// 4. Utility tools & content routes
+// 4. Utility tools, shop & content routes
+generateHtml(
+  'buy-paint-online',
+  'Buy Paint Online in Coimbatore & India – Wholesale Prices | Rainbow',
+  'Shop Asian Paints, Berger, MRF Vapocure, Dr. Fixit & Birla White paints online at direct wholesale dealer prices with computerized tinting & pan-India delivery.',
+  'https://www.rainbowpaint.in/IMG_20260630_162408.webp',
+  undefined,
+  'buy paint online, asian paints online price, berger paints online, wholesale paint store coimbatore, interior exterior paint online'
+);
+
+generateHtml(
+  'about',
+  'About Rainbow Paints & Hardwares – Authorised Dealer Since 1995',
+  'Learn about Rainbow Paints & Hardwares in Kattoor, Coimbatore — authorised dealer for Asian Paints, Berger, MRF Vapocure, Dr. Fixit, Birla White & industrial coatings.'
+);
+
+generateHtml(
+  'blog',
+  'Painting Tips, Colour Guides & Waterproofing Blog | Rainbow Paints',
+  'Read expert home painting guides, Coimbatore painting cost breakdowns, terrace waterproofing advice, and industrial coating tips from Rainbow Paints.'
+);
+
+generateHtml(
+  'painting-services',
+  'Professional House Painting Services in Coimbatore | Rainbow Paints',
+  'Book expert interior, exterior, waterproofing, wood polish & industrial floor painting services in Coimbatore with genuine Asian Paints & Berger materials.'
+);
+
 generateHtml(
   'calculator',
   'Paint Cost Calculator & Estimator | Asian Paints | Rainbow Paints',

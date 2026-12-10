@@ -20,10 +20,21 @@ export default function DeliveryEstimator() {
   const [internalError, setInternalError] = useState('');
   const [isModalOpen, setIsModalOpen] = useState(false);
 
-  // Sync input with store pincode if it changes externally
+  // Sync input with store pincode if it changes externally, and auto-refresh migrated pincode
   useEffect(() => {
-    if (pincode) setInputPincode(pincode);
-  }, [pincode]);
+    if (pincode) {
+      setInputPincode(pincode);
+      if (trackingStatus === 'idle' && !loading) {
+        updateLocationByPincode(pincode);
+      }
+    }
+  }, [pincode, trackingStatus, loading, updateLocationByPincode]);
+
+  const formattedEta = deliveryDetails?.eta
+    ? (deliveryDetails.expectedDeliveryDate && !deliveryDetails.eta.toLowerCase().includes('minute') && !deliveryDetails.eta.toLowerCase().includes('same day')
+        ? `${deliveryDetails.eta} (by ${deliveryDetails.expectedDeliveryDate.replace(/\s+\d{4}$/, '')})`
+        : deliveryDetails.eta)
+    : (estimation ? estimation.text.replace(/Estimated delivery:\s*(ETA:\s*)?/g, '') : '');
 
   const handlePincodeSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
@@ -62,10 +73,10 @@ export default function DeliveryEstimator() {
         </div>
 
         <div className="flex items-center gap-3 border-l border-zinc-100 group-hover:border-gold/20 transition-colors pl-4">
-          {!loading && pincode && trackingStatus === 'serviceable' && (estimation || deliveryDetails) ? (
+          {!loading && pincode && trackingStatus === 'serviceable' && (deliveryDetails || estimation) ? (
             <div className="flex items-center gap-1.5 text-emerald-600">
-              <Clock className="w-4 h-4" />
-              <span className="font-semibold">{estimation ? estimation.text.replace(/Estimated delivery:\s*(ETA:\s*)?/g, '') : (deliveryDetails?.eta || '24 hrs')}</span>
+              <Clock className="w-4 h-4 shrink-0" />
+              <span className="font-semibold whitespace-nowrap">{formattedEta}</span>
             </div>
           ) : !loading && pincode && trackingStatus === 'not-serviceable' ? (
             <div className="flex items-center gap-1.5 text-rose-500">
@@ -136,10 +147,10 @@ export default function DeliveryEstimator() {
                   </div>
                   <button
                     type="submit"
-                    disabled={loading || inputPincode.length < 6 || (inputPincode === pincode && trackingStatus !== 'idle')}
+                    disabled={loading || inputPincode.length < 6}
                     className="px-6 py-3 bg-[#2a8024] hover:bg-[#20691b] transition-colors text-white font-bold rounded-xl disabled:opacity-50 disabled:cursor-not-allowed shrink-0"
                   >
-                    Apply
+                    {loading ? 'Checking...' : 'Check'}
                   </button>
                 </div>
                 
@@ -166,12 +177,12 @@ export default function DeliveryEstimator() {
                   </motion.div>
                 )}
                 
-                {/* Serviceable State within Modal (if just tracked via GPS) */}
-                {!loading && pincode === inputPincode && trackingStatus === 'serviceable' && !internalError && (estimation || deliveryDetails) && (
+                {/* Serviceable State within Modal */}
+                {!loading && pincode === inputPincode && trackingStatus === 'serviceable' && !internalError && (deliveryDetails || estimation) && (
                   <motion.div initial={{ opacity: 0, y: 5 }} animate={{ opacity: 1, y: 0 }} className="flex items-start gap-2 mt-2">
                     <Clock className="w-4 h-4 text-emerald-600 shrink-0 mt-0.5" />
                     <p className="text-sm font-medium text-emerald-600">
-                      Serviceable! {estimation ? estimation.text.replace(/Estimated delivery:\s*(ETA:\s*)?/g, '') : (deliveryDetails?.eta || '24 hrs')}
+                      Serviceable{locationName ? ` (${locationName})` : ''}! {formattedEta}
                     </p>
                   </motion.div>
                 )}

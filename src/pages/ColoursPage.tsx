@@ -10,6 +10,8 @@ import {
   Heart,
   Share2,
   Check,
+  Pipette,
+  Camera,
 } from 'lucide-react';
 import { converter } from 'culori';
 import SEO from '../components/SEO';
@@ -505,6 +507,16 @@ function ShadeMiniFrame({
             </Link>
           </div>
 
+          {/* Match Across Other Brands Quick Action */}
+          <Link
+            to={`/color-picker?shade=${encodeURIComponent(shade.id)}`}
+            onClick={onClose}
+            className="h-9 px-3 rounded-lg border border-royale-accent bg-royale-bg/60 hover:bg-royale-surface hover:border-gold/60 text-ivory text-xs font-medium flex items-center justify-center gap-1.5 transition-colors whitespace-nowrap"
+          >
+            <Pipette className="w-3.5 h-3.5 shrink-0 text-gold" />
+            <span>Find Same Shade in Other Brands</span>
+          </Link>
+
           {/* Secondary Micro-Action Pair */}
           <div className="grid grid-cols-2 gap-2">
             <button
@@ -830,12 +842,20 @@ export default function ColoursPage() {
             {isUniversalSearch ? 'Search All Colours' : `${activeBrand.name} Colours`}
           </h1>
 
-          <div className="flex items-center gap-2.5 shrink-0">
+          <div className="flex flex-wrap items-center gap-2 shrink-0">
             <Link
-              to="/textures"
-              className="min-h-[42px] px-4 rounded-full border border-royale-accent bg-white hover:border-gold/60 text-xs font-medium text-ivory flex items-center whitespace-nowrap transition-colors"
+              to="/color-picker"
+              className="min-h-[42px] px-4 rounded-full border border-royale-accent bg-white hover:border-gold/60 text-xs font-medium text-ivory flex items-center gap-1.5 whitespace-nowrap transition-colors"
             >
-              Textures &amp; Metallic
+              <Pipette className="w-3.5 h-3.5 text-gold shrink-0" />
+              <span>Colour Picker &amp; Match</span>
+            </Link>
+            <Link
+              to="/color-picker?mode=photo"
+              className="min-h-[42px] px-4 rounded-full border border-royale-accent bg-white hover:border-gold/60 text-xs font-medium text-ivory flex items-center gap-1.5 whitespace-nowrap transition-colors"
+            >
+              <Camera className="w-3.5 h-3.5 text-gold shrink-0" />
+              <span>Match from Photo</span>
             </Link>
             <Link
               to="/visualizer"

@@ -141,8 +141,22 @@ export interface DeliveryDetails {
   freeThresholdRemaining: number;
   eta: string;
   expectedDeliveryDate?: string;
+  tatDays?: number;
+  tatSource?: 'delhivery_live' | 'regional_estimate' | 'local_hub';
+  city?: string;
+  state?: string;
+  isOda?: boolean;
   serviceable: boolean;
   weightEstimation?: CartWeightEstimation;
+}
+
+function estimateSurfaceTransitFromDistance(distanceKm: number): { days: number; label: string } {
+  if (distanceKm <= 350) return { days: 3, label: '2–3 Days' };
+  if (distanceKm <= 700) return { days: 4, label: '3–4 Days' };
+  if (distanceKm <= 1200) return { days: 5, label: '4–5 Days' };
+  if (distanceKm <= 1800) return { days: 6, label: '5–6 Days' };
+  if (distanceKm <= 2400) return { days: 7, label: '6–7 Days' };
+  return { days: 9, label: '7–9 Days' };
 }
 
 /**
@@ -151,7 +165,7 @@ export interface DeliveryDetails {
 export function determineDeliveryDetails(distanceKm: number, cartSubtotal: number, apiDurationMin?: number | null, cartItems?: any[]): DeliveryDetails {
   const weightEst = estimateCartWeightAndDimensions(cartItems);
 
-  // If distance > 35 km (or out of local Coimbatore radius, e.g. Haldwani 236139), route via Delhivery Pan-India Courier
+  // If distance > 35 km (or out of local Coimbatore radius), route via Delhivery Pan-India Surface Courier
   const isPanIndia = distanceKm > 35;
 
   if (isPanIndia) {
@@ -161,24 +175,33 @@ export function determineDeliveryDetails(distanceKm: number, cartSubtotal: numbe
     const baseShippingFee = panIndiaBaseCharge + weightCharge;
     const isFree = false;
     const shippingFee = baseShippingFee;
+    const transit = estimateSurfaceTransitFromDistance(distanceKm);
+    const expectedDeliveryDate = new Date(Date.now() + transit.days * 24 * 60 * 60 * 1000).toLocaleDateString('en-IN', {
+      day: 'numeric',
+      month: 'short',
+      year: 'numeric',
+    });
 
     return {
       zone: {
         id: 'PAN-INDIA',
-        name: 'Delhivery Pan-India Express Surface',
+        name: 'Delhivery Surface',
         minKm: 35,
         maxKm: 999999,
         charge: panIndiaBaseCharge,
         freeThreshold: 10000,
-        eta: '3–5 Business Days'
+        eta: transit.label
       },
       distanceKm: parseFloat(distanceKm.toFixed(1)),
-      durationText: '3–5 Business Days',
-      durationMin: 4320, // 3 days in mins
+      durationText: transit.label,
+      durationMin: transit.days * 1440,
       shippingFee,
       isFree,
       freeThresholdRemaining: 0,
-      eta: '3–5 Business Days (via Delhivery)',
+      eta: transit.label,
+      expectedDeliveryDate,
+      tatDays: transit.days,
+      tatSource: 'regional_estimate',
       serviceable: true,
       weightEstimation: weightEst
     };

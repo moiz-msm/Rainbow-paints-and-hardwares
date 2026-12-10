@@ -77,12 +77,20 @@ export default function PincodeChecker({ onVerified }: { onVerified?: (details: 
               {msg.type === 'success' && deliveryDetails && (
                 <div className="mt-1.5 pt-1.5 border-t border-emerald-200/60 flex flex-col gap-1 text-[11px]">
                   <div className="flex items-center gap-1.5 text-emerald-700">
-                    <Clock className="w-3.5 h-3.5" />
-                    <span>Estimated Delivery: <strong>{deliveryDetails.eta}</strong></span>
+                    <Clock className="w-3.5 h-3.5 shrink-0" />
+                    <span>
+                      Estimated Delivery: <strong>{deliveryDetails.eta}</strong>
+                      {deliveryDetails.expectedDeliveryDate && !deliveryDetails.eta.toLowerCase().includes('minute') && !deliveryDetails.eta.toLowerCase().includes('same day')
+                        ? ` (by ${deliveryDetails.expectedDeliveryDate})`
+                        : ''}
+                    </span>
                   </div>
                   <div className="flex items-center gap-1.5 text-emerald-700">
-                    <Truck className="w-3.5 h-3.5" />
-                    <span>Shipping: <strong>{deliveryDetails.shippingFee === 0 ? 'FREE' : `₹${deliveryDetails.shippingFee}`}</strong> ({deliveryDetails.zone.name})</span>
+                    <Truck className="w-3.5 h-3.5 shrink-0" />
+                    <span>
+                      Shipping: <strong>{deliveryDetails.shippingFee === 0 ? 'FREE' : `₹${deliveryDetails.shippingFee}`}</strong> ({deliveryDetails.zone.name}
+                      {deliveryDetails.city ? ` · ${deliveryDetails.city}${deliveryDetails.state ? `, ${deliveryDetails.state}` : ''}` : ''})
+                    </span>
                   </div>
                 </div>
               )}

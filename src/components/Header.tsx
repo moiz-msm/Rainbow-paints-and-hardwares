@@ -61,6 +61,7 @@ export default function Header() {
     { name: 'Shop', href: '/buy-paint-online' },
     { name: 'Services', href: '/painting-services' },
     { name: 'Colours', href: '/colours' },
+    { name: 'Picker', href: '/color-picker' },
     { name: 'Textures', href: '/textures' },
     { name: 'Visualizer', href: '/visualizer' },
     { name: 'Calculator', href: '/calculator' },

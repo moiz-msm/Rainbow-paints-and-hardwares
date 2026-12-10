@@ -48,7 +48,7 @@ export default function CartDrawer() {
     });
     
     message += `📍 *Delivery Pincode:* ${pincode} (${deliveryDetails.zone.name})\n`;
-    message += `⏱️ *Estimated Delivery Time:* ${deliveryDetails.eta}\n`;
+    message += `⏱️ *Estimated Delivery Time:* ${deliveryDetails.eta}${deliveryDetails.expectedDeliveryDate ? ` (by ${deliveryDetails.expectedDeliveryDate})` : ''}\n`;
     message += `🚚 *Shipping Cost:* ${deliveryDetails.shippingFee === 0 ? 'FREE' : `₹${deliveryDetails.shippingFee}`}\n`;
     message += `💰 *Grand Total:* *₹${grandTotal.toLocaleString()}*\n\n`;
     message += "Please confirm availability and dispatch details.";
@@ -208,9 +208,14 @@ export default function CartDrawer() {
                     </p>
                   )}
                   {deliveryDetails && (
-                    <div className="mt-2 pt-2 border-t border-zinc-100 flex items-center justify-between text-[11px] text-zinc-600">
+                    <div className="mt-2 pt-2 border-t border-zinc-100 flex items-center justify-between gap-2 text-[11px] text-zinc-600">
                       <span>Shipping: <strong className="text-zinc-900">{shippingFee === 0 ? 'FREE' : `₹${shippingFee}`}</strong></span>
-                      <span>ETA: <strong className="text-zinc-900">{deliveryDetails.eta}</strong></span>
+                      <span className="text-right">
+                        ETA: <strong className="text-zinc-900">{deliveryDetails.eta}</strong>
+                        {deliveryDetails.expectedDeliveryDate && !deliveryDetails.eta.toLowerCase().includes('minute') && !deliveryDetails.eta.toLowerCase().includes('same day')
+                          ? <span className="text-zinc-500"> ({deliveryDetails.expectedDeliveryDate.replace(/\s+\d{4}$/, '')})</span>
+                          : null}
+                      </span>
                     </div>
                   )}
                 </div>

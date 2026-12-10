@@ -9,10 +9,11 @@ const APP_URL = 'https://www.rainbowpaint.in';
 function generateSitemap() {
   const urls = [
     '/',
+    '/buy-paint-online',
     '/about',
-    '/contact',
     '/faqs',
     '/colours',
+    '/color-picker',
     '/textures',
     '/visualizer',
     '/calculator',
@@ -120,8 +121,12 @@ function generateSitemap() {
      urls.push(`/p/${slug}`);
   });
 
+  const uniqueUrls = Array.from(new Set(urls));
+  const lastMod = new Date().toISOString().split('T')[0];
+
   const getPriorityAndFreq = (url: string): { priority: string; changefreq: string } => {
     if (url === '/') return { priority: '1.0', changefreq: 'daily' };
+    if (url === '/buy-paint-online' || url === '/visualizer' || url === '/textures' || url === '/colours' || url === '/color-picker') return { priority: '0.9', changefreq: 'daily' };
     if (url.startsWith('/c/') || url.startsWith('/brands/')) return { priority: '0.9', changefreq: 'weekly' };
     if (url.startsWith('/p/')) return { priority: '0.8', changefreq: 'weekly' };
     if (url.startsWith('/store/') || url.startsWith('/painting-services') || url.startsWith('/services/')) return { priority: '0.8', changefreq: 'weekly' };
@@ -131,10 +136,11 @@ function generateSitemap() {
   };
 
   const sitemap = `<?xml version="1.0" encoding="UTF-8"?><urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-${urls.map(url => {
+${uniqueUrls.map(url => {
   const { priority, changefreq } = getPriorityAndFreq(url);
   return `  <url>
     <loc>${APP_URL}${url.replace(/&/g, '&amp;')}</loc>
+    <lastmod>${lastMod}</lastmod>
     <changefreq>${changefreq}</changefreq>
     <priority>${priority}</priority>
   </url>`;
@@ -142,7 +148,7 @@ ${urls.map(url => {
 </urlset>`;
 
   fs.writeFileSync(path.join(process.cwd(), 'public', 'sitemap.xml'), sitemap);
-  console.log('Generated public/sitemap.xml');
+  console.log(`Generated public/sitemap.xml (${uniqueUrls.length} URLs)`);
 }
 
 function generateFeed() {
@@ -180,15 +186,16 @@ ${mockProducts.flatMap((p: any) => {
     const finalPrice = p.sizePrices && p.sizePrices[sizeVal]
       ? p.sizePrices[sizeVal]
       : Math.round(basePrice * sizeVal * sizeDiscount);
+    const sizeLabel = sizeVal < 1 && unitSymbol === 'L' ? `${Math.round(sizeVal * 1000)}ml` : `${sizeVal}${unitSymbol}`;
     const pUrl = `${APP_URL}/p/${slug}?size=${sizeVal}`;
     const variantId = `RP-${p.id || slug}-${String(sizeVal).toLowerCase()}${unitSymbol.toLowerCase()}`;
-    const title = `${p.brand ? p.brand + ' ' : ''}${p.name} - ${sizeVal}${unitSymbol}`.replace(/&/g, '&amp;');
+    const title = `${p.brand ? p.brand + ' ' : ''}${p.name} - ${sizeLabel}`.replace(/&/g, '&amp;');
 
     return `    <item>
       <g:id>${variantId}</g:id>
       <g:item_group_id>${p.id || slug}</g:item_group_id>
       <g:title>${title}</g:title>
-      <g:description>${(p.name || '').replace(/&/g, '&amp;')} by ${(p.brand || '').replace(/&/g, '&amp;')} - ${(p.category || '').replace(/&/g, '&amp;')} &gt; ${(p.subCategory || '').replace(/&/g, '&amp;')}. Available in ${sizeVal}${unitSymbol} size.</g:description>
+      <g:description>${(p.name || '').replace(/&/g, '&amp;')} by ${(p.brand || '').replace(/&/g, '&amp;')} - ${(p.category || '').replace(/&/g, '&amp;')} &gt; ${(p.subCategory || '').replace(/&/g, '&amp;')}. Available in ${sizeLabel} size.</g:description>
       <g:link>${pUrl.replace(/&/g, '&amp;')}</g:link>
       <g:image_link>${p.image ? (p.image.startsWith('http') ? p.image : APP_URL + p.image) : ''}</g:image_link>
       <g:condition>new</g:condition>

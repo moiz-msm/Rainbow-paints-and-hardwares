@@ -1,6 +1,6 @@
 import React, { useRef, useState, useEffect } from "react";
 import { motion } from "framer-motion";
-import { Palette, Calculator, ArrowRight, Sparkles, Scale, Layers } from "lucide-react";
+import { Palette, Calculator, ArrowRight, Sparkles, Scale, Layers, Pipette } from "lucide-react";
 import { Link } from "react-router-dom";
 
 const tools = [
@@ -15,6 +15,18 @@ const tools = [
     descClass: "text-[#5C4420]",
     iconColor: "text-[#997736]",
     emoji: "🎨",
+  },
+  {
+    title: "Colour Picker & Matcher",
+    desc: "Match any brand shade across Asian Paints, Berger, MRF & RAL or upload a photo.",
+    icon: Pipette,
+    link: "/color-picker",
+    actionText: "Match Colours",
+    bgClass: "bg-gradient-to-br from-[#FBF0E6] to-[#EAD1BE]",
+    textClass: "text-[#422312]",
+    descClass: "text-[#63361F]",
+    iconColor: "text-[#A0562D]",
+    emoji: "🧪",
   },
   {
     title: "Colour Visualizer",
@@ -114,7 +126,7 @@ export default function ToolsOverview() {
         <div 
           ref={scrollRef}
           onScroll={handleScroll}
-          className="flex md:grid md:grid-cols-3 lg:grid-cols-5 gap-4 overflow-x-auto md:overflow-visible snap-x snap-mandatory px-4 md:px-0 -mx-4 md:mx-0 no-scrollbar pb-2 md:pb-0 max-w-7xl mx-auto"
+          className="flex md:grid md:grid-cols-3 lg:grid-cols-3 gap-4 overflow-x-auto md:overflow-visible snap-x snap-mandatory px-4 md:px-0 -mx-4 md:mx-0 no-scrollbar pb-2 md:pb-0 max-w-6xl mx-auto"
         >
           {tools.map((tool, idx) => (
             <motion.div

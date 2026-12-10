@@ -120,6 +120,7 @@ export default function Footer() {
               <li><Link to="/painting-services" className="text-sm font-light text-ivory/70 hover:text-gold transition-colors flex items-center gap-2"><span className="w-1 h-1 rounded-full bg-gold/30"></span>Painting Services</Link></li>
               <li><Link to="/buy-paint-online" className="text-sm font-light text-ivory/70 hover:text-gold transition-colors flex items-center gap-2"><span className="w-1 h-1 rounded-full bg-gold/30"></span>Products</Link></li>
               <li><Link to="/colours" className="text-sm font-light text-ivory/70 hover:text-gold transition-colors flex items-center gap-2"><span className="w-1 h-1 rounded-full bg-gold/30"></span>Browse Colours</Link></li>
+              <li><Link to="/color-picker" className="text-sm font-light text-ivory/70 hover:text-gold transition-colors flex items-center gap-2"><span className="w-1 h-1 rounded-full bg-gold/30"></span>Colour Picker &amp; Matcher</Link></li>
               <li><Link to="/textures" className="text-sm font-light text-ivory/70 hover:text-gold transition-colors flex items-center gap-2"><span className="w-1 h-1 rounded-full bg-gold/30"></span>Wall Textures &amp; Effects</Link></li>
               <li><Link to="/visualizer" className="text-sm font-light text-ivory/70 hover:text-gold transition-colors flex items-center gap-2"><span className="w-1 h-1 rounded-full bg-gold/30"></span>Free AI Paint Visualiser</Link></li>
               <li><Link to="/calculator" className="text-sm font-light text-ivory/70 hover:text-gold transition-colors flex items-center gap-2"><span className="w-1 h-1 rounded-full bg-gold/30"></span>Estimator</Link></li>
@@ -194,6 +195,8 @@ export default function Footer() {
             </h4>
             <div className="flex flex-wrap justify-center gap-x-4 gap-y-2 text-[10px] text-ivory/50 uppercase tracking-widest font-light">
               <Link to="/colours" className="hover:text-gold transition">All 5,850+ Shades</Link>
+              <span className="opacity-30">&bull;</span>
+              <Link to="/color-picker" className="hover:text-gold transition">Colour Picker &amp; Photo Match</Link>
               <span className="opacity-30">&bull;</span>
               <Link to="/colours/asian-paints" className="hover:text-gold transition">Asian Paints Colours</Link>
               <span className="opacity-30">&bull;</span>

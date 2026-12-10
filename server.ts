@@ -10,6 +10,7 @@ import { HD_PACKSHOT_IMAGES, upgradeCdnImageUrl } from "./src/constants/hdPacksh
 import { getOptimizedImageUrl, generateSrcSet } from "./src/utils/imageUtils";
 import {
   findTextureMetaBySlugOrId,
+  getColorPickerSeoData,
   getColoursSeoData,
   getTextureFinishSeoData,
   getTexturesMainSeoData,
@@ -587,102 +588,297 @@ Please output a valid JSON object matching this structure exactly:
     }
   });
 
+  // In-memory 6-hour cache for Delhivery pin-code & expected TAT lookups (bounded to 2000 entries)
+  interface CachedDelhiveryLookup {
+    serviceable: boolean;
+    message?: string;
+    city?: string;
+    state?: string;
+    prepaid: boolean;
+    cod: boolean;
+    surface: boolean;
+    isOda: boolean;
+    sunTat: boolean;
+    tatDays: number | null;
+    tatSource: 'delhivery_live' | 'regional_estimate';
+    cachedAt: number;
+  }
+  const delhiveryTatCache = new Map<string, CachedDelhiveryLookup>();
+  const DELHIVERY_CACHE_TTL_MS = 6 * 60 * 60 * 1000;
+  const ORIGIN_PINCODE = "641009"; // Rainbow Paints HQ, Coimbatore
+
+  // Realistic Surface transit estimator from Coimbatore (641009) used ONLY if Delhivery live TAT is unavailable
+  const estimateRegionalSurfaceDays = (pincode: string): number => {
+    if (pincode === ORIGIN_PINCODE) return 0;
+    if (pincode.startsWith("641")) return 1;
+    const p2 = Number(pincode.slice(0, 2));
+    const p1 = pincode[0];
+    // Immediate TN / Kerala neighbours (Coimbatore, Tiruppur, Erode, Salem, Palakkad, Thrissur, Kochi, Madurai)
+    if ([63, 64, 67, 68].includes(p2)) return 2;
+    // Rest of Tamil Nadu & Kerala (Chennai 60, Trichy 62, Trivandrum 69)
+    if (p1 === "6") return 3;
+    // Karnataka (Bangalore 56, Mysore/Mangalore 57-59)
+    if ([56, 57, 58, 59].includes(p2)) return 3;
+    // Telangana & Andhra Pradesh (Hyderabad 50, Vijayawada/Vizag 51-53)
+    if (p1 === "5") return 4;
+    // Maharashtra, Goa, MP, Chhattisgarh
+    if ([40, 41, 42, 43, 44].includes(p2)) return 5;
+    if (p1 === "4") return 6;
+    // Gujarat & Rajasthan
+    if (p1 === "3") return 6;
+    // Delhi NCR, Haryana, Punjab, UP
+    if ([11, 12, 13, 14, 15, 16, 20, 21, 22, 23, 27, 28].includes(p2)) return 6;
+    // Uttarakhand, Himachal Pradesh
+    if ([17, 24, 25, 26].includes(p2)) return 7;
+    // Jammu & Kashmir / Ladakh
+    if ([18, 19].includes(p2)) return 9;
+    // West Bengal, Odisha, Bihar, Jharkhand
+    if ([70, 71, 72, 73, 74, 75, 76, 77, 80, 81, 82, 83, 84, 85].includes(p2)) return 6;
+    // Assam & North-East India
+    if ([78, 79].includes(p2)) return 8;
+    return 6;
+  };
+
+  // Compute accurate expected delivery date in IST respecting dispatch cutoff (4 PM IST) & Sunday TAT
+  const computeExpectedDeliveryDate = (tatDays: number, sunTat: boolean): string => {
+    const nowUtcMs = Date.now();
+    const istOffsetMs = 5.5 * 60 * 60 * 1000;
+    const istDate = new Date(nowUtcMs + istOffsetMs);
+    const istHour = istDate.getUTCHours();
+    const istDay = istDate.getUTCDay(); // 0 = Sun
+
+    // Add 1 dispatch handling day if ordered after 4 PM IST or on Sunday
+    let totalDaysToAdd = Math.max(1, Math.round(tatDays));
+    if (istHour >= 16 || istDay === 0) {
+      totalDaysToAdd += 1;
+    }
+
+    const cursor = new Date(istDate.getTime());
+    let added = 0;
+    while (added < totalDaysToAdd) {
+      cursor.setUTCDate(cursor.getUTCDate() + 1);
+      if (!sunTat && cursor.getUTCDay() === 0) {
+        continue;
+      }
+      added += 1;
+    }
+
+    return new Date(cursor.getTime() - istOffsetMs).toLocaleDateString('en-IN', {
+      timeZone: 'Asia/Kolkata',
+      day: 'numeric',
+      month: 'short',
+      year: 'numeric',
+    });
+  };
+
   app.post("/api/delivery/check-delhivery", async (req, res) => {
     try {
-      const { pincode, weight = 1, subtotal = 0 } = req.body;
-      if (!pincode || !/^\d{6}$/.test(pincode)) {
+      const rawPincode = typeof req.body?.pincode === "string" ? req.body.pincode.trim() : String(req.body?.pincode || "").trim();
+      const weight = Math.max(0.5, Math.min(5000, Number(req.body?.weight) || 1));
+      const subtotal = Math.max(0, Number(req.body?.subtotal) || 0);
+
+      if (!/^\d{6}$/.test(rawPincode)) {
         return res.status(400).json({ error: "Valid 6-digit pincode is required" });
       }
+      const pincode = rawPincode;
 
-      const apiKey = process.env.DELHIVERY_API_KEY || "72fc1636cbfaf87c996eefc132fa6af6ba626384";
-      
-      const url = `https://track.delhivery.com/c/api/pin-code/json/?filter_codes=${pincode}`;
-      const response = await fetch(url, {
-        headers: {
-          "Authorization": `Token ${apiKey}`,
-          "Content-Type": "application/json"
+      const isHeadquarters = pincode === ORIGIN_PINCODE;
+      const isCoimbatore = pincode.startsWith("641");
+      const isFree = isCoimbatore && subtotal >= 10000;
+      const baseCost = isCoimbatore ? 40 : 120;
+      const weightCost = Math.ceil(weight) * 30;
+      const rawShippingFee = isHeadquarters ? 0 : (baseCost + weightCost);
+      const shippingFee = isFree ? 0 : rawShippingFee;
+
+      // Return cached Delhivery result if fresh
+      const cached = delhiveryTatCache.get(pincode);
+      let lookup: CachedDelhiveryLookup | null =
+        cached && (Date.now() - cached.cachedAt) < DELHIVERY_CACHE_TTL_MS ? cached : null;
+
+      if (!lookup) {
+        const apiKey = process.env.DELHIVERY_API_KEY?.trim();
+
+        if (apiKey) {
+          const headers = {
+            "Authorization": `Token ${apiKey}`,
+            "Accept": "application/json",
+            "Content-Type": "application/json"
+          };
+
+          // Query Delhivery Pin-Codes Serviceability AND Expected TAT (Surface B2C) in parallel
+          const pinUrl = `https://track.delhivery.com/c/api/pin-codes/json/?filter_codes=${encodeURIComponent(pincode)}`;
+          const tatSurfaceUrl = `https://track.delhivery.com/api/dc/expected_tat?origin_pin=${ORIGIN_PINCODE}&destination_pin=${encodeURIComponent(pincode)}&mot=S&pdt=B2C`;
+
+          const [pinRes, tatRes] = await Promise.all([
+            fetch(pinUrl, { headers, signal: AbortSignal.timeout(7000) }).catch(() => null),
+            fetch(tatSurfaceUrl, { headers, signal: AbortSignal.timeout(7000) }).catch(() => null),
+          ]);
+
+          if (pinRes && pinRes.ok) {
+            const pinData = await pinRes.json() as any;
+            const pinDetails = pinData?.delivery_codes?.[0]?.postal_code;
+            const remarksLower = String(pinDetails?.remarks || "").toLowerCase();
+            const isEmbargoed = remarksLower.includes("embargo") || remarksLower.includes("nsz");
+
+            if (!pinDetails || isEmbargoed) {
+              lookup = {
+                serviceable: false,
+                message: isEmbargoed
+                  ? "Delivery is temporarily paused (embargo) for this pincode via Delhivery."
+                  : "Delivery not available for this Pincode via Delhivery.",
+                prepaid: false,
+                cod: false,
+                surface: false,
+                isOda: false,
+                sunTat: true,
+                tatDays: null,
+                tatSource: "delhivery_live",
+                cachedAt: Date.now(),
+              };
+            } else {
+              let liveTatDays: number | null = null;
+              if (tatRes && tatRes.ok) {
+                try {
+                  const tatData = await tatRes.json() as any;
+                  const parsedTat = Number(tatData?.data?.tat);
+                  if (tatData?.success && Number.isFinite(parsedTat) && parsedTat > 0) {
+                    liveTatDays = Math.ceil(parsedTat);
+                  }
+                } catch {
+                  // ignore JSON parse error and try fallback
+                }
+              }
+
+              // Fallback to Express mode TAT query only if Surface returned no TAT
+              if (liveTatDays === null) {
+                try {
+                  const tatExpressUrl = `https://track.delhivery.com/api/dc/expected_tat?origin_pin=${ORIGIN_PINCODE}&destination_pin=${encodeURIComponent(pincode)}&mot=E&pdt=B2C`;
+                  const tatExpRes = await fetch(tatExpressUrl, { headers, signal: AbortSignal.timeout(5000) });
+                  if (tatExpRes.ok) {
+                    const tatExpData = await tatExpRes.json() as any;
+                    const parsedExpTat = Number(tatExpData?.data?.tat);
+                    if (tatExpData?.success && Number.isFinite(parsedExpTat) && parsedExpTat > 0) {
+                      // Surface cargo typically takes ~2 days longer than Air Express on long lanes
+                      liveTatDays = Math.ceil(parsedExpTat) + (parsedExpTat >= 3 ? 2 : 1);
+                    }
+                  }
+                } catch {
+                  // fall through to regional estimate
+                }
+              }
+
+              const isOda = pinDetails.is_oda === "Y";
+              const sunTat = pinDetails.sun_tat !== false;
+              const fallbackRegionalDays = estimateRegionalSurfaceDays(pincode) + (isOda ? 1 : 0);
+
+              lookup = {
+                serviceable: true,
+                city: pinDetails.city || pinDetails.district || undefined,
+                state: pinDetails.state_code || undefined,
+                prepaid: pinDetails.pre_paid === "Y",
+                cod: pinDetails.cod === "Y",
+                surface: pinDetails.is_surface !== "N",
+                isOda,
+                sunTat,
+                tatDays: liveTatDays ?? fallbackRegionalDays,
+                tatSource: liveTatDays !== null ? "delhivery_live" : "regional_estimate",
+                cachedAt: Date.now(),
+              };
+            }
+          }
         }
-      });
 
-      if (!response.ok) {
-        console.warn(`Delhivery API status ${response.status} for pincode ${pincode}, using standard delivery calculation.`);
-        const isCoimbatore = pincode.startsWith("641");
-        const isFree = isCoimbatore && subtotal >= 10000;
-        const isHeadquarters = pincode === "641009";
-        const weightCost = Math.ceil(weight) * 30;
-        const rawFee = isHeadquarters ? 0 : (isCoimbatore ? (40 + weightCost) : (120 + weightCost));
-        const shippingFee = isFree ? 0 : rawFee;
-        const deliveryDays = isHeadquarters ? 0 : (isCoimbatore ? 1 : 4);
-        const expectedDate = new Date(Date.now() + Math.max(1, deliveryDays) * 24 * 60 * 60 * 1000).toLocaleDateString('en-IN', { day: 'numeric', month: 'short', year: 'numeric' });
-        const etaDays = isHeadquarters ? "60 Minutes Express Delivery" : (isCoimbatore ? "Same Day Express" : `${deliveryDays} Business Days`);
+        // If DELHIVERY_API_KEY is not configured or Delhivery returned an upstream error, use regional Surface estimate
+        if (!lookup) {
+          lookup = {
+            serviceable: true,
+            prepaid: true,
+            cod: true,
+            surface: true,
+            isOda: false,
+            sunTat: true,
+            tatDays: estimateRegionalSurfaceDays(pincode),
+            tatSource: "regional_estimate",
+            cachedAt: Date.now(),
+          };
+        }
 
-        return res.json({
-          serviceable: true,
-          pincode,
-          prepaid: true,
-          cod: true,
-          surface: true,
-          shippingFee,
-          eta: etaDays,
-          expected_delivery_date: expectedDate,
-          courier: isHeadquarters ? "Rainbow Express Hub" : "Delhivery Express"
-        });
+        // Cache live Delhivery results (avoid caching transient upstream errors indefinitely)
+        if (lookup.tatSource === "delhivery_live") {
+          if (delhiveryTatCache.size >= 2000) {
+            const firstKey = delhiveryTatCache.keys().next().value;
+            if (firstKey) delhiveryTatCache.delete(firstKey);
+          }
+          delhiveryTatCache.set(pincode, lookup);
+        }
       }
 
-      const data = await response.json() as any;
-      const pinDetails = data?.delivery_codes?.[0]?.postal_code;
-      const serviceable = !!pinDetails;
-
-      if (serviceable) {
-        const isPrepaid = pinDetails.pre_paid === "Y";
-        const isCod = pinDetails.cod === "Y";
-        const isSurface = pinDetails.is_surface === "Y";
-        
-        const isCoimbatore = pincode.startsWith("641");
-        const isFree = isCoimbatore && subtotal >= 10000;
-        
-        const baseCost = isCoimbatore ? 40 : 120;
-        const weightCost = Math.ceil(weight) * 30;
-        const rawShippingFee = isCoimbatore && pincode === "641009" ? 0 : (baseCost + weightCost);
-        const shippingFee = isFree ? 0 : rawShippingFee;
-        
-        const deliveryDays = pinDetails.days || (pincode === "641009" ? 0 : (isCoimbatore ? 1 : 4));
-        const expectedDate = new Date(Date.now() + Math.max(1, deliveryDays) * 24 * 60 * 60 * 1000).toLocaleDateString('en-IN', { day: 'numeric', month: 'short', year: 'numeric' });
-        const etaDays = pincode === "641009" ? "60 Minutes Express Delivery" : (isCoimbatore ? "Same Day Express" : `${deliveryDays} Business Days`);
-
-        return res.json({
-          serviceable: true,
-          pincode,
-          prepaid: isPrepaid,
-          cod: isCod,
-          surface: isSurface,
-          shippingFee,
-          eta: etaDays,
-          expected_delivery_date: expectedDate,
-          courier: pincode === "641009" ? "Rainbow Express Hub" : "Delhivery Express"
-        });
-      } else {
+      if (!lookup.serviceable) {
         return res.json({
           serviceable: false,
           pincode,
-          message: "Delivery not available for this Pincode via Delhivery."
+          message: lookup.message || "Delivery not available for this Pincode via Delhivery.",
         });
       }
-    } catch (err: any) {
-      console.warn("Delhivery API Check Handled Fallback:", err?.message || err);
-      const isCoimbatore = req.body.pincode?.startsWith("641");
-      const subtotal = req.body.subtotal || 0;
-      const isFree = isCoimbatore && subtotal >= 10000;
-      const isHeadquarters = req.body.pincode === "641009";
-      const rawFee = isHeadquarters ? 0 : (isCoimbatore ? 40 : 149);
+
+      const tatDays = isHeadquarters
+        ? 0
+        : isCoimbatore
+          ? 1
+          : Math.max(1, lookup.tatDays ?? estimateRegionalSurfaceDays(pincode));
+
+      const expectedDate = isHeadquarters
+        ? new Date().toLocaleDateString('en-IN', { timeZone: 'Asia/Kolkata', day: 'numeric', month: 'short', year: 'numeric' })
+        : computeExpectedDeliveryDate(tatDays, lookup.sunTat);
+
+      const etaDays = isHeadquarters
+        ? "60 Minutes Express Delivery"
+        : isCoimbatore
+          ? "Same Day Express"
+          : `${tatDays} ${tatDays === 1 ? "Day" : "Days"}`;
+
       return res.json({
         serviceable: true,
-        pincode: req.body.pincode,
+        pincode,
+        city: lookup.city,
+        state: lookup.state,
+        isOda: lookup.isOda,
+        prepaid: lookup.prepaid,
+        cod: lookup.cod,
+        surface: lookup.surface,
+        shippingFee,
+        tatDays,
+        tatSource: isCoimbatore ? "local_hub" : lookup.tatSource,
+        eta: etaDays,
+        expected_delivery_date: expectedDate,
+        courier: isHeadquarters
+          ? "Rainbow Express Hub"
+          : isCoimbatore
+            ? "Rainbow Local Express"
+            : "Delhivery Surface",
+      });
+    } catch (err: any) {
+      console.warn("Delhivery API Check Handled Fallback:", err?.message || err);
+      const pincode = typeof req.body?.pincode === "string" ? req.body.pincode.trim() : "";
+      const subtotal = Math.max(0, Number(req.body?.subtotal) || 0);
+      const isCoimbatore = pincode.startsWith("641");
+      const isFree = isCoimbatore && subtotal >= 10000;
+      const isHeadquarters = pincode === ORIGIN_PINCODE;
+      const rawFee = isHeadquarters ? 0 : (isCoimbatore ? 40 : 149);
+      const tatDays = isHeadquarters ? 0 : (isCoimbatore ? 1 : estimateRegionalSurfaceDays(pincode));
+      const expectedDate = computeExpectedDeliveryDate(Math.max(1, tatDays), true);
+      return res.json({
+        serviceable: true,
+        pincode,
         prepaid: true,
         cod: true,
+        surface: true,
         shippingFee: isFree ? 0 : rawFee,
-        eta: isHeadquarters ? "60 Minutes Express Delivery" : (isCoimbatore ? "Same Day Express" : "3–5 Business Days"),
-        courier: "Delhivery Express"
+        tatDays,
+        tatSource: isCoimbatore ? "local_hub" : "regional_estimate",
+        eta: isHeadquarters ? "60 Minutes Express Delivery" : (isCoimbatore ? "Same Day Express" : `${tatDays} Days`),
+        expected_delivery_date: expectedDate,
+        courier: isHeadquarters ? "Rainbow Express Hub" : "Delhivery Surface"
       });
     }
   });
@@ -1694,6 +1890,14 @@ RULES FOR EXCLUSIONS (CRITICAL — automatically exclude non-paintable areas):
           canonicalUrl = visSeo.canonical;
           extraSchemas = visSeo.schemas;
           html = html.replace(/<link\s+rel="preload"\s+as="image"[^>]*>/i, '');
+        } else if (cleanPath === '/color-picker') {
+          const pickerSeo = getColorPickerSeoData();
+          title = pickerSeo.title;
+          desc = pickerSeo.description;
+          routeKeywords = pickerSeo.keywords;
+          canonicalUrl = pickerSeo.canonical;
+          extraSchemas = pickerSeo.schemas;
+          html = html.replace(/<link\s+rel="preload"\s+as="image"[^>]*>/i, '');
         } else if (cleanPath === '/textures' || cleanPath.startsWith('/textures/')) {
           const subSlug = cleanPath.startsWith('/textures/') ? cleanPath.slice('/textures/'.length) : '';
           const queryFinish = typeof req.query.finish === 'string' ? req.query.finish : '';
@@ -1748,6 +1952,23 @@ RULES FOR EXCLUSIONS (CRITICAL — automatically exclude non-paintable areas):
           routeKeywords = cSeo.keywords;
           canonicalUrl = cSeo.canonical;
           extraSchemas = cSeo.schemas;
+          html = html.replace(/<link\s+rel="preload"\s+as="image"[^>]*>/i, '');
+        } else if (cleanPath === '/buy-paint-online') {
+          title = 'Buy Paint Online in Coimbatore & India – Wholesale Prices | Rainbow';
+          desc = 'Shop Asian Paints, Berger, MRF Vapocure, Dr. Fixit & Birla White paints online at direct wholesale dealer prices with computerized tinting & pan-India delivery.';
+          routeKeywords = 'buy paint online, asian paints online price, berger paints online, wholesale paint store coimbatore, interior exterior paint online';
+          html = html.replace(/<link\s+rel="preload"\s+as="image"[^>]*>/i, '');
+        } else if (cleanPath === '/about') {
+          title = 'About Rainbow Paints & Hardwares – Authorised Dealer Since 1995';
+          desc = 'Learn about Rainbow Paints & Hardwares in Kattoor, Coimbatore — authorised dealer for Asian Paints, Berger, MRF Vapocure, Dr. Fixit, Birla White & industrial coatings.';
+          html = html.replace(/<link\s+rel="preload"\s+as="image"[^>]*>/i, '');
+        } else if (cleanPath === '/blog') {
+          title = 'Painting Tips, Colour Guides & Waterproofing Blog | Rainbow Paints';
+          desc = 'Read expert home painting guides, Coimbatore painting cost breakdowns, terrace waterproofing advice, and industrial coating tips from Rainbow Paints.';
+          html = html.replace(/<link\s+rel="preload"\s+as="image"[^>]*>/i, '');
+        } else if (cleanPath === '/painting-services') {
+          title = 'Professional House Painting Services in Coimbatore | Rainbow Paints';
+          desc = 'Book expert interior, exterior, waterproofing, wood polish & industrial floor painting services in Coimbatore with genuine Asian Paints & Berger materials.';
           html = html.replace(/<link\s+rel="preload"\s+as="image"[^>]*>/i, '');
         } else if (cleanPath === '/calculator') {
           title = 'Paint Cost Calculator & Estimator | Asian Paints | Rainbow Paints';

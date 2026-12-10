@@ -495,7 +495,7 @@ export const VISUALIZER_FAQS: SeoFaqItem[] = [
   {
     question: 'Can I upload my own room or house photo in this free paint visualiser?',
     answer:
-      'Yes. Switch to the Upload Photo studio inside the Rainbow Paints colour visualiser to upload a photo of your living room, bedroom, kitchen, or exterior facade, place smart surface pins, and preview paint shades or textures online free.',
+      'Yes. Switch to the Upload Photo studio inside the Rainbow Paints colour visualiser to upload a photo of your living room, bedroom, kitchen, or exterior facade. One-tap AI wall detection automatically masks walls, ceilings, pillars, trims, and woodwork while excluding windows, furniture, and floors—and you can add unlimited custom surfaces to preview paint shades or textures online free.',
   },
   {
     question: 'How do I use this colour visualizer from a HEX code?',
@@ -569,9 +569,9 @@ export function getVisualizerSeoData() {
   const canonical = `${SITE_ORIGIN}/visualizer`;
   const title = 'Free AI Paint Colour Visualizer – Upload Photo | Rainbow';
   const description =
-    'Free online AI home paint & colour visualiser. Upload your room photo, test #HEX codes & preview Asian Paints & Berger shades or wall textures live.';
+    'Free AI home paint & colour visualiser. Upload your photo for one-tap AI wall detection, unlimited named surfaces, #HEX codes & 5,850+ Asian Paints & Berger shades.';
   const keywords =
-    'paint visualiser, color visualiser, paint color visualizer free, free paint visualiser, paint visualiser AI, AI paint color visualizer, home paint visualiser, paint visualizer upload photo, color visualizer from hex, Asian Paints colour visualizer online free, paint my house online free, color visualizer app';
+    'paint visualiser, color visualiser, paint color visualizer free, free paint visualiser, paint visualiser AI, AI paint color visualizer, home paint visualiser, paint visualizer upload photo, AI wall detection paint visualizer, color visualizer from hex, Asian Paints colour visualizer online free, paint my house online free, color visualizer app';
 
   const schemas = [
     {
@@ -588,11 +588,11 @@ export function getVisualizerSeoData() {
         priceCurrency: 'INR',
       },
       featureList: [
-        'Upload room or house exterior photos with interactive surface masking',
+        'One-tap AI wall detection on uploaded room or exterior photos (automatically excluding windows, furniture & floors)',
+        'Unlimited named surfaces for walls, ceilings, pillars, trims, woodwork & roof tiles',
         'Preview any paint shade directly from a custom #HEX colour code',
         'Test 5,850+ Asian Paints, Berger Paints, MRF & RAL colours online free',
-        'Apply 35+ interior & exterior wall texture paint designs in 3D/photo light',
-        'Independently colour walls, ceilings, woodwork, pillars, trims & roof tiles',
+        'Apply 35+ interior & exterior wall texture paint designs with realistic sheen & lighting',
       ],
       description,
     },
@@ -852,3 +852,79 @@ export function getColoursSeoData(params: {
 
   return { title, description, keywords, canonical, schemas, faqs: COLOURS_CATALOGUE_FAQS };
 }
+
+export const COLOR_PICKER_FAQS: SeoFaqItem[] = [
+  {
+    question: 'How do I find the exact Asian Paints equivalent of a Berger, MRF, or RAL shade?',
+    answer:
+      'Select the Brand Shade tab above, search any Berger, Asian Paints, MRF, or RAL shade by name or code, and our CIEDE2000 perceptual colour engine immediately shows the closest matching shades in every other brand with side-by-side comparison swatches and match percentage.',
+  },
+  {
+    question: 'Can I upload a photo of my room, sofa, tile, or wall to match paint colours across all brands?',
+    answer:
+      'Yes. Switch to the Upload Photo tab to upload any image from your phone or computer. Tap or drag anywhere on the photo—or click any of the auto-detected palette swatches—to see the closest Asian Paints, Berger Paints, MRF, and RAL Classic paint matches instantly.',
+  },
+  {
+    question: 'Does the photo colour picker upload my personal photos to a server?',
+    answer:
+      'No. All photo colour sampling, pixel averaging, and dominant palette extraction run 100% privately inside your browser with zero image uploads or wait times.',
+  },
+  {
+    question: 'How accurate are cross-brand paint colour matches (Delta-E / CIEDE2000)?',
+    answer:
+      'We calculate true perceptual colour distance using the industry-standard CIEDE2000 (ΔE₀₀) formula. A ΔE under 1.6 is virtually indistinguishable to the human eye, and under 3.6 is a very close match. Because screen lighting varies, always confirm critical shades against a physical fan deck or computerized tinting at Rainbow Paints.',
+  },
+];
+
+export function getColorPickerSeoData() {
+  const canonical = `${SITE_ORIGIN}/color-picker`;
+  const title = 'Paint Colour Picker & Cross-Brand Matcher – Upload Photo | Rainbow';
+  const description =
+    'Free paint colour picker & cross-brand shade matcher. Match any Asian Paints, Berger, MRF or RAL shade across brands or upload a photo to find exact paint matches.';
+  const keywords =
+    'paint color picker, cross brand paint matcher, asian paints to berger shade converter, berger to asian paints equivalent, upload photo color picker paint, match wall color from photo, RAL to asian paints converter, hex to asian paints shade finder, color matcher from image';
+
+  const schemas = [
+    {
+      '@context': 'https://schema.org',
+      '@type': 'WebApplication',
+      name: 'Rainbow Paints Cross-Brand Colour Picker & Photo Shade Matcher',
+      url: canonical,
+      applicationCategory: 'DesignApplication',
+      operatingSystem: 'Any',
+      offers: {
+        '@type': 'Offer',
+        price: '0',
+        priceCurrency: 'INR',
+      },
+      featureList: [
+        'Cross-brand paint shade conversion across Asian Paints, Berger Paints, MRF Paints & RAL Classic',
+        'Upload any room or inspiration photo with live tap/drag eyedropper & automatic palette extraction',
+        'Perceptual CIEDE2000 (Delta-E) colour accuracy scoring with side-by-side split swatch comparisons',
+        'Custom HEX, RGB & 2D colour wheel picker with direct Room Visualizer launch',
+      ],
+      description,
+    },
+    {
+      '@context': 'https://schema.org',
+      '@type': 'BreadcrumbList',
+      itemListElement: [
+        { '@type': 'ListItem', position: 1, name: 'Home', item: `${SITE_ORIGIN}/` },
+        { '@type': 'ListItem', position: 2, name: 'Browse Colours', item: `${SITE_ORIGIN}/colours` },
+        { '@type': 'ListItem', position: 3, name: 'Colour Picker & Matcher', item: canonical },
+      ],
+    },
+    {
+      '@context': 'https://schema.org',
+      '@type': 'FAQPage',
+      mainEntity: COLOR_PICKER_FAQS.map((faq) => ({
+        '@type': 'Question',
+        name: faq.question,
+        acceptedAnswer: { '@type': 'Answer', text: faq.answer },
+      })),
+    },
+  ];
+
+  return { title, description, keywords, canonical, schemas, faqs: COLOR_PICKER_FAQS };
+}
+
