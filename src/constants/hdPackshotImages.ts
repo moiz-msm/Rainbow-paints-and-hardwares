@@ -34,6 +34,11 @@ export const HD_PACKSHOT_IMAGES: Record<string, string> = {
   'smartcare damp sheath interior primer': '/assets/aistudio/smartcare_damp_sheath_interior_packshot_hd.webp',
   'berger epoxy floor paint - pro epishield mark 100': '/assets/aistudio/Berger_Pro_Epishield_Golden_Yellow_Drum_4b354320.webp',
   'berger guideline road and kerb marking 164 floor paint (water based)': '/assets/aistudio/Berger_Guideline_Road_Marking_Paint_Bucket_f35b7aa2.webp',
+  'trucare laser distance meter': 'https://static.asianpaints.com/content/dam/asian_paints/products/Tools/packshots/mech-tools/5057AA98122-asian-paints.png',
+  'trucare moisture meter': 'https://static.asianpaints.com/content/dam/asian_paints/products/Tools/packshots/mech-tools/5057AI10122-asian-paints.png',
+  'trucare electric wall sander': 'https://static.asianpaints.com/content/dam/asian_paints/products/Tools/packshots/mech-tools/50571015100-asian-paints.png',
+  'trucare paint sprayer': 'https://static.asianpaints.com/content/dam/asian_paints/products/Tools/packshots/mech-tools/8057AP71122-asian-paints.png',
+  'trucare economy putty mixer': 'https://static.asianpaints.com/content/dam/asian_paints/products/Tools/packshots/mech-tools/5057HO56122-asian-paints.png',
 };
 
 /**

@@ -1676,46 +1676,53 @@ export default function ProductsSection({
         return sub;
       });
 
-      if (nameLower.includes("putty") || nameLower.includes("white cement")) {
-        subs.push("Primers");
-      }
-      if (nameLower.includes("2 in 1") || nameLower.includes("2-in-1") || nameLower.includes("two in one")) {
-         subs.push("Interior Paint", "Exterior Paint");
-      }
-      if (nameLower.includes("exterior primer")) {
-         subs.push("Exterior Paint", "Primers");
-      }
-      if (nameLower.includes("interior primer")) {
-         subs.push("Interior Paint", "Primers");
-      }
-      if (nameLower.includes("damp sheath exterior") || nameLower === "damp sheath exterior") {
-         subs.push("Exterior Paint", "Primers", "Waterproofing");
-      }
-      if (nameLower.includes("damp sheath interior")) {
-         subs.push("Interior Paint", "Primers", "Waterproofing");
-      }
-      if (nameLower.includes("tile adhesive") || nameLower.includes("tile bonder") || nameLower.includes("grout")) {
-         subs.push("Tile Adhesives", "Waterproofing");
-      }
-      if (nameLower.includes("damp proof") || nameLower.includes("waterproof")) {
-         subs.push("Waterproofing");
-      }
-      if (nameLower.includes("wood primer") || nameLower.includes("wood filler")) {
-         subs.push("Primers", "Wood Finishes");
-      }
-      if (nameLower.includes("woodtech") || nameLower.includes("trucare wood") || nameLower.includes("touchwood")) {
-         subs.push("Wood Finishes");
-      }
-      if (nameLower.includes("enamel")) {
-         subs.push("Synthetic Enamels", "Enamel Paint", "Wood Finishes");
-      }
-      if (nameLower.includes("epoxy primer")) {
-         subs.push("Primers", "Epoxy Paint");
-      } else if (nameLower.includes("metal primer") || nameLower.includes("epoxy finish")) {
-         subs.push("Primers", "Enamel Paint");
-      }
-      if (nameLower.includes("aluminium paint") || nameLower.includes("black board paint")) {
-         subs.push("Enamel Paint", "Synthetic Enamels");
+      const isToolProduct =
+        updatedP.topCategory === "Power Tools" ||
+        subs.includes("Painting Tools") ||
+        subs.includes("Power Tools");
+
+      if (!isToolProduct) {
+        if (nameLower.includes("putty") || nameLower.includes("white cement")) {
+          subs.push("Primers");
+        }
+        if (nameLower.includes("2 in 1") || nameLower.includes("2-in-1") || nameLower.includes("two in one")) {
+          subs.push("Interior Paint", "Exterior Paint");
+        }
+        if (nameLower.includes("exterior primer")) {
+          subs.push("Exterior Paint", "Primers");
+        }
+        if (nameLower.includes("interior primer")) {
+          subs.push("Interior Paint", "Primers");
+        }
+        if (nameLower.includes("damp sheath exterior") || nameLower === "damp sheath exterior") {
+          subs.push("Exterior Paint", "Primers", "Waterproofing");
+        }
+        if (nameLower.includes("damp sheath interior")) {
+          subs.push("Interior Paint", "Primers", "Waterproofing");
+        }
+        if (nameLower.includes("tile adhesive") || nameLower.includes("tile bonder") || nameLower.includes("grout")) {
+          subs.push("Tile Adhesives", "Waterproofing");
+        }
+        if (nameLower.includes("damp proof") || nameLower.includes("waterproof")) {
+          subs.push("Waterproofing");
+        }
+        if (nameLower.includes("wood primer") || nameLower.includes("wood filler")) {
+          subs.push("Primers", "Wood Finishes");
+        }
+        if (nameLower.includes("woodtech") || nameLower.includes("trucare wood") || nameLower.includes("touchwood")) {
+          subs.push("Wood Finishes");
+        }
+        if (nameLower.includes("enamel")) {
+          subs.push("Synthetic Enamels", "Enamel Paint", "Wood Finishes");
+        }
+        if (nameLower.includes("epoxy primer")) {
+          subs.push("Primers", "Epoxy Paint");
+        } else if (nameLower.includes("metal primer") || nameLower.includes("epoxy finish")) {
+          subs.push("Primers", "Enamel Paint");
+        }
+        if (nameLower.includes("aluminium paint") || nameLower.includes("black board paint")) {
+          subs.push("Enamel Paint", "Synthetic Enamels");
+        }
       }
       
       updatedP.subCategories = Array.from(new Set(subs));

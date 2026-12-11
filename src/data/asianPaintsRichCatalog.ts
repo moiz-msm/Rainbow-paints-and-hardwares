@@ -942,17 +942,26 @@ export const ASIAN_PAINTS_VERIFIED_SPECS: Record<string, VerifiedAsianPaintsSpec
 };
 
 function formatPackSize(size: number, unit: string): string {
-  const u = (unit || 'L').toLowerCase();
-  if (u === 'piece' || u === 'pcs') return `${size} ${size === 1 ? 'pc' : 'pcs'}`;
+  const raw = (unit || 'L').trim();
+  const u = raw.toLowerCase();
+  if (u === 'piece' || u === 'pcs' || u === 'pc') return `${size} ${size === 1 ? 'pc' : 'pcs'}`;
+  if (u === 'kit' || u === 'set' || u === 'roll' || u === 'sheet' || u === 'pack') {
+    return `${size} ${raw}`;
+  }
+  if (u === 'inch' || u === 'grit' || u === 'm' || u === 'ft' || u === 'mm' || u === 'no.') {
+    return `${size} ${raw}`;
+  }
   if (u === 'kg') return `${size}kg`;
   if (size < 1) return `${Math.round(size * 1000)}ml`;
   return `${size}L`;
 }
 
 function getUnitShort(unit?: string): string {
-  const u = (unit || 'L').toLowerCase();
-  if (u === 'piece' || u === 'pcs') return 'pc';
+  const raw = (unit || 'L').trim();
+  const u = raw.toLowerCase();
+  if (u === 'piece' || u === 'pcs' || u === 'pc') return 'pc';
   if (u === 'kg') return 'kg';
+  if (u === 'inch' || u === 'grit' || u === 'm' || u === 'kit' || u === 'set') return raw;
   return 'L';
 }
 
@@ -1120,6 +1129,43 @@ function getCategoryApplicationSteps(
           title: 'Clean & Store Safely',
           timing: 'After use',
           detail: 'Wipe away paint dust or residue after each job and store in a dry case to preserve calibration accuracy and motor longevity.',
+        },
+      ],
+    };
+  }
+
+  if (sub.includes('painting tool')) {
+    return {
+      title: 'Professional Usage & Tool Care Guide',
+      subtitle: `Get cleaner finishes and longer reusable life from your Asian Paints ${product.name}.`,
+      steps: [
+        {
+          stepNumber: '01',
+          title: 'Pre-Condition Before First Use',
+          timing: 'Prep step',
+          detail:
+            'Lightly dampen water-based brushes or roller sleeves and spin off excess moisture before dipping in emulsion. For tapes, films, or blades, wipe the substrate dry and dust-free first.',
+        },
+        {
+          stepNumber: '02',
+          title: 'Load Evenly, Never Overload',
+          timing: 'Loading',
+          detail:
+            'Dip brushes only one-third of bristle length or roll evenly across a ribbed TruCare paint tray so coats transfer smoothly with minimal splatter and crisp edges.',
+        },
+        {
+          stepNumber: '03',
+          title: 'Apply with Steady Overlapping Strokes',
+          timing: 'Application',
+          detail:
+            'Work in consistent W-strokes with rollers or feather smoothly with stainless putty blades and trowels, maintaining a wet edge across each wall section.',
+        },
+        {
+          stepNumber: '04',
+          title: 'Wash Promptly & Store Dry',
+          timing: 'After job',
+          detail:
+            'Rinse immediately with clean water (after emulsions/putty) or Mineral Turpentine Oil (after enamels/PU), reshape bristles or sleeve nap, and hang dry for repeated use.',
         },
       ],
     };

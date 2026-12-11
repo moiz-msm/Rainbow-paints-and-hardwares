@@ -155,17 +155,24 @@ const finalizeCatalogProduct = (updatedP: any, key: string) => {
     return sub;
   });
 
-  if (key.includes('putty') || key.includes('white cement')) {
-    subs = ['Primers'];
-  }
-  if (key.includes('2 in 1') || key.includes('2-in-1') || key.includes('two in one')) {
-    subs.push('Interior Paint', 'Exterior Paint');
-  }
-  if (key.includes('exterior primer')) {
-    subs.push('Exterior Paint', 'Primers');
-  }
-  if (key.includes('epoxy primer')) {
-    subs.push('Primers', 'Epoxy Paint');
+  const isToolProduct =
+    updatedP.topCategory === 'Power Tools' ||
+    subs.includes('Painting Tools') ||
+    subs.includes('Power Tools');
+
+  if (!isToolProduct) {
+    if (key.includes('putty') || key.includes('white cement')) {
+      subs = ['Primers'];
+    }
+    if (key.includes('2 in 1') || key.includes('2-in-1') || key.includes('two in one')) {
+      subs.push('Interior Paint', 'Exterior Paint');
+    }
+    if (key.includes('exterior primer')) {
+      subs.push('Exterior Paint', 'Primers');
+    }
+    if (key.includes('epoxy primer')) {
+      subs.push('Primers', 'Epoxy Paint');
+    }
   }
 
   updatedP.subCategories = Array.from(new Set(subs));

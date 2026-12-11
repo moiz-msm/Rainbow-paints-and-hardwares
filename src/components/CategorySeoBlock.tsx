@@ -188,16 +188,16 @@ export default function CategorySeoBlock({ category }: CategorySeoBlockProps) {
     'Painting Tools': (
       <>
         <h2 className="text-2xl sm:text-3xl font-serif font-medium text-[#1A365D] mb-6">
-          Professional <span className="text-gold">Painting Tools & Accessories</span>
+          Asian Paints TruCare &amp; TruStar <span className="text-gold">Painting Tools &amp; Accessories</span>
         </h2>
         <p className="mb-4">
-          Achieve a master-class finish with the right <strong>painting tools and accessories</strong>. From ergonomic rollers and precision brushes to masking tapes and abrasives, Rainbow Paints is your one-stop shop for all painting supplies.
+          Achieve a showroom-grade finish with genuine <strong>Asian Paints TruCare painting tools and accessories</strong>. From <strong>AP TruCare Brushes (10, 20, 30, 140–280, 710–790 &amp; 770 Baked)</strong> to <strong>Elite Roller 1000 &amp; 600</strong>, <strong>Roller 990+, 950+, 800 &amp; 800 Advance</strong>, <strong>Roller 590+ &amp; 580+ Exterior Rollers</strong>, <strong>Roller 740/720/710 Foam Rollers</strong>, and <strong>Kit 600/400 &amp; Sleeve Refills</strong>, Rainbow Paints Coimbatore stocks the complete official Asian Paints applicator range at wholesale rates.
         </p>
         <h3 className="text-xl font-serif font-medium text-[#1A365D] mt-8 mb-4">
-          Equip Yourself with <span className="text-gold">Quality Gear</span>
+          TruStar Abrasives, Masking &amp; <span className="text-gold">Site Protection Gear</span>
         </h3>
         <p className="mb-4">
-          Our inventory includes microfiber rollers for smooth finishes, sturdy putty blades with handles, heavy-duty scrapers, and premium sandpapers. Whether you are a DIY enthusiast or a professional contractor in Coimbatore, we have the durable tools you need to get the job done efficiently.
+          Pair your brushes and rollers with official <strong>Asian Paints TruStar sanding papers and cloth rolls</strong> (Waterproof, Latex, White, Dry, Cloth Roll Flexi &amp; Premium), <strong>TruCare Painting Tray 960</strong>, <strong>3-Meter Stainless Steel Extension Pole</strong>, <strong>SmartCare 6-Inch Roller Handle 120</strong>, <strong>TruCare Masking Roll</strong>, and cotton-backed <strong>TruCare Floor Sheets</strong>—all available with fast delivery across Coimbatore.
         </p>
       </>
     ),
