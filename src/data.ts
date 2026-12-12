@@ -1479,10 +1479,13 @@ const rawMockProducts = [
     "brand": "Dr. Fixit",
     "topCategory": "Home Paint",
     "subCategory": "Waterproofing",
-    "price": "₹ 483.33",
+    "price": "₹ 450.00",
     "sizes": [
       0.6
     ],
+    "sizePrices": {
+      "0.6": 450
+    },
     "properties": [
       "Low modulus hybrid sealant"
     ],

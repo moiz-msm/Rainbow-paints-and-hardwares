@@ -1605,6 +1605,13 @@ export default function ProductsSection({
           image: "/assets/aistudio/Berger_Ferrotol_Industrial_Paint_Drum_628fd187.webp"
         };
         key = mergedProduct.name.toLowerCase();
+      } else if (key === "feviseal hy 100") {
+        mergedProduct = {
+          ...mergedProduct,
+          price: "₹ 450.00",
+          sizes: [0.6],
+          sizePrices: { 0.6: 450 },
+        };
       }
 
       const accurateImagesMap: Record<string, string> = {
