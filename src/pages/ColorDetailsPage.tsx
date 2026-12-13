@@ -805,13 +805,28 @@ export default function ColorDetailsPage() {
                   <span>Preview in Visualizer</span>
                 </Link>
 
-                <Link
-                  to="/buy-paint-online"
-                  className="h-11 px-4 rounded-xl bg-royale-surface hover:bg-royale-accent text-ivory text-xs sm:text-sm font-medium flex items-center justify-center gap-2 transition-colors whitespace-nowrap"
-                >
-                  <Store className="w-4 h-4 shrink-0 text-ivory" />
-                  <span>Buy in This Shade</span>
-                </Link>
+                {(() => {
+                  const codeUpper = (shade.shadeCode || '').toUpperCase();
+                  const buyHref = codeUpper.startsWith('NM')
+                    ? `/p/nilaya-arc-matt?shade=${encodeURIComponent(codeUpper)}`
+                    : codeUpper.startsWith('NP')
+                      ? `/p/nilaya-arc-pearlescent?shade=${encodeURIComponent(codeUpper)}`
+                      : '/buy-paint-online';
+                  const buyLabel = codeUpper.startsWith('NM')
+                    ? `Buy Nilaya Arc Matt (${codeUpper})`
+                    : codeUpper.startsWith('NP')
+                      ? `Buy Nilaya Arc Pearlescent (${codeUpper})`
+                      : 'Buy in This Shade';
+                  return (
+                    <Link
+                      to={buyHref}
+                      className="h-11 px-4 rounded-xl bg-royale-surface hover:bg-royale-accent text-ivory text-xs sm:text-sm font-medium flex items-center justify-center gap-2 transition-colors whitespace-nowrap"
+                    >
+                      <Store className="w-4 h-4 shrink-0 text-ivory" />
+                      <span>{buyLabel}</span>
+                    </Link>
+                  );
+                })()}
               </div>
 
               <div className="grid grid-cols-2 sm:grid-cols-4 gap-2">

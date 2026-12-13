@@ -249,6 +249,8 @@ export default function Footer() {
               <Link to="/brands/dr-fixit" className="hover:text-gold transition">Dr Fixit Waterproofing</Link>
               <span className="opacity-30">&bull;</span>
               <Link to="/brands/fosroc" className="hover:text-gold transition">Fosroc Chemicals</Link>
+              <span className="opacity-30">&bull;</span>
+              <Link to="/brands/sika" className="hover:text-gold transition">Sika Chemicals</Link>
             </div>
           </div>
         </div>

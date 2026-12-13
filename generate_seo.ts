@@ -135,6 +135,7 @@ function generateSitemap() {
 
   // Load shade datasets once
   const asianShades = JSON.parse(fs.readFileSync(path.join(process.cwd(), 'src/data/shades/asian-paints.json'), 'utf-8'));
+  const nilayaShades = JSON.parse(fs.readFileSync(path.join(process.cwd(), 'src/data/shades/nilaya-arc.json'), 'utf-8'));
   const bergerShades = JSON.parse(fs.readFileSync(path.join(process.cwd(), 'src/data/shades/berger-paints.json'), 'utf-8'));
   const mrfShades = JSON.parse(fs.readFileSync(path.join(process.cwd(), 'src/data/shades/mrf-paints.json'), 'utf-8'));
   let ralShades: any[] = [];
@@ -144,16 +145,17 @@ function generateSitemap() {
     ralShades = [];
   }
 
-  const allShades = [...asianShades, ...bergerShades, ...mrfShades, ...ralShades];
+  const allShades = [...asianShades, ...nilayaShades, ...bergerShades, ...mrfShades, ...ralShades];
   const shadesByBrandSlug: Record<string, any[]> = {
     'asian-paints': asianShades,
+    'nilaya-arc': nilayaShades,
     'berger-paints': bergerShades,
     'mrf-paints': mrfShades,
     'ral-classic': ralShades,
   };
 
   // Colour brand & family catalogue routes
-  const colorBrands = ['asian-paints', 'berger-paints', 'mrf-paints', 'ral-classic'];
+  const colorBrands = ['asian-paints', 'nilaya-arc', 'berger-paints', 'mrf-paints', 'ral-classic'];
   const colorFamilies = ['whites', 'neutrals', 'greys', 'blues', 'greens', 'yellows', 'oranges', 'pinks', 'reds', 'purples', 'browns'];
   const coloursPageHash = getFileHash('src/pages/ColoursPage.tsx');
 

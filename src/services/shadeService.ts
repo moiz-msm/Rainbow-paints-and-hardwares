@@ -18,12 +18,14 @@ export interface Shade {
 }
 
 let asianShades: Shade[] = [];
+let nilayaShades: Shade[] = [];
 let bergerShades: Shade[] = [];
 let mrfShades: Shade[] = [];
 let ralShades: Shade[] = [];
 
 export const COLOR_BRAND_META = [
   { id: 'asian', slug: 'asian-paints', name: 'Asian Paints', tagline: 'Royale, Apcolite & Apex Shade Catalogue' },
+  { id: 'nilaya', slug: 'nilaya-arc', name: 'Nilaya Arc', tagline: 'Asian Paints Nilaya Arc Matt (NM) & Pearlescent (NP) Shades' },
   { id: 'berger', slug: 'berger-paints', name: 'Berger Paints', tagline: 'Silk Glamor, Easy Clean & WeatherCoat Shades' },
   { id: 'mrf', slug: 'mrf-paints', name: 'MRF Paints', tagline: 'Aquafresh & Vapocure Colour Shades' },
   { id: 'ral', slug: 'ral-classic', name: 'RAL Classic', tagline: 'International Industrial & Architectural Standards' },
@@ -45,6 +47,7 @@ export const COLOR_FAMILY_META = [
 
 export function normalizeBrandKey(brandInput: string): string {
   const b = (brandInput || '').toLowerCase().trim();
+  if (b.includes('nilaya')) return 'nilaya';
   if (b.includes('asian')) return 'asian';
   if (b.includes('berger')) return 'berger';
   if (b.includes('mrf')) return 'mrf';
@@ -84,6 +87,18 @@ async function loadBrandData(brand: string): Promise<Shade[]> {
       asianShades = Array.from(unique.values());
     }
     return asianShades;
+  }
+
+  if (key === 'nilaya') {
+    if (nilayaShades.length === 0) {
+      const data = await import('../data/shades/nilaya-arc.json');
+      const unique = new Map<string, Shade>();
+      data.default.forEach((s: Shade) => {
+        if (!unique.has(s.id)) unique.set(s.id, s);
+      });
+      nilayaShades = Array.from(unique.values());
+    }
+    return nilayaShades;
   }
 
   if (key === 'berger') {
@@ -143,13 +158,14 @@ export const shadeService = {
 
     // Load required brands
     if (brandKey === 'all') {
-      const [asian, berger, mrf, ral] = await Promise.all([
+      const [asian, nilaya, berger, mrf, ral] = await Promise.all([
         loadBrandData('asian'),
+        loadBrandData('nilaya'),
         loadBrandData('berger'),
         loadBrandData('mrf'),
         loadBrandData('ral'),
       ]);
-      pool = [...asian, ...berger, ...mrf, ...ral];
+      pool = [...asian, ...nilaya, ...berger, ...mrf, ...ral];
     } else {
       pool = await loadBrandData(brandKey);
     }
@@ -252,6 +268,7 @@ export const shadeService = {
   getCachedBrandShades(brand: string): Shade[] | null {
     const key = normalizeBrandKey(brand);
     if (key === 'asian' && asianShades.length > 0) return asianShades;
+    if (key === 'nilaya' && nilayaShades.length > 0) return nilayaShades;
     if (key === 'berger' && bergerShades.length > 0) return bergerShades;
     if (key === 'mrf' && mrfShades.length > 0) return mrfShades;
     if (key === 'ral' && ralShades.length > 0) return ralShades;
@@ -262,14 +279,16 @@ export const shadeService = {
    * Get exact total shade counts for every brand
    */
   async getBrandCounts(): Promise<Record<string, number>> {
-    const [asian, berger, mrf, ral] = await Promise.all([
+    const [asian, nilaya, berger, mrf, ral] = await Promise.all([
       loadBrandData('asian'),
+      loadBrandData('nilaya'),
       loadBrandData('berger'),
       loadBrandData('mrf'),
       loadBrandData('ral'),
     ]);
     return {
       asian: asian.length,
+      nilaya: nilaya.length,
       berger: berger.length,
       mrf: mrf.length,
       ral: ral.length,

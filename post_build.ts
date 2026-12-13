@@ -444,11 +444,11 @@ const brandSeoMap: Record<string, { title: string; desc: string }> = {
   },
   'berger-paints': {
     title: 'Berger Paints Dealer in Coimbatore – Silk & WeatherCoat | Rainbow',
-    desc: 'Authorised Berger Paints dealer in Coimbatore. Shop Silk Glamor, Easy Clean, Weathercoat & Bison emulsions at direct wholesale prices with computerized tinting!'
+    desc: 'Authorised Berger Paints & Protecton dealer in Coimbatore. Shop Silk, WeatherCoat, Epilux industrial epoxies, HomeShield waterproofing & Imperia wood finishes!'
   },
   'mrf-vapocure': {
     title: 'MRF Vapocure PU Paints in Coimbatore – WoodCoat & MetalCoat | Rainbow',
-    desc: 'Authorised MRF Vapocure dealer in Coimbatore. Buy premium 2K PU WoodCoat, MetalCoat, sealers, thinners & high-durability finishes at wholesale rates!'
+    desc: 'Authorised MRF Vapocure dealer in Coimbatore. Buy 2K PU WoodCoat, AquaCoat, MetalCoat MC+, Epidec industrial epoxies, Durochlor, primers & thinners online!'
   },
   'dr-fixit': {
     title: 'Dr. Fixit Waterproofing in Coimbatore – Roof, Terrace & Wall | Rainbow',
@@ -457,6 +457,14 @@ const brandSeoMap: Record<string, { title: string; desc: string }> = {
   'fosroc': {
     title: 'Fosroc Construction Chemicals & Waterproofing in Coimbatore | Rainbow',
     desc: 'Authorised Fosroc dealer in Coimbatore. Buy Brushbond waterproofing, Conplast WL, Nitobond SBR, Conbextra GP2, Renderoc, Nitotile & Nitoflor epoxy coatings!'
+  },
+  'sika': {
+    title: 'Sika Construction Chemicals & Waterproofing in Coimbatore | Rainbow',
+    desc: 'Authorised Sika dealer in Coimbatore. Buy SikaLatex Power, SikaTop-107, SikaCeram tile adhesives, Sikaflex sealants, SikaGrout & Sika CoolCoat online!'
+  },
+  'ppg-asian-paints': {
+    title: 'Asian Paints PPG Industrial Paints, Epoxy & PU Coatings | Rainbow',
+    desc: 'Authorised Asian Paints PPG industrial dealer in Coimbatore. Buy Apcodur epoxy, Apcothane 2K PU, Apcoflor floorings, Apcozinc, Apcotherm & Sigma coatings!'
   },
   'birla-white': {
     title: 'Birla White Cement & WallCare Putty in Coimbatore | Rainbow Paints',

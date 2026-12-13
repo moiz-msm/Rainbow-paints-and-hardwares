@@ -49,9 +49,10 @@ import { useAuthStore } from "../store/useAuthStore";
 import DeliveryEstimator from "./DeliveryEstimator";
 import { db } from "../lib/firebase";
 import { collection, onSnapshot } from "firebase/firestore";
-import { InlineShadePicker, RalShadePicker, DEFAULT_WHITES } from "./ShadePickers";
+import { InlineShadePicker, RalShadePicker, NilayaArcShadePicker, DEFAULT_WHITES } from "./ShadePickers";
+import { getNilayaArcPalette } from "../data/nilayaArcShades";
 
-export { InlineShadePicker, RalShadePicker, DEFAULT_WHITES };
+export { InlineShadePicker, RalShadePicker, NilayaArcShadePicker, DEFAULT_WHITES };
 
 const SIZES = [1, 4, 10, 20];
 
@@ -237,11 +238,23 @@ const AddToCartModal = ({
     );
   }, [product.subCategory, product.topCategory, product.name]);
 
+  const nilayaPalette = useMemo(() => getNilayaArcPalette(product), [product]);
   const hasCustomShades = !!(product.shades && product.shades.length > 0);
   const allowRalShades = !!(product as any).allowRalShades;
 
   useEffect(() => {
-    if (product.shades && product.shades.length > 0) {
+    if (nilayaPalette && nilayaPalette.shades.length > 0) {
+      const first = nilayaPalette.shades[0];
+      setSelectedShade({
+        id: `nilaya-arc-${first.code.toLowerCase()}`,
+        name: first.name,
+        shadeCode: first.code,
+        hex: first.hex,
+        brand: product.brand,
+        finish: `Nilaya Arc ${first.finish}`,
+        family: first.family,
+      });
+    } else if (product.shades && product.shades.length > 0) {
       const first = product.shades[0];
       setSelectedShade({
         id: `custom-shade-${product.id}-${first.code}`,
@@ -261,7 +274,7 @@ const AddToCartModal = ({
         brand: product.brand,
       });
     }
-  }, [isPaint, product]);
+  }, [isPaint, product, nilayaPalette]);
 
   const parsePrice = (priceVal: any) => {
     if (typeof priceVal === "number") return priceVal;
@@ -395,7 +408,26 @@ const AddToCartModal = ({
             </div>
           </div>
 
-          {hasCustomShades && (
+          {nilayaPalette && (
+            <div className="pt-2 border-t border-zinc-100">
+              <div className="flex items-center justify-between mb-2">
+                <h3 className="text-[10px] font-bold text-gold uppercase tracking-[0.2em]">
+                  Select {nilayaPalette.shortLabel} Shade
+                </h3>
+                <span className="text-[10px] font-mono font-bold text-gold bg-gold/10 px-2 py-0.5 rounded">
+                  {nilayaPalette.codeRange}
+                </span>
+              </div>
+              <NilayaArcShadePicker
+                compact
+                palette={nilayaPalette}
+                currentShade={selectedShade}
+                onSelect={(shade) => setSelectedShade(shade)}
+              />
+            </div>
+          )}
+
+          {!nilayaPalette && hasCustomShades && (
             <div className="pt-2 border-t border-zinc-100">
               <div className="flex items-center justify-between mb-2">
                 <h3 className="text-[10px] font-bold text-gold uppercase tracking-[0.2em]">
@@ -449,7 +481,7 @@ const AddToCartModal = ({
             </div>
           )}
 
-          {!hasCustomShades && isPaint && (
+          {!nilayaPalette && !hasCustomShades && isPaint && (
             <div className="pt-2 border-t border-zinc-100">
               <h3 className="text-[10px] font-bold text-gold uppercase tracking-[0.2em] mb-2">
                 Color Shade
@@ -1874,17 +1906,35 @@ export default function ProductsSection({
       p.topCategory === "Industrial" ||
       pSubs.some(sub => sub.toLowerCase().includes("industrial"));
 
+    const isIndustrialFilter =
+      isIndustrialTop ||
+      ["Epoxy Paint", "PU Paint", "Synthetic Enamels"].includes(activeCategoryFilter);
+
     const matchCat =
       activeCategoryFilter === "All Categories"
-        ? !isProductIndustrial
+        ? !isProductIndustrial ||
+          activeBrand.toLowerCase() === "ppg asian paints" ||
+          searchQuery.trim() !== ""
         : (isIndustrialTop && isProductIndustrial) ||
           (activeCategoryFilter.startsWith("All ") &&
             p.topCategory === activeCategoryFilter.replace("All ", "")) ||
           pSubs.some(sub => sub.toLowerCase() === activeCategoryFilter.toLowerCase());
 
+    const matchesBrandName = (brandFilter: string) => {
+      const bf = brandFilter.toLowerCase();
+      const pb = p.brand.toLowerCase();
+      if (pb === bf) return true;
+      // Asian Paints industrial division is Asian Paints PPG
+      if (bf === "asian paints" && pb === "ppg asian paints" && isIndustrialFilter) {
+        return true;
+      }
+      return false;
+    };
+
     const matchBrand =
-      (selectedSidebarBrands.length === 0 || selectedSidebarBrands.includes(p.brand)) &&
-      (activeBrand === "All Brands" || p.brand.toLowerCase() === activeBrand.toLowerCase());
+      (selectedSidebarBrands.length === 0 ||
+        selectedSidebarBrands.some((b) => matchesBrandName(b))) &&
+      (activeBrand === "All Brands" || matchesBrandName(activeBrand));
 
     const price = parsePrice(p.price || (p.sizes && p.sizes[0] ? p.sizes[0] * 850 : 850));
     const matchPrice = selectedPriceRanges.length === 0 || selectedPriceRanges.some(range => {

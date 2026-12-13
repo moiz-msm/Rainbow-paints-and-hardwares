@@ -1,6 +1,7 @@
-import React, { useEffect, useMemo } from 'react';
+import React, { useEffect, useMemo, useState } from 'react';
 import { useParams, useSearchParams, Link } from 'react-router-dom';
-import { ChevronRight } from 'lucide-react';
+import { motion, AnimatePresence } from 'framer-motion';
+import { ChevronRight, Sparkles, X, ArrowRight } from 'lucide-react';
 import ProductsSection from '../components/ProductsSection';
 import SEO from '../components/SEO';
 import Breadcrumb from '../components/Breadcrumb';
@@ -115,6 +116,12 @@ export default function ProductsPage() {
       if (initialBrand === 'Fosroc') {
         return 'Fosroc Construction Chemicals & Waterproofing in Coimbatore | Rainbow';
       }
+      if (initialBrand === 'Sika') {
+        return 'Sika Construction Chemicals & Waterproofing in Coimbatore | Rainbow';
+      }
+      if (initialBrand === 'PPG Asian Paints') {
+        return 'Asian Paints PPG Industrial Paints, Epoxy & PU Coatings | Rainbow';
+      }
       if (initialBrand === 'Birla White') {
         return 'Birla White Cement & WallCare Putty in Coimbatore | Rainbow Paints';
       }
@@ -177,16 +184,22 @@ export default function ProductsPage() {
         return 'Authorised Asian Paints dealer in Coimbatore. Buy Royale Glitz, Apex Ultima, primers & 4000+ shades at direct wholesale prices with fast doorstep delivery!';
       }
       if (initialBrand === 'Berger Paints') {
-        return 'Authorised Berger Paints dealer in Coimbatore. Shop Silk Glamor, Easy Clean, Weathercoat & Bison emulsions at direct wholesale prices with computerized tinting!';
+        return 'Authorised Berger Paints & Protecton dealer in Coimbatore. Shop Silk, WeatherCoat, Epilux industrial epoxies, HomeShield waterproofing & Imperia wood finishes!';
       }
       if (initialBrand === 'MRF Vapocure') {
-        return 'Authorised MRF Vapocure dealer in Coimbatore. Buy premium 2K PU WoodCoat, MetalCoat, sealers, thinners & high-durability finishes at wholesale rates!';
+        return 'Authorised MRF Vapocure dealer in Coimbatore. Buy 2K PU WoodCoat, AquaCoat, MetalCoat MC+, Epidec industrial epoxies, Durochlor, primers & thinners online!';
       }
       if (initialBrand === 'Dr. Fixit') {
         return 'Authorised Dr. Fixit dealer in Coimbatore. Complete terrace waterproofing, LW+, Crack-X, damp-proof coatings & sealants with direct expert technical advice!';
       }
       if (initialBrand === 'Fosroc') {
         return 'Authorised Fosroc dealer in Coimbatore. Buy Brushbond waterproofing, Conplast WL, Nitobond SBR, Conbextra GP2, Renderoc, Nitotile & Nitoflor epoxy coatings!';
+      }
+      if (initialBrand === 'Sika') {
+        return 'Authorised Sika dealer in Coimbatore. Buy SikaLatex Power, SikaTop-107, SikaCeram tile adhesives, Sikaflex sealants, SikaGrout & Sika CoolCoat online!';
+      }
+      if (initialBrand === 'PPG Asian Paints') {
+        return 'Authorised Asian Paints PPG industrial dealer in Coimbatore. Buy Apcodur epoxy, Apcothane 2K PU, Apcoflor floorings, Apcozinc, Apcotherm & Sigma coatings!';
       }
       if (initialBrand === 'Birla White') {
         return 'Authorised Birla White dealer in Coimbatore. Buy WallCare Putty, White Cement & Levelplast at direct wholesale rates with prompt same-day local dispatch!';
@@ -269,18 +282,34 @@ export default function ProductsPage() {
     return undefined;
   }, [initialCategory, initialBrand]);
 
+  const [showGuideNudge, setShowGuideNudge] = useState(false);
+
   useEffect(() => {
-    // Show Smart Buying Guide once per session when user enters
+    // Show a small, non-blocking side prompt once per session a few seconds after landing
     const hasSeenGuide = sessionStorage.getItem('hasSeenSmartGuide');
-    if (!hasSeenGuide) {
-      const timer = setTimeout(() => {
-        window.dispatchEvent(new Event('open-smart-guide'));
-        sessionStorage.setItem('hasSeenSmartGuide', 'true');
-      }, 700);
-      
-      return () => clearTimeout(timer);
-    }
+    if (hasSeenGuide) return;
+
+    const handleManualOpen = () => {
+      setShowGuideNudge(false);
+      sessionStorage.setItem('hasSeenSmartGuide', 'true');
+    };
+    window.addEventListener('open-smart-guide', handleManualOpen);
+
+    const timer = setTimeout(() => {
+      setShowGuideNudge(true);
+      sessionStorage.setItem('hasSeenSmartGuide', 'true');
+    }, 4500);
+
+    return () => {
+      clearTimeout(timer);
+      window.removeEventListener('open-smart-guide', handleManualOpen);
+    };
   }, []);
+
+  const handleOpenFullGuide = () => {
+    setShowGuideNudge(false);
+    window.dispatchEvent(new Event('open-smart-guide'));
+  };
 
   const serviceSchema = useMemo(() => {
     return {
@@ -579,6 +608,64 @@ export default function ProductsPage() {
         pageTitle={pageTitle}
         pageDescription={pageDescription}
       />
+
+      {/* Non-blocking Side Prompt for Smart Paint Buying Guide */}
+      <AnimatePresence>
+        {showGuideNudge && (
+          <motion.aside
+            key="buying-guide-side-nudge"
+            role="complementary"
+            aria-label="Paint Buying Guide"
+            initial={{ opacity: 0, x: -28, y: 12 }}
+            animate={{ opacity: 1, x: 0, y: 0 }}
+            exit={{ opacity: 0, x: -28, y: 12 }}
+            transition={{ type: 'spring', damping: 24, stiffness: 280 }}
+            className="fixed bottom-4 left-3 right-[76px] sm:right-auto sm:bottom-6 sm:left-6 sm:w-[300px] z-[85] pointer-events-auto"
+          >
+            <div className="relative bg-white/95 backdrop-blur-md border border-gold/30 rounded-2xl shadow-[0_12px_36px_rgba(11,16,33,0.16)] p-3.5 text-[#0B1021]">
+              <button
+                type="button"
+                onClick={() => setShowGuideNudge(false)}
+                aria-label="Dismiss Paint Buying Guide prompt"
+                className="absolute top-2.5 right-2.5 p-1 rounded-full text-[#0B1021]/45 hover:text-[#0B1021] hover:bg-black/5 transition-colors cursor-pointer"
+              >
+                <X className="w-3.5 h-3.5" />
+              </button>
+
+              <div className="flex items-start gap-2.5 pr-6">
+                <div className="shrink-0 w-8 h-8 rounded-xl bg-gold/12 border border-gold/25 flex items-center justify-center text-gold mt-0.5">
+                  <Sparkles className="w-4 h-4" />
+                </div>
+                <div className="min-w-0">
+                  <p className="text-xs font-semibold uppercase tracking-wider text-[#0B1021]">
+                    Paint Buying Guide
+                  </p>
+                  <p className="text-[11px] leading-snug text-[#0B1021]/70 mt-0.5">
+                    Need help choosing the right paint, shade, or quantity?
+                  </p>
+                  <div className="mt-2.5 flex items-center gap-2">
+                    <button
+                      type="button"
+                      onClick={handleOpenFullGuide}
+                      className="inline-flex items-center gap-1 px-3 py-1.5 rounded-lg bg-[#0B1021] hover:bg-[#1A365D] text-white text-[11px] font-medium transition-colors cursor-pointer"
+                    >
+                      Open Guide
+                      <ArrowRight className="w-3 h-3" />
+                    </button>
+                    <button
+                      type="button"
+                      onClick={() => setShowGuideNudge(false)}
+                      className="px-2 py-1.5 text-[11px] text-[#0B1021]/55 hover:text-[#0B1021] transition-colors cursor-pointer"
+                    >
+                      Maybe later
+                    </button>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </motion.aside>
+        )}
+      </AnimatePresence>
     </div>
   );
 }

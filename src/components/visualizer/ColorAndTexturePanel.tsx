@@ -83,6 +83,7 @@ interface ColorAndTexturePanelProps {
 const BRANDS = [
   { id: 'all', label: 'All Brands' },
   { id: 'asian', label: 'Asian Paints' },
+  { id: 'nilaya', label: 'Nilaya Arc (NM/NP)' },
   { id: 'berger', label: 'Berger' },
   { id: 'mrf', label: 'MRF' },
   { id: 'ral', label: 'RAL' },
@@ -152,6 +153,7 @@ export default function ColorAndTexturePanel({
   onToggleFavorite,
 }: ColorAndTexturePanelProps) {
   const [visibleCount, setVisibleCount] = useState(40);
+  const [nilayaFinish, setNilayaFinish] = useState<'all' | 'nm' | 'np'>('all');
   const [textureCategory, setTextureCategory] = useState<
     'all' | FinishMaterial['category']
   >('all');
@@ -205,12 +207,17 @@ export default function ColorAndTexturePanel({
 
   const sortedShades = useMemo(() => {
     if (sFamily === 'recent') return recentShades;
+    let list = shades;
+    if (sBrand === 'nilaya' && nilayaFinish !== 'all') {
+      const prefix = nilayaFinish === 'nm' ? 'NM' : 'NP';
+      list = list.filter((s) => (s.shadeCode || '').toUpperCase().startsWith(prefix));
+    }
     if (sFamily === 'all' && !sSearch) {
-      const pop = shades.filter((s) => s.popular);
+      const pop = list.filter((s) => s.popular);
       if (pop.length > 12) return pop;
     }
-    return shades;
-  }, [shades, recentShades, sFamily, sSearch]);
+    return list;
+  }, [shades, recentShades, sFamily, sSearch, sBrand, nilayaFinish]);
 
   const filteredTextures = useMemo(() => {
     return FINISH_CATALOG.filter((f) => {
@@ -399,7 +406,7 @@ export default function ColorAndTexturePanel({
             <Search className="w-4 h-4 text-ivory/40 absolute left-3.5 top-1/2 -translate-y-1/2" />
             <input
               type="text"
-              placeholder="Search colour name or shade code (e.g. Ivory, L152)"
+              placeholder="Search colour name or shade code (e.g. Ivory, L152, NM028, NP034)"
               value={sSearch}
               onChange={(e) => {
                 onSearchChange(e.target.value);
@@ -471,6 +478,7 @@ export default function ColorAndTexturePanel({
                 type="button"
                 onClick={() => {
                   onBrandChange(b.id);
+                  if (b.id !== 'nilaya') setNilayaFinish('all');
                   setVisibleCount(40);
                 }}
                 className={`min-h-[36px] px-3 rounded-lg text-xs font-semibold whitespace-nowrap shrink-0 cursor-pointer border transition-colors ${
@@ -483,6 +491,33 @@ export default function ColorAndTexturePanel({
               </button>
             ))}
           </div>
+
+          {/* Nilaya Arc Matt (NM) / Pearlescent (NP) Sub-Filter */}
+          {sBrand === 'nilaya' && (
+            <div className="flex items-center gap-1.5 flex-wrap">
+              {[
+                { id: 'all' as const, label: 'All Nilaya Arc (216)' },
+                { id: 'nm' as const, label: 'Matt · NM (108)' },
+                { id: 'np' as const, label: 'Pearlescent · NP (108)' },
+              ].map((opt) => (
+                <button
+                  key={opt.id}
+                  type="button"
+                  onClick={() => {
+                    setNilayaFinish(opt.id);
+                    setVisibleCount(60);
+                  }}
+                  className={`px-2.5 py-1.5 rounded-lg text-[11px] font-semibold cursor-pointer border transition-colors ${
+                    nilayaFinish === opt.id
+                      ? 'bg-gold text-white border-gold'
+                      : 'bg-royale-surface text-ivory/80 border-royale-accent hover:border-gold/60 hover:text-ivory'
+                  }`}
+                >
+                  {opt.label}
+                </button>
+              ))}
+            </div>
+          )}
 
           {/* Clear Lighter / Darker Shade Variations for the Inspected Colour (never closes drawer) */}
           {currentInspected && (
@@ -632,7 +667,16 @@ export default function ColorAndTexturePanel({
                       color: dark ? '#FFFFFF' : '#1A365D',
                     }}
                   >
-                    <span className="text-[11px] font-semibold uppercase tracking-wide leading-tight line-clamp-2">
+                    {(shade.shadeCode || '').toUpperCase().startsWith('NP') && (
+                      <span
+                        className="absolute inset-0 pointer-events-none"
+                        style={{
+                          background:
+                            'linear-gradient(135deg, rgba(255,255,255,0.34) 0%, rgba(255,255,255,0) 55%, rgba(255,255,255,0.16) 100%)',
+                        }}
+                      />
+                    )}
+                    <span className="relative text-[11px] font-semibold uppercase tracking-wide leading-tight line-clamp-2">
                       {shade.name}
                     </span>
                     <span

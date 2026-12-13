@@ -342,9 +342,14 @@ export default function VisualizerSection() {
   useEffect(() => {
     let active = true;
     setLoadingShades(true);
+    const trimmed = sSearch.trim().toLowerCase();
+    const effectiveBrand =
+      sBrand === 'asian' && (trimmed.includes('nilaya') || /^n[mp]\d*/i.test(trimmed))
+        ? 'nilaya'
+        : sBrand;
     shadeService
       .getShades({
-        brand: sBrand,
+        brand: effectiveBrand,
         family:
           sFamily === 'favorites' || sFamily === 'recent' ? 'all' : sFamily,
         search: sSearch,

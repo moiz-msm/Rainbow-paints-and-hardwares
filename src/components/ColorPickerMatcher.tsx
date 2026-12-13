@@ -65,6 +65,7 @@ const CURATED_PRESETS: { brandId: string; code: string; fallbackName: string }[]
 
 function getShortBrandLabel(brand: string): string {
   const lower = brand.toLowerCase();
+  if (lower.includes('nilaya')) return 'Nilaya Arc';
   if (lower.includes('asian')) return 'Asian Paints';
   if (lower.includes('berger')) return 'Berger';
   if (lower.includes('mrf')) return 'MRF';
@@ -74,6 +75,7 @@ function getShortBrandLabel(brand: string): string {
 
 function getBrandIdFromName(brand: string): string {
   const lower = brand.toLowerCase();
+  if (lower.includes('nilaya')) return 'nilaya';
   if (lower.includes('asian')) return 'asian';
   if (lower.includes('berger')) return 'berger';
   if (lower.includes('mrf')) return 'mrf';

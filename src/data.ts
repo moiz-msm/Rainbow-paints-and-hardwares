@@ -40,8 +40,9 @@ export const brands = [
   "Asian Paints",
   "Berger Paints",
   "Dr. Fixit",
-  "Fosroc",
   "MRF Vapocure",
+  "Fosroc",
+  "Sika",
   "PPG Asian Paints",
   "Astral Gem",
   "Duco",
@@ -79,8 +80,8 @@ export const brandDetails: BrandDetail[] = [
     name: "Berger Paints",
     logo: "https://upload.wikimedia.org/wikipedia/commons/3/31/Berger.png",
     description:
-      "Premium Silk luxury emulsions & WeatherCoat exterior series. Value leader in India's premium paint segment.",
-    tags: ["Silk Range", "Weathercoat", "Distemper"],
+      "Premium Silk luxury emulsions, WeatherCoat exterior paints, Protecton industrial epoxies & heat-resistant coatings, HomeShield waterproofing, Imperia wood finishes & Luxol enamels.",
+    tags: ["Silk Range", "Weathercoat", "Protecton Industrial", "HomeShield", "Wood Finishes"],
     isAuthorised: true
   },
 
@@ -94,6 +95,15 @@ export const brandDetails: BrandDetail[] = [
   },
 
   {
+    name: "MRF Vapocure",
+    logo: "https://www.mrfpaint.com/wp-content/uploads/2024/11/mrf-logo-1.png",
+    description:
+      "Engineering-grade 2K polyurethane (PU) wood, metal, wall & industrial coatings by MRF — WoodCoat, AquaCoat, MetalCoat MC+, Epidec industrial epoxies, Durochlor & Damp Defence.",
+    tags: ["WoodCoat", "MetalCoat", "Epidec Industrial", "AquaCoat", "WallCoat"],
+    isAuthorised: true
+  },
+
+  {
     name: "Fosroc",
     logo: "https://www.fosroc.com/_resources/themes/fosroc/assets/img/header-logo.svg",
     description:
@@ -103,11 +113,11 @@ export const brandDetails: BrandDetail[] = [
   },
 
   {
-    name: "MRF Vapocure",
-    logo: "https://www.mrfpaint.com/wp-content/uploads/2024/11/mrf-logo-1.png",
+    name: "Sika",
+    logo: "https://sika.scene7.com/is/content/sika/Sika_ClaimU_pos_rgb",
     description:
-      "Engineering-grade high-performance polyurethane (PU) wood, metal, wall, and specialty coatings by MRF for ultimate protection and durability.",
-    tags: ["WoodCoat", "MetalCoat", "WallCoat", "Polyurethane"],
+      "Swiss global leader in construction chemicals — SikaLatex Power & SikaTop waterproofing, SikaCeram tile adhesives & epoxy grouts, Sikaflex polyurethane sealants, SikaGrout, Sikadur structural epoxies & Sikafloor industrial coatings.",
+    tags: ["Waterproofing", "Tile Adhesives", "Sealants", "Grouts", "Concrete Repair"],
     isAuthorised: true
   },
 
@@ -115,8 +125,8 @@ export const brandDetails: BrandDetail[] = [
     name: "PPG Asian Paints",
     logo: "/assets/aistudio/apppg_logo_1x_abef9859.webp",
     description:
-      "Joint venture between PPG Industries USA and Asian Paints offering world-class industrial, protective, automotive, and specialized wood/metal coatings.",
-    tags: ["Industrial", "Protective", "Putty", "Coatings"],
+      "Joint venture between Asian Paints and PPG Industries USA — Apcodur industrial epoxies, Apcothane 2K PU finishes, Apcoflor epoxy floorings, Apcozinc & Apcosil zinc primers, Apcotherm heat-resistant coatings, Apcomin enamels & PPG Sigma/Amerlock protective systems.",
+    tags: ["Epoxy Coatings", "2K PU Finishes", "Epoxy Flooring", "Zinc Primers", "Industrial"],
     isAuthorised: true
   },
 
@@ -1760,6 +1770,7 @@ const rawMockProducts = [
     "properties": [
       "Lime-Based Finish",
       "Artisanal Matt Finish",
+      "108 Official Nilaya Arc Matt Shades (NM001–NM108)",
       "10 Years Warranty"
     ],
     "popular": true,
@@ -1781,6 +1792,7 @@ const rawMockProducts = [
     "properties": [
       "Lime-Based Finish",
       "Alluring Pearl Finish",
+      "108 Official Nilaya Arc Pearlescent Shades (NP001–NP108)",
       "10 Years Warranty"
     ],
     "popular": true,
@@ -13743,6 +13755,9725 @@ const rawMockProducts = [
     "reviews": 91,
     "image": "https://dhawanassociates.co.in/wp-content/uploads/2026/07/da-prod-fosroc-concure-wb.jpg",
     "slug": "fosroc-concure-wb-concrete-curing-compound"
+  },
+  {
+    "id": 10201,
+    "name": "SikaLatex Power SBR Polymer Waterproofing & Concrete Bonding Agent",
+    "seoTitle": "SikaLatex Power SBR Waterproofing & Bonding Agent | Buy",
+    "seoDescription": "Buy genuine SikaLatex Power SBR latex polymer (1kg, 5kg, 20kg) for terrace & bathroom waterproofing, old-to-new concrete bonding & mortar repair in Coimbatore.",
+    "seoKeywords": "SikaLatex Power, SikaLatex Power 1kg 5kg 20kg price, Sika SBR waterproofing bonding agent Coimbatore",
+    "description": "SikaLatex Power is a synthetic styrene-butadiene rubber (SBR) emulsion designed as a multipurpose waterproofing coating, concrete bonding agent, and polymer modifier for cement mortars, screeds, and repair plasters.",
+    "brand": "Sika",
+    "topCategory": "Home Paint",
+    "subCategory": "Waterproofing",
+    "price": "₹ 420.00",
+    "sizes": [
+      1,
+      5,
+      20
+    ],
+    "sizePrices": {
+      "1": 420,
+      "5": 1950,
+      "20": 6800
+    },
+    "unit": "kg",
+    "properties": [
+      "High-solids SBR polymer emulsion for superior concrete & mortar adhesion",
+      "Reduces shrinkage cracking and increases flexural & tensile strength",
+      "Forms a waterproof slurry coat with cement for bathrooms, chajjas & slabs",
+      "Ideal bonding primer for joining fresh concrete or plaster to old masonry"
+    ],
+    "popular": true,
+    "isAuthorised": true,
+    "rating": 4.9,
+    "reviews": 196,
+    "image": "https://dynamicmedia.sika.com/adobe/assets/urn:aaid:aem:995bd746-e075-444a-8578-97c194a707e4/as/in-sika-latex-power-01285923.jpg?smartcrop=1-1&width=960&height=960",
+    "slug": "sikalatex-power-sbr-waterproofing-bonding-agent"
+  },
+  {
+    "id": 10202,
+    "name": "SikaLatex Super High-Strength SBR Latex Waterproofing & Mortar Additive",
+    "seoTitle": "SikaLatex Super SBR Latex Waterproofing Chemical | Buy",
+    "seoDescription": "Order SikaLatex Super SBR latex emulsion (1kg, 5kg, 20kg) for waterproof cement plasters, spalled concrete repairs, floor screeds & bonding slurries.",
+    "seoKeywords": "SikaLatex Super, SikaLatex Super 1kg 5kg 20kg price, Sika SBR mortar additive Coimbatore",
+    "description": "SikaLatex Super is a modified styrene-butadiene rubber emulsion engineered as a high-bond admixture and waterproofing slurry binder for cementitious repair mortars, screeds, and damp-proof wall plasters.",
+    "brand": "Sika",
+    "topCategory": "Home Paint",
+    "subCategory": "Waterproofing",
+    "price": "₹ 350.00",
+    "sizes": [
+      1,
+      5,
+      20
+    ],
+    "sizePrices": {
+      "1": 350,
+      "5": 1620,
+      "20": 5850
+    },
+    "unit": "kg",
+    "properties": [
+      "Enhances waterproofing and chemical resistance of cement-sand mortars",
+      "Dramatically improves bond strength on concrete, brick, stone & tile beds",
+      "Prevents hairline shrinkage cracks and reduces rebound loss during plastering",
+      "Non-corrosive, chloride-free formula safe for reinforced concrete repairs"
+    ],
+    "popular": true,
+    "isAuthorised": true,
+    "rating": 4.8,
+    "reviews": 142,
+    "image": "https://dynamicmedia.sika.com/adobe/assets/urn:aaid:aem:27f555e8-910c-4595-a5fc-d9e833fafa91/as/in-sika-latex-super-01326033.jpg?smartcrop=1-1&width=960&height=960",
+    "slug": "sikalatex-super-sbr-waterproofing-mortar-additive"
+  },
+  {
+    "id": 10203,
+    "name": "SikaTop-107 Seal Plus IN Two-Component Acrylic Cementitious Waterproofing Coating",
+    "seoTitle": "SikaTop-107 Seal Plus IN Waterproofing Coating | Coimbatore",
+    "seoDescription": "Buy SikaTop-107 Seal Plus IN two-part acrylic cementitious waterproofing slurry (7kg, 25kg) for overhead water tanks, terraces, basements & sunken bathrooms.",
+    "seoKeywords": "SikaTop 107 Seal Plus IN, SikaTop 107 price Coimbatore, water tank waterproofing Sika",
+    "description": "SikaTop-107 Seal Plus IN is a two-component, pre-batched acrylic polymer-modified cementitious waterproof slurry coating formulated for potable water tanks, sunken bathrooms, balconies, basements, and RCC terraces.",
+    "brand": "Sika",
+    "topCategory": "Home Paint",
+    "subCategory": "Waterproofing",
+    "price": "₹ 790.00",
+    "sizes": [
+      7,
+      25
+    ],
+    "sizePrices": {
+      "7": 790,
+      "25": 2450
+    },
+    "unit": "kg",
+    "properties": [
+      "Two-component pre-batched acrylic-cementitious waterproof slurry system",
+      "Certified safe for potable drinking water tanks and food-contact structures",
+      "Impermeable to water under positive & negative hydrostatic pressure",
+      "Bridges hairline shrinkage cracks with high adhesion to damp concrete"
+    ],
+    "popular": true,
+    "isAuthorised": true,
+    "rating": 4.9,
+    "reviews": 178,
+    "image": "https://dynamicmedia.sika.com/adobe/assets/urn:aaid:aem:5ce2e032-c364-4c9b-b3cd-1c50dbb16bb8/as/in-SikaTop-107-Seal-Plus-IN--High-7kg-24-24-01654667.jpg?smartcrop=1-1&width=960&height=960",
+    "slug": "sikatop-107-seal-plus-in-waterproofing-coating"
+  },
+  {
+    "id": 10204,
+    "name": "SikaTop Seal-109 Hi High-Elongation Elastomeric Cementitious Waterproofing Coating",
+    "seoTitle": "SikaTop Seal-109 Hi Flexible Waterproofing Coating | Buy",
+    "seoDescription": "Shop SikaTop Seal-109 Hi elastomeric two-part polymer-modified cementitious waterproofing coating (15kg) for roofs, podiums, balconies & swimming pools.",
+    "seoKeywords": "SikaTop Seal 109 Hi, Sika 109 elastomeric waterproofing price, flexible terrace waterproofing Sika",
+    "description": "SikaTop Seal-109 Hi is a highly flexible, two-component acrylic polymer-modified cementitious waterproofing membrane designed for high-movement RCC terraces, balconies, wet areas, and swimming pools.",
+    "brand": "Sika",
+    "topCategory": "Home Paint",
+    "subCategory": "Waterproofing",
+    "price": "₹ 2150.00",
+    "sizes": [
+      15
+    ],
+    "sizePrices": {
+      "15": 2150
+    },
+    "unit": "kg",
+    "properties": [
+      "High crack-bridging elastomeric membrane for thermal-movement roofs",
+      "Two-part pre-proportioned liquid polymer and cementitious powder kit",
+      "UV-stable and weather-resistant for exposed balconies & water bodies",
+      "Excellent bonding to concrete, masonry & cement screeds without primer"
+    ],
+    "popular": false,
+    "isAuthorised": true,
+    "rating": 4.8,
+    "reviews": 88,
+    "image": "https://5.imimg.com/data5/SELLER/Default/2023/10/352455063/SK/IU/OV/59630021/sika-top-seal-109-hi-500x500.jpeg",
+    "slug": "sikatop-seal-109-hi-elastomeric-waterproofing-coating"
+  },
+  {
+    "id": 10205,
+    "name": "Sika CemCrete Multifunctional Acrylic Polymer Waterproofing & Bonding Liquid",
+    "seoTitle": "Sika CemCrete Acrylic Waterproofing Polymer | Best Price",
+    "seoDescription": "Buy Sika CemCrete acrylic polymer waterproofing & mortar bonding agent (1kg, 5kg, 20kg) for damp-proof roofs, chajjas, bathrooms & concrete repair slurries.",
+    "seoKeywords": "Sika CemCrete, Sika CemCrete 1kg 5kg 20kg price, acrylic waterproofing liquid Sika Coimbatore",
+    "description": "Sika CemCrete is a multifunctional acrylic polymer dispersion mixed with Portland cement to create an elastic waterproof slurry coating for roofs, bathrooms, water tanks, and exterior masonry walls.",
+    "brand": "Sika",
+    "topCategory": "Home Paint",
+    "subCategory": "Waterproofing",
+    "price": "₹ 285.00",
+    "sizes": [
+      1,
+      5,
+      20
+    ],
+    "sizePrices": {
+      "1": 285,
+      "5": 1340,
+      "20": 4850
+    },
+    "unit": "kg",
+    "properties": [
+      "Multipurpose acrylic polymer for waterproof slurry coats & bonding primers",
+      "Enhances impermeability, tensile strength & abrasion resistance of mortar",
+      "Easy brush or roller application on damp concrete & plastered masonry",
+      "Breathable UV-resistant film prevents efflorescence and flaking"
+    ],
+    "popular": true,
+    "isAuthorised": true,
+    "rating": 4.8,
+    "reviews": 154,
+    "image": "https://dynamicmedia.sika.com/adobe/assets/urn:aaid:aem:c3e1a6f9-dcaf-488b-b546-8274f158be3f/as/in-Sika-CemCrete--1kg-28-28-01798977.jpg?smartcrop=1-1&width=960&height=960",
+    "slug": "sika-cemcrete-acrylic-waterproofing-bonding-polymer"
+  },
+  {
+    "id": 10206,
+    "name": "Sika RainTite I Flexible Acrylic Liquid Roof & Exterior Wall Waterproofing Coating",
+    "seoTitle": "Sika RainTite I Acrylic Roof & Wall Waterproofing | Buy",
+    "seoDescription": "Order Sika RainTite I UV-resistant flexible acrylic waterproofing membrane (1kg, 5kg, 20kg) for exposed terraces, parapet walls & exterior facades.",
+    "seoKeywords": "Sika RainTite I, Sika Raintite 1kg 5kg 20kg price, acrylic roof waterproofing coating Coimbatore",
+    "description": "Sika RainTite I is a ready-to-use, multifunctional UV-resistant acrylic liquid waterproofing membrane engineered for flat and sloped RCC roofs, exterior vertical walls, and parapet joints exposed to heavy monsoons.",
+    "brand": "Sika",
+    "topCategory": "Home Paint",
+    "subCategory": "Waterproofing",
+    "price": "₹ 380.00",
+    "sizes": [
+      1,
+      5,
+      20
+    ],
+    "sizePrices": {
+      "1": 380,
+      "5": 1750,
+      "20": 6400
+    },
+    "unit": "kg",
+    "properties": [
+      "Ready-to-use flexible acrylic waterproofing coating for roofs & facades",
+      "Superior UV & monsoon weather resistance with anti-fungal protection",
+      "Bridges hairline surface cracks and prevents exterior wall dampness",
+      "Can be reinforced with fiberglass mesh over terrace cracks and joints"
+    ],
+    "popular": true,
+    "isAuthorised": true,
+    "rating": 4.8,
+    "reviews": 132,
+    "image": "https://5.imimg.com/data5/SELLER/Default/2023/10/357367493/AR/RW/ST/94099778/sika-raintite-5-kg-1000x1000.jpg",
+    "slug": "sika-raintite-i-acrylic-roof-wall-waterproofing"
+  },
+  {
+    "id": 10207,
+    "name": "Sika CoolCoat Solar Heat-Reflective Elastomeric Terrace Waterproofing Coating",
+    "seoTitle": "Sika CoolCoat Heat Reflective Roof Waterproofing | Buy",
+    "seoDescription": "Buy Sika CoolCoat high-SRI solar heat-reflective elastomeric roof coating (2kg, 5kg, 10kg) to reduce indoor roof temperature & stop terrace leaks.",
+    "seoKeywords": "Sika CoolCoat, Sika CoolCoat 10kg price, heat reflective terrace waterproofing Coimbatore",
+    "description": "Sika CoolCoat is a single-component, fibre-reinforced elastomeric acrylic cool-roof coating engineered with high solar reflectance to lower rooftop surface temperatures while creating a seamless waterproof barrier.",
+    "brand": "Sika",
+    "topCategory": "Home Paint",
+    "subCategory": "Waterproofing",
+    "price": "₹ 650.00",
+    "sizes": [
+      2,
+      5,
+      10
+    ],
+    "sizePrices": {
+      "2": 650,
+      "5": 1540,
+      "10": 2950
+    },
+    "unit": "kg",
+    "properties": [
+      "High Solar Reflective Index (SRI) keeps roof slabs & interiors cooler",
+      "Elastomeric crack-bridging film shields terraces against monsoon seepage",
+      "Dirt pick-up resistant bright white finish maintains long-term reflectivity",
+      "Water-based low-VOC formula with easy brush or roller application"
+    ],
+    "popular": true,
+    "isAuthorised": true,
+    "rating": 4.9,
+    "reviews": 118,
+    "image": "https://dynamicmedia.sika.com/adobe/assets/urn:aaid:aem:af6c0bb2-eebd-4e68-96fe-998441415870/as/in-sika-coolcoat-01855250.jpg?smartcrop=1-1&width=960&height=960",
+    "slug": "sika-coolcoat-heat-reflective-roof-waterproofing"
+  },
+  {
+    "id": 10208,
+    "name": "Sika CoolCoat Primer Penetrating Acrylic Adhesion Primer for Cool Roof Coatings",
+    "seoTitle": "Sika CoolCoat Primer Roof Waterproofing Undercoat | Buy",
+    "seoDescription": "Shop Sika CoolCoat Primer penetrating acrylic roof primer (1kg, 2kg) to seal porous concrete slabs and maximize adhesion for Sika CoolCoat terrace systems.",
+    "seoKeywords": "Sika CoolCoat Primer, Sika CoolCoat Primer 2kg price, roof waterproofing primer Coimbatore",
+    "description": "Sika CoolCoat Primer is a specially formulated, high-penetration water-based acrylic undercoat designed to consolidate dusty concrete terraces and provide superior anchor adhesion for Sika CoolCoat and Sikalastic roof membranes.",
+    "brand": "Sika",
+    "topCategory": "Home Paint",
+    "subCategory": "Primers",
+    "price": "₹ 430.00",
+    "sizes": [
+      1,
+      2
+    ],
+    "sizePrices": {
+      "1": 430,
+      "2": 820
+    },
+    "unit": "kg",
+    "properties": [
+      "Deep-penetrating acrylic resin seals porous concrete & cement screeds",
+      "Maximizes peel strength and durability of CoolCoat roof topcoats",
+      "Reduces topcoat absorption and prevents blistering from trapped moisture",
+      "Fast-drying, easy roller or brush application on clean RCC roofs"
+    ],
+    "popular": false,
+    "isAuthorised": true,
+    "rating": 4.8,
+    "reviews": 64,
+    "image": "https://dynamicmedia.sika.com/adobe/assets/urn:aaid:aem:7b294b9f-71ce-4826-838a-5719bc14bb7a/as/in-Sika-CoolCoat-Primer-2kg-10-01192138.jpg?smartcrop=1-1&width=960&height=960",
+    "slug": "sika-coolcoat-primer-acrylic-roof-undercoat"
+  },
+  {
+    "id": 10209,
+    "name": "Sikalastic-510 CoolCoat IN Fibre-Reinforced Liquid Applied Roof Waterproofing Membrane",
+    "seoTitle": "Sikalastic-510 CoolCoat IN Terrace Waterproofing | Buy",
+    "seoDescription": "Buy Sikalastic-510 CoolCoat IN fibre-reinforced elastomeric liquid roof waterproofing membrane (5kg, 25kg) for exposed terraces, roofs & parapet walls.",
+    "seoKeywords": "Sikalastic 510 CoolCoat IN, Sikalastic 510 25kg price, fibre reinforced roof waterproofing Sika",
+    "description": "Sikalastic-510 CoolCoat IN is a one-component, fibre-reinforced, cold-applied acrylic elastomeric liquid waterproofing membrane engineered for high-durability exposed terrace waterproofing and thermal heat reduction.",
+    "brand": "Sika",
+    "topCategory": "Home Paint",
+    "subCategory": "Waterproofing",
+    "price": "₹ 1680.00",
+    "sizes": [
+      5,
+      25
+    ],
+    "sizePrices": {
+      "5": 1680,
+      "25": 7850
+    },
+    "unit": "kg",
+    "properties": [
+      "Micro-fibre reinforced seamless elastomeric roof waterproofing membrane",
+      "Reflects solar radiation to reduce rooftop heat gain in Indian summers",
+      "Bridges thermal hairline cracks with excellent elongation & UV stability",
+      "Foot-trafficable seamless barrier for flat and pitched RCC roofs"
+    ],
+    "popular": true,
+    "isAuthorised": true,
+    "rating": 4.9,
+    "reviews": 95,
+    "image": "https://5.imimg.com/data5/SELLER/Default/2026/6/615865740/QE/XE/RU/11886500/sikalastic-510-coolcoat-in-white-20-lit-1000x1000.png",
+    "slug": "sikalastic-510-coolcoat-in-liquid-roof-membrane"
+  },
+  {
+    "id": 10210,
+    "name": "Sikalastic-590 IN PU-Modified Acrylic Liquid Applied Waterproofing Membrane",
+    "seoTitle": "Sikalastic-590 IN PU Modified Roof Waterproofing | Buy",
+    "seoDescription": "Order Sikalastic-590 IN polyurethane-modified acrylic liquid waterproofing membrane (20kg) with high ponding-water resistance for flat roofs & terraces.",
+    "seoKeywords": "Sikalastic 590 IN, Sikalastic 590 20kg price, PU acrylic roof waterproofing Sika Coimbatore",
+    "description": "Sikalastic-590 IN is an economic, high-performance polyurethane-modified acrylic dispersion liquid waterproofing membrane engineered for enhanced resistance to intermittent ponding water, UV exposure, and thermal movement.",
+    "brand": "Sika",
+    "topCategory": "Home Paint",
+    "subCategory": "Waterproofing",
+    "price": "₹ 7200.00",
+    "sizes": [
+      20
+    ],
+    "sizePrices": {
+      "20": 7200
+    },
+    "unit": "kg",
+    "properties": [
+      "PU-modified acrylic hybrid chemistry resists intermittent ponding water",
+      "High crack-bridging elasticity for exposed concrete terraces & roofs",
+      "UV-stable, breathable seamless membrane with strong concrete adhesion",
+      "Low-VOC water-based single-pack formulation ready for roller or spray"
+    ],
+    "popular": false,
+    "isAuthorised": true,
+    "rating": 4.9,
+    "reviews": 74,
+    "image": "https://5.imimg.com/data5/SELLER/Default/2026/6/615879118/CV/YG/DY/11886500/sikalastic-590-n-20-lit-1000x1000.png",
+    "slug": "sikalastic-590-in-pu-acrylic-waterproofing-membrane"
+  },
+  {
+    "id": 10211,
+    "name": "SikaCim Integral Liquid Waterproofing Compound for Concrete & Cement Plaster",
+    "seoTitle": "SikaCim Integral Waterproofing Liquid Admixture | Buy",
+    "seoDescription": "Buy SikaCim integral liquid waterproofing compound (1kg, 5kg, 20kg) for concrete slabs, beams, columns & damp-proof cement plaster at wholesale rates.",
+    "seoKeywords": "SikaCim, SikaCim 1kg 5kg 20kg price, integral waterproofing compound Sika Coimbatore",
+    "description": "SikaCim is a specially formulated liquid integral waterproofing admixture for concrete and cement-sand plaster that reduces capillary permeability, improves workability, and protects reinforced concrete against dampness.",
+    "brand": "Sika",
+    "topCategory": "Home Paint",
+    "subCategory": "Waterproofing",
+    "price": "₹ 210.00",
+    "sizes": [
+      1,
+      5,
+      20
+    ],
+    "sizePrices": {
+      "1": 210,
+      "5": 890,
+      "20": 3250
+    },
+    "unit": "kg",
+    "properties": [
+      "Integral liquid waterproofing additive for concrete slabs, beams & plaster",
+      "Reduces water permeability and prevents capillary dampness & efflorescence",
+      "Improves mortar workability & cohesion while lowering water-cement ratio",
+      "Compatible with OPC, PPC & PSC cements with zero rebar corrosion risk"
+    ],
+    "popular": true,
+    "isAuthorised": true,
+    "rating": 4.8,
+    "reviews": 165,
+    "image": "https://5.imimg.com/data5/SELLER/Default/2023/10/357353462/QW/LF/DC/94099778/sikacim-1000x1000.jpg",
+    "slug": "sikacim-integral-liquid-waterproofing-compound"
+  },
+  {
+    "id": 10212,
+    "name": "Sika-101h Cementitious Capillary Waterproofing Slurry & Damp-Proof Seal",
+    "seoTitle": "Sika-101h Cementitious Waterproofing Slurry 25kg | Buy",
+    "seoDescription": "Order Sika-101h polymer-modified cementitious waterproofing mortar & moisture barrier (25kg) for basements, retaining walls, masonry & water tanks.",
+    "seoKeywords": "Sika 101h, Sika 101h waterproofing chemical price, cementitious damp proof coating Coimbatore",
+    "description": "Sika-101h is a ready-to-mix, factory-blended cementitious waterproofing slurry mortar designed to block water penetration through masonry, retaining walls, lift pits, basements, and underground concrete structures.",
+    "brand": "Sika",
+    "topCategory": "Home Paint",
+    "subCategory": "Waterproofing",
+    "price": "₹ 1650.00",
+    "sizes": [
+      25
+    ],
+    "sizePrices": {
+      "25": 1650
+    },
+    "unit": "kg",
+    "properties": [
+      "Single-component cementitious waterproofing slurry — just mix with water",
+      "Resists hydrostatic water pressure in basements, tanks & retaining walls",
+      "Water-vapour permeable barrier bonds monolithically to damp concrete",
+      "Economical brush or trowel application for internal & external masonry"
+    ],
+    "popular": false,
+    "isAuthorised": true,
+    "rating": 4.7,
+    "reviews": 59,
+    "image": "https://5.imimg.com/data5/SELLER/Default/2022/11/JY/GQ/IG/94099778/sika-101-h-500x500.jpeg",
+    "slug": "sika-101h-cementitious-waterproofing-slurry"
+  },
+  {
+    "id": 10213,
+    "name": "Sika MonoTop-108 Water Plug IN Rapid-Setting Active Leak Stopping Mortar",
+    "seoTitle": "Sika MonoTop-108 Water Plug Fast-Set Leak Stopper | Buy",
+    "seoDescription": "Buy Sika MonoTop-108 Water Plug IN ultra-fast setting cementitious mortar (1kg, 5kg) to instantly stop active running water leaks in basements & tanks.",
+    "seoKeywords": "Sika MonoTop 108 Water Plug, rapid setting water plug mortar Sika, stop active concrete leak",
+    "description": "Sika MonoTop-108 Water Plug IN is a chloride-free, ultra-rapid-setting cementitious plugging mortar formulated to stop active water ingress and pressure leaks through concrete cracks, joints, and pipe entries within 60–90 seconds.",
+    "brand": "Sika",
+    "topCategory": "Home Paint",
+    "subCategory": "Waterproofing",
+    "price": "₹ 195.00",
+    "sizes": [
+      1,
+      5
+    ],
+    "sizePrices": {
+      "1": 195,
+      "5": 890
+    },
+    "unit": "kg",
+    "properties": [
+      "Ultra-rapid initial set (60–90 seconds) stops active running water leaks",
+      "Ready to use — mix only with clean water for immediate hand-plugging",
+      "Chloride-free formulation will not corrode embedded steel reinforcement",
+      "Ideal for basements, water tanks, manholes, tunnels & retaining walls"
+    ],
+    "popular": true,
+    "isAuthorised": true,
+    "rating": 4.9,
+    "reviews": 109,
+    "image": "https://dynamicmedia.sika.com/adobe/assets/urn:aaid:aem:c3be2e1f-3fe1-4ce6-ac59-143e8dd0f5da/as/in-Sika-Monotop-108-Water-Plug--01083863.jpg?smartcrop=1-1&width=960&height=960",
+    "slug": "sika-monotop-108-water-plug-rapid-leak-stopper"
+  },
+  {
+    "id": 10214,
+    "name": "SikaControl-760 Crystalline Capillary Concrete Waterproofing Coating & Slurry",
+    "seoTitle": "SikaControl-760 Crystalline Waterproofing Coating 25kg",
+    "seoDescription": "Shop SikaControl-760 penetrating crystalline waterproofing coating (25kg) for deep concrete pore sealing in basements, water tanks & sewage structures.",
+    "seoKeywords": "SikaControl 760, Sika crystalline waterproofing 25kg, concrete basement crystalline slurry",
+    "description": "SikaControl-760 is a penetrating crystalline cementitious waterproofing coating that reacts with concrete moisture and free lime to grow insoluble micro-crystals deep inside capillaries, sealing hairline cracks against high water pressure.",
+    "brand": "Sika",
+    "topCategory": "Home Paint",
+    "subCategory": "Waterproofing",
+    "price": "₹ 6450.00",
+    "sizes": [
+      25
+    ],
+    "sizePrices": {
+      "25": 6450
+    },
+    "unit": "kg",
+    "properties": [
+      "Deep-penetrating crystalline technology seals concrete capillaries permanently",
+      "Self-heals micro-cracks up to 0.4 mm upon contact with moisture",
+      "Resists both positive and negative hydrostatic water pressure",
+      "Ideal for basements, underground water reservoirs, sumps & foundations"
+    ],
+    "popular": false,
+    "isAuthorised": true,
+    "rating": 4.8,
+    "reviews": 47,
+    "image": "https://5.imimg.com/data5/SELLER/Default/2025/7/531719208/GM/LY/PH/6644989/crystalline-waterproofing-coatings-25kg-1000x1000.webp",
+    "slug": "sikacontrol-760-crystalline-waterproofing-coating"
+  },
+  {
+    "id": 10215,
+    "name": "Sika WP Shield-103 PM APP Modified Bitumen Torch-On Waterproofing Membrane Roll",
+    "seoTitle": "Sika WP Shield-103 PM Bitumen Waterproofing Membrane Roll",
+    "seoDescription": "Order Sika WP Shield-103 PM 3mm APP modified bitumen waterproofing membrane roll (1m x 10m) with mineral finish for flat roofs, terraces & foundations.",
+    "seoKeywords": "Sika WP Shield 103 PM, APP bitumen waterproofing membrane roll Sika, torch on roof membrane",
+    "description": "Sika WP Shield-103 PM is a 3 mm thick APP-modified bituminous torch-applied waterproofing sheet membrane reinforced with non-woven polyester mat and surfaced with protective mineral granules for roofs and wet areas.",
+    "brand": "Sika",
+    "topCategory": "Home Paint",
+    "subCategory": "Waterproofing",
+    "price": "₹ 2490.00",
+    "sizes": [
+      1
+    ],
+    "sizePrices": {
+      "1": 2490
+    },
+    "unit": "Roll",
+    "properties": [
+      "3 mm APP-modified bitumen torch-on waterproofing membrane (1m x 10m roll)",
+      "Non-woven polyester reinforcement provides high puncture & tear strength",
+      "Protective mineral finish resists UV aging on exposed flat roofs",
+      "Watertight membrane barrier for terraces, basements & bridge decks"
+    ],
+    "popular": false,
+    "isAuthorised": true,
+    "rating": 4.8,
+    "reviews": 63,
+    "image": "https://cdn.moglix.com/p/golKjGvKIf1Zz-xxlarge.jpeg",
+    "slug": "sika-wp-shield-103-pm-bitumen-waterproofing-membrane"
+  },
+  {
+    "id": 10216,
+    "name": "Sika MultiSeal AP Self-Adhesive Bituminous Waterproofing Flashing & Roof Tape",
+    "seoTitle": "Sika MultiSeal AP Self-Adhesive Waterproofing Tape | Buy",
+    "seoDescription": "Buy Sika MultiSeal AP self-adhesive aluminium-faced bituminous sealing tape (10m x 100mm roll) for instant roof sheet, gutter, pipe & crack waterproofing.",
+    "seoKeywords": "Sika MultiSeal AP, Sika waterproof flashing tape price, self adhesive bitumen roof tape Coimbatore",
+    "description": "Sika MultiSeal AP is a self-adhesive, rubber-modified bituminous waterproofing flashing tape laminated with a tough aluminium foil facing for instant leak repair on metal roofs, gutters, skylights, ducts, and concrete cracks.",
+    "brand": "Sika",
+    "topCategory": "Home Paint",
+    "subCategory": "Waterproofing",
+    "price": "₹ 1650.00",
+    "sizes": [
+      1
+    ],
+    "sizePrices": {
+      "1": 1650
+    },
+    "unit": "Roll",
+    "properties": [
+      "Peel-and-stick self-adhesive bitumen tape (10m x 100mm standard roll)",
+      "Tear-resistant aluminium foil backing provides UV & weather protection",
+      "Bonds instantly to metal roofing sheets, concrete, glass, PVC & timber",
+      "Can be over-painted for a neat finish on parapets, flashings & ducts"
+    ],
+    "popular": true,
+    "isAuthorised": true,
+    "rating": 4.9,
+    "reviews": 127,
+    "image": "https://dynamicmedia.sika.com/adobe/assets/urn:aaid:aem:ba6563da-7484-4cd6-9f8f-0f44bd8217f1/as/in-Sika-Multiseal-AP-01398195.jpg?smartcrop=1-1&width=960&height=960",
+    "slug": "sika-multiseal-ap-self-adhesive-waterproofing-tape"
+  },
+  {
+    "id": 10217,
+    "name": "Sika MultiSeal T Heavy-Duty Self-Adhesive Bitumen Sealing & Flashing Tape Roll",
+    "seoTitle": "Sika MultiSeal T Self-Adhesive Bitumen Sealing Tape | Buy",
+    "seoDescription": "Order Sika MultiSeal T weatherproof self-adhesive bitumen waterproofing tape (10m x 100mm roll) for sealing metal roof overlaps, flashings & concrete joints.",
+    "seoKeywords": "Sika MultiSeal T, Sika MultiSeal T 10m roll price, self adhesive waterproof bitumen tape India",
+    "description": "Sika MultiSeal T is a high-tack, self-adhesive modified bituminous sealing tape protected by an aluminium foil layer, built for rapid, cold-applied sealing of roof leaks, corrugated sheets, parapet flashings, and expansion cracks.",
+    "brand": "Sika",
+    "topCategory": "Home Paint",
+    "subCategory": "Waterproofing",
+    "price": "₹ 1795.00",
+    "sizes": [
+      1
+    ],
+    "sizePrices": {
+      "1": 1795
+    },
+    "unit": "Roll",
+    "properties": [
+      "Cold-applied self-adhesive bituminous flashing tape (10m x 100mm roll)",
+      "Watertight seal against driving rain on GI/tin roofs, gutters & skylights",
+      "High UV and heat resistance tailored for tropical Indian roofs",
+      "Zero torching required — clean peel-and-press jobsite installation"
+    ],
+    "popular": false,
+    "isAuthorised": true,
+    "rating": 4.8,
+    "reviews": 84,
+    "image": "https://dynamicmedia.sika.com/adobe/assets/urn:aaid:aem:0b00ea8a-583b-43e5-8821-440b9a2fbf17/as/in-Sika-Multiseal-T--01982845.jpg?smartcrop=1-1&width=960&height=960",
+    "slug": "sika-multiseal-t-self-adhesive-bitumen-tape"
+  },
+  {
+    "id": 10218,
+    "name": "Sika Combiflex SG Flexible FPO Expansion Joint Waterproofing Tape System",
+    "seoTitle": "Sika Combiflex SG Expansion Joint Waterproofing Tape",
+    "seoDescription": "Shop Sika Combiflex SG high-movement FPO waterproofing tape roll for structural expansion joints, basements, tunnels, water tanks & podium slabs.",
+    "seoKeywords": "Sika Combiflex tape, Combiflex expansion joint waterproofing price, Sika joint tape India",
+    "description": "Sika Combiflex SG is a high-performance flexible polyolefin (FPO) waterproofing band bonded with Sikadur-Combiflex epoxy adhesive to seal wide construction and expansion joints subject to extreme structural movement and water pressure.",
+    "brand": "Sika",
+    "topCategory": "Home Paint",
+    "subCategory": "Waterproofing",
+    "price": "₹ 10600.00",
+    "sizes": [
+      1
+    ],
+    "sizePrices": {
+      "1": 10600
+    },
+    "unit": "Roll",
+    "properties": [
+      "High-elasticity FPO waterproofing tape accommodates extreme joint movement",
+      "Bonds permanently to concrete & steel via Sikadur-Combiflex adhesive",
+      "Root-resistant, UV-stable & certified for water-retaining structures",
+      "Engineered for expansion joints in basements, tunnels, bridges & pools"
+    ],
+    "popular": false,
+    "isAuthorised": true,
+    "rating": 4.9,
+    "reviews": 34,
+    "image": "https://5.imimg.com/data5/SELLER/Default/2023/12/367086889/NP/ZP/IG/94099778/sika-combiflex-construction-1000x1000.jpg",
+    "slug": "sika-combiflex-sg-expansion-joint-waterproofing-tape"
+  },
+  {
+    "id": 10219,
+    "name": "Sika Injection-101h Fast-Foaming Polyurethane Water-Stopping Injection Resin",
+    "seoTitle": "Sika Injection-101h PU Foam Leak Injection Resin | Buy",
+    "seoDescription": "Buy Sika Injection-101h solvent-free polyurethane water-stopping injection foam resin (12.5kg) for rapid sealing of active water leaks in concrete cracks.",
+    "seoKeywords": "Sika Injection 101h, PU injection grouting chemical Sika, basement leak injection resin Coimbatore",
+    "description": "Sika Injection-101h is a low-viscosity, fast-foaming, solvent-free two-part polyurethane injection resin that expands rapidly on contact with water to halt high-pressure active leaks through concrete cracks, voids, and joints.",
+    "brand": "Sika",
+    "topCategory": "Home Paint",
+    "subCategory": "Waterproofing",
+    "price": "₹ 11125.00",
+    "sizes": [
+      12.5
+    ],
+    "sizePrices": {
+      "12.5": 11125
+    },
+    "unit": "kg",
+    "properties": [
+      "Ultra-fast water-reactive polyurethane foam stops active water seepage",
+      "Solvent-free, low-viscosity formulation penetrates fine structural cracks",
+      "Expands up to 40x in contact with water to fill honeycombs & voids",
+      "Designed for pressure-grouting basements, lift pits, tunnels & dams"
+    ],
+    "popular": false,
+    "isAuthorised": true,
+    "rating": 4.9,
+    "reviews": 41,
+    "image": "https://5.imimg.com/data5/SELLER/Default/2024/11/469008882/VZ/KP/RR/813351/sika-injection-101h-pu-grout-1000x1000.jpg",
+    "slug": "sika-injection-101h-pu-water-stopping-resin"
+  },
+  {
+    "id": 10220,
+    "name": "Sika Injection-201 CE Elastic Polyurethane Permanent Crack Waterproofing Resin",
+    "seoTitle": "Sika Injection-201 CE Elastic PU Injection Resin | Buy",
+    "seoDescription": "Order Sika Injection-201 CE permanent elastic polyurethane crack injection resin (20kg) for flexible watertight sealing of damp & dry concrete cracks.",
+    "seoKeywords": "Sika Injection 201 CE, elastic PU injection resin Sika, concrete crack waterproofing injection",
+    "description": "Sika Injection-201 CE is a very low-viscosity, solvent-free, elastic polyurethane injection resin that cures into a flexible, permanently watertight seal inside damp, dry, or water-bearing concrete cracks and joints.",
+    "brand": "Sika",
+    "topCategory": "Home Paint",
+    "subCategory": "Waterproofing",
+    "price": "₹ 27000.00",
+    "sizes": [
+      20
+    ],
+    "sizePrices": {
+      "20": 27000
+    },
+    "unit": "kg",
+    "properties": [
+      "Permanently elastic PU resin absorbs minor structural crack movement",
+      "Ultra-low viscosity penetrates hairlines >0.2 mm in concrete structures",
+      "Water-tight permanent seal after primary foam stop with Injection-101h",
+      "Solvent-free & inert to groundwater, suitable for basements & reservoirs"
+    ],
+    "popular": false,
+    "isAuthorised": true,
+    "rating": 4.9,
+    "reviews": 36,
+    "image": "https://5.imimg.com/data5/SELLER/Default/2024/7/437764359/HB/KG/NR/813351/sika-injection-201-ce-1000x1000.jpg",
+    "slug": "sika-injection-201-ce-elastic-pu-injection-resin"
+  },
+  {
+    "id": 10221,
+    "name": "SikaCeram-50 Tilofix Polymer-Modified Cementitious Ceramic Floor Tile Adhesive",
+    "seoTitle": "SikaCeram-50 Tilofix Ceramic Tile Adhesive 20kg & 40kg",
+    "seoDescription": "Buy SikaCeram-50 Tilofix cementitious ceramic floor & wall tile adhesive (20kg, 40kg) at wholesale prices in Coimbatore. High bond strength & easy application.",
+    "seoKeywords": "SikaCeram 50 Tilofix, Sika Tilofix 20kg 40kg price, ceramic floor tile adhesive Coimbatore",
+    "description": "SikaCeram-50 Tilofix is a ready-to-use, polymer-modified cementitious tile adhesive (IS 15477 Type 1) specially formulated for fixing ceramic floor and wall tiles over cementitious screeds and plaster substrates.",
+    "brand": "Sika",
+    "topCategory": "Home Paint",
+    "subCategory": "Tile Adhesives",
+    "price": "₹ 365.00",
+    "sizes": [
+      20,
+      40
+    ],
+    "sizePrices": {
+      "20": 365,
+      "40": 710
+    },
+    "unit": "kg",
+    "properties": [
+      "IS 15477 Type 1 polymer-modified adhesive for interior ceramic tiles",
+      "Ready-to-mix grey powder — add only clean water for creamy workability",
+      "Zero pre-soaking of tiles required, saving site time and curing water",
+      "Available in contractor-friendly 20 kg and 40 kg moisture-resistant bags"
+    ],
+    "popular": true,
+    "isAuthorised": true,
+    "rating": 4.8,
+    "reviews": 158,
+    "image": "https://dynamicmedia.sika.com/adobe/assets/urn:aaid:aem:6612bef6-f0a3-4609-a8f8-6b271461dc7e/as/in-SikaCeram%C2%AE-50-Tilofix-01917799.jpg?smartcrop=1-1&width=960&height=960",
+    "slug": "sikaceram-50-tilofix-ceramic-tile-adhesive"
+  },
+  {
+    "id": 10222,
+    "name": "SikaCeram-125 Easy Fix IN Non-Slip Vitrified & Ceramic Tile Adhesive (Type 2 T)",
+    "seoTitle": "SikaCeram-125 Easy Fix IN Tile Adhesive 20kg & 40kg | Buy",
+    "seoDescription": "Order SikaCeram-125 Easy Fix IN polymer-modified Type-2T non-slip tile adhesive (20kg, 40kg) for vitrified & ceramic floor and wall tiles in Coimbatore.",
+    "seoKeywords": "SikaCeram 125 Easy Fix IN, SikaCeram 125 20kg 40kg price, vitrified tile adhesive Coimbatore",
+    "description": "SikaCeram-125 Easy Fix IN is a high-strength, polymer-modified cementitious tile adhesive (IS 15477 Type 2 T / EN C1TE) with zero vertical slip and extended open time for vitrified, ceramic, and porcelain floor and wall tiles.",
+    "brand": "Sika",
+    "topCategory": "Home Paint",
+    "subCategory": "Tile Adhesives",
+    "price": "₹ 460.00",
+    "sizes": [
+      20,
+      40
+    ],
+    "sizePrices": {
+      "20": 460,
+      "40": 890
+    },
+    "unit": "kg",
+    "properties": [
+      "IS 15477 Type 2 T & EN 12004 C1TE non-slip vitrified & ceramic tile adhesive",
+      "Extended open time allows effortless tile alignment on walls and floors",
+      "Eliminates hollow sound and tile debonding on cementitious substrates",
+      "Suitable for interior floors, residential walls & dry commercial areas"
+    ],
+    "popular": true,
+    "isAuthorised": true,
+    "rating": 4.9,
+    "reviews": 214,
+    "image": "https://5.imimg.com/data5/SELLER/Default/2026/7/624065496/YY/GJ/PY/11886500/sika-ceram-125-easy-fix-tile-adhesive-20-kg-1000x1000.png",
+    "slug": "sikaceram-125-easy-fix-in-vitrified-tile-adhesive"
+  },
+  {
+    "id": 10223,
+    "name": "SikaCeram-155 Wet Room Waterproof Vitrified & Bathroom Tile Adhesive",
+    "seoTitle": "SikaCeram-155 Wet Room Bathroom Tile Adhesive 20kg & 40kg",
+    "seoDescription": "Shop SikaCeram-155 Wet Room water-resistant polymer-modified tile adhesive (20kg, 40kg) for bathrooms, kitchens, balconies & damp wet areas.",
+    "seoKeywords": "SikaCeram 155 Wet Room, Sika bathroom tile adhesive 20kg 40kg price, waterproof tile glue Coimbatore",
+    "description": "SikaCeram-155 Wet Room is a high-polymer, water-resistant cementitious tile adhesive engineered for continuously damp spaces including bathrooms, shower areas, kitchen dado walls, utility balconies, and waterproofed screeds.",
+    "brand": "Sika",
+    "topCategory": "Home Paint",
+    "subCategory": "Tile Adhesives",
+    "price": "₹ 560.00",
+    "sizes": [
+      20,
+      40
+    ],
+    "sizePrices": {
+      "20": 560,
+      "40": 1090
+    },
+    "unit": "kg",
+    "properties": [
+      "Water-resistant polymer-modified adhesive tailored for wet rooms & baths",
+      "High shear & tensile adhesion on cementitious waterproofing coatings",
+      "No vertical slip for heavy wall tiles in showers and kitchen backsplashes",
+      "Suitable for ceramic, porcelain & vitrified tiles in 20 kg and 40 kg packs"
+    ],
+    "popular": false,
+    "isAuthorised": true,
+    "rating": 4.8,
+    "reviews": 92,
+    "image": "https://5.imimg.com/data5/SELLER/Default/2026/7/625685834/KJ/QQ/LL/11886500/sika-ceram-155-wetroom-grey-20-kg-1000x1000.png",
+    "slug": "sikaceram-155-wet-room-bathroom-tile-adhesive"
+  },
+  {
+    "id": 10224,
+    "name": "SikaCeram-212 Non-Slip High-Polymer Tile-on-Tile & Wall Cladding Adhesive",
+    "seoTitle": "SikaCeram-212 Non-Slip Tile-on-Tile Adhesive | Buy Online",
+    "seoDescription": "Buy SikaCeram-212 Non-Slip high-polymer cementitious tile adhesive (20kg, 25kg, 40kg) for tile-on-tile renovation, vitrified wall tiles & heavy stone.",
+    "seoKeywords": "SikaCeram 212 Non-Slip, SikaCeram 212 price, tile on tile adhesive Coimbatore",
+    "description": "SikaCeram-212 Non-Slip is a high-performance, polymer-enriched cementitious tile adhesive designed for zero-sag vertical wall tiling, tile-on-tile renovations, vitrified slabs, and medium-format natural stone fixing.",
+    "brand": "Sika",
+    "topCategory": "Home Paint",
+    "subCategory": "Tile Adhesives",
+    "price": "₹ 650.00",
+    "sizes": [
+      20,
+      25,
+      40
+    ],
+    "sizePrices": {
+      "20": 650,
+      "25": 795,
+      "40": 1250
+    },
+    "unit": "kg",
+    "properties": [
+      "Zero vertical slip holds heavy vitrified & ceramic wall tiles immediately",
+      "Ideal for tile-on-tile remodeling over existing glazed or mosaic floors",
+      "High polymer fortification resists thermal shock and moisture ingress",
+      "Available in 20 kg, 25 kg & 40 kg contractor bags with long open time"
+    ],
+    "popular": false,
+    "isAuthorised": true,
+    "rating": 4.9,
+    "reviews": 81,
+    "image": "https://dynamicmedia.sika.com/adobe/assets/urn:aaid:aem:df6d90dc-e498-4c84-9550-8bc01b7e22c7/as/in-sikaceram-212-01434481.jpg?smartcrop=1-1&width=960&height=960",
+    "slug": "sikaceram-212-non-slip-tile-on-tile-adhesive"
+  },
+  {
+    "id": 10225,
+    "name": "SikaCeram-255 Large Tile High-Strength Vitrified, Granite & Marble Adhesive (Type 3)",
+    "seoTitle": "SikaCeram-255 Large Tile & Stone Adhesive 20kg 25kg 40kg",
+    "seoDescription": "Order SikaCeram-255 Large Tile deformable high-bond adhesive (20kg, 25kg, 40kg) for large-format vitrified tiles, granite, marble & exterior cladding.",
+    "seoKeywords": "SikaCeram 255 Large Tile, SikaCeram 255 25kg price, granite marble large tile adhesive Coimbatore",
+    "description": "SikaCeram-255 Large Tile is a heavy-duty, high-polymer cementitious tile and stone adhesive (IS 15477 Type 3 / EN C2TE) engineered for large-format vitrified tiles, granite, marble, exterior facade cladding, and swimming pools.",
+    "brand": "Sika",
+    "topCategory": "Home Paint",
+    "subCategory": "Tile Adhesives",
+    "price": "₹ 790.00",
+    "sizes": [
+      20,
+      25,
+      40
+    ],
+    "sizePrices": {
+      "20": 790,
+      "25": 950,
+      "40": 1490
+    },
+    "unit": "kg",
+    "properties": [
+      "IS 15477 Type 3 / EN C2TE high-strength adhesive for large-format tiles",
+      "Securely bonds granite, marble, porcelain slabs & exterior wall cladding",
+      "Zero vertical slip & extended open time for precision heavy-tile setting",
+      "Suitable for interior floors, exterior facades & submerged water bodies"
+    ],
+    "popular": true,
+    "isAuthorised": true,
+    "rating": 4.9,
+    "reviews": 147,
+    "image": "https://dynamicmedia.sika.com/adobe/assets/urn:aaid:aem:88ee0e94-5010-4951-8a84-f8ca3f254bf1/as/in-sikaceram-255-01301936.jpg?smartcrop=1-1&width=960&height=960",
+    "slug": "sikaceram-255-large-tile-granite-stone-adhesive"
+  },
+  {
+    "id": 10226,
+    "name": "SikaCeram-288 Flex S1 Deformable Heavy-Duty Large Slab & Facade Tile Adhesive",
+    "seoTitle": "SikaCeram-288 Flex S1 Deformable Tile Adhesive 25kg | Buy",
+    "seoDescription": "Buy SikaCeram-288 Flex S1 C2TES1 deformable flexible adhesive (20kg, 25kg, 40kg) for slim porcelain slabs, heated floors, drywall & exterior stone facades.",
+    "seoKeywords": "SikaCeram 288 Flex S1, C2TES1 deformable tile adhesive Sika, large slab stone adhesive Coimbatore",
+    "description": "SikaCeram-288 Flex S1 is a premium deformable (C2TES1 / IS 15477 Type 4) cementitious tile adhesive formulated for extra-large vitrified slabs, natural marble, exterior high-rise facades, swimming pools, and vibration-prone floors.",
+    "brand": "Sika",
+    "topCategory": "Home Paint",
+    "subCategory": "Tile Adhesives",
+    "price": "₹ 1180.00",
+    "sizes": [
+      20,
+      25,
+      40
+    ],
+    "sizePrices": {
+      "20": 1180,
+      "25": 1450,
+      "40": 2250
+    },
+    "unit": "kg",
+    "properties": [
+      "EN 12004 C2TES1 deformable flexibility absorbs substrate thermal movement",
+      "Engineered for large thin porcelain slabs, marble & exterior high-rise cladding",
+      "Exceptional wet-area & submerged bond strength for swimming pools",
+      "Zero sag and extended adjustability on vertical walls and drywall boards"
+    ],
+    "popular": false,
+    "isAuthorised": true,
+    "rating": 4.9,
+    "reviews": 68,
+    "image": "https://5.imimg.com/data5/SELLER/Default/2026/7/625702821/LW/RE/JH/11886500/sika-ceram-288-flex-s1-grey-25-kg-1000x1000.png",
+    "slug": "sikaceram-288-flex-s1-deformable-tile-adhesive"
+  },
+  {
+    "id": 10227,
+    "name": "SikaCeram-428 Super Bond T Two-Part PU Resin Adhesive for Wood, Metal & Stone Tiles",
+    "seoTitle": "SikaCeram-428 Super Bond T 2K PU Tile Adhesive 5kg | Buy",
+    "seoDescription": "Shop SikaCeram-428 Super Bond T two-component polyurethane adhesive (5kg set) for bonding marble, granite, moisture-sensitive stone & tiles on metal or wood.",
+    "seoKeywords": "SikaCeram 428 Super Bond T, Sika 2K PU stone adhesive 5kg, tile adhesive for metal wood plywood",
+    "description": "SikaCeram-428 Super Bond T is a two-component, solvent-free, highly deformable polyurethane (R2T) reaction resin adhesive designed to bond marble, artificial quartz, mosaic, and vitrified tiles onto metal, plywood, drywall, and vibrating substrates.",
+    "brand": "Sika",
+    "topCategory": "Home Paint",
+    "subCategory": "Tile Adhesives",
+    "price": "₹ 2450.00",
+    "sizes": [
+      5
+    ],
+    "sizePrices": {
+      "5": 2450
+    },
+    "unit": "kg",
+    "properties": [
+      "EN 12004 R2T two-component polyurethane resin adhesive (5 kg pre-batched set)",
+      "Zero water content prevents warping of moisture-sensitive green marble & wood",
+      "Bonds tiles directly onto steel, aluminium, plywood, fibreglass & old tiles",
+      "High flexibility & impact absorption for elevators, cabins & heavy-vibration floors"
+    ],
+    "popular": false,
+    "isAuthorised": true,
+    "rating": 4.9,
+    "reviews": 44,
+    "image": "https://dynamicmedia.sika.com/adobe/assets/urn:aaid:aem:15e83ad2-d08b-462f-9f9e-675121d0d14f/as/in-sikaceram-428-01927263.jpg?smartcrop=1-1&width=960&height=960",
+    "slug": "sikaceram-428-super-bond-t-pu-stone-tile-adhesive"
+  },
+  {
+    "id": 10228,
+    "name": "SikaCeram-888 Tile Grout EP Stain-Free Two-Component Epoxy Tile Joint Grout",
+    "seoTitle": "SikaCeram-888 Tile Grout EP Epoxy Tile Grout 1kg & 5kg",
+    "seoDescription": "Buy SikaCeram-888 Tile Grout EP hygienic, stain-proof, chemical-resistant two-part epoxy tile grout (1kg, 5kg) for kitchens, bathrooms, hospitals & pools.",
+    "seoKeywords": "SikaCeram 888 Tile Grout EP, Sika epoxy tile grout 1kg 5kg price, stain free epoxy grout Coimbatore",
+    "description": "SikaCeram-888 Tile Grout EP is a solvent-free, water-washable, two-component coloured epoxy resin tile grout (EN 13888 RG) that delivers completely waterproof, stain-free, anti-bacterial, and chemical-resistant tile joints.",
+    "brand": "Sika",
+    "topCategory": "Home Paint",
+    "subCategory": "Tile Adhesives",
+    "price": "₹ 990.00",
+    "sizes": [
+      1,
+      5
+    ],
+    "sizePrices": {
+      "1": 990,
+      "5": 4450
+    },
+    "unit": "kg",
+    "properties": [
+      "100% waterproof, stain-proof & anti-fungal two-component epoxy tile grout",
+      "Easy water-cleanable formula during installation with rich uniform colours",
+      "Resists household acids, alkalis, oils & heavy scrubbing in kitchens & baths",
+      "Pre-batched Part A+B 1 kg and 5 kg sets for ceramic, vitrified & mosaic joints"
+    ],
+    "popular": true,
+    "isAuthorised": true,
+    "rating": 4.9,
+    "reviews": 162,
+    "image": "https://dynamicmedia.sika.com/adobe/assets/urn:aaid:aem:29f420fe-7612-4851-94a0-d92da773950f/as/in-sikaceram-888-01695659.jpg?smartcrop=1-1&width=960&height=960",
+    "slug": "sikaceram-888-tile-grout-ep-epoxy-grout"
+  },
+  {
+    "id": 10229,
+    "name": "SikaCeram-850 Design Dual-Cartridge Ready-to-Use Polyaspartic Designer Tile Grout",
+    "seoTitle": "SikaCeram-850 Design Ready-to-Use Designer Tile Grout 400ml",
+    "seoDescription": "Order SikaCeram-850 Design 400ml dual-cartridge gun-applied designer tile grout for effortless, zero-mess, UV-stable waterproof joints in luxury bathrooms.",
+    "seoKeywords": "SikaCeram 850 Design, Sika cartridge epoxy tile grout 400ml, ready to use tile grout Coimbatore",
+    "description": "SikaCeram-850 Design is a revolutionary two-component polyaspartic designer tile grout supplied in a 400 ml side-by-side cartridge for clean, gun-applied, non-yellowing, stain-proof joints with metallic and matte finishes.",
+    "brand": "Sika",
+    "topCategory": "Home Paint",
+    "subCategory": "Tile Adhesives",
+    "price": "₹ 1250.00",
+    "sizes": [
+      400
+    ],
+    "sizePrices": {
+      "400": 1250
+    },
+    "unit": "ml",
+    "properties": [
+      "400 ml dual-cartridge gun-applied grout — zero manual mixing or wastage",
+      "UV-stable non-yellowing formula outperforms standard epoxy in sunlit areas",
+      "Completely waterproof, anti-mould & stain-proof smooth ceramic-like joints",
+      "Ideal for designer bathrooms, marble floors, kitchen counters & mosaics"
+    ],
+    "popular": false,
+    "isAuthorised": true,
+    "rating": 4.9,
+    "reviews": 57,
+    "image": "https://dynamicmedia.sika.com/adobe/assets/urn:aaid:aem:d1c2c123-b3bc-4cf6-b56c-cbec554c5024/as/in-SikaCeram-850-Design-01661448.jpg?smartcrop=1-1&width=960&height=960",
+    "slug": "sikaceram-850-design-cartridge-tile-grout"
+  },
+  {
+    "id": 10230,
+    "name": "Sikaflex Construction+ One-Part Polyurethane Elastic Building Joint Sealant",
+    "seoTitle": "Sikaflex Construction+ PU Joint Sealant 300ml & 600ml | Buy",
+    "seoDescription": "Buy Sikaflex Construction+ moisture-curing elastic polyurethane sealant (300ml cartridge, 600ml sausage) for facade movement joints, window frames & precast panels.",
+    "seoKeywords": "Sikaflex Construction+, Sikaflex 600ml sausage price, polyurethane building joint sealant Coimbatore",
+    "description": "Sikaflex Construction+ is a one-component, moisture-curing, elastic polyurethane joint sealant formulated for movement and connection joints in building envelopes, window and door perimeters, precast concrete facades, and balconies.",
+    "brand": "Sika",
+    "topCategory": "Adhesives",
+    "subCategory": "Contact Adhesives",
+    "price": "₹ 480.00",
+    "sizes": [
+      300,
+      600
+    ],
+    "sizePrices": {
+      "300": 480,
+      "600": 680
+    },
+    "unit": "ml",
+    "properties": [
+      "±35% high movement capability (ASTM C719) for active building joints",
+      "Bubble-free moisture curing with excellent adhesion to concrete & masonry",
+      "Weatherproof, UV-resistant & over-paintable elastic polyurethane seal",
+      "Available in 300 ml cartridges and contractor 600 ml foil sausages"
+    ],
+    "popular": true,
+    "isAuthorised": true,
+    "rating": 4.9,
+    "reviews": 173,
+    "image": "https://dynamicmedia.sika.com/adobe/assets/urn:aaid:aem:ecf225e6-d870-41fa-a378-e38a9f388a6f/as/in-sika-flex-construction-01942779.jpg?smartcrop=1-1&width=960&height=960",
+    "slug": "sikaflex-construction-plus-pu-joint-sealant"
+  },
+  {
+    "id": 10231,
+    "name": "Sikaflex PRO-3 Heavy-Duty Trafficable Polyurethane Floor & Pavement Joint Sealant",
+    "seoTitle": "Sikaflex PRO-3 Polyurethane Floor Joint Sealant 600ml | Buy",
+    "seoDescription": "Order Sikaflex PRO-3 heavy-duty chemical & abrasion-resistant PU floor joint sealant (600ml) for industrial warehouses, factory floors, parking decks & roads.",
+    "seoKeywords": "Sikaflex PRO-3, Sikaflex PRO 3 600ml price, industrial concrete floor joint sealant Coimbatore",
+    "description": "Sikaflex PRO-3 is a high-mechanical-strength, 1-component moisture-curing elastic polyurethane sealant engineered for industrial concrete floor joints, pedestrian and vehicular traffic areas, food-processing plants, and sewage treatment facilities.",
+    "brand": "Sika",
+    "topCategory": "Adhesives",
+    "subCategory": "Contact Adhesives",
+    "price": "₹ 890.00",
+    "sizes": [
+      600
+    ],
+    "sizePrices": {
+      "600": 890
+    },
+    "unit": "ml",
+    "properties": [
+      "High mechanical, tear & forklift abrasion resistance for industrial floors",
+      "Resistant to fuels, oils, sewage & cleaning chemicals (EN 14187)",
+      "±25% movement capability with bubble-free curing in 600 ml foil packs",
+      "Ideal for warehouse floor saw-cuts, parking decks & cleanrooms"
+    ],
+    "popular": false,
+    "isAuthorised": true,
+    "rating": 4.9,
+    "reviews": 76,
+    "image": "https://dhawanassociates.co.in/wp-content/uploads/2026/07/da-prod-sika-sikaflex-pro-3.jpg",
+    "slug": "sikaflex-pro-3-heavy-duty-floor-joint-sealant"
+  },
+  {
+    "id": 10232,
+    "name": "Sikaflex-127 Elastic Polyurethane Facade & Expansion Joint Sealant",
+    "seoTitle": "Sikaflex-127 Polyurethane Facade Joint Sealant 600ml | Buy",
+    "seoDescription": "Shop Sikaflex-127 elastic polyurethane construction joint sealant (600ml foil pack) for exterior building facades, cladding panels & perimeter window sealing.",
+    "seoKeywords": "Sikaflex 127, Sikaflex 127 600ml price, exterior facade polyurethane sealant Sika",
+    "description": "Sikaflex-127 is a one-component, elastic polyurethane sealant designed for exterior building envelope movement joints, concrete expansion gaps, ACP facade cladding, and door/window perimeter weatherproofing.",
+    "brand": "Sika",
+    "topCategory": "Adhesives",
+    "subCategory": "Contact Adhesives",
+    "price": "₹ 640.00",
+    "sizes": [
+      600
+    ],
+    "sizePrices": {
+      "600": 640
+    },
+    "unit": "ml",
+    "properties": [
+      "High-durability 1-part polyurethane sealant in 600 ml foil sausages",
+      "Strong primerless adhesion to concrete, brick, aluminium & uPVC frames",
+      "Smooth non-sag gunning & tooling on vertical facade expansion joints",
+      "Resists tropical sunlight, monsoon rain & aging without cracking"
+    ],
+    "popular": false,
+    "isAuthorised": true,
+    "rating": 4.8,
+    "reviews": 52,
+    "image": "https://5.imimg.com/data5/SELLER/Default/2023/11/357649754/SO/KS/YT/94099778/61eovmmq42l-sl1500-1000x1000.jpg",
+    "slug": "sikaflex-127-polyurethane-facade-sealant"
+  },
+  {
+    "id": 10233,
+    "name": "Sika Polysulphide Gun Grade Two-Part Heavy-Duty Expansion Joint Sealant",
+    "seoTitle": "Sika Polysulphide Gun Grade Joint Sealant 4kg | Buy Online",
+    "seoDescription": "Buy Sika Polysulphide Gun Grade two-component elastomeric expansion joint sealant (4kg) for water tanks, bridges, basements & concrete expansion joints.",
+    "seoKeywords": "Sika Polysulphide Gun Grade, polysulphide sealant 4kg price, concrete expansion joint sealant Coimbatore",
+    "description": "Sika Polysulphide Gun Grade is a two-component, cross-linking polysulphide elastomeric joint sealant engineered for vertical and overhead expansion joints in water-retaining structures, basements, bridges, and industrial buildings.",
+    "brand": "Sika",
+    "topCategory": "Adhesives",
+    "subCategory": "Contact Adhesives",
+    "price": "₹ 2650.00",
+    "sizes": [
+      4
+    ],
+    "sizePrices": {
+      "4": 2650
+    },
+    "unit": "kg",
+    "properties": [
+      "Two-part 4 kg pre-batched set (Part A 3.68 kg + Part B 0.32 kg) gun-grade paste",
+      "Permanent water immersion & fuel/oil/chemical resistance (BS 4254)",
+      "Non-sag consistency ideal for vertical expansion joints in concrete walls",
+      "Accommodates ±25% cyclic thermal joint movement for 15+ years"
+    ],
+    "popular": false,
+    "isAuthorised": true,
+    "rating": 4.8,
+    "reviews": 61,
+    "image": "https://5.imimg.com/data5/SELLER/Default/2026/6/621055331/FN/JT/GH/11886500/sika-polysulphide-sealant-gun-grade-4-kg-1000x1000.png",
+    "slug": "sika-polysulphide-gun-grade-expansion-joint-sealant"
+  },
+  {
+    "id": 10234,
+    "name": "Sikasil MultiPlus-T General Purpose Acetoxy Silicone Glass & Sanitary Sealant",
+    "seoTitle": "Sikasil MultiPlus-T Silicone Glass & Bath Sealant 280ml",
+    "seoDescription": "Order Sikasil MultiPlus-T waterproof acetoxy silicone sealant (280ml cartridge) for glass glazing, aluminium windows, bathroom basins & kitchen sinks.",
+    "seoKeywords": "Sikasil MultiPlus T, Sika silicone sealant 280ml price, glass bathroom silicone sealant Coimbatore",
+    "description": "Sikasil MultiPlus-T is a versatile, one-component acetoxy-curing silicone sealant providing a permanently elastic, waterproof, UV-resistant, and anti-fungal seal for glass glazing, aluminium windows, ceramic sanitaryware, and kitchen fittings.",
+    "brand": "Sika",
+    "topCategory": "Adhesives",
+    "subCategory": "Contact Adhesives",
+    "price": "₹ 215.00",
+    "sizes": [
+      280
+    ],
+    "sizePrices": {
+      "280": 215
+    },
+    "unit": "ml",
+    "properties": [
+      "Fast-curing 280 ml acetoxy silicone cartridge for glass, tile & aluminium",
+      "100% waterproof & UV-resistant elastic seal for windows & sanitary joints",
+      "Smooth non-slump extrusion with crisp tooling and glossy finish",
+      "Ideal for shower enclosures, washbasins, kitchen sinks & glazed frames"
+    ],
+    "popular": true,
+    "isAuthorised": true,
+    "rating": 4.8,
+    "reviews": 138,
+    "image": "https://dynamicmedia.sika.com/adobe/assets/urn:aaid:aem:a89567f0-d2b3-432c-be60-a5390a306a1e/as/in-Sikasil-Multiplus-T-70-01301036.jpg?smartcrop=1-1&width=960&height=960",
+    "slug": "sikasil-multiplus-t-silicone-glass-sealant"
+  },
+  {
+    "id": 10235,
+    "name": "Sika Boom Expanding Polyurethane Gap-Filling & Thermal Insulation Foam Spray",
+    "seoTitle": "Sika Boom PU Expanding Gap-Filling Foam Spray 500ml | Buy",
+    "seoDescription": "Buy Sika Boom expanding polyurethane foam spray can (500ml) for sealing door & window frame gaps, AC pipe penetrations, acoustic & thermal insulation.",
+    "seoKeywords": "Sika Boom, Sika Boom PU expanding foam 500ml price, window gap filler spray foam Coimbatore",
+    "description": "Sika Boom is a one-component, fast-curing expanding polyurethane foam spray designed for fixing, insulating, and filling voids around window and door frames, AC pipe penetrations, roof gaps, and electrical conduits.",
+    "brand": "Sika",
+    "topCategory": "Adhesives",
+    "subCategory": "Contact Adhesives",
+    "price": "₹ 490.00",
+    "sizes": [
+      500
+    ],
+    "sizePrices": {
+      "500": 490
+    },
+    "unit": "ml",
+    "properties": [
+      "High-expansion 500 ml aerosol PU foam fills irregular wall & frame cavities",
+      "Excellent thermal insulation and acoustic sound-dampening performance",
+      "Cures fast and can be easily trimmed, sanded, plastered or painted over",
+      "Bonds firmly to concrete, brick, wood, PVC, aluminium & gypsum board"
+    ],
+    "popular": true,
+    "isAuthorised": true,
+    "rating": 4.8,
+    "reviews": 112,
+    "image": "https://dhawanassociates.co.in/wp-content/uploads/2026/11/sika-boom-pu-expanding-foam-pack.webp",
+    "slug": "sika-boom-expanding-pu-gap-filling-foam"
+  },
+  {
+    "id": 10236,
+    "name": "SikaBond-124 Instant Nails High-Grab Solvent-Free Construction Mounting Adhesive",
+    "seoTitle": "SikaBond-124 Instant Nails Mounting Adhesive 333g | Buy",
+    "seoDescription": "Shop SikaBond-124 Instant Nails heavy-grab construction adhesive cartridge (333g) for nail-free bonding of skirtings, wall panels, timber, PVC & decor.",
+    "seoKeywords": "SikaBond 124 Instant Nails, Sika nail free construction adhesive, wall panel mounting glue Coimbatore",
+    "description": "SikaBond-124 Instant Nails is a one-component, high-initial-grab, solvent-free acrylic mounting adhesive engineered to replace nails and screws when fixing wooden skirtings, wall panels, mouldings, dado rails, and gypsum trims.",
+    "brand": "Sika",
+    "topCategory": "Adhesives",
+    "subCategory": "Contact Adhesives",
+    "price": "₹ 320.00",
+    "sizes": [
+      1
+    ],
+    "sizePrices": {
+      "1": 320
+    },
+    "unit": "piece",
+    "properties": [
+      "333 g cartridge delivers instant high-tack grab without nails or drilling",
+      "Solvent-free, low-odour formula safe for indoor residential interiors",
+      "Bonds wood, MDF, PVC, polystyrene mouldings, brick & plastered walls",
+      "Over-paintable with water-based emulsions after full curing"
+    ],
+    "popular": false,
+    "isAuthorised": true,
+    "rating": 4.8,
+    "reviews": 79,
+    "image": "https://dynamicmedia.sika.com/adobe/assets/urn:aaid:aem:aa90009f-7639-4833-a07c-71be63552245/as/in-SikaBond-124-Instant-Nails-01923026.jpg?smartcrop=1-1&width=960&height=960",
+    "slug": "sikabond-124-instant-nails-mounting-adhesive"
+  },
+  {
+    "id": 10237,
+    "name": "Sika Hyflex-160 Hybrid Elastomeric Low-Modulus Facade Expansion Joint Sealant",
+    "seoTitle": "Sika Hyflex-160 Hybrid Facade Joint Sealant 600ml | Buy",
+    "seoDescription": "Order Sika Hyflex-160 low-modulus hybrid polymer facade sealant (600ml) with high UV & weathering durability for concrete, precast & curtain wall joints.",
+    "seoKeywords": "Sika Hyflex 160, Sika Hyflex joint sealant 600ml, hybrid polymer facade sealant India",
+    "description": "Sika Hyflex-160 is a one-component, moisture-curing, low-modulus hybrid polymer joint sealant formulated for high-movement exterior facade, precast concrete, and perimeter window joints requiring superior UV and weather stability.",
+    "brand": "Sika",
+    "topCategory": "Adhesives",
+    "subCategory": "Contact Adhesives",
+    "price": "₹ 720.00",
+    "sizes": [
+      600
+    ],
+    "sizePrices": {
+      "600": 720
+    },
+    "unit": "ml",
+    "properties": [
+      "Isocyanate-free hybrid polymer technology with bubble-free curing",
+      "Low modulus and high elongation prevent edge stress on masonry facades",
+      "Superior UV, colour-fade & tropical weather resistance in 600 ml foil packs",
+      "Strong adhesion to concrete, aluminium, coated metal & stone cladding"
+    ],
+    "popular": false,
+    "isAuthorised": true,
+    "rating": 4.8,
+    "reviews": 43,
+    "image": "https://5.imimg.com/data5/SELLER/Default/2026/6/616635129/OM/PI/GK/11886500/sika-hyflex-160-1000x1000.png",
+    "slug": "sika-hyflex-160-hybrid-facade-joint-sealant"
+  },
+  {
+    "id": 10238,
+    "name": "Sika Aktivator-205 Solvent-Based Adhesion Promoter & Surface Cleaner for Glass & Metal",
+    "seoTitle": "Sika Aktivator-205 Adhesion Promoter Primer 1L | Buy",
+    "seoDescription": "Buy Sika Aktivator-205 solvent-based adhesion promoter (1L) for cleaning and activating non-porous glass, metal, ceramic & plastic before Sikaflex bonding.",
+    "seoKeywords": "Sika Aktivator 205, Sika Aktivator 205 1L price, Sikaflex glass metal adhesion promoter",
+    "description": "Sika Aktivator-205 is an alcoholic solution containing a bond-activating substance designed to clean and chemically activate non-porous substrates such as metals, plastics, glazed ceramics, and painted surfaces prior to Sikaflex bonding.",
+    "brand": "Sika",
+    "topCategory": "Home Paint",
+    "subCategory": "Primers",
+    "price": "₹ 1850.00",
+    "sizes": [
+      1
+    ],
+    "sizePrices": {
+      "1": 1850
+    },
+    "unit": "L",
+    "properties": [
+      "Single-step wipe-on cleaner and chemical adhesion promoter (1 Litre bottle)",
+      "Fast flash-off time accelerates industrial & automotive glazing workflows",
+      "Dramatically boosts Sikaflex bond strength on metals, plastics & ceramics",
+      "Transparent, clean application with lint-free wipe for zero residue"
+    ],
+    "popular": false,
+    "isAuthorised": true,
+    "rating": 4.9,
+    "reviews": 38,
+    "image": "https://cdn.moglix.com/p/p0v44rRUOvDPS-xxlarge.png",
+    "slug": "sika-aktivator-205-adhesion-promoter-cleaner"
+  },
+  {
+    "id": 10239,
+    "name": "Sika Primer-206 G+P Black Solvent-Based Primer for Glass, Metal & Polyurethane Bonding",
+    "seoTitle": "Sika Primer-206 G+P Glass & Metal Bonding Primer 1L",
+    "seoDescription": "Order Sika Primer-206 G+P black UV-blocking moisture-curing primer (1L) for automotive glass glazing, coated metals & structural Sikaflex adhesive bonding.",
+    "seoKeywords": "Sika Primer 206 G+P, Sika Primer 206 1L price, glass metal Sikaflex primer India",
+    "description": "Sika Primer-206 G+P is a black, liquid, moisture-curing solvent primer formulated to provide superior UV protection and high-strength bonding on float glass, ceramic-fritted windscreens, painted steel, and plastics prior to Sikaflex application.",
+    "brand": "Sika",
+    "topCategory": "Home Paint",
+    "subCategory": "Primers",
+    "price": "₹ 6380.00",
+    "sizes": [
+      1
+    ],
+    "sizePrices": {
+      "1": 6380
+    },
+    "unit": "L",
+    "properties": [
+      "Black UV-blocking primer protects structural PU glass bonds from sunlight",
+      "Broad adhesion spectrum across float glass, ceramic frit, steel & plastics",
+      "Fast drying (10 min flash-off) for commercial glazing & bus/coach assembly",
+      "Genuine factory-sealed 1 Litre metal bottle for professional applicators"
+    ],
+    "popular": false,
+    "isAuthorised": true,
+    "rating": 4.9,
+    "reviews": 29,
+    "image": "https://cdn.moglix.com/p/Stl0tLy5ZGKI8-xxlarge.png",
+    "slug": "sika-primer-206-gp-glass-metal-bonding-primer"
+  },
+  {
+    "id": 10240,
+    "name": "SikaGrout-214 IN High-Strength Non-Shrink Free-Flowing Cementitious Precision Grout",
+    "seoTitle": "SikaGrout-214 IN Non-Shrink Precision Grout 30kg | Buy",
+    "seoDescription": "Buy SikaGrout-214 IN high-strength, expansive non-shrink free-flowing cementitious grout (30kg bag) for machine baseplates, anchor bolts & precast columns.",
+    "seoKeywords": "SikaGrout 214 IN, SikaGrout 214 30kg price, non shrink precision cement grout Coimbatore",
+    "description": "SikaGrout-214 IN is a ready-to-mix, shrinkage-compensated, high-early-strength cementitious precision grout engineered for heavy machinery foundations, steel column baseplates, crane rails, anchor bolts, and precast joint filling.",
+    "brand": "Sika",
+    "topCategory": "Industrial",
+    "subCategory": "Industrial Paint and Coatings",
+    "price": "₹ 620.00",
+    "sizes": [
+      30
+    ],
+    "sizePrices": {
+      "30": 620
+    },
+    "unit": "kg",
+    "properties": [
+      "High-early and ultimate compressive strength (>60 MPa) non-shrink grout",
+      "Dual-stage controlled expansion ensures 100% bearing contact under baseplates",
+      "Free-flowing pumpable or pourable consistency fills tight anchor pockets",
+      "Chloride-free, non-corrosive & iron-free formula in 30 kg heavy-duty bags"
+    ],
+    "popular": true,
+    "isAuthorised": true,
+    "rating": 4.9,
+    "reviews": 146,
+    "image": "https://5.imimg.com/data5/SELLER/Default/2022/2/MU/PK/CI/94099778/sika-grout-214-cement-500x500.jpg",
+    "slug": "sikagrout-214-in-non-shrink-precision-grout"
+  },
+  {
+    "id": 10241,
+    "name": "SikaRep Microcrete-4 Free-Flowing High-Strength Structural Repair Micro-Concrete",
+    "seoTitle": "SikaRep Microcrete-4 Structural Repair Micro-Concrete 30kg",
+    "seoDescription": "Order SikaRep Microcrete-4 shrinkage-compensated free-flowing micro-concrete (30kg bag) for RCC column jacketing, beam rehabilitation & honeycombed concrete.",
+    "seoKeywords": "SikaRep Microcrete 4, Sika micro concrete 30kg price, RCC column jacketing mortar Coimbatore",
+    "description": "SikaRep Microcrete-4 is a ready-to-use, shrinkage-compensated, free-flowing cementitious micro-concrete formulated for structural concrete jacketing, congested rebar beam/column repair, and bridge deck rehabilitation.",
+    "brand": "Sika",
+    "topCategory": "Industrial",
+    "subCategory": "Industrial Paint and Coatings",
+    "price": "₹ 720.00",
+    "sizes": [
+      30
+    ],
+    "sizePrices": {
+      "30": 720
+    },
+    "unit": "kg",
+    "properties": [
+      "Self-compacting free-flowing micro-concrete fills dense reinforcement cages",
+      "Shrinkage-compensated formula ensures tight monolithic structural bond",
+      "High early and final compressive strength for rapid shutter stripping",
+      "Ideal for column jacketing, honeycombed slab repair & bridge piers (30 kg)"
+    ],
+    "popular": true,
+    "isAuthorised": true,
+    "rating": 4.9,
+    "reviews": 103,
+    "image": "https://5.imimg.com/data5/SELLER/Default/2026/6/616624800/TI/BN/GI/11886500/sikarep-microcrete-4-30-kg-1000x1000.png",
+    "slug": "sikarep-microcrete-4-structural-repair-micro-concrete"
+  },
+  {
+    "id": 10242,
+    "name": "SikaTop-122 HS Fibre-Reinforced Polymer Modified Structural Concrete Repair Mortar",
+    "seoTitle": "SikaTop-122 HS Polymer Structural Repair Mortar 30kg | Buy",
+    "seoDescription": "Buy SikaTop-122 HS high-strength fibre-reinforced polymer-modified repair mortar (30kg) for spalled RCC beams, columns, balconies & overhead concrete.",
+    "seoKeywords": "SikaTop 122 HS, SikaTop 122 HS 30kg price, structural concrete repair mortar Coimbatore",
+    "description": "SikaTop-122 HS is a one-component, fibre-reinforced, polymer-modified high-build structural concrete repair mortar designed for hand or trowel reinstatement of spalled RCC columns, beams, soffits, and marine structures.",
+    "brand": "Sika",
+    "topCategory": "Industrial",
+    "subCategory": "Industrial Paint and Coatings",
+    "price": "₹ 1345.00",
+    "sizes": [
+      30
+    ],
+    "sizePrices": {
+      "30": 1345
+    },
+    "unit": "kg",
+    "properties": [
+      "High-build trowelable repair mortar suitable for vertical & overhead concrete",
+      "Fibre-reinforced polymer matrix minimizes shrinkage & thermal cracking",
+      "High compressive & flexural strength restores damaged RCC load members",
+      "Low water permeability shields steel rebars from carbonation & chlorides"
+    ],
+    "popular": false,
+    "isAuthorised": true,
+    "rating": 4.8,
+    "reviews": 77,
+    "image": "https://5.imimg.com/data5/SELLER/Default/2026/3/594239956/ZZ/NJ/CM/6644989/sikatop-122-hs-30-kg-1000x1000.jpg",
+    "slug": "sikatop-122-hs-structural-concrete-repair-mortar"
+  },
+  {
+    "id": 10243,
+    "name": "SikaTop Armatec-108 Plus Epoxy-Modified Cementitious Rebar Anti-Corrosion & Bonding Primer",
+    "seoTitle": "SikaTop Armatec-108 Plus Rebar Anti-Corrosion Primer 15kg",
+    "seoDescription": "Shop SikaTop Armatec-108 Plus epoxy-cementitious anti-corrosion steel reinforcement primer & bonding bridge (15kg) for durable RCC structural repair.",
+    "seoKeywords": "SikaTop Armatec 108 Plus, rebar anti corrosion primer Sika, concrete repair bonding bridge",
+    "description": "SikaTop Armatec-108 Plus is a polymer-modified cementitious anti-corrosion protective coating for exposed steel reinforcement bars and high-bond slurry bridge between old concrete substrates and fresh repair mortars.",
+    "brand": "Sika",
+    "topCategory": "Home Paint",
+    "subCategory": "Primers",
+    "price": "₹ 3850.00",
+    "sizes": [
+      15
+    ],
+    "sizePrices": {
+      "15": 3850
+    },
+    "unit": "kg",
+    "properties": [
+      "Dual-action steel rebar corrosion inhibitor & concrete repair bonding bridge",
+      "Contains active corrosion inhibitors to protect exposed steel reinforcement",
+      "Impervious to water and chloride ingress in coastal & humid environments",
+      "Easy brush application on cleaned rebars prior to SikaTop / MonoTop repair"
+    ],
+    "popular": false,
+    "isAuthorised": true,
+    "rating": 4.8,
+    "reviews": 46,
+    "image": "https://5.imimg.com/data5/SELLER/Default/2025/12/568135780/PX/FQ/RM/6644989/sikatop-armatec-108-plus-15-kg-1000x1000.png",
+    "slug": "sikatop-armatec-108-plus-rebar-corrosion-primer"
+  },
+  {
+    "id": 10244,
+    "name": "Sika Emaco S 488 High-Strength Shrinkage-Compensated Structural Concrete Repair Mortar",
+    "seoTitle": "Sika Emaco S 488 Structural Repair Mortar 25kg | Buy Online",
+    "seoDescription": "Buy Sika Emaco S 488 dual-shrinkage compensated high-build structural concrete repair mortar (25kg bag) for RCC beams, columns, bridges & industrial floors.",
+    "seoKeywords": "Sika Emaco S 488, MasterEmaco S 488 25kg price, high strength structural repair mortar Coimbatore",
+    "description": "Sika Emaco S 488 is a high-strength, dual-shrinkage-compensated, fibre-reinforced thixotropic cementitious mortar engineered for thick-section vertical, overhead, and horizontal structural concrete repairs in bridges, plants, and buildings.",
+    "brand": "Sika",
+    "topCategory": "Industrial",
+    "subCategory": "Industrial Paint and Coatings",
+    "price": "₹ 1290.00",
+    "sizes": [
+      25
+    ],
+    "sizePrices": {
+      "25": 1290
+    },
+    "unit": "kg",
+    "properties": [
+      "High-build thixotropic mortar builds up to 50 mm in a single vertical pass",
+      "Dual shrinkage compensation prevents repair debonding & edge cracking",
+      "Ultra-low permeability protects rebars from carbonation and sulfates",
+      "Ready-to-mix 25 kg bag requiring only clean water for trowel or spray use"
+    ],
+    "popular": false,
+    "isAuthorised": true,
+    "rating": 4.9,
+    "reviews": 55,
+    "image": "https://5.imimg.com/data5/SELLER/Default/2026/6/615554846/IV/HS/KD/11886500/sika-emaco-s-488-25-kg-1000x1000.png",
+    "slug": "sika-emaco-s-488-structural-repair-mortar"
+  },
+  {
+    "id": 10245,
+    "name": "Sika Emaco S 348 Polymer-Modified Concrete Patching & Fairing Repair Mortar",
+    "seoTitle": "Sika Emaco S 348 Concrete Patching Repair Mortar 25kg | Buy",
+    "seoDescription": "Order Sika Emaco S 348 polymer-modified cementitious concrete patching mortar (25kg) for durable spall repair, honeycombs & architectural surface reinstatement.",
+    "seoKeywords": "Sika Emaco S 348, Emaco S 348 25kg price, polymer modified concrete repair mortar India",
+    "description": "Sika Emaco S 348 is a single-component, polymer-modified, shrinkage-compensated structural repair mortar tailored for rapid patching of spalled concrete edges, beam soffits, honeycombs, and vertical masonry surfaces.",
+    "brand": "Sika",
+    "topCategory": "Industrial",
+    "subCategory": "Industrial Paint and Coatings",
+    "price": "₹ 1180.00",
+    "sizes": [
+      25
+    ],
+    "sizePrices": {
+      "25": 1180
+    },
+    "unit": "kg",
+    "properties": [
+      "Polymer-modified single-component repair mortar in 25 kg contractor bags",
+      "High adhesion and sag resistance for overhead & vertical patch repairs",
+      "Low shrinkage & dense pore structure resists carbonation and moisture",
+      "Smooth finishable texture compatible with anti-carbonation topcoats"
+    ],
+    "popular": false,
+    "isAuthorised": true,
+    "rating": 4.8,
+    "reviews": 39,
+    "image": "https://5.imimg.com/data5/SELLER/Default/2026/6/615545500/ZC/CX/IQ/11886500/sika-emaco-s-348-25-kg-1000x1000.png",
+    "slug": "sika-emaco-s-348-concrete-patching-mortar"
+  },
+  {
+    "id": 10246,
+    "name": "Sika AnchorFix-3030 Heavy-Duty Pure Epoxy Chemical Rebar & Anchor Bolt Adhesive",
+    "seoTitle": "Sika AnchorFix-3030 Pure Epoxy Chemical Anchor 385ml | Buy",
+    "seoDescription": "Buy Sika AnchorFix-3030 ETA-approved high-load pure epoxy chemical anchoring resin (385ml / 585ml cartridge) for threaded rods, rebars & cracked concrete.",
+    "seoKeywords": "Sika AnchorFix 3030, Sika chemical anchor 385ml 585ml price, epoxy rebar anchoring resin Coimbatore",
+    "description": "Sika AnchorFix-3030 is a high-performance, two-component pure epoxy chemical anchoring adhesive certified for heavy structural loads, post-installed rebar connections, and threaded rods in cracked and uncracked concrete — even in wet holes.",
+    "brand": "Sika",
+    "topCategory": "Adhesives",
+    "subCategory": "Synthetic Resin",
+    "price": "₹ 1490.00",
+    "sizes": [
+      385,
+      585
+    ],
+    "sizePrices": {
+      "385": 1490,
+      "585": 2150
+    },
+    "unit": "ml",
+    "properties": [
+      "ETA & seismic C1/C2 certified pure epoxy resin for heavy structural loads",
+      "Works reliably in dry, damp, and water-filled drilled concrete holes",
+      "Non-sag thixotropic paste ideal for overhead rebar & anchor rod fixing",
+      "Zero styrene, low-odour & long working time for deep-hole rebar dowels"
+    ],
+    "popular": true,
+    "isAuthorised": true,
+    "rating": 4.9,
+    "reviews": 121,
+    "image": "https://dhawanassociates.co.in/wp-content/uploads/2026/11/sika-anchorfix-3030-chemical-anchor-pack.webp",
+    "slug": "sika-anchorfix-3030-pure-epoxy-chemical-anchor"
+  },
+  {
+    "id": 10247,
+    "name": "Sikadur-20 Crack Seal Low-Viscosity Semi-Elastic Epoxy Concrete Crack Sealer",
+    "seoTitle": "Sikadur-20 Crack Seal Epoxy Crack Sealer 140ml | Buy Online",
+    "seoDescription": "Shop Sikadur-20 Crack Seal two-part low-viscosity epoxy resin (140ml set) to seal non-structural hairline cracks & floor cavities in roofs, walls & slabs.",
+    "seoKeywords": "Sikadur 20 Crack Seal, Sika epoxy crack filler 140ml price, concrete hairline crack sealer Coimbatore",
+    "description": "Sikadur-20 Crack Seal is a solvent-free, two-component, super-low-viscosity semi-elastic epoxy resin formulated for simple gravity-pouring into non-structural concrete cracks, roof hairline fissures, and floor cavities.",
+    "brand": "Sika",
+    "topCategory": "Home Paint",
+    "subCategory": "Waterproofing",
+    "price": "₹ 420.00",
+    "sizes": [
+      140
+    ],
+    "sizePrices": {
+      "140": 420
+    },
+    "unit": "ml",
+    "properties": [
+      "Easy-mix 140 ml Part A+B kit — pour directly into dry or damp cracks",
+      "Ultra-low viscosity penetrates fine concrete fissures by gravity alone",
+      "Semi-elastic cured resin absorbs minor thermal movement without splitting",
+      "High bond strength to concrete, stone & ceramic tiles with zero shrinkage"
+    ],
+    "popular": true,
+    "isAuthorised": true,
+    "rating": 4.9,
+    "reviews": 94,
+    "image": "https://dynamicmedia.sika.com/adobe/assets/urn:aaid:aem:fcf53135-e802-43a2-a416-9337e6ff1a7a/as/in-Sikadur-20-Crack-Seal--01504137.jpg?smartcrop=1-1&width=960&height=960",
+    "slug": "sikadur-20-crack-seal-epoxy-crack-sealer"
+  },
+  {
+    "id": 10248,
+    "name": "Sikadur-31 IN Two-Part Thixotropic Structural Epoxy Adhesive & Concrete Repair Paste",
+    "seoTitle": "Sikadur-31 IN Structural Epoxy Adhesive Paste 6kg | Buy",
+    "seoDescription": "Buy Sikadur-31 IN solvent-free two-part thixotropic structural epoxy adhesive & repair mortar (6kg) for bonding concrete, steel, stone, cracks & spalls.",
+    "seoKeywords": "Sikadur 31 IN, Sikadur 31 6kg price, structural epoxy adhesive mortar Sika Coimbatore",
+    "description": "Sikadur-31 IN is a moisture-tolerant, solvent-free, two-component thixotropic structural epoxy adhesive and repair mortar engineered for high-strength bonding of concrete, steel plates, stone, precast segments, and sealing crack injection ports.",
+    "brand": "Sika",
+    "topCategory": "Adhesives",
+    "subCategory": "Synthetic Resin",
+    "price": "₹ 3250.00",
+    "sizes": [
+      6
+    ],
+    "sizePrices": {
+      "6": 3250
+    },
+    "unit": "kg",
+    "properties": [
+      "Non-sag thixotropic structural epoxy paste ideal for vertical & overhead use",
+      "Moisture-tolerant formulation bonds strongly to dry or matte-damp concrete",
+      "High mechanical, compressive & tensile strength with zero curing shrinkage",
+      "Bonds concrete, steel, iron, aluminium, stone, ceramics & timber"
+    ],
+    "popular": true,
+    "isAuthorised": true,
+    "rating": 4.9,
+    "reviews": 108,
+    "image": "https://5.imimg.com/data5/SELLER/Default/2025/6/518762992/BT/KY/SJ/6644989/sikadur-31-in-2-part-thixotropic-structural-epoxy-adhesive-1000x1000.jpg",
+    "slug": "sikadur-31-in-structural-epoxy-adhesive-paste"
+  },
+  {
+    "id": 10249,
+    "name": "Sikadur-32 LP IN Long-Pot-Life Structural Epoxy Old-to-New Concrete Bonding Agent",
+    "seoTitle": "Sikadur-32 LP IN Epoxy Concrete Bonding Agent 3kg & 6kg",
+    "seoDescription": "Order Sikadur-32 LP IN long-pot-life two-part structural epoxy bonding agent (3kg, 6kg) for bonding fresh concrete to hardened concrete slabs & beams.",
+    "seoKeywords": "Sikadur 32 LP IN, Sikadur 32 3kg 6kg price, epoxy concrete bonding agent Sika Coimbatore",
+    "description": "Sikadur-32 LP IN is a solvent-free, two-component structural epoxy bonding agent specially formulated with an extended tropical pot life to create a monolithic shear bond between hardened existing concrete and newly poured concrete or mortar.",
+    "brand": "Sika",
+    "topCategory": "Adhesives",
+    "subCategory": "Synthetic Resin",
+    "price": "₹ 2150.00",
+    "sizes": [
+      3,
+      6
+    ],
+    "sizePrices": {
+      "3": 2150,
+      "6": 4150
+    },
+    "unit": "kg",
+    "properties": [
+      "Extended pot life engineered specifically for hot Indian site temperatures",
+      "Bond strength exceeds the tensile strength of monolithic concrete itself",
+      "Solvent-free & moisture-insensitive — safe on matte-damp concrete joints",
+      "Ideal for structural extensions, slab overlays, beams & construction joints"
+    ],
+    "popular": false,
+    "isAuthorised": true,
+    "rating": 4.9,
+    "reviews": 85,
+    "image": "https://5.imimg.com/data5/SELLER/Default/2026/6/616632446/NH/QS/LG/11886500/sikadur-32-lp-epoxy-bonding-6kg-1000x1000.png",
+    "slug": "sikadur-32-lp-in-epoxy-concrete-bonding-agent"
+  },
+  {
+    "id": 10250,
+    "name": "Sikadur-42 HES IN Three-Part High-Early-Strength Pourable Epoxy Precision Grout",
+    "seoTitle": "Sikadur-42 HES IN Heavy-Duty Epoxy Precision Grout 15kg",
+    "seoDescription": "Buy Sikadur-42 HES IN three-component pourable high-strength epoxy grout (15kg set) for heavy turbines, compressors, crane rails & dynamic machine bases.",
+    "seoKeywords": "Sikadur 42 HES IN, Sika epoxy precision grout 15kg, heavy machinery epoxy grout Coimbatore",
+    "description": "Sikadur-42 HES IN is a three-component, solvent-free, moisture-tolerant pourable epoxy resin precision grout engineered for heavy industrial machinery, compressors, crane rails, and anchor bolts subjected to severe dynamic vibration.",
+    "brand": "Sika",
+    "topCategory": "Industrial",
+    "subCategory": "Epoxy Paint",
+    "price": "₹ 5850.00",
+    "sizes": [
+      15
+    ],
+    "sizePrices": {
+      "15": 5850
+    },
+    "unit": "kg",
+    "properties": [
+      "High early & ultimate compressive strength (>90 MPa) with zero shrinkage",
+      "Absorbs extreme dynamic shock & vibration under heavy industrial turbines",
+      "Chemical, oil & impact-resistant free-flowing 3-part epoxy grout (15 kg)",
+      "Bonds permanently to concrete, steel baseplates & anchor bolts"
+    ],
+    "popular": false,
+    "isAuthorised": true,
+    "rating": 4.9,
+    "reviews": 42,
+    "image": "https://5.imimg.com/data5/SELLER/Default/2023/12/367083421/HH/OU/QZ/94099778/sikadur-42-hes-in-1000x1000.jpg",
+    "slug": "sikadur-42-hes-in-epoxy-precision-grout"
+  },
+  {
+    "id": 10251,
+    "name": "Sikadur-55 LP IN Ultra-Low-Viscosity Epoxy Structural Concrete Crack Injection Resin",
+    "seoTitle": "Sikadur-55 LP IN Epoxy Crack Injection Resin 1kg | Buy",
+    "seoDescription": "Order Sikadur-55 LP IN ultra-low-viscosity structural epoxy injection resin (1kg set) for permanent load-restoring concrete crack repair in bridges & slabs.",
+    "seoKeywords": "Sikadur 55 LP IN, Sikadur 55 1kg price, structural epoxy crack injection resin Coimbatore",
+    "description": "Sikadur-55 LP IN is a two-component, solvent-free, super-low-viscosity, long-pot-life epoxy injection liquid engineered to penetrate and structurally rebond hairline cracks, delaminations, and voids in RCC columns, beams, and bridges.",
+    "brand": "Sika",
+    "topCategory": "Adhesives",
+    "subCategory": "Synthetic Resin",
+    "price": "₹ 1050.00",
+    "sizes": [
+      1
+    ],
+    "sizePrices": {
+      "1": 1050
+    },
+    "unit": "kg",
+    "properties": [
+      "Ultra-low viscosity penetrates fine structural cracks down to 0.1 mm",
+      "Restores monolithic tensile & compressive strength across cracked RCC",
+      "Long pot life (LP) tailored for pressure injection in warm climates",
+      "Shrinkage-free & moisture-tolerant 1 kg pre-batched Part A+B kit"
+    ],
+    "popular": false,
+    "isAuthorised": true,
+    "rating": 4.9,
+    "reviews": 62,
+    "image": "https://5.imimg.com/data5/SELLER/Default/2026/6/615492162/DV/UA/OF/11886500/sikadur-55-lp-1-kg-1000x1000.png",
+    "slug": "sikadur-55-lp-in-epoxy-crack-injection-resin"
+  },
+  {
+    "id": 10252,
+    "name": "Sika Cracksil Acrylic Paste Ready-to-Use Flexible Wall & Plaster Crack Filler",
+    "seoTitle": "Sika Cracksil Acrylic Paste Wall Crack Filler 1kg | Buy",
+    "seoDescription": "Buy Sika Cracksil Acrylic Paste ready-to-use flexible putty (1kg) to permanently fill interior & exterior plaster hairline cracks up to 5mm before painting.",
+    "seoKeywords": "Sika Cracksil Acrylic Paste, Sika wall crack filler 1kg price, flexible plaster crack paste Coimbatore",
+    "description": "Sika Cracksil Acrylic Paste is a single-component, ready-to-use, non-sagging acrylic polymer crack-filling paste specially formulated to seal interior and exterior plastered wall cracks up to 5 mm wide prior to priming and painting.",
+    "brand": "Sika",
+    "topCategory": "Home Paint",
+    "subCategory": "Waterproofing",
+    "price": "₹ 310.00",
+    "sizes": [
+      1
+    ],
+    "sizePrices": {
+      "1": 310
+    },
+    "unit": "kg",
+    "properties": [
+      "Ready-to-use flexible acrylic paste — apply straight with a putty knife",
+      "Seals plaster and masonry cracks up to 5 mm wide with zero shrinkage",
+      "Over-paintable with all water-based interior & exterior emulsions",
+      "UV-stable, water-resistant & non-sagging on vertical walls and ceilings"
+    ],
+    "popular": true,
+    "isAuthorised": true,
+    "rating": 4.8,
+    "reviews": 134,
+    "image": "https://dynamicmedia.sika.com/adobe/assets/urn:aaid:aem:941d7436-5eab-437e-a1ba-cfab26573f3a/as/in-craksil-acrylicpaste-01479023.jpg?smartcrop=1-1&width=960&height=960",
+    "slug": "sika-cracksil-acrylic-paste-wall-crack-filler"
+  },
+  {
+    "id": 10253,
+    "name": "Sika Cracksil Powder Cementitious Polymer-Modified Masonry & Plaster Crack Filler",
+    "seoTitle": "Sika Cracksil Powder Cementitious Crack Filler 1kg | Buy",
+    "seoDescription": "Shop Sika Cracksil Powder polymer-modified cementitious crack filler (1kg) for repairing interior & exterior masonry cracks, window frames & plaster gaps.",
+    "seoKeywords": "Sika Cracksil Powder, Sika crack filler powder 1kg price, masonry crack repair compound Coimbatore",
+    "description": "Sika Cracksil Powder is a polymer-modified, non-shrink cementitious crack-filling compound mixed with water to produce a smooth, crack-free repair paste for filling masonry cracks, plaster joints, and pipe chases before painting.",
+    "brand": "Sika",
+    "topCategory": "Home Paint",
+    "subCategory": "Waterproofing",
+    "price": "₹ 165.00",
+    "sizes": [
+      1
+    ],
+    "sizePrices": {
+      "1": 165
+    },
+    "unit": "kg",
+    "properties": [
+      "Non-shrink polymer-modified cementitious crack filler (1 kg pack)",
+      "Strong adhesion to brick, concrete & plastered wall surfaces",
+      "Economical solution for static interior & exterior wall cracks before putty",
+      "Cures fast with smooth sandable finish ready for primer and paint"
+    ],
+    "popular": false,
+    "isAuthorised": true,
+    "rating": 4.7,
+    "reviews": 71,
+    "image": "https://cdn.moglix.com/p/I/3/I/d/MINI3IHHI03AO-xxlarge.jpg",
+    "slug": "sika-cracksil-powder-cementitious-crack-filler"
+  },
+  {
+    "id": 10254,
+    "name": "Sika Block Joining Mortar Ready-to-Mix Polymer-Modified AAC Block Adhesive",
+    "seoTitle": "Sika Block Joining Mortar AAC Block Adhesive 30kg | Buy",
+    "seoDescription": "Order Sika Block Joining Mortar thin-bed polymer-modified masonry adhesive (30kg bag) for high-bond AAC blocks, fly-ash bricks & concrete blocks.",
+    "seoKeywords": "Sika Block Joining Mortar, Sika AAC block adhesive 30kg price, thin bed block mortar Coimbatore",
+    "description": "Sika Block Joining Mortar is a factory-blended, high-strength, self-curing polymer-modified thin-bed masonry adhesive formulated for fast, crack-free laying of AAC blocks, fly-ash bricks, hollow blocks, and cellular concrete blocks.",
+    "brand": "Sika",
+    "topCategory": "Home Paint",
+    "subCategory": "Tile Adhesives",
+    "price": "₹ 420.00",
+    "sizes": [
+      30
+    ],
+    "sizePrices": {
+      "30": 420
+    },
+    "unit": "kg",
+    "properties": [
+      "Thin-bed (2–3 mm) application delivers 3x faster masonry work vs sand mortar",
+      "Self-curing polymer formulation eliminates water curing after block laying",
+      "High tensile & shear adhesion prevents masonry wall shrinkage cracks",
+      "Ready-to-mix 30 kg bag — zero wastage and superior thermal insulation"
+    ],
+    "popular": true,
+    "isAuthorised": true,
+    "rating": 4.8,
+    "reviews": 115,
+    "image": "https://5.imimg.com/data5/SELLER/Default/2026/7/625729343/CM/HW/YF/11886500/sika-block-jointing-mortar-30-kg-1000x1000.png",
+    "slug": "sika-block-joining-mortar-aac-block-adhesive"
+  },
+  {
+    "id": 10255,
+    "name": "SikaCem-135 Intraplast Expanding Plasticising Cement Grout Admixture Powder",
+    "seoTitle": "SikaCem-135 Intraplast Expanding Grout Additive 200g | Buy",
+    "seoDescription": "Buy SikaCem-135 Intraplast expanding plasticising cement grout admixture (200g pouch, 25kg) for non-shrink cable duct grouting, rock bolts & pressure injection.",
+    "seoKeywords": "SikaCem 135 Intraplast, Sika Intraplast 200g pouch price, expanding cement grout admixture Coimbatore",
+    "description": "SikaCem-135 Intraplast is a free-flowing expanding and plasticising powder admixture added to neat cement grouts (1 x 200g pouch per 50 kg cement bag) to eliminate bleeding, reduce water demand, and create positive expansion inside voids and post-tensioning ducts.",
+    "brand": "Sika",
+    "topCategory": "Industrial",
+    "subCategory": "Industrial Paint and Coatings",
+    "price": "₹ 65.00",
+    "sizes": [
+      0.2,
+      25
+    ],
+    "sizePrices": {
+      "25": 6950,
+      "0.2": 65
+    },
+    "unit": "kg",
+    "properties": [
+      "Pre-measured 200 g pouch doses exactly one 50 kg bag of Portland cement",
+      "Produces controlled gaseous expansion before setting to fill all voids",
+      "Improves grout fluidity & pumpability while preventing water bleeding",
+      "Chloride-free — safe for post-tensioned cable ducts, anchors & rock bolts"
+    ],
+    "popular": false,
+    "isAuthorised": true,
+    "rating": 4.8,
+    "reviews": 68,
+    "image": "https://5.imimg.com/data5/SELLER/Default/2026/6/615524490/MU/BF/XR/11886500/sikacem-135-intraplast-200-gms-1000x1000.png",
+    "slug": "sikacem-135-intraplast-expanding-grout-admixture"
+  },
+  {
+    "id": 10256,
+    "name": "Sika Rustoff-100 Single-Component Liquid Rust Remover & Steel Rebar Converter",
+    "seoTitle": "Sika Rustoff-100 Liquid Rust Remover & Converter 1kg | Buy",
+    "seoDescription": "Buy Sika Rustoff-100 single-pack liquid rust remover (250g, 1kg, 20kg) to dissolve rust & passivate corroded steel rebars, iron gates, pipes & structures.",
+    "seoKeywords": "Sika Rustoff 100, Sika Rustoff 100 1kg price, steel rebar rust remover chemical Coimbatore",
+    "description": "Sika Rustoff-100 is a single-component liquid rust remover and passivator that chemically removes corrosion from exposed concrete reinforcement steel, structural ironwork, gates, and industrial metal surfaces without sandblasting.",
+    "brand": "Sika",
+    "topCategory": "Home Paint",
+    "subCategory": "Primers",
+    "price": "₹ 135.00",
+    "sizes": [
+      0.25,
+      1,
+      20
+    ],
+    "sizePrices": {
+      "1": 350,
+      "20": 5290,
+      "0.25": 135
+    },
+    "unit": "kg",
+    "properties": [
+      "Chemically dissolves rust and converts iron oxide into a passive film",
+      "Eliminates heavy chipping or sandblasting on corroded RCC steel rebars",
+      "Improves adhesion of subsequent anti-corrosion primers & repair mortars",
+      "Simple brush or dip application in 250 g, 1 kg & 20 kg containers"
+    ],
+    "popular": true,
+    "isAuthorised": true,
+    "rating": 4.9,
+    "reviews": 151,
+    "image": "https://dynamicmedia.sika.com/adobe/assets/urn:aaid:aem:807de546-f267-40d3-9f17-df25b92b982e/as/in-Sika-Rustoff100-01018591.jpg?smartcrop=1-1&width=960&height=960",
+    "slug": "sika-rustoff-100-liquid-rust-remover-converter"
+  },
+  {
+    "id": 10257,
+    "name": "Sika Rustop Two-Component Alkaline Rust-Preventive Steel Reinforcement Coating",
+    "seoTitle": "Sika Rustop Anti-Corrosion Rebar Protective Coating 1.25kg",
+    "seoDescription": "Order Sika Rustop two-component alkaline anti-corrosion protective coating (1.25kg set) for protecting cleaned RCC steel reinforcement bars from rusting.",
+    "seoKeywords": "Sika Rustop, Sika Rustop 1.25kg price, rebar anti corrosion coating Coimbatore",
+    "description": "Sika Rustop is a two-component, polymer-modified alkaline anti-corrosion protective coating engineered to passivate and shield exposed steel reinforcement bars against rusting during structural concrete rehabilitation.",
+    "brand": "Sika",
+    "topCategory": "Home Paint",
+    "subCategory": "Primers",
+    "price": "₹ 520.00",
+    "sizes": [
+      1.25
+    ],
+    "sizePrices": {
+      "1.25": 520
+    },
+    "unit": "kg",
+    "properties": [
+      "Pre-batched 1.25 kg Part A+B alkaline barrier coating for RCC steel bars",
+      "Active rust passivating chemistry halts rebar corrosion in coastal climates",
+      "Strong adhesion to cleaned steel & full compatibility with repair mortars",
+      "Easy brush application — high coverage per kit for structural repairs"
+    ],
+    "popular": false,
+    "isAuthorised": true,
+    "rating": 4.8,
+    "reviews": 49,
+    "image": "https://dynamicmedia.sika.com/adobe/assets/urn:aaid:aem:d8e260d5-ebb9-445a-9e79-6dc9846e9bd0/as/in-SikaRustop--01146922.jpg?smartcrop=1-1&width=960&height=960",
+    "slug": "sika-rustop-rebar-anti-corrosion-coating"
+  },
+  {
+    "id": 10258,
+    "name": "Sika Friazinc R Two-Component Zinc-Rich Epoxy Anti-Corrosion Steel & Rebar Primer",
+    "seoTitle": "Sika Friazinc R Zinc-Rich Epoxy Rebar Primer 4L | Buy",
+    "seoDescription": "Shop Sika Friazinc R two-part zinc-rich epoxy anti-corrosion primer (4L) for galvanic cathodic protection of structural steel, rebars & coastal bridges.",
+    "seoKeywords": "Sika Friazinc R, zinc rich epoxy rebar primer 4L price, anti corrosion steel primer Sika",
+    "description": "Sika Friazinc R is a high-solids, two-component zinc-rich epoxy resin primer delivering active cathodic galvanic protection against severe rust and salt-air corrosion on concrete reinforcement steel, bridges, and structural steelwork.",
+    "brand": "Sika",
+    "topCategory": "Industrial",
+    "subCategory": "Epoxy Paint",
+    "price": "₹ 3400.00",
+    "sizes": [
+      4
+    ],
+    "sizePrices": {
+      "4": 3400
+    },
+    "unit": "L",
+    "properties": [
+      "High metallic zinc content provides active cathodic rust protection",
+      "Fast-drying two-component epoxy primer with extreme abrasion resistance",
+      "Ideal for aggressive coastal, marine & industrial steel/rebar exposure",
+      "Compatible with epoxy, polyurethane & cementitious structural overlays"
+    ],
+    "popular": false,
+    "isAuthorised": true,
+    "rating": 4.9,
+    "reviews": 37,
+    "image": "https://5.imimg.com/data5/SELLER/Default/2022/9/TS/GE/VE/94099778/sika-friazinc-r-500x500.jpeg",
+    "slug": "sika-friazinc-r-zinc-rich-epoxy-rebar-primer"
+  },
+  {
+    "id": 10259,
+    "name": "Sikagard-67 Solvent-Free Food-Grade Epoxy Protective Potable Water Tank Coating",
+    "seoTitle": "Sikagard-67 Food-Grade Epoxy Water Tank Coating 4kg | Buy",
+    "seoDescription": "Buy Sikagard-67 two-part solvent-free food-grade epoxy coating (4kg) for hygienic drinking water tanks, RO plants, breweries, dairies & industrial walls.",
+    "seoKeywords": "Sikagard 67, Sikagard 67 4kg price, food grade epoxy water tank paint Sika Coimbatore",
+    "description": "Sikagard-67 is a two-component, solvent-free, high-build epoxy protective coating certified for potable water and food-grade contact, forming a smooth, easy-to-clean, chemical-resistant barrier on concrete and steel tanks.",
+    "brand": "Sika",
+    "topCategory": "Industrial",
+    "subCategory": "Epoxy Paint",
+    "price": "₹ 3650.00",
+    "sizes": [
+      4
+    ],
+    "sizePrices": {
+      "4": 3650
+    },
+    "unit": "kg",
+    "properties": [
+      "Solvent-free, odourless food-grade epoxy safe for potable drinking water",
+      "Smooth glossy finish resists bacterial growth, acids, alkalis & detergents",
+      "High-build barrier protects concrete & steel water tanks from corrosion",
+      "Easy brush, roller or airless spray application in 4 kg pre-batched kits"
+    ],
+    "popular": false,
+    "isAuthorised": true,
+    "rating": 4.9,
+    "reviews": 54,
+    "image": "https://5.imimg.com/data5/SELLER/Default/2026/6/615728155/JE/DR/LG/11886500/sikagard-67-ral-9003-4-kg-1000x1000.png",
+    "slug": "sikagard-67-food-grade-epoxy-tank-coating"
+  },
+  {
+    "id": 10260,
+    "name": "Sikagard-300 Elastomeric Anti-Carbonation Exterior Concrete Protective Coating",
+    "seoTitle": "Sikagard-300 Anti-Carbonation Concrete Coating 20L | Buy",
+    "seoDescription": "Order Sikagard-300 breathable anti-carbonation exterior concrete protective coating (20L) to shield flyovers, bridges & coastal facades from CO2 & rain.",
+    "seoKeywords": "Sikagard 300, Sikagard 300 20L price, anti carbonation concrete protective paint Coimbatore",
+    "description": "Sikagard-300 is a high-performance, UV-resistant, breathable acrylic anti-carbonation coating formulated to protect exterior concrete facades, bridges, flyovers, and coastal buildings against CO2 diffusion, chloride ingress, and monsoon rain.",
+    "brand": "Sika",
+    "topCategory": "Home Paint",
+    "subCategory": "Exterior Paint",
+    "price": "₹ 8950.00",
+    "sizes": [
+      20
+    ],
+    "sizePrices": {
+      "20": 8950
+    },
+    "unit": "L",
+    "properties": [
+      "High CO2 diffusion barrier prevents concrete carbonation & rebar rusting",
+      "Water-vapour permeable film allows trapped structural moisture to breathe",
+      "Crack-bridging, UV-stable finish resists chalking & algae in coastal India",
+      "Available in White & Steel Grey 20 Litre drums for bridges & buildings"
+    ],
+    "popular": false,
+    "isAuthorised": true,
+    "rating": 4.8,
+    "reviews": 45,
+    "image": "https://5.imimg.com/data5/SELLER/Default/2026/6/615724025/HW/ED/YP/11886500/sikagard-300-white-v4-20-lit-1000x1000.png",
+    "slug": "sikagard-300-anti-carbonation-concrete-coating"
+  },
+  {
+    "id": 10261,
+    "name": "Sikagard-694 F(I) Moisture-Tolerant Heavy-Duty Epoxy Protective Coating for Damp Concrete",
+    "seoTitle": "Sikagard-694 F(I) Damp Concrete & Underwater Epoxy Coating",
+    "seoDescription": "Buy Sikagard-694 F(I) moisture-tolerant two-part epoxy coating (4kg) for damp concrete, marine pilings, sewage plants & underwater steel protection.",
+    "seoKeywords": "Sikagard 694 FI, moisture tolerant epoxy coating Sika, underwater concrete epoxy paint",
+    "description": "Sikagard-694 F(I) is a two-component, moisture-insensitive epoxy resin protective coating engineered for bonding and curing directly on damp concrete, splash zones, marine jetties, effluent treatment plants, and submerged steel.",
+    "brand": "Sika",
+    "topCategory": "Industrial",
+    "subCategory": "Epoxy Paint",
+    "price": "₹ 3850.00",
+    "sizes": [
+      4
+    ],
+    "sizePrices": {
+      "4": 3850
+    },
+    "unit": "kg",
+    "properties": [
+      "Cures reliably on damp, wet & splash-zone concrete or steel surfaces",
+      "Exceptional abrasion, chemical & saltwater resistance for marine assets",
+      "High mechanical strength shields ETP tanks, piers & industrial sumps",
+      "Two-component solvent-free paste/coating with high adhesion"
+    ],
+    "popular": false,
+    "isAuthorised": true,
+    "rating": 4.8,
+    "reviews": 33,
+    "image": "https://5.imimg.com/data5/SELLER/Default/2022/1/EN/TF/ED/94099778/694-fi-sikagard-chemical-500x500.jpg",
+    "slug": "sikagard-694-fi-moisture-tolerant-epoxy-coating"
+  },
+  {
+    "id": 10262,
+    "name": "Sika Chapdur IN Non-Metallic Quartz Dry-Shake Industrial Concrete Floor Hardener",
+    "seoTitle": "Sika Chapdur IN Non-Metallic Floor Hardener 30kg | Buy",
+    "seoDescription": "Buy Sika Chapdur IN non-metallic quartz dry-shake floor hardener (30kg bag) for dust-free, abrasion-resistant factory, warehouse & parking concrete floors.",
+    "seoKeywords": "Sika Chapdur IN, Sika Chapdur 30kg price, concrete dry shake floor hardener Coimbatore",
+    "description": "Sika Chapdur IN is a one-part, pre-blended, non-metallic mineral-aggregate dry-shake floor hardener broadcast onto freshly floated concrete slabs and power-trowelled to deliver an ultra-dense, non-rusting, high-abrasion warehouse floor.",
+    "brand": "Sika",
+    "topCategory": "Industrial",
+    "subCategory": "Industrial Paint and Coatings",
+    "price": "₹ 360.00",
+    "sizes": [
+      30
+    ],
+    "sizePrices": {
+      "30": 360
+    },
+    "unit": "kg",
+    "properties": [
+      "Non-metallic hard quartz aggregate will never rust in damp factories",
+      "Dramatically increases impact, forklift wear & concrete dust resistance",
+      "Monolithic bond when power-trowelled into fresh wet concrete slabs",
+      "Ideal for warehouses, logistics parks, car parks & workshops (30 kg bag)"
+    ],
+    "popular": true,
+    "isAuthorised": true,
+    "rating": 4.9,
+    "reviews": 129,
+    "image": "https://5.imimg.com/data5/SELLER/Default/2022/1/BS/ZN/KY/94099778/30-kg-sika-chapdur-waterproofing-chemical-500x500.jpg",
+    "slug": "sika-chapdur-in-non-metallic-floor-hardener"
+  },
+  {
+    "id": 10263,
+    "name": "Sikafloor CureHard-24 Liquid Sodium Silicate Concrete Floor Hardener & Dustproofer",
+    "seoTitle": "Sikafloor CureHard-24 Liquid Concrete Floor Hardener 10kg",
+    "seoDescription": "Order Sikafloor CureHard-24 penetrating silicate liquid concrete floor hardener & dustproofer (10kg, 20kg) to densify & seal industrial warehouse slabs.",
+    "seoKeywords": "Sikafloor CureHard 24, liquid concrete floor densifier Sika, warehouse floor dustproofer Coimbatore",
+    "description": "Sikafloor CureHard-24 is a ready-to-use, clear sodium silicate liquid concrete curing compound, surface hardener, and chemical densifier that penetrates concrete floors to stop dusting, increase abrasion resistance, and impart a subtle sheen.",
+    "brand": "Sika",
+    "topCategory": "Industrial",
+    "subCategory": "Industrial Paint and Coatings",
+    "price": "₹ 1950.00",
+    "sizes": [
+      10,
+      20
+    ],
+    "sizePrices": {
+      "10": 1950,
+      "20": 3750
+    },
+    "unit": "kg",
+    "properties": [
+      "Penetrating silicate chemical reaction densifies & hardens concrete pores",
+      "Permanently eliminates concrete dusting on old & new industrial floors",
+      "Improves resistance to oil stains, tyre marks & heavy forklift traffic",
+      "Solvent-free, odourless & non-yellowing clear liquid — ready to spray or mop"
+    ],
+    "popular": false,
+    "isAuthorised": true,
+    "rating": 4.9,
+    "reviews": 67,
+    "image": "https://5.imimg.com/data5/SELLER/Default/2026/6/616149370/CQ/WU/DO/11886500/sikafloor-curehard-24-10-kg-1000x1000.png",
+    "slug": "sikafloor-curehard-24-liquid-floor-densifier"
+  },
+  {
+    "id": 10264,
+    "name": "Sika Plastocrete Plus Integral Liquid Waterproofing & Water-Reducing Concrete Admixture",
+    "seoTitle": "Sika Plastocrete Plus Waterproofing Concrete Admixture 20kg",
+    "seoDescription": "Buy Sika Plastocrete Plus integral waterproofing plasticiser (20kg) for dense, crack-free RCC roof slabs, foundations, basements & water tanks.",
+    "seoKeywords": "Sika Plastocrete Plus, Plastocrete Plus 20kg price, integral waterproofing concrete plasticiser Sika",
+    "description": "Sika Plastocrete Plus is a dual-action liquid concrete plasticiser and integral waterproofing admixture (IS 2645 & IS 9103) that improves mix workability, reduces water demand, and produces dense, watertight RCC structures.",
+    "brand": "Sika",
+    "topCategory": "Home Paint",
+    "subCategory": "Waterproofing",
+    "price": "₹ 1250.00",
+    "sizes": [
+      20
+    ],
+    "sizePrices": {
+      "20": 1250
+    },
+    "unit": "kg",
+    "properties": [
+      "Dual-action concrete plasticiser & integral waterproofing compound (20 kg)",
+      "Significantly reduces honeycombing, segregation & shrinkage cracks",
+      "Boosts compressive strength & water tightness of slabs, beams & tanks",
+      "Chloride-free formulation safe for all RCC structural applications"
+    ],
+    "popular": true,
+    "isAuthorised": true,
+    "rating": 4.8,
+    "reviews": 91,
+    "image": "https://5.imimg.com/data5/SELLER/Default/2026/8/636320665/EN/HN/DR/11886500/sika-plastocrete-plus-20-kg-1000x1000.png",
+    "slug": "sika-plastocrete-plus-waterproofing-concrete-admixture"
+  },
+  {
+    "id": 10265,
+    "name": "Sikament-2004 NS High-Range Water-Reducing SNF Concrete Superplasticizer",
+    "seoTitle": "Sikament-2004 NS Concrete Superplasticizer Admixture 20kg",
+    "seoDescription": "Order Sikament-2004 NS sulphonated naphthalene superplasticizer (20kg) for high-slump pumpable RMC concrete, slabs, columns & rapid strength gain.",
+    "seoKeywords": "Sikament 2004 NS, Sikament 2004 NS price Coimbatore, concrete superplasticizer Sika India",
+    "description": "Sikament-2004 NS is a high-range water-reducing sulphonated naphthalene formaldehyde (SNF) concrete superplasticizer conforming to IS 9103, engineered for high-workability flowing concrete, pumpable RMC, and accelerated early strength.",
+    "brand": "Sika",
+    "topCategory": "Industrial",
+    "subCategory": "Industrial Paint and Coatings",
+    "price": "₹ 1180.00",
+    "sizes": [
+      20
+    ],
+    "sizePrices": {
+      "20": 1180
+    },
+    "unit": "kg",
+    "properties": [
+      "IS 9103 compliant high-range SNF superplasticizer for flowing concrete",
+      "Up to 20% water reduction delivers higher early & 28-day concrete strength",
+      "Excellent slump retention for ready-mix concrete & congested rebar pours",
+      "Improves surface finish & lowers concrete permeability against water"
+    ],
+    "popular": false,
+    "isAuthorised": true,
+    "rating": 4.8,
+    "reviews": 64,
+    "image": "https://5.imimg.com/data5/SELLER/Default/2022/2/UJ/NF/OB/94099778/sikament-2004-ns-500x500.jpg",
+    "slug": "sikament-2004-ns-concrete-superplasticizer"
+  },
+  {
+    "id": 10266,
+    "name": "SikaPlast-4202 NS PCE-Based High-Performance Retarding Concrete Superplasticizer",
+    "seoTitle": "SikaPlast-4202 NS PCE Concrete Superplasticizer | Buy",
+    "seoDescription": "Buy SikaPlast-4202 NS polycarboxylate ether (PCE) superplasticizer (20kg) for long slump retention, pumpable high-grade concrete & hot-weather pours.",
+    "seoKeywords": "SikaPlast 4202 NS, PCE concrete superplasticizer Sika price, ready mix concrete admixture",
+    "description": "SikaPlast-4202 NS is a third-generation modified polycarboxylate ether (PCE) superplasticizer designed for high-grade structural concrete requiring extended slump retention, superior pumpability, and low water-cement ratios.",
+    "brand": "Sika",
+    "topCategory": "Industrial",
+    "subCategory": "Industrial Paint and Coatings",
+    "price": "₹ 1480.00",
+    "sizes": [
+      20
+    ],
+    "sizePrices": {
+      "20": 1480
+    },
+    "unit": "kg",
+    "properties": [
+      "Modified PCE superplasticizer delivers extended workability in hot weather",
+      "High water-reduction efficiency increases concrete density & durability",
+      "Ideal for M30–M60 grade pumpable RMC, high-rise columns & bridge decks",
+      "Zero chloride content — fully compatible with OPC, PPC & GGBS blends"
+    ],
+    "popular": false,
+    "isAuthorised": true,
+    "rating": 4.8,
+    "reviews": 48,
+    "image": "https://5.imimg.com/data5/SELLER/Default/2022/2/VZ/UX/ZY/94099778/sikaplast-4202-ns-500x500.jpg",
+    "slug": "sikaplast-4202-ns-pce-concrete-superplasticizer"
+  },
+  {
+    "id": 10267,
+    "name": "Sika Plastiment-2001 NS Water-Reducing & Retarding Concrete Plasticiser",
+    "seoTitle": "Sika Plastiment-2001 NS Retarding Concrete Plasticiser",
+    "seoDescription": "Shop Sika Plastiment-2001 NS retarding water-reducing concrete plasticiser (20kg) to prevent cold joints and boost workability in hot-weather concreting.",
+    "seoKeywords": "Sika Plastiment 2001 NS, concrete retarding plasticiser Sika, hot weather concrete admixture",
+    "description": "Sika Plastiment-2001 NS is a liquid water-reducing and set-retarding concrete admixture conforming to IS 9103, designed to maintain concrete workability during long transit times and prevent cold joints in large slab pours.",
+    "brand": "Sika",
+    "topCategory": "Industrial",
+    "subCategory": "Industrial Paint and Coatings",
+    "price": "₹ 980.00",
+    "sizes": [
+      20
+    ],
+    "sizePrices": {
+      "20": 980
+    },
+    "unit": "kg",
+    "properties": [
+      "Controlled set retardation prevents cold joints in large hot-weather pours",
+      "Improves concrete workability & finishability without adding excess water",
+      "Reduces shrinkage cracking and increases long-term compressive strength",
+      "Economical IS 9103 liquid plasticiser for site-mixed & RMC concrete"
+    ],
+    "popular": false,
+    "isAuthorised": true,
+    "rating": 4.7,
+    "reviews": 35,
+    "image": "https://5.imimg.com/data5/SELLER/Default/2022/2/HT/TU/IF/94099778/sika-plastiment-2001-ns-500x500.jpg",
+    "slug": "sika-plastiment-2001-ns-retarding-concrete-plasticiser"
+  },
+  {
+    "id": 10268,
+    "name": "Sika ViscoCrete SKY 8233 Ultra-High-Range PCE Superplasticizer for High-Strength Concrete",
+    "seoTitle": "Sika ViscoCrete SKY 8233 PCE Superplasticizer | Buy Online",
+    "seoDescription": "Order Sika ViscoCrete SKY 8233 next-generation PCE superplasticizer (20kg) for self-compacting concrete, high-rise towers, bridges & precast elements.",
+    "seoKeywords": "Sika ViscoCrete SKY 8233, Sika ViscoCrete superplasticizer price, self compacting concrete admixture",
+    "description": "Sika ViscoCrete SKY 8233 is an advanced polycarboxylate-ether (PCE) high-range superplasticizer engineered for high-strength concrete, self-compacting concrete (SCC), precast plants, and long-haul ready-mix concrete.",
+    "brand": "Sika",
+    "topCategory": "Industrial",
+    "subCategory": "Industrial Paint and Coatings",
+    "price": "₹ 2150.00",
+    "sizes": [
+      20
+    ],
+    "sizePrices": {
+      "20": 2150
+    },
+    "unit": "kg",
+    "properties": [
+      "Extreme water reduction (up to 30%) for ultra-dense high-strength concrete",
+      "Outstanding slump retention and effortless self-compacting flow",
+      "Produces smooth architectural concrete finishes with zero segregation",
+      "Engineered for high-rise RCC, metro girders & precast concrete yards"
+    ],
+    "popular": false,
+    "isAuthorised": true,
+    "rating": 4.9,
+    "reviews": 52,
+    "image": "https://5.imimg.com/data5/SELLER/Default/2025/11/563250785/GA/LU/FG/6644989/sika-viscocrete-sky-8233-1000x1000.webp",
+    "slug": "sika-viscocrete-sky-8233-pce-superplasticizer"
+  },
+  {
+    "id": 10269,
+    "name": "Sika Antisol E WP White-Pigmented Wax Emulsion Concrete Curing Compound",
+    "seoTitle": "Sika Antisol E WP Concrete Curing Compound 20kg | Buy",
+    "seoDescription": "Buy Sika Antisol E WP spray-applied white-pigmented wax emulsion concrete curing compound (20kg) for roads, bridge decks & slabs — eliminates water ponding.",
+    "seoKeywords": "Sika Antisol E WP, Sika concrete curing compound 20kg price, highway slab curing chemical Coimbatore",
+    "description": "Sika Antisol E WP is a ready-to-use, white-pigmented wax-emulsion liquid curing compound sprayed onto freshly cast concrete pavements, bridge decks, runways, and slabs to lock in hydration water and reflect solar heat.",
+    "brand": "Sika",
+    "topCategory": "Industrial",
+    "subCategory": "Industrial Paint and Coatings",
+    "price": "₹ 2200.00",
+    "sizes": [
+      20
+    ],
+    "sizePrices": {
+      "20": 2200
+    },
+    "unit": "kg",
+    "properties": [
+      "Forms a moisture-retaining membrane that eliminates water curing & ponding",
+      "White solar-reflective pigment keeps fresh slabs cooler under direct sun",
+      "Prevents rapid moisture evaporation, plastic shrinkage cracks & dusting",
+      "ASTM C309 compliant ready-to-spray curing emulsion for roads & large slabs"
+    ],
+    "popular": false,
+    "isAuthorised": true,
+    "rating": 4.8,
+    "reviews": 58,
+    "image": "https://5.imimg.com/data5/SELLER/Default/2023/12/367081390/LU/VN/WG/94099778/sika-antisol-e-wp-curing-compound-1000x1000.png",
+    "slug": "sika-antisol-e-wp-concrete-curing-compound"
+  },
+  {
+    "id": 10270,
+    "name": "Sika Antisol-181 Clear Acrylic Resin Concrete Curing & Dustproofing Compound",
+    "seoTitle": "Sika Antisol-181 Clear Concrete Curing Compound 20L | Buy",
+    "seoDescription": "Shop Sika Antisol-181 clear resin-based concrete curing compound (20L) compatible with subsequent plasters, tiles & floor coatings on vertical & slab RCC.",
+    "seoKeywords": "Sika Antisol 181 Clear, clear concrete curing compound 20L price, Sika Antisol Coimbatore",
+    "description": "Sika Antisol-181 Clear is a ready-to-use, transparent acrylic-resin curing compound formulated to seal moisture inside fresh concrete columns, beams, walls, and industrial floor slabs without interfering with subsequent paints or plasters.",
+    "brand": "Sika",
+    "topCategory": "Industrial",
+    "subCategory": "Industrial Paint and Coatings",
+    "price": "₹ 2450.00",
+    "sizes": [
+      20
+    ],
+    "sizePrices": {
+      "20": 2450
+    },
+    "unit": "L",
+    "properties": [
+      "Clear non-staining resin membrane retains hydration moisture in fresh RCC",
+      "Allows subsequent plastering, tiling & coatings without wax removal",
+      "Dramatically reduces surface plastic shrinkage cracks and dusting",
+      "Fast spray or roller application on slabs, columns & precast beams (20 L)"
+    ],
+    "popular": false,
+    "isAuthorised": true,
+    "rating": 4.8,
+    "reviews": 43,
+    "image": "https://5.imimg.com/data5/SELLER/Default/2026/6/615511383/NG/JB/QX/11886500/sika-antisol-181-clear-20-lit-1000x1000.png",
+    "slug": "sika-antisol-181-clear-concrete-curing-compound"
+  },
+  {
+    "id": 10271,
+    "name": "Sika Separol Chemical Shuttering Oil & Concrete Formwork Mould Release Agent",
+    "seoTitle": "Sika Separol Shuttering Oil Mould Release Agent 50L | Buy",
+    "seoDescription": "Order Sika Separol chemical shuttering mould release oil (50L) for effortless steel & plywood formwork stripping and blowhole-free architectural concrete.",
+    "seoKeywords": "Sika Separol, Sika Separol 50L price, concrete shuttering mould release oil Coimbatore",
+    "description": "Sika Separol is a ready-to-use chemical formwork release agent engineered for steel, aluminium, timber, and plywood shutters, ensuring effortless striking, extended shutter life, and stain-free fair-faced concrete surfaces.",
+    "brand": "Sika",
+    "topCategory": "Industrial",
+    "subCategory": "Industrial Paint and Coatings",
+    "price": "₹ 6750.00",
+    "sizes": [
+      50
+    ],
+    "sizePrices": {
+      "50": 6750
+    },
+    "unit": "L",
+    "properties": [
+      "Ensures clean, effortless stripping of steel, plywood & aluminium formwork",
+      "Eliminates surface blowholes & staining for fair-faced architectural concrete",
+      "Protects steel shutters against rust and extends plywood reuse cycles",
+      "High coverage ready-to-spray release oil in 50 Litre contractor drums"
+    ],
+    "popular": false,
+    "isAuthorised": true,
+    "rating": 4.8,
+    "reviews": 51,
+    "image": "https://5.imimg.com/data5/SELLER/Default/2026/6/616129947/GV/MK/OF/11886500/sika-separol-50-lit-1000x1000.png",
+    "slug": "sika-separol-shuttering-mould-release-agent"
+  },
+  {
+    "id": 10301,
+    "name": "Berger Protecton Epilux 9 HB Phenolic Epoxy Tank Lining Coating",
+    "seoTitle": "Berger Protecton Epilux 9 HB Phenolic Epoxy Tank Lining | Buy",
+    "seoDescription": "Buy Berger Protecton Epilux 9 HB two-pack epoxy phenolic coating (11L) for chemical tanks, solvent immersion & harsh industrial corrosion protection.",
+    "seoKeywords": "Berger Epilux 9 HB Phenolic, phenolic epoxy tank lining 11L, Berger Protecton industrial paint Coimbatore",
+    "description": "Berger Protecton Epilux 9 HB Phenolic Coating is a two-pack high-build epoxy phenolic tank lining engineered for severe chemical immersion, hydrocarbon storage tanks, solvents, and elevated-temperature industrial service.",
+    "brand": "Berger Paints",
+    "topCategory": "Industrial",
+    "subCategory": "Epoxy Paint",
+    "price": "₹ 5890.00",
+    "sizes": [
+      11
+    ],
+    "sizePrices": {
+      "11": 5890
+    },
+    "unit": "L",
+    "properties": [
+      "Two-pack high-build epoxy phenolic chemistry for aggressive chemical tanks",
+      "Exceptional resistance to solvents, fuels, crude oil & acidic immersion",
+      "High cross-link density for superior thermal & chemical barrier performance",
+      "Supplied in standard 11L industrial Base + Catalyst set"
+    ],
+    "popular": true,
+    "isAuthorised": true,
+    "rating": 4.9,
+    "reviews": 77,
+    "image": "https://narandasandsons.com/wp-content/uploads/2025/10/118.png",
+    "slug": "berger-protecton-epilux-9-hb-phenolic-epoxy-tank-lining-coating"
+  },
+  {
+    "id": 10302,
+    "name": "Berger Protecton Epilux 950 Super High-Build Aliphatic Amine Epoxy Coating",
+    "seoTitle": "Berger Protecton Epilux 950 Super HB Epoxy Coating (20L) | Buy",
+    "seoDescription": "Order Berger Protecton Epilux 950 Super HB aliphatic amine-cured epoxy coating (20L) for heavy-duty industrial steel, chemical plants & marine splash zones.",
+    "seoKeywords": "Berger Epilux 950 Super HB, high build epoxy coating 20L, Berger Protecton industrial epoxy",
+    "description": "Berger Protecton Epilux 950 Super High-Build Coating is a two-pack aliphatic amine-cured high-build protective epoxy engineered for heavy-duty structural steel, chemical refineries, pipelines, and coastal industrial assets.",
+    "brand": "Berger Paints",
+    "topCategory": "Industrial",
+    "subCategory": "Epoxy Paint",
+    "price": "₹ 8450.00",
+    "sizes": [
+      20
+    ],
+    "sizePrices": {
+      "20": 8450
+    },
+    "unit": "L",
+    "properties": [
+      "Aliphatic amine-cured high-build epoxy film for superior chemical defense",
+      "High dry film thickness in fewer coats lowers application downtime",
+      "Resists abrasion, splash/spillage of alkalis, salts & industrial fumes",
+      "Standard 20L two-pack industrial drum system"
+    ],
+    "popular": false,
+    "isAuthorised": true,
+    "rating": 4.8,
+    "reviews": 94,
+    "image": "https://narandasandsons.com/wp-content/uploads/2025/10/114.png",
+    "slug": "berger-protecton-epilux-950-super-high-build-aliphatic-amine-epoxy-coating"
+  },
+  {
+    "id": 10303,
+    "name": "Berger Protecton Epilux 4 Chemical Resisting Two-Pack Epoxy Enamel",
+    "seoTitle": "Berger Protecton Epilux 4 Chemical Resisting Epoxy Enamel | Buy",
+    "seoDescription": "Buy Berger Protecton Epilux 4 Chemical Resisting 2K Epoxy Enamel (4L / 20L, 4:1 mix) for factory machinery, chemical plants & structural steel.",
+    "seoKeywords": "Berger Epilux 4 Chemical Resisting Enamel, 2K epoxy enamel 20L price, Berger Protecton industrial finish",
+    "description": "Berger Protecton Epilux 4 Chemical Resisting Enamel is a two-pack polyamide-cured epoxy finish (4:1 base-to-hardener by volume) offering tough abrasion, alkali, salt, and chemical splash resistance on steel and concrete.",
+    "brand": "Berger Paints",
+    "topCategory": "Industrial",
+    "subCategory": "Epoxy Paint",
+    "price": "₹ 1680.00",
+    "sizes": [
+      4,
+      20
+    ],
+    "sizePrices": {
+      "4": 1680,
+      "20": 7450
+    },
+    "unit": "L",
+    "properties": [
+      "Two-pack epoxy enamel mixed 4:1 by volume (Base + Hardener)",
+      "Excellent resistance to industrial chemicals, alkalis, oils & solvents",
+      "Smooth, hard-wearing decorative-industrial gloss finish",
+      "Ideal topcoat over Epilux primers in chemical plants & factories"
+    ],
+    "popular": true,
+    "isAuthorised": true,
+    "rating": 4.9,
+    "reviews": 111,
+    "image": "https://narandasandsons.com/wp-content/uploads/2025/10/112.png",
+    "slug": "berger-protecton-epilux-4-chemical-resisting-two-pack-epoxy-enamel"
+  },
+  {
+    "id": 10304,
+    "name": "Berger Protecton Epilux 455 High-Build MIO Epoxy Intermediate Coating",
+    "seoTitle": "Berger Protecton Epilux 455 HB MIO Epoxy Midcoat (20L) | Buy",
+    "seoDescription": "Order Berger Protecton Epilux 455 HB Micaceous Iron Oxide (MIO) 2K epoxy intermediate coating (20L) for bridges, refineries & coastal steel structures.",
+    "seoKeywords": "Berger Epilux 455 HB MIO, micaceous iron oxide epoxy coating 20L, Protecton epoxy midcoat",
+    "description": "Berger Protecton Epilux 455 HB MIO Coating is a two-pack high-build epoxy intermediate barrier coating pigmented with lamellar Micaceous Iron Oxide (4:1 mix) for long-term corrosion defense in severe marine and industrial environments.",
+    "brand": "Berger Paints",
+    "topCategory": "Industrial",
+    "subCategory": "Epoxy Paint",
+    "price": "₹ 7680.00",
+    "sizes": [
+      20
+    ],
+    "sizePrices": {
+      "20": 7680
+    },
+    "unit": "L",
+    "properties": [
+      "Lamellar Micaceous Iron Oxide (MIO) pigment blocks moisture & salt ingress",
+      "Two-pack high-build intermediate coat mixed 4:1 by volume",
+      "Extended recoatability window for shop-primed & site-erected steel",
+      "Ideal midcoat between zinc primers and Bergerthane PU topcoats"
+    ],
+    "popular": true,
+    "isAuthorised": true,
+    "rating": 4.9,
+    "reviews": 33,
+    "image": "https://narandasandsons.com/wp-content/uploads/2025/10/108.png",
+    "slug": "berger-protecton-epilux-455-high-build-mio-epoxy-intermediate-coating"
+  },
+  {
+    "id": 10305,
+    "name": "Berger Protecton Epilux 555 Amine Adduct Coal Tar Epoxy Coating",
+    "seoTitle": "Berger Protecton Epilux 555 Coal Tar Epoxy Coating | Buy Online",
+    "seoDescription": "Buy Berger Protecton Epilux 555 Amine Adduct Coal Tar Epoxy (20L / 35L) for immersed steel, ETP tanks, sewage pipelines & marine pilings.",
+    "seoKeywords": "Berger Epilux 555 Coal Tar Epoxy, amine adduct coal tar epoxy price, Berger Protecton marine coating",
+    "description": "Berger Protecton Epilux 555 Coal Tar Epoxy is a heavy-duty two-pack amine adduct-cured coal tar epoxy (55:45 mix ratio) engineered for submerged steel, sewage treatment tanks, buried pipelines, and marine splash-zone structures.",
+    "brand": "Berger Paints",
+    "topCategory": "Industrial",
+    "subCategory": "Epoxy Paint",
+    "price": "₹ 6250.00",
+    "sizes": [
+      20,
+      35
+    ],
+    "sizePrices": {
+      "20": 6250,
+      "35": 10450
+    },
+    "unit": "L",
+    "properties": [
+      "Amine adduct-cured coal tar epoxy for fast cure & severe immersion service",
+      "Ultra-low water permeability for ETPs, buried pipes & marine pilings",
+      "High-build film resists cathodic disbondment & bacterial attack",
+      "Available in 20L and 35L industrial project packs"
+    ],
+    "popular": false,
+    "isAuthorised": true,
+    "rating": 4.8,
+    "reviews": 50,
+    "image": "https://narandasandsons.com/wp-content/uploads/2025/10/109.png",
+    "slug": "berger-protecton-epilux-555-amine-adduct-coal-tar-epoxy-coating"
+  },
+  {
+    "id": 10306,
+    "name": "Berger Protecton Epilux 155 High-Build MIO Epoxy Polyamide Coating",
+    "seoTitle": "Berger Protecton Epilux 155 HB MIO Epoxy Coating (20L) | Buy",
+    "seoDescription": "Buy Berger Protecton Epilux 155 HB MIO polyamide-cured epoxy barrier coating (20L, 3:1 mix) for structural steel, pipelines & refinery protection.",
+    "seoKeywords": "Berger Epilux 155 HB MIO, epoxy polyamide MIO coating 20L, Berger Protecton intermediate coat",
+    "description": "Berger Protecton Epilux 155 HB MIO Coating is a two-pack polyamide-cured epoxy intermediate (3:1 mix ratio) reinforced with Micaceous Iron Oxide to deliver dense barrier protection for coastal and industrial steel structures.",
+    "brand": "Berger Paints",
+    "topCategory": "Industrial",
+    "subCategory": "Epoxy Paint",
+    "price": "₹ 7190.00",
+    "sizes": [
+      20
+    ],
+    "sizePrices": {
+      "20": 7190
+    },
+    "unit": "L",
+    "properties": [
+      "Polyamide-cured epoxy MIO intermediate mixed 3:1 by volume",
+      "Forms an impervious platelet barrier against humid, saline & chemical air",
+      "Superior adhesion over epoxy zinc-rich and zinc phosphate primers",
+      "High-build 20L industrial drum for refineries, bridges & power plants"
+    ],
+    "popular": true,
+    "isAuthorised": true,
+    "rating": 4.9,
+    "reviews": 67,
+    "image": "https://narandasandsons.com/wp-content/uploads/2025/10/107.png",
+    "slug": "berger-protecton-epilux-155-high-build-mio-epoxy-polyamide-coating"
+  },
+  {
+    "id": 10307,
+    "name": "Berger Protecton Epilux Epoxy MIO Intermediate Coating Brown",
+    "seoTitle": "Berger Protecton Epilux Epoxy MIO Coating Brown (20L) | Buy",
+    "seoDescription": "Order Berger Protecton Epilux Epoxy MIO Intermediate Coating Brown (20L) for multi-coat anti-corrosive steel protection against salt & moisture.",
+    "seoKeywords": "Berger Epilux Epoxy MIO Brown, epoxy MIO intermediate coat 20L, Protecton brown MIO paint",
+    "description": "Berger Protecton Epilux Epoxy MIO Coating Brown is a two-pack Micaceous Iron Oxide epoxy intermediate coat formulated in distinctive brown shade for visual coat-thickness control and heavy-duty moisture barrier defense.",
+    "brand": "Berger Paints",
+    "topCategory": "Industrial",
+    "subCategory": "Epoxy Paint",
+    "price": "₹ 6950.00",
+    "sizes": [
+      20
+    ],
+    "sizePrices": {
+      "20": 6950
+    },
+    "unit": "L",
+    "properties": [
+      "Distinctive brown MIO shade simplifies visual inspection between coats",
+      "Blocks water vapour, coastal salt spray & mild chemical fumes",
+      "Excellent inter-coat adhesion with PU and epoxy finish topcoats",
+      "Supplied in 20L two-pack industrial container"
+    ],
+    "popular": false,
+    "isAuthorised": true,
+    "rating": 4.8,
+    "reviews": 84,
+    "image": "https://narandasandsons.com/wp-content/uploads/2025/10/74-1.png",
+    "slug": "berger-protecton-epilux-epoxy-mio-intermediate-coating-brown"
+  },
+  {
+    "id": 10308,
+    "name": "Berger Protecton Epilux 45 Zinc Phosphate Two-Pack Epoxy Primer",
+    "seoTitle": "Berger Protecton Epilux 45 Zinc Phosphate Epoxy Primer (20L)",
+    "seoDescription": "Buy Berger Protecton Epilux 45 ZNPH two-pack epoxy zinc phosphate anti-corrosive steel primer (20L, 4:1 mix) at wholesale industrial prices.",
+    "seoKeywords": "Berger Epilux 45 ZNPH Primer, epoxy zinc phosphate primer 20L, Protecton steel primer",
+    "description": "Berger Protecton Epilux 45 ZNPH Primer is a two-pack epoxy zinc phosphate anti-corrosive primer (4:1 base-to-catalyst mix) providing active rust inhibition and tough adhesion on blasted structural steel and fabrication.",
+    "brand": "Berger Paints",
+    "topCategory": "Industrial",
+    "subCategory": "Epoxy Paint",
+    "price": "₹ 6490.00",
+    "sizes": [
+      20
+    ],
+    "sizePrices": {
+      "20": 6490
+    },
+    "unit": "L",
+    "properties": [
+      "Active zinc phosphate anti-corrosive pigment prevents under-film rusting",
+      "Two-pack epoxy system mixed 4:1 by volume for high film strength",
+      "Compatible with Epilux MIO midcoats, epoxy enamels & Bergerthane PU",
+      "Chromate-free, lead-free industrial steel primer in 20L pack"
+    ],
+    "popular": true,
+    "isAuthorised": true,
+    "rating": 4.9,
+    "reviews": 101,
+    "image": "https://narandasandsons.com/wp-content/uploads/2025/10/101.png",
+    "slug": "berger-protecton-epilux-45-zinc-phosphate-two-pack-epoxy-primer"
+  },
+  {
+    "id": 10309,
+    "name": "Berger Protecton Epilux FRX Fire-Retardant Anti-Corrosive Epoxy Coating",
+    "seoTitle": "Berger Protecton Epilux FRX Anti-Corrosive Epoxy Grey (20L)",
+    "seoDescription": "Order Berger Protecton Epilux FRX two-pack fire-retardant anti-corrosive epoxy coating grey (20L) for oil & gas, refineries & steel fabrication yards.",
+    "seoKeywords": "Berger Epilux FRX Grey, fire retardant epoxy coating 20L, Berger Protecton anti corrosive primer",
+    "description": "Berger Protecton Epilux FRX Anti-Corrosive Coating Grey is a two-pack fire-retardant, fast-curing epoxy protective coating designed for industrial steel fabrication, refineries, power stations, and infrastructure assets.",
+    "brand": "Berger Paints",
+    "topCategory": "Industrial",
+    "subCategory": "Epoxy Paint",
+    "price": "₹ 7850.00",
+    "sizes": [
+      20
+    ],
+    "sizePrices": {
+      "20": 7850
+    },
+    "unit": "L",
+    "properties": [
+      "Two-pack fire-retardant epoxy formulation with strong corrosion defense",
+      "Fast-curing chemistry accelerates fabrication shop turnaround",
+      "High-build grey protective coat adheres strongly to prepared steel",
+      "Standard 20L industrial Base + Catalyst system"
+    ],
+    "popular": false,
+    "isAuthorised": true,
+    "rating": 4.8,
+    "reviews": 118,
+    "image": "https://narandasandsons.com/wp-content/uploads/2025/10/103.png",
+    "slug": "berger-protecton-epilux-frx-fire-retardant-anti-corrosive-epoxy-coating"
+  },
+  {
+    "id": 10310,
+    "name": "Berger Protecton Epilux CUI High-Build Epoxy Novolac Coating Grey",
+    "seoTitle": "Berger Protecton Epilux CUI Epoxy Novolac Coating Grey (20L)",
+    "seoDescription": "Buy Berger Protecton Epilux CUI two-pack high-build epoxy novolac coating (20L) to prevent Corrosion Under Insulation on hot industrial pipelines.",
+    "seoKeywords": "Berger Epilux CUI Coating, epoxy novolac coating 20L, corrosion under insulation paint India",
+    "description": "Berger Protecton Epilux CUI Coating Grey is a specialized two-pack high-build epoxy novolac coating (6.4:1 mix) engineered to prevent Corrosion Under Insulation (CUI) on thermally cycled hot pipelines and process vessels.",
+    "brand": "Berger Paints",
+    "topCategory": "Industrial",
+    "subCategory": "Epoxy Paint",
+    "price": "₹ 11200.00",
+    "sizes": [
+      20
+    ],
+    "sizePrices": {
+      "20": 11200
+    },
+    "unit": "L",
+    "properties": [
+      "High-build epoxy novolac chemistry built for Corrosion Under Insulation (CUI)",
+      "Withstands wet-dry thermal cycling and elevated pipeline temperatures",
+      "Superior resistance to boiling water, steam condensate & process chemicals",
+      "Supplied in 20L two-pack industrial Base + Catalyst set"
+    ],
+    "popular": false,
+    "isAuthorised": true,
+    "rating": 4.8,
+    "reviews": 40,
+    "image": "https://narandasandsons.com/wp-content/uploads/2025/10/100.png",
+    "slug": "berger-protecton-epilux-cui-high-build-epoxy-novolac-coating-grey"
+  },
+  {
+    "id": 10311,
+    "name": "Berger Protecton Zinc Anode 304 MZ Inorganic Zinc Silicate Primer",
+    "seoTitle": "Berger Protecton Zinc Anode 304 MZ Zinc Silicate Primer (20L)",
+    "seoDescription": "Buy Berger Protecton Zinc Anode 304 MZ inorganic zinc silicate primer (20L) for galvanic cold-galvanizing protection of structural steel & pipelines.",
+    "seoKeywords": "Berger Zinc Anode 304 MZ, inorganic zinc silicate primer 20L price, Protecton cold galvanizing paint",
+    "description": "Berger Protecton Zinc Anode 304 MZ is a heavy-duty two-pack inorganic ethyl zinc silicate primer providing true cathodic galvanic corrosion protection on abrasive-blasted structural steel, bridges, pipelines, and offshore structures.",
+    "brand": "Berger Paints",
+    "topCategory": "Industrial",
+    "subCategory": "Industrial Paint and Coatings",
+    "price": "₹ 10850.00",
+    "sizes": [
+      20
+    ],
+    "sizePrices": {
+      "20": 10850
+    },
+    "unit": "L",
+    "properties": [
+      "High metallic zinc loading delivers sacrificial galvanic steel protection",
+      "Outstanding heat, abrasion, solvent & marine atmosphere resistance",
+      "Ideal foundation primer beneath Epilux MIO and Bergerthane PU systems",
+      "Standard 20L two-pack Liquid + Zinc Dust industrial system"
+    ],
+    "popular": true,
+    "isAuthorised": true,
+    "rating": 4.9,
+    "reviews": 57,
+    "image": "https://narandasandsons.com/wp-content/uploads/2025/10/73-1.png",
+    "slug": "berger-protecton-zinc-anode-304-mz-inorganic-zinc-silicate-primer"
+  },
+  {
+    "id": 10312,
+    "name": "Berger Protecton Protectomastic TIO XL Surface-Tolerant Epoxy Coating",
+    "seoTitle": "Berger Protecton Protectomastic TIO XL Epoxy Coating (20L)",
+    "seoDescription": "Order Berger Protecton Protectomastic TIO XL Dark Grey (20L) high-build surface-tolerant maintenance epoxy for hand-cleaned & rusted industrial steel.",
+    "seoKeywords": "Berger Protectomastic TIO XL, surface tolerant epoxy mastic 20L, Protecton maintenance coating",
+    "description": "Berger Protecton Protectomastic TIO XL Dark Grey is a two-pack high-build surface-tolerant epoxy mastic (4:1 mix) formulated for maintenance painting of operating plants where abrasive blast cleaning is not feasible.",
+    "brand": "Berger Paints",
+    "topCategory": "Industrial",
+    "subCategory": "Epoxy Paint",
+    "price": "₹ 7890.00",
+    "sizes": [
+      20
+    ],
+    "sizePrices": {
+      "20": 7890
+    },
+    "unit": "L",
+    "properties": [
+      "Surface-tolerant epoxy penetrates & bonds over manually cleaned steel",
+      "Compatible over tightly adherent aged coatings during plant maintenance",
+      "High-build barrier shields steel against coastal moisture & chemical air",
+      "Supplied in 20L two-pack (4:1 Base + Catalyst) industrial drum"
+    ],
+    "popular": true,
+    "isAuthorised": true,
+    "rating": 4.9,
+    "reviews": 74,
+    "image": "https://narandasandsons.com/wp-content/uploads/2025/10/104.png",
+    "slug": "berger-protecton-protectomastic-tio-xl-surface-tolerant-epoxy-coating"
+  },
+  {
+    "id": 10313,
+    "name": "Berger Protecton Protectomastic TIO Surface-Tolerant Epoxy Undercoat",
+    "seoTitle": "Berger Protecton Protectomastic TIO Epoxy Undercoat (20L) | Buy",
+    "seoDescription": "Buy Berger Protecton Protectomastic TIO two-pack epoxy intermediate undercoating (20L, 4:1 mix) for industrial maintenance & steel repainting.",
+    "seoKeywords": "Berger Protectomastic TIO Undercoating, epoxy mastic undercoat 20L, Protecton industrial primer",
+    "description": "Berger Protecton Protectomastic TIO Undercoating is a two-pack surface-tolerant epoxy intermediate undercoat (4:1 mix) designed to bridge primer and finish coats on industrial steelwork, tanks, and refinery structures.",
+    "brand": "Berger Paints",
+    "topCategory": "Industrial",
+    "subCategory": "Epoxy Paint",
+    "price": "₹ 7350.00",
+    "sizes": [
+      20
+    ],
+    "sizePrices": {
+      "20": 7350
+    },
+    "unit": "L",
+    "properties": [
+      "Two-pack surface-tolerant epoxy intermediate mixed 4:1 by volume",
+      "Builds rapid protective film thickness over aged or hand-tooled steel",
+      "Strong inter-coat adhesion with PU and epoxy topcoats",
+      "Standard 20L industrial drum for plant maintenance projects"
+    ],
+    "popular": false,
+    "isAuthorised": true,
+    "rating": 4.8,
+    "reviews": 91,
+    "image": "https://narandasandsons.com/wp-content/uploads/2025/10/105.png",
+    "slug": "berger-protecton-protectomastic-tio-surface-tolerant-epoxy-undercoat"
+  },
+  {
+    "id": 10314,
+    "name": "Berger Protecton Protectomastic RPL Modified Epoxy Mastic Coating Grey",
+    "seoTitle": "Berger Protecton Protectomastic RPL Epoxy Mastic Grey (20L)",
+    "seoDescription": "Order Berger Protecton Protectomastic RPL Light Grey modified two-pack epoxy mastic (20L) for superior salt, solvent & water resistance on steel.",
+    "seoKeywords": "Berger Protectomastic RPL, modified epoxy mastic coating 20L, Protecton light grey epoxy",
+    "description": "Berger Protecton Protectomastic RPL Coating Light Grey is a two-pack modified epoxy mastic cured with a specialized hardener, engineered for high-build corrosion protection against water, salts, and industrial solvents.",
+    "brand": "Berger Paints",
+    "topCategory": "Industrial",
+    "subCategory": "Epoxy Paint",
+    "price": "₹ 7590.00",
+    "sizes": [
+      20
+    ],
+    "sizePrices": {
+      "20": 7590
+    },
+    "unit": "L",
+    "properties": [
+      "Modified two-pack epoxy mastic with specialized moisture-tolerant hardener",
+      "Resists water immersion, coastal salt spray & industrial solvents",
+      "High-build light grey finish ideal for structural steel & process units",
+      "Supplied in 20L two-pack industrial container"
+    ],
+    "popular": false,
+    "isAuthorised": true,
+    "rating": 4.8,
+    "reviews": 108,
+    "image": "https://narandasandsons.com/wp-content/uploads/2025/10/70-1.png",
+    "slug": "berger-protecton-protectomastic-rpl-modified-epoxy-mastic-coating-grey"
+  },
+  {
+    "id": 10315,
+    "name": "Berger Protecton EP Durebild FRE Direct-to-Metal Epoxy Primer cum Finish",
+    "seoTitle": "Berger Protecton EP Durebild FRE Epoxy Primer cum Finish (20L)",
+    "seoDescription": "Buy Berger Protecton EP Durebild FRE two-pack high-build epoxy mastic primer-cum-finish (20L, 4:1 mix) for fast-track steel & machinery painting.",
+    "seoKeywords": "Berger EP Durebild FRE, epoxy primer cum finish 20L, Berger Protecton DTM epoxy coating",
+    "description": "Berger Protecton EP Durebild FRE Coating is a two-pack high-build epoxy mastic primer-cum-finish (4:1 base-to-catalyst mix) that simplifies industrial painting into fewer coats while delivering tough anti-corrosive defense.",
+    "brand": "Berger Paints",
+    "topCategory": "Industrial",
+    "subCategory": "Epoxy Paint",
+    "price": "₹ 7250.00",
+    "sizes": [
+      20
+    ],
+    "sizePrices": {
+      "20": 7250
+    },
+    "unit": "L",
+    "properties": [
+      "Direct-to-metal two-pack epoxy primer-cum-finish saves coat & labor time",
+      "High-build mastic formulation mixed 4:1 by volume",
+      "Strong resistance to water, abrasion & industrial chemical atmospheres",
+      "Standard 20L industrial pack for sheds, cranes & heavy machinery"
+    ],
+    "popular": false,
+    "isAuthorised": true,
+    "rating": 4.8,
+    "reviews": 30,
+    "image": "https://narandasandsons.com/wp-content/uploads/2025/10/115.png",
+    "slug": "berger-protecton-ep-durebild-fre-direct-to-metal-epoxy-primer-cum-finish"
+  },
+  {
+    "id": 10316,
+    "name": "Berger Protecton Lumeros HR 143 High-Temperature Heat Resistant Paint (600°C)",
+    "seoTitle": "Berger Protecton Lumeros HR 143 Heat Resistant Paint 600°C",
+    "seoDescription": "Buy Berger Protecton Lumeros HR 143 silicone resin high-temperature aluminium paint (4L / 20L) rated up to 600°C for chimneys, furnaces & exhausts.",
+    "seoKeywords": "Berger Lumeros HR 143 600 degree, 600C heat resistant paint 20L price, silicone aluminium paint India",
+    "description": "Berger Protecton Lumeros HR 143 is a high-temperature silicone resin-based aluminium coating engineered to withstand continuous dry heat up to 600°C on industrial chimneys, exhaust stacks, furnaces, boilers, and hot ductwork.",
+    "brand": "Berger Paints",
+    "topCategory": "Industrial",
+    "subCategory": "Industrial Paint and Coatings",
+    "price": "₹ 2650.00",
+    "sizes": [
+      4,
+      20
+    ],
+    "sizePrices": {
+      "4": 2650,
+      "20": 12450
+    },
+    "unit": "L",
+    "properties": [
+      "Withstands continuous dry operating temperatures up to 600°C",
+      "Pure silicone resin binder prevents peeling, blistering & thermal cracking",
+      "Excellent resistance to salt atmosphere, thermal shock & flue gases",
+      "Available in 4L and 20L industrial packs for refineries & power plants"
+    ],
+    "popular": true,
+    "isAuthorised": true,
+    "rating": 4.9,
+    "reviews": 47,
+    "image": "https://narandasandsons.com/wp-content/uploads/2025/10/78-1.png",
+    "slug": "berger-protecton-lumeros-hr-143-high-temperature-heat-resistant-paint-600-c"
+  },
+  {
+    "id": 10317,
+    "name": "Berger Protecton Lumeros HR 47 Silicone Heat Resistant Aluminium Paint (400°C)",
+    "seoTitle": "Berger Protecton Lumeros HR 47 Heat Resistant Paint 400°C",
+    "seoDescription": "Order Berger Protecton Lumeros HR 47 silicone heat-resistant aluminium coating (4L / 20L) rated up to 400°C for stacks, kilns & hot pipelines.",
+    "seoKeywords": "Berger Lumeros HR 47, 400C heat resistant aluminium paint 20L, Protecton silicone coating",
+    "description": "Berger Protecton Lumeros HR 47 is a silicone resin-based heat-resistant aluminium paint formulated to protect steel chimneys, hot process pipelines, heat exchangers, and exhaust manifolds operating up to 400°C.",
+    "brand": "Berger Paints",
+    "topCategory": "Industrial",
+    "subCategory": "Industrial Paint and Coatings",
+    "price": "₹ 2150.00",
+    "sizes": [
+      4,
+      20
+    ],
+    "sizePrices": {
+      "4": 2150,
+      "20": 9850
+    },
+    "unit": "L",
+    "properties": [
+      "Reliable dry heat resistance up to 400°C on hot metallic substrates",
+      "Silicone resin formulation delivers bright metallic aluminium protection",
+      "Resists weathering, thermal cycling & mild industrial corrosive fumes",
+      "Available in 4L and 20L packs for factory & utility maintenance"
+    ],
+    "popular": true,
+    "isAuthorised": true,
+    "rating": 4.9,
+    "reviews": 64,
+    "image": "https://narandasandsons.com/wp-content/uploads/2025/10/63-1.png",
+    "slug": "berger-protecton-lumeros-hr-47-silicone-heat-resistant-aluminium-paint-400-c"
+  },
+  {
+    "id": 10318,
+    "name": "Berger Protecton Lumeros HR 123 Single-Pack Silicone Heat Resistant Paint",
+    "seoTitle": "Berger Protecton Lumeros HR 123 Heat Resistant Aluminium Paint",
+    "seoDescription": "Buy Berger Protecton Lumeros HR 123 single-pack silicone heat-resistant aluminium paint (4L / 20L) for hot ducts, silencers & industrial stacks.",
+    "seoKeywords": "Berger Lumeros HR 123, single pack heat resistant paint 20L, Protecton silicone aluminium coating",
+    "description": "Berger Protecton Lumeros HR 123 is a convenient single-pack silicone resin-based heat-resistant aluminium coating designed for continuous elevated-temperature protection of boiler casings, exhaust ducts, and industrial stacks.",
+    "brand": "Berger Paints",
+    "topCategory": "Industrial",
+    "subCategory": "Industrial Paint and Coatings",
+    "price": "₹ 1890.00",
+    "sizes": [
+      4,
+      20
+    ],
+    "sizePrices": {
+      "4": 1890,
+      "20": 8750
+    },
+    "unit": "L",
+    "properties": [
+      "Ready-to-use single-pack silicone aluminium heat-resistant coating",
+      "Eliminates on-site mixing errors with rapid air-drying convenience",
+      "Protects hot steel equipment against oxidation & weather corrosion",
+      "Available in 4L and 20L industrial containers"
+    ],
+    "popular": false,
+    "isAuthorised": true,
+    "rating": 4.8,
+    "reviews": 81,
+    "image": "https://narandasandsons.com/wp-content/uploads/2025/10/64-1.png",
+    "slug": "berger-protecton-lumeros-hr-123-single-pack-silicone-heat-resistant-paint"
+  },
+  {
+    "id": 10319,
+    "name": "Berger Protecton Linosol Chlorinated Rubber Chemical Resistant Paint",
+    "seoTitle": "Berger Protecton Linosol Chlorinated Rubber Paint (4L / 20L)",
+    "seoDescription": "Buy Berger Protecton Linosol single-pack chlorinated rubber paint (4L / 20L) for acid, alkali, moisture & chemical protection in factories & ETPs.",
+    "seoKeywords": "Berger Linosol Chlorinated Rubber Paint, chlorinated rubber coating 20L price, acid resistant paint India",
+    "description": "Berger Protecton Linosol Chlorinated Rubber Paint is a single-pack plasticised chlorinated rubber protective coating offering rapid drying and high resistance to moisture, mild acids, alkalis, and chemical plant atmospheres.",
+    "brand": "Berger Paints",
+    "topCategory": "Industrial",
+    "subCategory": "Industrial Paint and Coatings",
+    "price": "₹ 1180.00",
+    "sizes": [
+      4,
+      20
+    ],
+    "sizePrices": {
+      "4": 1180,
+      "20": 5450
+    },
+    "unit": "L",
+    "properties": [
+      "Single-pack plasticised chlorinated rubber film with fast recoat time",
+      "Resists splash/spillage of acids, alkalis, brine & corrosive moisture",
+      "Suitable for concrete & structural steel in chemical plants & ETPs",
+      "Thinned with Berger Protecton Thinner 853; available in 4L & 20L"
+    ],
+    "popular": true,
+    "isAuthorised": true,
+    "rating": 4.9,
+    "reviews": 98,
+    "image": "https://narandasandsons.com/wp-content/uploads/2025/10/98.png",
+    "slug": "berger-protecton-linosol-chlorinated-rubber-chemical-resistant-paint"
+  },
+  {
+    "id": 10320,
+    "name": "Berger Protecton Apexior No. 3 Cold-Wet Anti-Corrosive & Marine Coating",
+    "seoTitle": "Berger Protecton Apexior No. 3 Cold-Wet Anti-Corrosive Paint",
+    "seoDescription": "Order Berger Protecton Apexior No. 3 single-pack cold-wet protective coating (4L / 20L) for condensers, water boxes, marine tanks & submerged steel.",
+    "seoKeywords": "Berger Apexior No 3, cold wet anti corrosive coating 20L, condenser water box paint India",
+    "description": "Berger Protecton Apexior No. 3 is a specialized single-pack protective coating engineered for cold-wet metallic surfaces including condenser water boxes, freshwater tanks, marine stern frames, and cooling water pipelines.",
+    "brand": "Berger Paints",
+    "topCategory": "Industrial",
+    "subCategory": "Industrial Paint and Coatings",
+    "price": "₹ 1490.00",
+    "sizes": [
+      4,
+      20
+    ],
+    "sizePrices": {
+      "4": 1490,
+      "20": 6850
+    },
+    "unit": "L",
+    "properties": [
+      "Purpose-built for continuous cold-wet immersion & galvanic protection",
+      "Prevents pitting corrosion in condenser tubes, water boxes & pumps",
+      "Single-pack ready-to-apply formulation with tough waterproof film",
+      "Available in 4L and 20L industrial packs"
+    ],
+    "popular": false,
+    "isAuthorised": true,
+    "rating": 4.8,
+    "reviews": 115,
+    "image": "https://narandasandsons.com/wp-content/uploads/2025/10/111.png",
+    "slug": "berger-protecton-apexior-no-3-cold-wet-anti-corrosive-marine-coating"
+  },
+  {
+    "id": 10321,
+    "name": "Berger Protecton Bison Wash Primer 2K Etch Primer for GI & Aluminium",
+    "seoTitle": "Berger Protecton Bison Wash Primer 2K Etch Primer (GI/Alum)",
+    "seoDescription": "Buy Berger Protecton Bison Wash Primer 2K etch primer (1L / 4L / 20L) for superior paint adhesion on galvanized iron (GI), aluminium & brass.",
+    "seoKeywords": "Berger Bison Wash Primer, 2K etch primer for GI aluminium, galvanized metal primer India",
+    "description": "Berger Protecton Bison Wash Primer is a two-pack polyvinyl butyral etch primer catalyzed with phosphoric acid, specially formulated to create a tenacious chemical bond on smooth galvanized iron (GI), aluminium, zinc, and non-ferrous metals.",
+    "brand": "Berger Paints",
+    "topCategory": "Industrial",
+    "subCategory": "Industrial Paint and Coatings",
+    "price": "₹ 420.00",
+    "sizes": [
+      1,
+      4,
+      20
+    ],
+    "sizePrices": {
+      "1": 420,
+      "4": 1580,
+      "20": 7150
+    },
+    "unit": "L",
+    "properties": [
+      "Chemically etches smooth GI, aluminium & non-ferrous metal surfaces",
+      "Prevents paint peeling & flaking on galvanized sheets & fabrication",
+      "Fast-drying two-pack etch primer accepts alkyd, epoxy & PU topcoats",
+      "Available in 1L, 4L and 20L Base + Acid Catalyst packs"
+    ],
+    "popular": true,
+    "isAuthorised": true,
+    "rating": 4.9,
+    "reviews": 37,
+    "image": "https://narandasandsons.com/wp-content/uploads/2025/10/97.png",
+    "slug": "berger-protecton-bison-wash-primer-2k-etch-primer-for-gi-aluminium"
+  },
+  {
+    "id": 10322,
+    "name": "Berger Protecton Bison Red Oxide Zinc Phosphate RSP Metal Primer",
+    "seoTitle": "Berger Protecton Bison Red Oxide Zinc Phosphate Primer (20L)",
+    "seoDescription": "Order Berger Protecton Bison Red Oxide Zinc Phosphate RSP single-pack anti-corrosive steel primer (4L / 20L) for structural steel & sheds.",
+    "seoKeywords": "Berger Bison Zn Phosphate RSP Primer, red oxide zinc phosphate primer 20L, industrial metal primer",
+    "description": "Berger Protecton Bison Zinc Phosphate RSP Primer is a single-pack red oxide zinc phosphate anti-corrosive metal primer offering reliable corrosion protection and weatherability on structural steel, trusses, and industrial fabrication.",
+    "brand": "Berger Paints",
+    "topCategory": "Industrial",
+    "subCategory": "Industrial Paint and Coatings",
+    "price": "₹ 980.00",
+    "sizes": [
+      4,
+      20
+    ],
+    "sizePrices": {
+      "4": 980,
+      "20": 4450
+    },
+    "unit": "L",
+    "properties": [
+      "Combines red oxide barrier pigments with active zinc phosphate rust inhibition",
+      "Lead-free, chromate-free single-pack alkyd primer for mild steel",
+      "Fast drying with strong adhesion to manually & power-tool cleaned steel",
+      "Available in 4L and 20L industrial containers"
+    ],
+    "popular": false,
+    "isAuthorised": true,
+    "rating": 4.8,
+    "reviews": 54,
+    "image": "https://narandasandsons.com/wp-content/uploads/2025/10/61-1.png",
+    "slug": "berger-protecton-bison-red-oxide-zinc-phosphate-rsp-metal-primer"
+  },
+  {
+    "id": 10323,
+    "name": "Berger Protecton BP Synthetic Enamel Industrial Grade IS 2932",
+    "seoTitle": "Berger Protecton BP Synthetic Enamel IS 2932 (4L / 20L) | Buy",
+    "seoDescription": "Buy Berger Protecton BP Synthetic Enamel conforming to IS 2932 (4L / 20L) for durable, glossy protection of industrial machinery & steelwork.",
+    "seoKeywords": "Berger BP Synthetic Enamel IS 2932, industrial alkyd enamel 20L price, IS 2932 paint Coimbatore",
+    "description": "Berger Protecton BP Synthetic Enamel to IS 2932 is an industrial-grade single-pack alkyd synthetic enamel delivering high gloss, weather durability, and resistance to water, salt spray, and mild industrial fumes.",
+    "brand": "Berger Paints",
+    "topCategory": "Industrial",
+    "subCategory": "Synthetic Enamels",
+    "price": "₹ 1120.00",
+    "sizes": [
+      4,
+      20
+    ],
+    "sizePrices": {
+      "4": 1120,
+      "20": 5190
+    },
+    "unit": "L",
+    "properties": [
+      "Manufactured to BIS IS 2932 industrial synthetic enamel specifications",
+      "Tough glossy alkyd film resists moisture, salt & mild industrial fumes",
+      "Ideal for machinery, transformers, pipelines, steel structures & equipment",
+      "Available in 4L and 20L industrial packs"
+    ],
+    "popular": false,
+    "isAuthorised": true,
+    "rating": 4.8,
+    "reviews": 71,
+    "image": "https://narandasandsons.com/wp-content/uploads/2025/10/67-1.png",
+    "slug": "berger-protecton-bp-synthetic-enamel-industrial-grade-is-2932"
+  },
+  {
+    "id": 10324,
+    "name": "Berger Protecton Superior Aluminium Paint Leafing Medium",
+    "seoTitle": "Berger Protecton Superior Aluminium Paint (4L / 20L) | Buy",
+    "seoDescription": "Order Berger Protecton Superior Aluminium Paint (4L / 20L) with bright leafing aluminium pigment for storage tanks, pipelines & outdoor steel.",
+    "seoKeywords": "Berger Superior Aluminium Paint, leafing aluminium paint 20L price, industrial silver paint India",
+    "description": "Berger Protecton Superior Aluminium Paint is a dual-pack oleoresinous medium with bright leafing aluminium paste that reflects solar heat and shields outdoor storage tanks, pipelines, and transmission towers against corrosion.",
+    "brand": "Berger Paints",
+    "topCategory": "Industrial",
+    "subCategory": "Industrial Paint and Coatings",
+    "price": "₹ 1350.00",
+    "sizes": [
+      4,
+      20
+    ],
+    "sizePrices": {
+      "4": 1350,
+      "20": 6250
+    },
+    "unit": "L",
+    "properties": [
+      "Bright leafing aluminium flakes form a heat-reflective moisture barrier",
+      "Excellent outdoor weatherability and salt-water corrosion resistance",
+      "Ideal for oil/water storage tanks, industrial roofs & utility poles",
+      "Supplied in 4L and 20L industrial packs"
+    ],
+    "popular": false,
+    "isAuthorised": true,
+    "rating": 4.8,
+    "reviews": 88,
+    "image": "https://narandasandsons.com/wp-content/uploads/2025/10/66.png",
+    "slug": "berger-protecton-superior-aluminium-paint-leafing-medium"
+  },
+  {
+    "id": 10325,
+    "name": "Berger Protecton Thinner 825 Industrial Polyurethane (PU) Paint Thinner",
+    "seoTitle": "Berger Protecton Thinner 825 for PU Coatings (5L / 20L) | Buy",
+    "seoDescription": "Buy genuine Berger Protecton Thinner 825 (5L / 20L) engineered for Bergerthane 2K PU industrial coatings & spray equipment cleaning.",
+    "seoKeywords": "Berger Thinner 825 PU, Bergerthane PU thinner 20L price, industrial polyurethane thinner India",
+    "description": "Berger Protecton Thinner 825 is a moisture-free, urethane-grade industrial polyurethane solvent specially formulated to thin Bergerthane 2K PU finishes without compromising gloss, cure speed, or film durability.",
+    "brand": "Berger Paints",
+    "topCategory": "Industrial",
+    "subCategory": "Industrial Paint and Coatings",
+    "price": "₹ 1380.00",
+    "sizes": [
+      5,
+      20
+    ],
+    "sizePrices": {
+      "5": 1380,
+      "20": 4950
+    },
+    "unit": "L",
+    "properties": [
+      "Urethane-grade moisture-free solvent prevents pinholing in 2K PU coats",
+      "Ensures optimal spray atomization & smooth mirror-gloss levelling",
+      "Official recommended thinner for Bergerthane PU industrial finishes",
+      "Doubles as an effective spray gun & line cleaner; 5L and 20L packs"
+    ],
+    "popular": true,
+    "isAuthorised": true,
+    "rating": 4.9,
+    "reviews": 105,
+    "image": "https://narandasandsons.com/wp-content/uploads/2025/10/143.png",
+    "slug": "berger-protecton-thinner-825-industrial-polyurethane-pu-paint-thinner"
+  },
+  {
+    "id": 10326,
+    "name": "Berger Protecton Thinner 853 Chlorinated Rubber Paint Thinner",
+    "seoTitle": "Berger Protecton Thinner 853 for Chlorinated Rubber (5L/20L)",
+    "seoDescription": "Order Berger Protecton Thinner 853 (5L / 20L) official industrial solvent for Linosol chlorinated rubber coatings and spray equipment.",
+    "seoKeywords": "Berger Thinner 853, chlorinated rubber paint thinner 20L, Linosol thinner India",
+    "description": "Berger Protecton Thinner 853 is a dedicated aromatic industrial thinner formulated for diluting Linosol chlorinated rubber coatings to ideal brush or airless spray viscosity and cleaning application tools.",
+    "brand": "Berger Paints",
+    "topCategory": "Industrial",
+    "subCategory": "Industrial Paint and Coatings",
+    "price": "₹ 1180.00",
+    "sizes": [
+      5,
+      20
+    ],
+    "sizePrices": {
+      "5": 1180,
+      "20": 4290
+    },
+    "unit": "L",
+    "properties": [
+      "Specially balanced aromatic solvent blend for chlorinated rubber paints",
+      "Prevents cobwebbing during airless & conventional spray application",
+      "Official thinner for Berger Linosol Chlorinated Rubber coatings",
+      "Available in 5L and 20L industrial containers"
+    ],
+    "popular": false,
+    "isAuthorised": true,
+    "rating": 4.8,
+    "reviews": 122,
+    "image": "https://narandasandsons.com/wp-content/uploads/2025/10/142.png",
+    "slug": "berger-protecton-thinner-853-chlorinated-rubber-paint-thinner"
+  },
+  {
+    "id": 10327,
+    "name": "Berger Protecton Thinner 870 Inorganic Zinc Silicate Paint Thinner",
+    "seoTitle": "Berger Protecton Thinner 870 for Zinc Silicate (5L / 20L) | Buy",
+    "seoDescription": "Buy Berger Protecton Thinner 870 (5L / 20L) official industrial solvent for Zinc Anode 304 inorganic zinc silicate primers & equipment flushing.",
+    "seoKeywords": "Berger Thinner 870, inorganic zinc silicate thinner 20L, Zinc Anode 304 thinner India",
+    "description": "Berger Protecton Thinner 870 is a specialized industrial thinner engineered specifically for Berger Zinc Anode 304 inorganic zinc silicate primers to maintain suspension stability and ensure trouble-free spraying.",
+    "brand": "Berger Paints",
+    "topCategory": "Industrial",
+    "subCategory": "Industrial Paint and Coatings",
+    "price": "₹ 1290.00",
+    "sizes": [
+      5,
+      20
+    ],
+    "sizePrices": {
+      "5": 1290,
+      "20": 4650
+    },
+    "unit": "L",
+    "properties": [
+      "Formulated exclusively for ethyl zinc silicate primers like Zinc Anode 304",
+      "Prevents premature gelling & dry-spray defects during hot-weather coating",
+      "Ideal for flushing airless spray pumps, hoses & spray tips",
+      "Available in 5L and 20L industrial drums"
+    ],
+    "popular": false,
+    "isAuthorised": true,
+    "rating": 4.8,
+    "reviews": 44,
+    "image": "https://narandasandsons.com/wp-content/uploads/2025/10/141.png",
+    "slug": "berger-protecton-thinner-870-inorganic-zinc-silicate-paint-thinner"
+  },
+  {
+    "id": 10328,
+    "name": "Berger GP Thinner General Purpose Synthetic & Alkyd Paint Thinner",
+    "seoTitle": "Berger GP Thinner General Purpose Paint Thinner (1L / 5L / 20L)",
+    "seoDescription": "Buy Berger GP Thinner (1L / 5L / 20L) mineral turpentine solvent for Luxol synthetic enamels, metal primers & brush cleaning at wholesale rates.",
+    "seoKeywords": "Berger GP Thinner, synthetic enamel paint thinner 1L 5L 20L, MTO thinner Coimbatore",
+    "description": "Berger GP Thinner is a refined general-purpose mineral turpentine (MTO) paint solvent designed for smooth thinning of synthetic enamels, red oxide metal primers, wood primers, and cleaning brushes and rollers.",
+    "brand": "Berger Paints",
+    "topCategory": "Home Paint",
+    "subCategory": "Thinners & Solvents",
+    "price": "₹ 185.00",
+    "sizes": [
+      1,
+      5,
+      20
+    ],
+    "sizePrices": {
+      "1": 185,
+      "5": 840,
+      "20": 3150
+    },
+    "unit": "L",
+    "properties": [
+      "Balanced evaporation rate ensures smooth flow & gloss retention",
+      "Compatible with Luxol enamels, BP alkyd primers & synthetic coatings",
+      "Effectively cleans brushes, rollers & degreases metal surfaces",
+      "Available in 1L, 5L and 20L packs"
+    ],
+    "popular": true,
+    "isAuthorised": true,
+    "rating": 4.9,
+    "reviews": 61,
+    "image": "https://narandasandsons.com/wp-content/uploads/2025/10/53-1.png",
+    "slug": "berger-gp-thinner-general-purpose-synthetic-alkyd-paint-thinner"
+  },
+  {
+    "id": 10329,
+    "name": "Berger HomeShield Roof Kool & Seal Heat-Reflective Terrace Waterproofing",
+    "seoTitle": "Berger HomeShield Roof Kool & Seal Waterproofing | Buy Online",
+    "seoDescription": "Buy Berger HomeShield Roof Kool & Seal (1L / 4L / 20L) 100% acrylic elastomeric heat-reflective terrace waterproofing coating with up to 10°C cooling.",
+    "seoKeywords": "Berger HomeShield Roof Kool and Seal, roof cooling waterproof paint 20L price, terrace waterproofing Coimbatore",
+    "description": "Berger's HS Roof Kool & Seal is a great way to keep your home cool and waterproof. This 100% acrylic elastomeric polymer has heat-reflecting properties that will significantly reduce the transfer of heat into your house.",
+    "brand": "Berger Paints",
+    "topCategory": "Home Paint",
+    "subCategory": "Waterproofing",
+    "price": "₹ 310.00",
+    "sizes": [
+      1,
+      4,
+      20
+    ],
+    "sizePrices": {
+      "1": 310,
+      "4": 1190,
+      "20": 5650
+    },
+    "unit": "L",
+    "properties": [
+      "High solar reflectance reduces rooftop surface heat significantly",
+      "Elastomeric crack-bridging acrylic film prevents terrace water seepage",
+      "UV-resistant & anti-algal coating built for Indian summers & monsoons",
+      "Easy brush or roller application directly on concrete roofs & parapets"
+    ],
+    "popular": true,
+    "isAuthorised": true,
+    "rating": 4.9,
+    "reviews": 44,
+    "image": "https://images.bergerpaints.com/s3fs-public/2024-10/roof_kool_can_1.png?VersionId=DbCHENB21iUPm1eRCwH4Ie6X9x3aNG9K",
+    "slug": "berger-homeshield-roof-kool-seal-heat-reflective-terrace-waterproofing"
+  },
+  {
+    "id": 10330,
+    "name": "Berger HomeShield PU Roofkoat Single-Component Polyurethane Roof Waterproofing",
+    "seoTitle": "Berger HomeShield PU Roofkoat Waterproofing Membrane | Buy",
+    "seoDescription": "Order Berger HomeShield PU Roofkoat (1L / 4L / 20L) UV-resistant PU-modified elastomeric liquid waterproofing membrane for flat & sloped roofs.",
+    "seoKeywords": "Berger HomeShield PU Roofkoat, PU terrace waterproofing 20L price, polyurethane roof coating India",
+    "description": "One Component, PU-modified, highly elastic, UV resistant Liquid Waterproofing membrane.",
+    "brand": "Berger Paints",
+    "topCategory": "Home Paint",
+    "subCategory": "Waterproofing",
+    "price": "₹ 425.00",
+    "sizes": [
+      1,
+      4,
+      20
+    ],
+    "sizePrices": {
+      "1": 425,
+      "4": 1640,
+      "20": 7850
+    },
+    "unit": "L",
+    "properties": [
+      "One-component PU-modified elastomeric membrane with high elongation",
+      "Seamless UV-resistant barrier bridges hairline & thermal terrace cracks",
+      "Withstands light foot traffic and ponding rainwater on flat roofs",
+      "Available in 1L, 4L and 20L buckets"
+    ],
+    "popular": true,
+    "isAuthorised": true,
+    "rating": 4.9,
+    "reviews": 67,
+    "image": "https://images.bergerpaints.com/s3fs-public/2024-10/HomeShield%20PU%20Roofkoat_0.png?VersionId=mqUkHXE3d2lpTwmJvm1NCBUy_0iBumpw",
+    "slug": "berger-homeshield-pu-roofkoat-single-component-polyurethane-roof-waterproofing"
+  },
+  {
+    "id": 10331,
+    "name": "Berger HomeShield Roof Guard Acrylic Elastomeric Roof Waterproofing Coating",
+    "seoTitle": "Berger HomeShield Roof Guard Waterproofing Coating | Buy Online",
+    "seoDescription": "Buy Berger HomeShield Roof Guard (4L / 20L) seamless white elastomeric waterproof roof film for concrete terraces, asbestos & sloped roofs.",
+    "seoKeywords": "Berger HomeShield Roof Guard, terrace waterproof coating 20L price, white roof waterproofing",
+    "description": "Berger's Roof Guard creates a durable, seamless, white waterproof film on surfaces. Made of special acrylic polymers with reinforcing fibers, it prevents water penetration through roofs.It can be used by novices and is comfortable to apply with a brush or a trowel.",
+    "brand": "Berger Paints",
+    "topCategory": "Home Paint",
+    "subCategory": "Waterproofing",
+    "price": "₹ 1120.00",
+    "sizes": [
+      4,
+      20
+    ],
+    "sizePrices": {
+      "4": 1120,
+      "20": 5290
+    },
+    "unit": "L",
+    "properties": [
+      "Creates a seamless, flexible white waterproof membrane on rooftops",
+      "Formulated with high-grade acrylic polymers for long monsoon protection",
+      "Bridges hairline shrinkage cracks and resists UV chalking",
+      "Suitable for flat concrete roofs, parapets & sloped terraces"
+    ],
+    "popular": false,
+    "isAuthorised": true,
+    "rating": 4.8,
+    "reviews": 90,
+    "image": "https://images.bergerpaints.com/s3fs-public/2024-10/roof%20guard.png?VersionId=Wp8gfg.chv.nL4dL9ImYOjDkk6z.24uV",
+    "slug": "berger-homeshield-roof-guard-acrylic-elastomeric-roof-waterproofing-coating"
+  },
+  {
+    "id": 10332,
+    "name": "Berger HomeShield Roof Art Decorative Walkable Terrace Waterproofing Coating",
+    "seoTitle": "Berger HomeShield Roof Art Decorative Terrace Waterproofing",
+    "seoDescription": "Order Berger HomeShield Roof Art (4L / 20L) decorative water-based terrace waterproofing coating that creates vibrant, walkable, leak-free roofs.",
+    "seoKeywords": "Berger HomeShield Roof Art, decorative terrace waterproof paint, coloured roof coating India",
+    "description": "HomeShield Roof ART is a decorative, water-based waterproofing coating that transforms terraces into beautiful, durable works of art. Its unique formula allows creative designs while providing excellent UV resistance and long-lasting protection.",
+    "brand": "Berger Paints",
+    "topCategory": "Home Paint",
+    "subCategory": "Waterproofing",
+    "price": "₹ 1480.00",
+    "sizes": [
+      4,
+      20
+    ],
+    "sizePrices": {
+      "4": 1480,
+      "20": 6950
+    },
+    "unit": "L",
+    "properties": [
+      "Decorative waterproof terrace coating turns dull roofs into vibrant spaces",
+      "Water-based elastomeric film blocks rain seepage & thermal cracks",
+      "Abrasion-resistant walkable finish resists UV fading & algae growth",
+      "Ideal for open terraces, balconies & rooftop lounges"
+    ],
+    "popular": false,
+    "isAuthorised": true,
+    "rating": 4.8,
+    "reviews": 113,
+    "image": "https://images.bergerpaints.com/s3fs-public/2025-11/Roof%20Art%20Can%20600X600.png?VersionId=INO2Pfx_jhxU37UtwL0ZnzOSX8UWMixY",
+    "slug": "berger-homeshield-roof-art-decorative-walkable-terrace-waterproofing-coating"
+  },
+  {
+    "id": 10333,
+    "name": "Berger HomeShield Rising Dampstop Chemical Barrier for Rising Dampness",
+    "seoTitle": "Berger HomeShield Rising Dampstop Wall Dampness Treatment | Buy",
+    "seoDescription": "Buy Berger HomeShield Rising Dampstop (1L / 5L) scientific chemical damp-proof course treatment to stop rising capillary dampness & saltpetre.",
+    "seoKeywords": "Berger Rising Dampstop, rising dampness wall treatment, capillary dampness chemical India",
+    "description": "When it comes to understanding how to treat rising damp, Berger Rising Dampstop offers the ultimate solution. Home Shield Rising Dampstop is a solvent free silicone micro-emulsion concentrate based on silanes & siloxanes that is diluted with water to yield microemulsions that serves as a high-quality, general -purpose water repellent for impregnating.",
+    "brand": "Berger Paints",
+    "topCategory": "Home Paint",
+    "subCategory": "Waterproofing",
+    "price": "₹ 690.00",
+    "sizes": [
+      1,
+      5
+    ],
+    "sizePrices": {
+      "1": 690,
+      "5": 3250
+    },
+    "unit": "L",
+    "properties": [
+      "Creates a hydrophobic in-depth chemical damp-proof barrier inside walls",
+      "Permanently stops ground capillary rising dampness & efflorescence",
+      "Protects interior plasters, skirting areas & luxury emulsions from bubbling",
+      "Easy drill-and-inject application for ground-floor masonry walls"
+    ],
+    "popular": true,
+    "isAuthorised": true,
+    "rating": 4.9,
+    "reviews": 136,
+    "image": "https://images.bergerpaints.com/s3fs-public/2024-06/Rising%20Dampstop%20-%20285%20x%20250.png?VersionId=PvZemO1X3eAHB4PFIY7J2.DEokZBe3AO",
+    "slug": "berger-homeshield-rising-dampstop-chemical-barrier-for-rising-dampness"
+  },
+  {
+    "id": 10334,
+    "name": "Berger HomeShield Dampstop Elasto Elastomeric Damp-Proofing Wall Coating",
+    "seoTitle": "Berger HomeShield Dampstop Elasto Waterproof Coating | Buy",
+    "seoDescription": "Order Berger HomeShield Dampstop Elasto (1L / 4L / 20L) high-build elastomeric waterproof coating to stop exterior & interior wall dampness.",
+    "seoKeywords": "Berger HomeShield Dampstop Elasto, elastomeric damp proof coating 20L, wall seepage solution",
+    "description": "Dampstop Elasto is a fibre reinforced liquid applied waterproofing membrane which is impregnated with synthetic fibre. Dampstop Elasto is blended with PU modified binders and special PP fibres which takes care of minor cracks, dampness, and acts as a barrier coat exterior painting system.",
+    "brand": "Berger Paints",
+    "topCategory": "Home Paint",
+    "subCategory": "Waterproofing",
+    "price": "₹ 390.00",
+    "sizes": [
+      1,
+      4,
+      20
+    ],
+    "sizePrices": {
+      "1": 390,
+      "4": 1490,
+      "20": 7150
+    },
+    "unit": "L",
+    "properties": [
+      "Elastomeric crack-bridging waterproof barrier for damp interior & exterior walls",
+      "Blocks hydrostatic seepage, efflorescence & alkali attack",
+      "High-build flexible film prevents blistering of subsequent topcoats",
+      "Available in 1L, 4L and 20L packs"
+    ],
+    "popular": true,
+    "isAuthorised": true,
+    "rating": 4.9,
+    "reviews": 159,
+    "image": "https://images.bergerpaints.com/s3fs-public/2024-10/Dampstop%20Elasto%20600%20x%20600%20px_1.png?VersionId=YplJ.hYNtUKpExjk_bLPwiVeqxUGs2IS",
+    "slug": "berger-homeshield-dampstop-elasto-elastomeric-damp-proofing-wall-coating"
+  },
+  {
+    "id": 10335,
+    "name": "Berger HomeShield Dampstop Advanced Crystallizing Waterproof Wall Treatment",
+    "seoTitle": "Berger HomeShield Dampstop Advanced Waterproofing | Buy Online",
+    "seoDescription": "Buy Berger HomeShield Dampstop Advanced (1kg / 5kg / 15kg) penetrating crystallizing waterproofing treatment for severe wall dampness & seepage.",
+    "seoKeywords": "Berger Dampstop Advanced, wall waterproofing powder price, interior dampness cure India",
+    "description": "An excellent waterproofing/damp proofing barrier system, it blocks the porosities of the substrate through partial penetration coupled with controlled film formation on the substrate surface. Dampstop advanced nano additives in the emulsion act as pore blocker and impart hydrophobicity to the substrate, making the substrate watertight.",
+    "brand": "Berger Paints",
+    "topCategory": "Home Paint",
+    "subCategory": "Waterproofing",
+    "price": "₹ 280.00",
+    "sizes": [
+      1,
+      5,
+      15
+    ],
+    "sizePrices": {
+      "1": 280,
+      "5": 1320,
+      "15": 3790
+    },
+    "unit": "kg",
+    "properties": [
+      "Active crystalline formulation seals capillary pores deep inside masonry",
+      "Withstands negative & positive hydrostatic water pressure on damp walls",
+      "Stops salt efflorescence, plaster flaking & paint peeling at the source",
+      "Breathable mineral waterproof coat ready for putty & emulsion painting"
+    ],
+    "popular": true,
+    "isAuthorised": true,
+    "rating": 4.9,
+    "reviews": 42,
+    "image": "https://images.bergerpaints.com/s3fs-public/2026-05/Updated_Dampstop%20Advanced%204Lt_5y%20copy%20%281%29.png?VersionId=D07grU4UXz0WjuWO0SCoE2NnL.YIvp0s",
+    "slug": "berger-homeshield-dampstop-advanced-crystallizing-waterproof-wall-treatment"
+  },
+  {
+    "id": 10336,
+    "name": "Berger HomeShield Tankshield PW Food-Grade Potable Water Tank Waterproofing",
+    "seoTitle": "Berger HomeShield Tankshield PW Water Tank Waterproofing | Buy",
+    "seoDescription": "Buy Berger HomeShield Tankshield PW (3kg / 15kg) 2K non-toxic polymer-modified cementitious waterproofing coating certified for drinking water tanks.",
+    "seoKeywords": "Berger HomeShield Tankshield PW, potable water tank waterproofing 15kg, overhead tank coating",
+    "description": "Two component polymer modified cementitious waterproof slurry mortar consisting of a liquid polymer and a cement based mix incorporating graded aggregates & additives. It is applied over concrete and mortar. On curing, it forms an excellent waterproof & protective semi-rigid layer over the surface & thus prevents water infiltration.",
+    "brand": "Berger Paints",
+    "topCategory": "Home Paint",
+    "subCategory": "Waterproofing",
+    "price": "₹ 780.00",
+    "sizes": [
+      3,
+      15
+    ],
+    "sizePrices": {
+      "3": 780,
+      "15": 3650
+    },
+    "unit": "kg",
+    "properties": [
+      "Two-component polymer-modified cementitious waterproof slurry coating",
+      "Non-toxic & safe for potable drinking water overhead & underground tanks",
+      "Resists continuous positive & negative hydrostatic water pressure",
+      "Excellent adhesion to concrete & masonry with anti-fungal hygiene"
+    ],
+    "popular": true,
+    "isAuthorised": true,
+    "rating": 4.9,
+    "reviews": 65,
+    "image": "https://images.bergerpaints.com/s3fs-public/2023-08/tankshield%20tw.png?VersionId=aOgUpu_4Zxb9qMkQG0EIV7mUwNc428Ou",
+    "slug": "berger-homeshield-tankshield-pw-food-grade-potable-water-tank-waterproofing"
+  },
+  {
+    "id": 10337,
+    "name": "Berger HomeShield Tank Kool Heat-Reflective Water Tank Cooling Coating",
+    "seoTitle": "Berger HomeShield Tank Kool Water Tank Cooling Paint | Buy",
+    "seoDescription": "Order Berger HomeShield Tank Kool (1L / 4L) insulating heat-reflective exterior coating to keep overhead PVC & concrete tank water cool in summer.",
+    "seoKeywords": "Berger HomeShield Tank Kool, water tank cooling paint 1L 4L, overhead tank heat reflective coating",
+    "description": "This coating system is capable to cool down temperature of the stored water to a large extent. This can also be applied over corrugated metal roof sheet, concrete etc. to get coolingeffect.",
+    "brand": "Berger Paints",
+    "topCategory": "Home Paint",
+    "subCategory": "Waterproofing",
+    "price": "₹ 490.00",
+    "sizes": [
+      1,
+      4
+    ],
+    "sizePrices": {
+      "1": 490,
+      "4": 1850
+    },
+    "unit": "L",
+    "properties": [
+      "Reflects intense solar radiation to dramatically cool stored tank water",
+      "Adheres firmly to overhead plastic/HDPE and concrete water tanks",
+      "Weatherproof, UV-resistant white thermal barrier coat",
+      "Easy brush or roller DIY application in 1L and 4L packs"
+    ],
+    "popular": true,
+    "isAuthorised": true,
+    "rating": 4.9,
+    "reviews": 88,
+    "image": "https://images.bergerpaints.com/s3fs-public/2025-04/homeshield-tank-kool-600x600px.png?VersionId=UfuZmX98e94LMdvd97wXjQ_2EE69Md_d",
+    "slug": "berger-homeshield-tank-kool-heat-reflective-water-tank-cooling-coating"
+  },
+  {
+    "id": 10338,
+    "name": "Berger HomeShield Latex Plus SBR Waterproofing & Concrete Bonding Liquid",
+    "seoTitle": "Berger HomeShield Latex Plus SBR Waterproofing Liquid | Buy",
+    "seoDescription": "Buy Berger HomeShield Latex Plus (1kg / 5kg / 20kg) multipurpose SBR latex polymer for cement waterproofing, repair mortars & concrete bonding.",
+    "seoKeywords": "Berger HomeShield Latex Plus, SBR latex waterproofing 5kg 20kg price, bonding agent Coimbatore",
+    "description": "HomeShield Latex Plus is an SBR based polymer for multipurpose repair work like bond coating and waterproofing",
+    "brand": "Berger Paints",
+    "topCategory": "Home Paint",
+    "subCategory": "Waterproofing",
+    "price": "₹ 345.00",
+    "sizes": [
+      1,
+      5,
+      20
+    ],
+    "sizePrices": {
+      "1": 345,
+      "5": 1620,
+      "20": 5950
+    },
+    "unit": "kg",
+    "properties": [
+      "Multipurpose SBR latex polymer improves flexural & bond strength of mortar",
+      "Creates waterproof cement slurry for bathrooms, balconies & roof slabs",
+      "Reduces shrinkage cracking and improves abrasion resistance in repairs",
+      "Available in 1kg, 5kg and 20kg contractor packs"
+    ],
+    "popular": true,
+    "isAuthorised": true,
+    "rating": 4.9,
+    "reviews": 111,
+    "image": "https://images.bergerpaints.com/s3fs-public/2024-09/HomeShield%20Latex%20Plus%20600%20x%20600%20px.png?VersionId=xo1jv_kkBQWuZ8ZlIVssUO2YZQRlOfut",
+    "slug": "berger-homeshield-latex-plus-sbr-waterproofing-concrete-bonding-liquid"
+  },
+  {
+    "id": 10339,
+    "name": "Berger HomeShield Advanced Latex Plus High-Solids SBR Waterproofing Polymer",
+    "seoTitle": "Berger HomeShield Advanced Latex Plus SBR Polymer | Buy Online",
+    "seoDescription": "Order Berger HomeShield Advanced Latex Plus (1kg / 5kg / 20kg) high-solids SBR bonding & waterproofing admixture for critical RCC repairs.",
+    "seoKeywords": "Berger Advanced Latex Plus, high solids SBR latex 5kg 20kg, concrete repair bonding liquid",
+    "description": "A multipurpose waterproofing and repairing liquid comprising Styrene, Butadiene and Latex ideal for most surfaces. This waterproof repair plaster can be used for bond coating as well as crack repairs upto 5 mm.",
+    "brand": "Berger Paints",
+    "topCategory": "Home Paint",
+    "subCategory": "Waterproofing",
+    "price": "₹ 395.00",
+    "sizes": [
+      1,
+      5,
+      20
+    ],
+    "sizePrices": {
+      "1": 395,
+      "5": 1850,
+      "20": 6850
+    },
+    "unit": "kg",
+    "properties": [
+      "High-solids SBR copolymer formula delivers superior waterproof bonding",
+      "Ideal for old-to-new concrete bonding, spalled RCC repair & sunken slabs",
+      "Enhances tensile strength & chemical resistance of cement plasters",
+      "Available in 1kg, 5kg and 20kg packs"
+    ],
+    "popular": true,
+    "isAuthorised": true,
+    "rating": 4.9,
+    "reviews": 134,
+    "image": "https://images.bergerpaints.com/s3fs-public/2023-10/Latex%20plus_June%202022%20copy.png",
+    "slug": "berger-homeshield-advanced-latex-plus-high-solids-sbr-waterproofing-polymer"
+  },
+  {
+    "id": 10340,
+    "name": "Berger HomeShield Cementmix Plus Integral Liquid Waterproofing Admixture",
+    "seoTitle": "Berger HomeShield Cementmix Plus Integral Waterproofing | Buy",
+    "seoDescription": "Buy Berger HomeShield Cementmix Plus (1L / 5L / 20L) integral liquid waterproofing compound for RCC slabs, columns, beams & damp-free plastering.",
+    "seoKeywords": "Berger HomeShield Cementmix Plus, integral waterproofing liquid 20L price, concrete admixture",
+    "description": "Cementmix Plus is a specially formulated additive composed of cememnt compatible, corrosion inhibitor, surface additives, polymers and other agents. It improves the integral waterproofing properties of cement concrete and plasters after curing. It is used as an additive for cement concrete/plaster/mortars, because of its plasticizing properties that.",
+    "brand": "Berger Paints",
+    "topCategory": "Home Paint",
+    "subCategory": "Waterproofing",
+    "price": "₹ 145.00",
+    "sizes": [
+      1,
+      5,
+      20
+    ],
+    "sizePrices": {
+      "1": 145,
+      "5": 680,
+      "20": 2490
+    },
+    "unit": "L",
+    "properties": [
+      "Integral liquid waterproofing compound for RCC concrete & cement plaster",
+      "Reduces water-cement ratio, improves workability & prevents honeycombing",
+      "Prevents rebar corrosion & damp seepage right from construction stage",
+      "Economical dosage (200ml per 50kg cement bag); 1L, 5L & 20L packs"
+    ],
+    "popular": true,
+    "isAuthorised": true,
+    "rating": 4.9,
+    "reviews": 157,
+    "image": "https://images.bergerpaints.com/s3fs-public/2023-09/HS%20Cementmix%20Plus_Nov%202019%20copy.png?VersionId=EqkQnjzHbDJXWUQFsLTUbGNX7Yf9AkhG",
+    "slug": "berger-homeshield-cementmix-plus-integral-liquid-waterproofing-admixture"
+  },
+  {
+    "id": 10341,
+    "name": "Berger HomeShield Crack Fill Paste Flexible Acrylic Wall Crack Filler",
+    "seoTitle": "Berger HomeShield Crack Fill Paste (500g / 1kg / 5kg) | Buy",
+    "seoDescription": "Buy Berger HomeShield Crack Fill Paste (0.5kg / 1kg / 5kg) ready-to-use fibre-reinforced acrylic paste for sealing plaster cracks up to 5mm.",
+    "seoKeywords": "Berger HomeShield Crack Fill Paste, wall crack filler paste 1kg 5kg price, acrylic crack sealer",
+    "description": "Fill in cracks with this internal & external plaster surface paste",
+    "brand": "Berger Paints",
+    "topCategory": "Home Paint",
+    "subCategory": "Waterproofing",
+    "price": "₹ 215.00",
+    "sizes": [
+      0.5,
+      1,
+      5
+    ],
+    "sizePrices": {
+      "1": 385,
+      "5": 1790,
+      "0.5": 215
+    },
+    "unit": "kg",
+    "properties": [
+      "Ready-to-use flexible acrylic paste fills interior & exterior plaster cracks",
+      "Non-shrinking, water-resistant formula bridges hairline cracks up to 5mm",
+      "Excellent adhesion to masonry, cement plaster & painted surfaces",
+      "Over-coatable with all water-based primers and emulsions"
+    ],
+    "popular": true,
+    "isAuthorised": true,
+    "rating": 4.9,
+    "reviews": 40,
+    "image": "https://images.bergerpaints.com/s3fs-public/2023-09/Crack%20Fill_Paste_Drum%20copy.png",
+    "slug": "berger-homeshield-crack-fill-paste-flexible-acrylic-wall-crack-filler"
+  },
+  {
+    "id": 10342,
+    "name": "Berger HomeShield Crack Fill Powder Polymer-Modified Cement Crack Filler",
+    "seoTitle": "Berger HomeShield Crack Fill Powder (1kg / 5kg) | Buy Online",
+    "seoDescription": "Order Berger HomeShield Crack Fill Powder (1kg / 5kg) polymer-modified non-shrink cementitious powder for deeper plaster cracks up to 10mm.",
+    "seoKeywords": "Berger HomeShield Crack Fill Powder, cement crack filler 1kg 5kg, deep wall crack repair",
+    "description": "Crack Fill Powder is a cement based polymer modified material used for filling cracks on plaster surfaces having upto 5 mm width and 5 mm depth cracks.",
+    "brand": "Berger Paints",
+    "topCategory": "Home Paint",
+    "subCategory": "Waterproofing",
+    "price": "₹ 165.00",
+    "sizes": [
+      1,
+      5
+    ],
+    "sizePrices": {
+      "1": 165,
+      "5": 760
+    },
+    "unit": "kg",
+    "properties": [
+      "Polymer-modified white cementitious powder for deeper masonry cracks",
+      "Non-shrink setting formula prevents re-cracking after curing",
+      "Water-resistant finish suitable for both interior & exterior plastered walls",
+      "Just mix with clean water and apply with putty knife"
+    ],
+    "popular": false,
+    "isAuthorised": true,
+    "rating": 4.8,
+    "reviews": 63,
+    "image": "https://images.bergerpaints.com/s3fs-public/2023-09/Crack%20Fill%20Powder%20copy.png",
+    "slug": "berger-homeshield-crack-fill-powder-polymer-modified-cement-crack-filler"
+  },
+  {
+    "id": 10343,
+    "name": "Berger HomeShield Leakstop Fast-Setting Hydraulic Water Plug Mortar",
+    "seoTitle": "Berger HomeShield Leakstop Instant Water Plug Mortar | Buy",
+    "seoDescription": "Buy Berger HomeShield Leakstop (1kg / 5kg) rapid-setting hydraulic plugging compound to instantly stop active running water leaks in concrete.",
+    "seoKeywords": "Berger HomeShield Leakstop, instant leak plug mortar, basement active water leak stopper",
+    "description": "HomeShield Leakstop is a ready-to-use dry powder mix that, when combined with water, forms a quick-setting, easy-to-apply mortar. It's highly effective at stopping leaks in concrete and masonry surfaces, even with running water. Ideal for quick fixes in sewage systems, plumbing, pipes, tunnels, manholes, basements, and for anchoring bolts or setting.",
+    "brand": "Berger Paints",
+    "topCategory": "Home Paint",
+    "subCategory": "Waterproofing",
+    "price": "₹ 240.00",
+    "sizes": [
+      1,
+      5
+    ],
+    "sizePrices": {
+      "1": 240,
+      "5": 1120
+    },
+    "unit": "kg",
+    "properties": [
+      "Sets rapidly in minutes to plug active running water leaks under pressure",
+      "Slight expansion on curing locks permanently into concrete & masonry voids",
+      "Chloride-free & non-metallic — will not corrode reinforcing steel",
+      "Ideal for basements, sumps, water tanks, tunnels & pipe penetrations"
+    ],
+    "popular": false,
+    "isAuthorised": true,
+    "rating": 4.8,
+    "reviews": 86,
+    "image": "https://images.bergerpaints.com/s3fs-public/2024-09/Leakstop%20%281%29.png?VersionId=4mWY319bYfqGf4Srrkpq4A_hp9LrqmGN",
+    "slug": "berger-homeshield-leakstop-fast-setting-hydraulic-water-plug-mortar"
+  },
+  {
+    "id": 10344,
+    "name": "Berger HomeShield Seal-O-Crete Acrylic Waterproof Coating & Repair Polymer",
+    "seoTitle": "Berger HomeShield Seal-O-Crete Acrylic Waterproofing | Buy",
+    "seoDescription": "Order Berger HomeShield Seal-O-Crete (1kg / 5kg / 20kg) acrylic polymer waterproof protective coating & cement repair modifier at wholesale prices.",
+    "seoKeywords": "Berger HomeShield Seal-O-Crete, acrylic waterproofing polymer 5kg 20kg, concrete repair liquid",
+    "description": "Berger HomeShield Seal-O-Crete is an acrylic polymer-based waterproof protective coating and cement repairing compound that mixes with cement to seal roofs, sunken slabs, water tanks, and damp masonry.",
+    "brand": "Berger Paints",
+    "topCategory": "Home Paint",
+    "subCategory": "Waterproofing",
+    "price": "₹ 315.00",
+    "sizes": [
+      1,
+      5,
+      20
+    ],
+    "sizePrices": {
+      "1": 315,
+      "5": 1490,
+      "20": 5490
+    },
+    "unit": "kg",
+    "properties": [
+      "UV-stable acrylic polymer ideal for cementitious waterproof slurry coats",
+      "Improves bond strength & impermeability of repair mortars and screeds",
+      "Non-yellowing & breathable film prevents concrete carbonation",
+      "Available in 1kg, 5kg and 20kg contractor packs"
+    ],
+    "popular": false,
+    "isAuthorised": true,
+    "rating": 4.8,
+    "reviews": 109,
+    "image": "https://images.bergerpaints.com/s3fs-public/2024-09/HomeShield%20Seal-O-Crete%20600%20x%20600%20px.png?VersionId=DrjKSN1jVwkN72pTVVaedRJ7Y6reZfaY",
+    "slug": "berger-homeshield-seal-o-crete-acrylic-waterproof-coating-repair-polymer"
+  },
+  {
+    "id": 10345,
+    "name": "Berger HomeShield Shalicrystal 200 Crystalline Concrete Waterproofing System",
+    "seoTitle": "Berger HomeShield Shalicrystal 200 Crystalline Waterproofing",
+    "seoDescription": "Buy Berger HomeShield Shalicrystal 200 (25kg) active crystalline cementitious waterproofing coating for basements, water tanks & concrete foundations.",
+    "seoKeywords": "Berger HomeShield Shalicrystal 200, crystalline waterproofing 25kg, basement concrete waterproofing",
+    "description": "HomeShield Shalicrystal 200 is a concrete waterproofing system made from cement, sand, and active chemicals. It forms crystals that create a lasting waterproof barrier from within.",
+    "brand": "Berger Paints",
+    "topCategory": "Home Paint",
+    "subCategory": "Waterproofing",
+    "price": "₹ 3890.00",
+    "sizes": [
+      25
+    ],
+    "sizePrices": {
+      "25": 3890
+    },
+    "unit": "kg",
+    "properties": [
+      "Active chemicals penetrate concrete pores and grow insoluble crystals",
+      "Self-heals static hairline cracks up to 0.4mm in the presence of moisture",
+      "Withstands extreme positive & negative hydrostatic pressure in basements",
+      "Supplied in 25kg moisture-resistant contractor bags"
+    ],
+    "popular": false,
+    "isAuthorised": true,
+    "rating": 4.8,
+    "reviews": 132,
+    "image": "https://images.bergerpaints.com/s3fs-public/2024-09/HomeShield%20Shalicrystal%20200%20-%20%20128%20x%20137px%202x.png?VersionId=nwRHMDPXmNdcO4wnwTDtN8X7Cjv_bQzy",
+    "slug": "berger-homeshield-shalicrystal-200-crystalline-concrete-waterproofing-system"
+  },
+  {
+    "id": 10346,
+    "name": "Berger HomeShield Super Grout High-Strength Non-Shrink Precision Grout",
+    "seoTitle": "Berger HomeShield Super Grout Non-Shrink Cement Grout (25kg)",
+    "seoDescription": "Order Berger HomeShield Super Grout (25kg) free-flowing high-strength non-shrink cementitious grout for machine baseplates, columns & anchors.",
+    "seoKeywords": "Berger HomeShield Super Grout, non shrink precision grout 25kg, machinery baseplate grout",
+    "description": "A non-shrink dry cement with excellent consistency, precision and longevity.",
+    "brand": "Berger Paints",
+    "topCategory": "Home Paint",
+    "subCategory": "Waterproofing",
+    "price": "₹ 890.00",
+    "sizes": [
+      25
+    ],
+    "sizePrices": {
+      "25": 890
+    },
+    "unit": "kg",
+    "properties": [
+      "Dual-expansion non-shrink dry cementitious precision grout",
+      "High early & ultimate compressive strength for heavy machinery pads",
+      "Free-flowing consistency fills tight pockets without segregation or bleeding",
+      "Chloride-free & iron-free; supplied in 25kg bag"
+    ],
+    "popular": false,
+    "isAuthorised": true,
+    "rating": 4.8,
+    "reviews": 155,
+    "image": "https://images.bergerpaints.com/s3fs-public/2024-06/Super%20Grout%20rev.png?VersionId=9ieixlUY0tpCSm5rlmsPy9OPC9eofnaW",
+    "slug": "berger-homeshield-super-grout-high-strength-non-shrink-precision-grout"
+  },
+  {
+    "id": 10347,
+    "name": "Berger HomeShield Mikro Conkrete High-Strength Free-Flowing Micro Concrete",
+    "seoTitle": "Berger HomeShield Mikro Conkrete Structural Repair Mortar (25kg)",
+    "seoDescription": "Buy Berger HomeShield Mikro Conkrete (25kg) ready-to-use high-strength free-flowing micro-concrete for RCC column, beam & structural jacketing.",
+    "seoKeywords": "Berger HomeShield Mikro Conkrete, micro concrete 25kg price, RCC structural repair mortar",
+    "description": "HomeShield Mikro Conkrete is a ready-to-use, high-precision, non-shrink concrete mix designed for structural repairs. Made with select cement, aggregate, and chemicals, it becomes pourable and non-shrink when mixed with water. Ideal for fixing damaged concrete structures, columns, beams, slabs, and filling large gaps.",
+    "brand": "Berger Paints",
+    "topCategory": "Home Paint",
+    "subCategory": "Waterproofing",
+    "price": "₹ 760.00",
+    "sizes": [
+      25
+    ],
+    "sizePrices": {
+      "25": 760
+    },
+    "unit": "kg",
+    "properties": [
+      "Free-flowing, self-compacting micro-concrete for congested rebar areas",
+      "Compensated shrinkage ensures tight bond with existing RCC structures",
+      "High early compressive strength accelerates structural column jacketing",
+      "Just add water on site; 25kg industrial bag"
+    ],
+    "popular": false,
+    "isAuthorised": true,
+    "rating": 4.8,
+    "reviews": 38,
+    "image": "https://images.bergerpaints.com/s3fs-public/2024-09/HomeShield%20Mikro%20Conkrete%20600%20x%20600%20px.png?VersionId=SfPq325UDtPV.M2VL3aZP5AlI6A_gUQy",
+    "slug": "berger-homeshield-mikro-conkrete-high-strength-free-flowing-micro-concrete"
+  },
+  {
+    "id": 10348,
+    "name": "Berger HomeShield Repairo Polymer-Modified Anti-Sag Concrete Repair Mortar",
+    "seoTitle": "Berger HomeShield Repairo Concrete Repair Mortar (25kg) | Buy",
+    "seoDescription": "Order Berger HomeShield Repairo (25kg) polymer-modified anti-sagging structural repair mortar for overhead, vertical & spalled RCC patching.",
+    "seoKeywords": "Berger HomeShield Repairo, polymer repair mortar 25kg, spalled concrete patching mortar",
+    "description": "A powerful mortar for patching and cement work with anti-sagging qualities.",
+    "brand": "Berger Paints",
+    "topCategory": "Home Paint",
+    "subCategory": "Waterproofing",
+    "price": "₹ 1180.00",
+    "sizes": [
+      25
+    ],
+    "sizePrices": {
+      "25": 1180
+    },
+    "unit": "kg",
+    "properties": [
+      "High-build anti-sagging thixotropic mortar for vertical & overhead repairs",
+      "Polymer-modified formulation provides dense, low-permeability patch",
+      "Protects exposed rebar against chloride & carbonation ingress",
+      "Supplied in 25kg ready-to-mix bag"
+    ],
+    "popular": false,
+    "isAuthorised": true,
+    "rating": 4.8,
+    "reviews": 61,
+    "image": "https://images.bergerpaints.com/s3fs-public/2024-05/Home%20Shield%20Repairo.png?VersionId=UCX8BvQ_SZ0NEpyrWqG9gixhaIEK36bT",
+    "slug": "berger-homeshield-repairo-polymer-modified-anti-sag-concrete-repair-mortar"
+  },
+  {
+    "id": 10349,
+    "name": "Berger HomeShield Epibond Two-Pack Epoxy Old-to-New Concrete Bonding Agent",
+    "seoTitle": "Berger HomeShield Epibond Epoxy Concrete Bonding Agent | Buy",
+    "seoDescription": "Buy Berger HomeShield Epibond (1kg / 4kg) two-component structural epoxy bonding agent with long open time for bonding fresh concrete to old RCC.",
+    "seoKeywords": "Berger HomeShield Epibond, epoxy concrete bonding agent 1kg 4kg, old to new concrete bond",
+    "description": "HomeShield Epibond is a two-part product which is a solvent-free epoxy coating made of epoxy resin and a hardener. It creates a strong, permanent bond between old concrete and fresh concrete or mortar, with a bond strength that exceeds the concrete’s tensile strength, ensuring a solid, unified structure.",
+    "brand": "Berger Paints",
+    "topCategory": "Home Paint",
+    "subCategory": "Waterproofing",
+    "price": "₹ 940.00",
+    "sizes": [
+      1,
+      4
+    ],
+    "sizePrices": {
+      "1": 940,
+      "4": 3580
+    },
+    "unit": "kg",
+    "properties": [
+      "Solvent-free two-pack structural epoxy resin bonding adhesive",
+      "Creates bond stronger than the tensile strength of cured concrete",
+      "Extended open time simplifies large-area slab & column casting",
+      "Available in 1kg and 4kg pre-proportioned kits"
+    ],
+    "popular": false,
+    "isAuthorised": true,
+    "rating": 4.8,
+    "reviews": 84,
+    "image": "https://images.bergerpaints.com/s3fs-public/2024-09/epibond%20600x600.png?VersionId=k9lGEVe9DhJMDF16pek6oRZbpo3DPKd_",
+    "slug": "berger-homeshield-epibond-two-pack-epoxy-old-to-new-concrete-bonding-agent"
+  },
+  {
+    "id": 10350,
+    "name": "Berger HomeShield Rust Off Chloride-Free Rebar & Metal Rust Remover",
+    "seoTitle": "Berger HomeShield Rust Off Rebar Rust Remover (1L / 5L) | Buy",
+    "seoDescription": "Order Berger HomeShield Rust Off (1L / 5L) chloride-free & sulfate-free chemical rust remover for corroded RCC reinforcement bars & steelwork.",
+    "seoKeywords": "Berger HomeShield Rust Off, rebar rust remover 1L 5L, chloride free steel rust cleaner",
+    "description": "HomeShield Rust Off is a rust remover that’s free of chloride and sulfate. It effectively cleans rust from steel surfaces and is ideal to use before applying any protective coating.",
+    "brand": "Berger Paints",
+    "topCategory": "Home Paint",
+    "subCategory": "Waterproofing",
+    "price": "₹ 310.00",
+    "sizes": [
+      1,
+      5
+    ],
+    "sizePrices": {
+      "1": 310,
+      "5": 1450
+    },
+    "unit": "L",
+    "properties": [
+      "Chloride-free & sulfate-free rust remover safe for RCC reinforcement steel",
+      "Rapidly dissolves stubborn oxide scale & passivates bare metal",
+      "Brush-applied liquid reaches tight crevices behind corroded rebars",
+      "Available in 1L and 5L jerrycans"
+    ],
+    "popular": false,
+    "isAuthorised": true,
+    "rating": 4.8,
+    "reviews": 107,
+    "image": "https://images.bergerpaints.com/s3fs-public/2024-09/HomeShield%20Rust%20Off%20600%20x%20600%20px.png?VersionId=QgbtnKDGSdojryY51VoXmEKHaBDU6kd.",
+    "slug": "berger-homeshield-rust-off-chloride-free-rebar-metal-rust-remover"
+  },
+  {
+    "id": 10351,
+    "name": "Berger HomeShield Block Bond Polymer-Modified AAC Block Jointing Mortar",
+    "seoTitle": "Berger HomeShield Block Bond AAC Block Adhesive (40kg) | Buy",
+    "seoDescription": "Buy Berger HomeShield Block Bond (40kg) high-strength thin-bed polymer-modified adhesive mortar for fast, curing-free AAC & CLC block masonry.",
+    "seoKeywords": "Berger HomeShield Block Bond, AAC block jointing mortar 40kg price, block adhesive Coimbatore",
+    "description": "HomeShield Block Bond is a ready-to-use, water-resistant adhesive for AAC blocks, concrete blocks, and fly ash bricks. It’s a polymer-modified, grey cement-based adhesive that makes laying and smoothing blocks easy and effective.",
+    "brand": "Berger Paints",
+    "topCategory": "Home Paint",
+    "subCategory": "Waterproofing",
+    "price": "₹ 690.00",
+    "sizes": [
+      40
+    ],
+    "sizePrices": {
+      "40": 690
+    },
+    "unit": "kg",
+    "properties": [
+      "Thin-bed (2–3mm) polymer-modified adhesive for AAC, CLC & concrete blocks",
+      "Eliminates tedious water curing and speeds up masonry construction",
+      "High tensile bond prevents shrinkage cracks along block joints",
+      "Supplied in 40kg ready-to-mix bag"
+    ],
+    "popular": false,
+    "isAuthorised": true,
+    "rating": 4.8,
+    "reviews": 130,
+    "image": "https://images.bergerpaints.com/s3fs-public/2024-09/HomeShield%20Block%20Bond%20600%20x%20600%20px.png?VersionId=n42uKMEKJh8n.huabYguAjToDqX2Qqjw",
+    "slug": "berger-homeshield-block-bond-polymer-modified-aac-block-jointing-mortar"
+  },
+  {
+    "id": 10352,
+    "name": "Berger HomeShield Power Plasticizer High-Range Concrete Superplasticizer",
+    "seoTitle": "Berger HomeShield Power Plasticizer Concrete Admixture | Buy",
+    "seoDescription": "Order Berger HomeShield Power Plasticizer (20L) high-range water-reducing superplasticizer for high-strength, slump-retaining RCC concrete.",
+    "seoKeywords": "Berger HomeShield Power Plasticizer, concrete superplasticizer 20L, water reducing admixture",
+    "description": "It is a high-performance PCE based admixture for concrete with controlled extension of workability & setting time.",
+    "brand": "Berger Paints",
+    "topCategory": "Home Paint",
+    "subCategory": "Waterproofing",
+    "price": "₹ 2650.00",
+    "sizes": [
+      20
+    ],
+    "sizePrices": {
+      "20": 2650
+    },
+    "unit": "L",
+    "properties": [
+      "High-range water reducer boosts early & ultimate concrete strength",
+      "Improves concrete pumpability & compaction around congested rebar",
+      "Reduces permeability, bleeding & surface honeycombing in RCC pours",
+      "Supplied in 20L commercial contractor drum"
+    ],
+    "popular": false,
+    "isAuthorised": true,
+    "rating": 4.8,
+    "reviews": 153,
+    "image": "https://images.bergerpaints.com/s3fs-public/2024-09/berger-power-plasticizer.png?VersionId=urocVJjWSgAA5O3GIiKvqe3TBZwdeqkw",
+    "slug": "berger-homeshield-power-plasticizer-high-range-concrete-superplasticizer"
+  },
+  {
+    "id": 10353,
+    "name": "Berger HomeShield Alplast Super Waterproofing Plaster Additive Liquid",
+    "seoTitle": "Berger HomeShield Alplast Super Plaster Waterproofing Liquid",
+    "seoDescription": "Buy Berger HomeShield Alplast Super (1L / 5L / 20L) integral waterproofing & workability enhancer for crack-free, damp-resistant wall plaster.",
+    "seoKeywords": "Berger HomeShield Alplast Super, plaster waterproofing admixture, mortar plasticizer India",
+    "description": "HomeShield Alplast Super is a ready-mix cement plaster with polymer additives and well-graded sand, which offers easy application, quick curing, and a smooth finish. It’s durable, reduces water absorption, and minimizes waste. Ideal for interior and exterior walls up to 15 mm thick.",
+    "brand": "Berger Paints",
+    "topCategory": "Home Paint",
+    "subCategory": "Waterproofing",
+    "price": "₹ 165.00",
+    "sizes": [
+      1,
+      5,
+      20
+    ],
+    "sizePrices": {
+      "1": 165,
+      "5": 780,
+      "20": 2890
+    },
+    "unit": "L",
+    "properties": [
+      "Integral liquid plasticizer & waterproofer for cement-sand plasters",
+      "Minimizes plaster rebound loss, shrinkage cracking & efflorescence",
+      "Produces denser, smoother external & internal plastered walls",
+      "Available in 1L, 5L and 20L packs"
+    ],
+    "popular": false,
+    "isAuthorised": true,
+    "rating": 4.8,
+    "reviews": 36,
+    "image": "https://images.bergerpaints.com/s3fs-public/2024-09/Homeshield%20alpast%20Super%20600x600.png?VersionId=lEpAT5tM_eoff_yZb.NBdgxZeDCPXY0E",
+    "slug": "berger-homeshield-alplast-super-waterproofing-plaster-additive-liquid"
+  },
+  {
+    "id": 10354,
+    "name": "Berger HomeShield WaterBar Hydrophilic Swellable Construction Joint Tape",
+    "seoTitle": "Berger HomeShield WaterBar Swellable Joint Waterstop Tape",
+    "seoDescription": "Order Berger HomeShield WaterBar hydrophilic acrylic polymer waterstop roll that expands up to 900% in water to seal concrete construction joints.",
+    "seoKeywords": "Berger HomeShield WaterBar, hydrophilic swellable waterstop tape, concrete joint waterbar",
+    "description": "HomeShield WaterBar is an acrylic polymer tape that expands up to 900% when wet and shrinks when dry. It’s perfect for sealing construction joints, wall connections, and pipe entries. Store in a cool, dry place away from sunlight.",
+    "brand": "Berger Paints",
+    "topCategory": "Home Paint",
+    "subCategory": "Waterproofing",
+    "price": "₹ 4850.00",
+    "sizes": [
+      1
+    ],
+    "sizePrices": {
+      "1": 4850
+    },
+    "unit": "Roll",
+    "properties": [
+      "Hydrophilic acrylic polymer tape expands up to 900% on water contact",
+      "Reversibly swells and shrinks through wet-dry cycles without degrading",
+      "Seals cold construction joints in basements, water tanks & tunnels",
+      "Supplied as ready-to-install 1 Roll contractor coil"
+    ],
+    "popular": false,
+    "isAuthorised": true,
+    "rating": 4.8,
+    "reviews": 59,
+    "image": "https://images.bergerpaints.com/s3fs-public/2024-09/Ghost_Shot_8.png?VersionId=LmZfw3oDLwfOZuv.BQdILb.cCfe.xohh",
+    "slug": "berger-homeshield-waterbar-hydrophilic-swellable-construction-joint-tape"
+  },
+  {
+    "id": 10355,
+    "name": "Berger HomeShield Bituseal DPC Bituminous Damp-Proof Course Coating",
+    "seoTitle": "Berger HomeShield Bituseal DPC Bituminous Waterproofing (20L)",
+    "seoDescription": "Buy Berger HomeShield Bituseal DPC (20L) cold-applied bituminous damp-proof waterproofing emulsion for foundations, retaining walls & substructures.",
+    "seoKeywords": "Berger HomeShield Bituseal DPC, bituminous waterproofing 20L price, foundation damp proof coating",
+    "description": "HomeShield BituSeal DPC is a liquid, elastomeric asphalt membrane used for damp-proofing concrete structures both above and below ground. It acts as a moisture barrier on concrete surfaces.",
+    "brand": "Berger Paints",
+    "topCategory": "Home Paint",
+    "subCategory": "Waterproofing",
+    "price": "₹ 3250.00",
+    "sizes": [
+      20
+    ],
+    "sizePrices": {
+      "20": 3250
+    },
+    "unit": "L",
+    "properties": [
+      "Cold-applied bituminous damp-proof course (DPC) protective membrane",
+      "Shields concrete foundations & retaining walls against soil moisture & sulfates",
+      "Seamless brush or spray application without hot heating hazards",
+      "Supplied in 20L industrial waterproofing bucket"
+    ],
+    "popular": false,
+    "isAuthorised": true,
+    "rating": 4.8,
+    "reviews": 82,
+    "image": "https://images.bergerpaints.com/s3fs-public/2024-09/Bituseal%20DPC%20600x600.png?VersionId=ZVon4dyRAZibyMW9rRpDUUJzrPDMeqYC",
+    "slug": "berger-homeshield-bituseal-dpc-bituminous-damp-proof-course-coating"
+  },
+  {
+    "id": 10356,
+    "name": "Berger Tarfelt DPC Acrylic-Modified Bituminous Elastomeric Waterproof Coating",
+    "seoTitle": "Berger Tarfelt DPC Elastomeric Bitumen Waterproof Coating",
+    "seoDescription": "Order Berger Tarfelt DPC (4L / 20L) ready-to-use water-based acrylic-modified bituminous coating for metal roofs, sunken slabs & terraces.",
+    "seoKeywords": "Berger Tarfelt DPC, acrylic bitumen waterproof coating 20L, tin roof sunken slab waterproofing",
+    "description": "TarFelt DPC is a ready-to-use, water-based, and cold-applied elastomeric coating. The acrylic-modified bituminous liquid creates a seamless and a durable membrane. It’s perfect for corrugated asbestos, metal, non-galvanized tin roofs, as well as sunken areas. It also works well for updating old bituminous membranes and for residential terraces, whether.",
+    "brand": "Berger Paints",
+    "topCategory": "Home Paint",
+    "subCategory": "Waterproofing",
+    "price": "₹ 890.00",
+    "sizes": [
+      4,
+      20
+    ],
+    "sizePrices": {
+      "4": 890,
+      "20": 3950
+    },
+    "unit": "L",
+    "properties": [
+      "Ready-to-use water-based acrylic-modified bituminous elastomeric membrane",
+      "Ideal for asbestos/metal roofs, sunken bathrooms & old bitumen renewal",
+      "Cold-applied seamless barrier eliminates joint leaks & torching hazards",
+      "Available in 4L and 20L drums"
+    ],
+    "popular": false,
+    "isAuthorised": true,
+    "rating": 4.8,
+    "reviews": 105,
+    "image": "https://images.bergerpaints.com/s3fs-public/2024-09/Tarfelt%20DPC%20600x600.png?VersionId=3rjT440AG0.LqiOWaBB1OpDKJGH_5grK",
+    "slug": "berger-tarfelt-dpc-acrylic-modified-bituminous-elastomeric-waterproof-coating"
+  },
+  {
+    "id": 10357,
+    "name": "Berger HomeShield PU Elastoseal Non-UV 1K Moisture-Cured PU Membrane",
+    "seoTitle": "Berger HomeShield PU Elastoseal Non-UV 1K Waterproofing (25kg)",
+    "seoDescription": "Buy Berger HomeShield PU Elastoseal Non-UV 1K (25kg) single-component moisture-cured polyurethane liquid membrane for sunken slabs & podiums.",
+    "seoKeywords": "Berger PU Elastoseal Non-UV 1K, 1K polyurethane waterproofing 25kg, podium sunken slab membrane",
+    "description": "HomeShield PU Elastoseal Non-UV 1K is a single-component, moisture-cured polyurethane liquid membrane offering 700% elongation for seamless waterproofing. It conforms to ASTM C-836 and ASTM C-898 standards.",
+    "brand": "Berger Paints",
+    "topCategory": "Home Paint",
+    "subCategory": "Waterproofing",
+    "price": "₹ 10850.00",
+    "sizes": [
+      25
+    ],
+    "sizePrices": {
+      "25": 10850
+    },
+    "unit": "kg",
+    "properties": [
+      "Single-component moisture-cured polyurethane liquid waterproofing membrane",
+      "Seamless root-resistant & crack-bridging film for buried/screeded slabs",
+      "High elasticity accommodates structural thermal movement effortlessly",
+      "Ideal for podiums, sunken toilets, basements & planter boxes (25kg)"
+    ],
+    "popular": false,
+    "isAuthorised": true,
+    "rating": 4.8,
+    "reviews": 128,
+    "image": "https://images.bergerpaints.com/s3fs-public/2024-09/Home%20Shield%20PU%20Elastoseal%20Non%20UV%201%20K%20-%20279%20x%20270.png?VersionId=veZWg4sDrYykLfZXXXHaddNYekeQ8h32",
+    "slug": "berger-homeshield-pu-elastoseal-non-uv-1k-moisture-cured-pu-membrane"
+  },
+  {
+    "id": 10358,
+    "name": "Berger HomeShield PU Elastoseal Non-UV 2K Two-Component PU Membrane",
+    "seoTitle": "Berger HomeShield PU Elastoseal Non-UV 2K Waterproofing",
+    "seoDescription": "Order Berger HomeShield PU Elastoseal Non-UV 2K (20kg) heavy-duty two-component liquid polyurethane waterproofing membrane for podiums & foundations.",
+    "seoKeywords": "Berger PU Elastoseal Non-UV 2K, 2K PU waterproofing membrane 20kg, heavy duty liquid PU",
+    "description": "Two component, Liquid Applied, Polyurethane Waterproofing Membrane",
+    "brand": "Berger Paints",
+    "topCategory": "Home Paint",
+    "subCategory": "Waterproofing",
+    "price": "₹ 9450.00",
+    "sizes": [
+      20
+    ],
+    "sizePrices": {
+      "20": 9450
+    },
+    "unit": "kg",
+    "properties": [
+      "Two-component fast-curing liquid applied polyurethane membrane",
+      "Forms a thick, pinhole-free monolithic elastomeric waterproof barrier",
+      "Resists continuous water immersion, soil chemicals & structural movement",
+      "Engineered for podium decks, retaining walls & wet areas under screed"
+    ],
+    "popular": false,
+    "isAuthorised": true,
+    "rating": 4.8,
+    "reviews": 151,
+    "image": "https://images.bergerpaints.com/s3fs-public/2024-09/HomeShield%20Pu%20Elastoseal%20non%20uv%202k%20600%20x%20600%20px.png?VersionId=U8HIfQyUWf9MJMf8msdIdly9_TsA4pXc",
+    "slug": "berger-homeshield-pu-elastoseal-non-uv-2k-two-component-pu-membrane"
+  },
+  {
+    "id": 10359,
+    "name": "Berger HomeShield PU Elastoseal Primer Aromatic Polyurethane Primer",
+    "seoTitle": "Berger HomeShield PU Elastoseal Primer (4L / 20L) | Buy Online",
+    "seoDescription": "Buy Berger HomeShield PU Elastoseal Primer (4L / 20L) penetrating aromatic polyurethane primer to lock concrete substrates before PU membranes.",
+    "seoKeywords": "Berger PU Elastoseal Primer, polyurethane waterproofing primer 20L, PU membrane primer",
+    "description": "Berger HomeShield PU Elastoseal Primer Aromatic Polyurethane Primer is a genuine Berger Paints formulation engineered for lasting performance, superior adhesion, and dependable protection across Indian climatic conditions.",
+    "brand": "Berger Paints",
+    "topCategory": "Home Paint",
+    "subCategory": "Waterproofing",
+    "price": "₹ 1850.00",
+    "sizes": [
+      4,
+      20
+    ],
+    "sizePrices": {
+      "4": 1850,
+      "20": 8450
+    },
+    "unit": "L",
+    "properties": [
+      "Low-viscosity aromatic polyurethane primer penetrates concrete pores deeply",
+      "Eliminates pinholing & outgassing under PU Elastoseal membranes",
+      "Maximizes peel adhesion on dry concrete, mortar & screeds",
+      "Available in 4L and 20L packs"
+    ],
+    "popular": false,
+    "isAuthorised": true,
+    "rating": 4.8,
+    "reviews": 34,
+    "image": "https://images.bergerpaints.com/s3fs-public/2024-06/PU%20Elastoseal%20Primer%20rev.png?VersionId=PpDIm117sT1DuV5gZTTm9Bp9whUNZWWF",
+    "slug": "berger-homeshield-pu-elastoseal-primer-aromatic-polyurethane-primer"
+  },
+  {
+    "id": 10360,
+    "name": "Berger HomeShield Epoxy Elastoseal Primer Two-Pack Moisture-Tolerant Primer",
+    "seoTitle": "Berger HomeShield Epoxy Elastoseal Primer (4kg / 20kg) | Buy",
+    "seoDescription": "Order Berger HomeShield Epoxy Elastoseal Primer (4kg / 20kg) two-pack epoxy concrete primer for damp substrates under PU & polyurea waterproofing.",
+    "seoKeywords": "Berger Epoxy Elastoseal Primer, epoxy waterproofing primer 20kg, damp concrete epoxy primer",
+    "description": "HomeShield Epoxy Elastoseal Primer is a high-performance, two-component epoxy-based primer designed for concrete and metal surfaces. It enhances adhesion for epoxy flooring, coatings, and repair mortars while sealing porous substrates to ensure a smooth, durable finish. Suitable for application even on damp surfaces, it prevents air release and.",
+    "brand": "Berger Paints",
+    "topCategory": "Home Paint",
+    "subCategory": "Waterproofing",
+    "price": "₹ 1980.00",
+    "sizes": [
+      4,
+      20
+    ],
+    "sizePrices": {
+      "4": 1980,
+      "20": 9250
+    },
+    "unit": "kg",
+    "properties": [
+      "Two-pack epoxy primer tolerant of residual substrate dampness",
+      "Blocks rising moisture vapour to prevent blistering under PU/polyurea",
+      "Strengthens porous concrete surfaces for long-life membrane adhesion",
+      "Available in 4kg and 20kg two-component kits"
+    ],
+    "popular": false,
+    "isAuthorised": true,
+    "rating": 4.8,
+    "reviews": 57,
+    "image": "https://images.bergerpaints.com/s3fs-public/2024-09/Home%20Shield%20Epoxy%20Elastoseal%20Primer%20rev_0.png?VersionId=yQve_v3ERh8IDntV3tZw6zobN4WBqr6C",
+    "slug": "berger-homeshield-epoxy-elastoseal-primer-two-pack-moisture-tolerant-primer"
+  },
+  {
+    "id": 10361,
+    "name": "Berger HomeShield Ultraseal Polyurea MP500 Fast-Curing Seamless Membrane",
+    "seoTitle": "Berger HomeShield Ultraseal Polyurea MP500 Waterproofing",
+    "seoDescription": "Buy Berger HomeShield Ultraseal Polyurea MP500 (20kg) ultra-fast-curing seamless elastomeric polyurea waterproofing system for heavy-duty roofs & tanks.",
+    "seoKeywords": "Berger Ultraseal Polyurea MP500, polyurea waterproofing coating India, seamless industrial roof membrane",
+    "description": "HomeShield Ultraseal Polyurea MP500 is a fast-curing, seamless waterproofing system with excellent adhesion and abrasion resistance, ideal for multiple surfaces and quick applications.",
+    "brand": "Berger Paints",
+    "topCategory": "Home Paint",
+    "subCategory": "Waterproofing",
+    "price": "₹ 14800.00",
+    "sizes": [
+      20
+    ],
+    "sizePrices": {
+      "20": 14800
+    },
+    "unit": "kg",
+    "properties": [
+      "Fast-curing seamless elastomeric polyurea membrane for commercial projects",
+      "Superior tensile, tear, impact & chemical abrasion resistance",
+      "Bridges structural cracks & withstands extreme thermal shock",
+      "Ideal for industrial roofs, bridge decks, water tanks & parking decks"
+    ],
+    "popular": false,
+    "isAuthorised": true,
+    "rating": 4.8,
+    "reviews": 80,
+    "image": "https://images.bergerpaints.com/s3fs-public/2024-06/Ultraseal%20Polyurea%20MP500%20-%20279%20x%20270.png?VersionId=wYmWC5qfKrCTzDuEayJByvIYvZv7YoM1",
+    "slug": "berger-homeshield-ultraseal-polyurea-mp500-fast-curing-seamless-membrane"
+  },
+  {
+    "id": 10362,
+    "name": "Berger HomeShield Ultraseal BA Two-Component Brushable Polyurea Coating",
+    "seoTitle": "Berger HomeShield Ultraseal BA Brushable Polyurea Waterproofing",
+    "seoDescription": "Order Berger HomeShield Ultraseal BA (20kg) hand-applied 2K brushable elastomeric polyurea waterproofing coating without specialized spray machines.",
+    "seoKeywords": "Berger Ultraseal BA, brushable polyurea waterproofing 20kg, hand applied polyurea coating",
+    "description": "HomeShield Ultraseal BA is a two-component, brushable elastomeric polyurea coating designed for durable waterproofing. It offers long-term UV resistance, extended application time, and high mechanical strength for lasting surface protection.",
+    "brand": "Berger Paints",
+    "topCategory": "Home Paint",
+    "subCategory": "Waterproofing",
+    "price": "₹ 13500.00",
+    "sizes": [
+      20
+    ],
+    "sizePrices": {
+      "20": 13500
+    },
+    "unit": "kg",
+    "properties": [
+      "Two-component brush & roller-applied elastomeric polyurea waterproofing",
+      "Delivers polyurea toughness without expensive plural-component spray rigs",
+      "Seamless, waterproof, puncture-resistant & UV-durable membrane",
+      "Ideal for roofs, balconies, water tanks & critical detailing areas"
+    ],
+    "popular": false,
+    "isAuthorised": true,
+    "rating": 4.8,
+    "reviews": 103,
+    "image": "https://images.bergerpaints.com/s3fs-public/2024-09/HomeShield%20Ultraseal%20BA.png?VersionId=6xF6OxWJqPHpeLX6CKFWSvsOwY8uCn9t",
+    "slug": "berger-homeshield-ultraseal-ba-two-component-brushable-polyurea-coating"
+  },
+  {
+    "id": 10363,
+    "name": "Berger HomeShield Proshield Primer Cold-Applied Bituminous Membrane Primer",
+    "seoTitle": "Berger HomeShield Proshield Bituminous Primer (20L) | Buy",
+    "seoDescription": "Buy Berger HomeShield Proshield Primer (20L) fast-drying cold-applied bituminous primer for APP/SBS torch-on & self-adhesive waterproofing membranes.",
+    "seoKeywords": "Berger HomeShield Proshield Primer, bitumen membrane primer 20L, APP membrane primer India",
+    "description": "HomeShield Proshield Primer is a cold-applied bituminous solution that is designed to penetrate and seal porous surfaces before the application of covering materials mainly used for metals, concrete and slate.",
+    "brand": "Berger Paints",
+    "topCategory": "Home Paint",
+    "subCategory": "Waterproofing",
+    "price": "₹ 2950.00",
+    "sizes": [
+      20
+    ],
+    "sizePrices": {
+      "20": 2950
+    },
+    "unit": "L",
+    "properties": [
+      "Cold-applied penetrating bituminous primer binds concrete surface dust",
+      "Ensures high bond strength for APP, SBS & self-adhesive bitumen rolls",
+      "Fast drying ready-to-use solution applied by brush or roller",
+      "Supplied in 20L contractor drum"
+    ],
+    "popular": false,
+    "isAuthorised": true,
+    "rating": 4.8,
+    "reviews": 126,
+    "image": "https://images.bergerpaints.com/s3fs-public/2024-08/canGhost_2.png?VersionId=GoTY6HGIN7yPi0V4qnmKmuiNhz5e2pVI",
+    "slug": "berger-homeshield-proshield-primer-cold-applied-bituminous-membrane-primer"
+  },
+  {
+    "id": 10364,
+    "name": "Berger HomeShield Proshield P APP-Modified Bitumen Torch-On Membrane Roll",
+    "seoTitle": "Berger HomeShield Proshield P APP Waterproofing Membrane Roll",
+    "seoDescription": "Order Berger HomeShield Proshield P (1 Roll, 1m×10m) polyester-reinforced APP-modified bitumen torch-on waterproofing membrane for roofs & basements.",
+    "seoKeywords": "Berger HomeShield Proshield P, APP bitumen waterproofing membrane roll price, torch on membrane",
+    "description": "High-performance waterproofing membrane made of distilled bitumen modified with elasto-plastic polymers and Atactic Polypropylene (APP)",
+    "brand": "Berger Paints",
+    "topCategory": "Home Paint",
+    "subCategory": "Waterproofing",
+    "price": "₹ 2550.00",
+    "sizes": [
+      1
+    ],
+    "sizePrices": {
+      "1": 2550
+    },
+    "unit": "Roll",
+    "properties": [
+      "Distilled bitumen modified with elasto-plastic APP polymers for heat stability",
+      "Non-woven polyester reinforcement resists puncture & thermal tearing",
+      "Ideal for flat RCC terraces, podiums, bridges & basement tanking",
+      "Standard 1m × 10m (10 sq.m) waterproofing roll"
+    ],
+    "popular": false,
+    "isAuthorised": true,
+    "rating": 4.8,
+    "reviews": 149,
+    "image": "https://images.bergerpaints.com/s3fs-public/2023-09/proshield.png",
+    "slug": "berger-homeshield-proshield-p-app-modified-bitumen-torch-on-membrane-roll"
+  },
+  {
+    "id": 10365,
+    "name": "Berger HomeShield Proshield SBS-SA Self-Adhesive Bitumen Waterproofing Roll",
+    "seoTitle": "Berger HomeShield Proshield SBS-SA Self-Adhesive Membrane Roll",
+    "seoDescription": "Buy Berger HomeShield Proshield SBS-SA (1 Roll) flame-free self-adhesive SBS-modified bituminous waterproofing membrane for basements & roofs.",
+    "seoKeywords": "Berger Proshield SBS-SA Membrane, self adhesive bitumen membrane roll, torch free waterproofing",
+    "description": "HomeShield Proshield SBS - SA Membrane is a self-adhesive waterproofing membrane made from SBS-modified bitumen. It has a high-density, cross-laminated polyethylene top layer and a peelable silicon film on the underside. It’s great for vertical foundations, roofs, walls, and wet areas like bathrooms, and balconies, especially where fire use isn’t allowed.",
+    "brand": "Berger Paints",
+    "topCategory": "Home Paint",
+    "subCategory": "Waterproofing",
+    "price": "₹ 3150.00",
+    "sizes": [
+      1
+    ],
+    "sizePrices": {
+      "1": 3150
+    },
+    "unit": "Roll",
+    "properties": [
+      "Peel-and-stick self-adhesive SBS bitumen membrane needs no flame torching",
+      "High low-temperature flexibility & crack-bridging elastomeric compound",
+      "Uniform factory-controlled thickness guarantees watertight basement tanking",
+      "Standard 1 Roll commercial waterproofing sheet"
+    ],
+    "popular": false,
+    "isAuthorised": true,
+    "rating": 4.8,
+    "reviews": 172,
+    "image": "https://images.bergerpaints.com/s3fs-public/2024-09/SBS%20Membrane%20600x600.png?VersionId=UR2us0rtMfgK4lb5Ui6X.TczJCyJdgDQ",
+    "slug": "berger-homeshield-proshield-sbs-sa-self-adhesive-bitumen-waterproofing-roll"
+  },
+  {
+    "id": 10366,
+    "name": "Berger HomeShield Proshield PVC Waterproofing Geomembrane Roll",
+    "seoTitle": "Berger HomeShield Proshield PVC Waterproofing Geomembrane Roll",
+    "seoDescription": "Order Berger HomeShield Proshield PVC non-reinforced opaque PVC waterproofing geomembrane roll for tunnels, basements & underground structures.",
+    "seoKeywords": "Berger Proshield PVC Membrane, PVC waterproofing geomembrane roll, basement tunnel membrane",
+    "description": "Non-reinforced geomembrane, opaque, polyvinyl chloride membrane, not resistant to UV.",
+    "brand": "Berger Paints",
+    "topCategory": "Home Paint",
+    "subCategory": "Waterproofing",
+    "price": "₹ 7850.00",
+    "sizes": [
+      1
+    ],
+    "sizePrices": {
+      "1": 7850
+    },
+    "unit": "Roll",
+    "properties": [
+      "High-elongation opaque PVC geomembrane engineered for buried structures",
+      "Hot-air weldable seams create continuous monolithic underground barriers",
+      "Root-resistant & impervious to aggressive groundwater salts",
+      "Ideal for tunnels, deep basements, reservoirs & canals"
+    ],
+    "popular": false,
+    "isAuthorised": true,
+    "rating": 4.8,
+    "reviews": 55,
+    "image": "https://images.bergerpaints.com/s3fs-public/2023-10/PVC%20Proshield_Blue.png?VersionId=cMNscJ_jbUCHu_5raD_2MNCWH07sBX9m",
+    "slug": "berger-homeshield-proshield-pvc-waterproofing-geomembrane-roll"
+  },
+  {
+    "id": 10367,
+    "name": "Berger HomeShield Proshield HM HDPE Heavy-Duty Bituminous Membrane Roll",
+    "seoTitle": "Berger HomeShield Proshield HM HDPE Waterproofing Membrane Roll",
+    "seoDescription": "Buy Berger HomeShield Proshield HM HDPE (1 Roll) high-molecular HDPE-faced APP-modified bitumen waterproofing membrane for foundations & slabs.",
+    "seoKeywords": "Berger Proshield HM HDPE, HDPE bitumen waterproofing roll, foundation waterproofing membrane",
+    "description": "HomeShield Proshield HM HDPE is a durable waterproofing membrane made from APP-modified bitumen, offering high heat resistance and flexibility. It features a strong, high-density polyethylene layer on both sides for extra protection.",
+    "brand": "Berger Paints",
+    "topCategory": "Home Paint",
+    "subCategory": "Waterproofing",
+    "price": "₹ 3450.00",
+    "sizes": [
+      1
+    ],
+    "sizePrices": {
+      "1": 3450
+    },
+    "unit": "Roll",
+    "properties": [
+      "APP-modified bitumen laminated with tough High-Molecular HDPE film",
+      "Superior puncture, tear & hydrostatic water pressure resistance",
+      "Protects raft foundations, retaining walls & podium slabs",
+      "Supplied in standard commercial 1 Roll packing"
+    ],
+    "popular": false,
+    "isAuthorised": true,
+    "rating": 4.8,
+    "reviews": 78,
+    "image": "https://images.bergerpaints.com/s3fs-public/2024-09/HomeShield%20Proshield%20HM%20HDPE%20600%20x%20600%20px.png?VersionId=xYg8x09nvTVLCxk0lwN1Db98zTdKvkz.",
+    "slug": "berger-homeshield-proshield-hm-hdpe-heavy-duty-bituminous-membrane-roll"
+  },
+  {
+    "id": 10368,
+    "name": "Berger HomeShield PE PSA Pre-Applied HDPE Self-Adhesive Waterproof Membrane",
+    "seoTitle": "Berger HomeShield PE PSA Pre-Applied Basement Membrane Roll",
+    "seoDescription": "Order Berger HomeShield PE PSA pre-applied HDPE self-adhesive waterproofing membrane roll that bonds integrally to freshly poured raft concrete.",
+    "seoKeywords": "Berger HomeShield PE PSA, pre-applied HDPE waterproofing membrane, blindside basement waterproofing",
+    "description": "High performance, flexible HDPE sheet with pre-applied adhesive layer and release liner on one side",
+    "brand": "Berger Paints",
+    "topCategory": "Home Paint",
+    "subCategory": "Waterproofing",
+    "price": "₹ 8950.00",
+    "sizes": [
+      1
+    ],
+    "sizePrices": {
+      "1": 8950
+    },
+    "unit": "Roll",
+    "properties": [
+      "Pre-applied composite HDPE membrane bonds integrally to fresh poured RCC",
+      "Eliminates lateral water migration beneath raft foundations & deep basements",
+      "Foot-traffic & rebar-placement tough without needing protective screed",
+      "Supplied in standard 1 Roll commercial specification"
+    ],
+    "popular": false,
+    "isAuthorised": true,
+    "rating": 4.8,
+    "reviews": 101,
+    "image": "https://images.bergerpaints.com/s3fs-public/2024-05/canGhost.png?VersionId=8aTgg4qlcJ2aTE6YHf6TUfEv5CLcM056",
+    "slug": "berger-homeshield-pe-psa-pre-applied-hdpe-self-adhesive-waterproof-membrane"
+  },
+  {
+    "id": 10369,
+    "name": "Berger HomeShield PE PSA SD Sand-Faced Pre-Applied Waterproof Membrane",
+    "seoTitle": "Berger HomeShield PE PSA SD Sand-Faced HDPE Membrane Roll",
+    "seoDescription": "Buy Berger HomeShield PE PSA SD sand-finished pre-applied HDPE waterproofing membrane roll for blindside retaining walls & deep basement slabs.",
+    "seoKeywords": "Berger HomeShield PE PSA SD, sand faced HDPE membrane roll, pre applied basement tanking",
+    "description": "High performance, flexible HDPE sheet with pre-applied pressure sensitive adhesive and a reactive inorganic fine granule layer on it",
+    "brand": "Berger Paints",
+    "topCategory": "Home Paint",
+    "subCategory": "Waterproofing",
+    "price": "₹ 9450.00",
+    "sizes": [
+      1
+    ],
+    "sizePrices": {
+      "1": 9450
+    },
+    "unit": "Roll",
+    "properties": [
+      "Weather-resistant fine sand finish enhances mechanical bond to poured RCC",
+      "Stops groundwater tracking between slab and waterproofing layer",
+      "High chemical & puncture resistance for aggressive soil conditions",
+      "Standard 1 Roll commercial waterproofing system"
+    ],
+    "popular": false,
+    "isAuthorised": true,
+    "rating": 4.8,
+    "reviews": 124,
+    "image": "https://images.bergerpaints.com/s3fs-public/2024-05/canGhost_1.png?VersionId=cjunmzDn3jZxIWDUDwa6POIk03qvuwzP",
+    "slug": "berger-homeshield-pe-psa-sd-sand-faced-pre-applied-waterproof-membrane"
+  },
+  {
+    "id": 10370,
+    "name": "Berger HomeShield Jointseal GG Two-Part Polysulphide Expansion Joint Sealant",
+    "seoTitle": "Berger HomeShield Jointseal GG Polysulphide Joint Sealant (4kg)",
+    "seoDescription": "Buy Berger HomeShield Jointseal GG (4kg) gun-grade two-part polysulphide elastomeric expansion joint sealant for RCC walls, facades & water tanks.",
+    "seoKeywords": "Berger HomeShield Jointseal GG, polysulphide expansion joint sealant 4kg, gun grade sealant",
+    "description": "This joint sealant from Berger is a single-component polyurethane joint sealant that is available in a 600 gm sausage. It can adhere to most standard non-cementitious construction materials.",
+    "brand": "Berger Paints",
+    "topCategory": "Home Paint",
+    "subCategory": "Waterproofing",
+    "price": "₹ 2680.00",
+    "sizes": [
+      4
+    ],
+    "sizePrices": {
+      "4": 2680
+    },
+    "unit": "kg",
+    "properties": [
+      "Gun-grade non-sag polysulphide sealant for vertical & overhead expansion joints",
+      "Accommodates ±25% cyclic joint movement without tearing or losing bond",
+      "Resists UV rays, water immersion, fuels & dilute industrial chemicals",
+      "Supplied in 4kg pre-weighed Base + Curing Agent pack"
+    ],
+    "popular": false,
+    "isAuthorised": true,
+    "rating": 4.8,
+    "reviews": 147,
+    "image": "https://images.bergerpaints.com/s3fs-public/2023-09/HS_JointSeal%20GG.png",
+    "slug": "berger-homeshield-jointseal-gg-two-part-polysulphide-expansion-joint-sealant"
+  },
+  {
+    "id": 10371,
+    "name": "Berger ShaliSeal PU GG Single-Component Polyurethane Expansion Joint Sealant",
+    "seoTitle": "Berger ShaliSeal PU GG Polyurethane Joint Sealant (600ml) | Buy",
+    "seoDescription": "Order Berger ShaliSeal PU GG (600ml sausage) single-component elastomeric polyurethane sealant for precast panels, roofs & construction expansion joints.",
+    "seoKeywords": "Berger ShaliSeal PU GG, PU expansion joint sealant 600ml, polyurethane building sealant India",
+    "description": "ShaliSeal PU GG is single component Polyurethane elastomeric sealant. ShaliSeal PU GG resists crack arising out of movements of joint materials.",
+    "brand": "Berger Paints",
+    "topCategory": "Home Paint",
+    "subCategory": "Waterproofing",
+    "price": "₹ 620.00",
+    "sizes": [
+      600
+    ],
+    "sizePrices": {
+      "600": 620
+    },
+    "unit": "ml",
+    "properties": [
+      "Single-component moisture-cured polyurethane elastomeric joint sealant",
+      "Resists cracking, UV weathering, and high cyclic thermal joint movement",
+      "Adheres tenaciously to concrete, masonry, aluminium & precast panels",
+      "Ready-to-gun 600ml foil sausage pack"
+    ],
+    "popular": true,
+    "isAuthorised": true,
+    "rating": 4.9,
+    "reviews": 170,
+    "image": "https://images.bergerpaints.com/s3fs-public/2024-06/Homeshield%20Jointseal%20PU.png?VersionId=DI8hqYccjtyfnEoLYNLfbl.sRsRPcouJ",
+    "slug": "berger-shaliseal-pu-gg-single-component-polyurethane-expansion-joint-sealant"
+  },
+  {
+    "id": 10372,
+    "name": "Berger HomeShield Tile Adhesive C1T Polymer-Modified Ceramic Tile Adhesive",
+    "seoTitle": "Berger HomeShield Tile Adhesive C1T Polymer Mortar (20kg) | Buy",
+    "seoDescription": "Buy Berger HomeShield Tile Adhesive (20kg) polymer-modified cementitious adhesive for interior floor & wall ceramic tiles with zero hollow sound.",
+    "seoKeywords": "Berger HomeShield Tile Adhesive 20kg price, ceramic tile fixing adhesive Coimbatore",
+    "description": "Ready-mixed polymer modified cementitious adhesive. It provides outstanding bonding to various ceramic tiles over cementious surfaces like plaster, concrete, etc. Classified as C1T according to EN 12004:2012 and Type 1T according to IS 15477:2019",
+    "brand": "Berger Paints",
+    "topCategory": "Home Paint",
+    "subCategory": "Tile Adhesives",
+    "price": "₹ 440.00",
+    "sizes": [
+      20
+    ],
+    "sizePrices": {
+      "20": 440
+    },
+    "unit": "kg",
+    "properties": [
+      "Ready-to-use polymer-modified cementitious adhesive for ceramic tiles",
+      "Prevents tile shrinkage, debonding & hollow sounds compared to sand-cement",
+      "Self-curing formula requires no soaking of tiles before installation",
+      "Supplied in 20kg contractor bag"
+    ],
+    "popular": true,
+    "isAuthorised": true,
+    "rating": 4.9,
+    "reviews": 53,
+    "image": "https://images.bergerpaints.com/s3fs-public/2024-06/Tile%20Adhesive%20rev.png?VersionId=Wc2lV5G13dyKyeCcdKLI0sjI4X3oF4yx",
+    "slug": "berger-homeshield-tile-adhesive-c1t-polymer-modified-ceramic-tile-adhesive"
+  },
+  {
+    "id": 10373,
+    "name": "Berger HomeShield Tile Adhesive Plus C2TE Vitrified & Wall Tile Adhesive",
+    "seoTitle": "Berger HomeShield Tile Adhesive Plus Vitrified Tile Mortar (20kg)",
+    "seoDescription": "Order Berger HomeShield Tile Adhesive Plus (20kg) high-strength slip-resistant polymer adhesive for vitrified tiles, ceramic walls & tile-on-tile.",
+    "seoKeywords": "Berger HomeShield Tile Adhesive Plus 20kg, vitrified tile adhesive price, tile on tile glue",
+    "description": "Polymer modified, ready mixed, cementitious adhesive.Ideal to be used in both dry and wet areas like kitchen & bathroom. It is classified as C2 T according to EN 12004:2012 and Type 2T according to IS 15477:2019",
+    "brand": "Berger Paints",
+    "topCategory": "Home Paint",
+    "subCategory": "Tile Adhesives",
+    "price": "₹ 620.00",
+    "sizes": [
+      20
+    ],
+    "sizePrices": {
+      "20": 620
+    },
+    "unit": "kg",
+    "properties": [
+      "Enhanced polymer-modified adhesive for vitrified & low-porosity tiles",
+      "Non-sag, slip-resistant grip for vertical wall tiling & tile-on-tile",
+      "Extended open time makes aligning large floor tiles effortless",
+      "Supplied in 20kg bag"
+    ],
+    "popular": true,
+    "isAuthorised": true,
+    "rating": 4.9,
+    "reviews": 76,
+    "image": "https://images.bergerpaints.com/s3fs-public/2024-06/Tile%20Adhesive%20Plus%20rev.png?VersionId=b092p71OJFmdh_eDYqbJuqUSi8cv0vRe",
+    "slug": "berger-homeshield-tile-adhesive-plus-c2te-vitrified-wall-tile-adhesive"
+  },
+  {
+    "id": 10374,
+    "name": "Berger HomeShield Wonder-Flex Deformable Large-Format Stone & Tile Adhesive",
+    "seoTitle": "Berger HomeShield Wonder-Flex Large Format Tile Adhesive (20kg)",
+    "seoDescription": "Buy Berger HomeShield Wonder-Flex (20kg) high-polymer deformable adhesive for large-format porcelain slabs, natural marble, granite & exterior cladding.",
+    "seoKeywords": "Berger HomeShield Wonder-Flex, large format tile stone adhesive 20kg, marble granite adhesive",
+    "description": "Wonder-Flex is two components polyurethane based 100% solid rection adhesive with no vertical slip. It can be used on deformable and non-absorbent surfaces.",
+    "brand": "Berger Paints",
+    "topCategory": "Home Paint",
+    "subCategory": "Tile Adhesives",
+    "price": "₹ 1150.00",
+    "sizes": [
+      20
+    ],
+    "sizePrices": {
+      "20": 1150
+    },
+    "unit": "kg",
+    "properties": [
+      "Highly deformable S1-class polymer adhesive for large slabs & natural stone",
+      "Absorbs thermal & substrate vibration on exterior facades & balconies",
+      "High shear bond holds heavy granite, marble & vitrified slabs safely",
+      "Supplied in 20kg heavy-duty bag"
+    ],
+    "popular": false,
+    "isAuthorised": true,
+    "rating": 4.8,
+    "reviews": 99,
+    "image": "https://images.bergerpaints.com/s3fs-public/2024-06/Wonder%20Flex%20rev.png?VersionId=NK7qnPo8JwZbSHE0mY6KRvsAHIae47ut",
+    "slug": "berger-homeshield-wonder-flex-deformable-large-format-stone-tile-adhesive"
+  },
+  {
+    "id": 10375,
+    "name": "Berger HomeShield Tile Bond Hi-Flex Flexible Polymer Tile & Stone Adhesive",
+    "seoTitle": "Berger HomeShield Tile Bond Hi-Flex Flexible Tile Adhesive (20kg)",
+    "seoDescription": "Order Berger HomeShield Tile Bond Hi-Flex (20kg) flexible polymer-fortified adhesive for swimming pools, submerged wet zones & vitrified stone tiles.",
+    "seoKeywords": "Berger Tile Bond Hi-Flex, flexible swimming pool tile adhesive 20kg, vitrified wall adhesive",
+    "description": "High performance, highly polymer modified, Slip resistant, flexible cementitious adhesive. Ideal to fix any format of tiles & stones over both dry and wet areas and areas prone to vibrations . It is classified as C2 T E S1 according to EN 12004:2012 and Type 4T S1 according to IS 15477:2019",
+    "brand": "Berger Paints",
+    "topCategory": "Home Paint",
+    "subCategory": "Tile Adhesives",
+    "price": "₹ 890.00",
+    "sizes": [
+      20
+    ],
+    "sizePrices": {
+      "20": 890
+    },
+    "unit": "kg",
+    "properties": [
+      "High-flexibility polymer adhesive ideal for wet areas & swimming pools",
+      "Resists thermal expansion & water immersion without losing bond strength",
+      "Suitable for interior/exterior vitrified tiles, glass mosaic & stone",
+      "Supplied in 20kg bag"
+    ],
+    "popular": false,
+    "isAuthorised": true,
+    "rating": 4.8,
+    "reviews": 122,
+    "image": "https://images.bergerpaints.com/s3fs-public/2024-06/Tile%20Bond%20Hi-Flex.png?VersionId=fnXXomjP.yklJxzkX4ePuRENsLU3nwRN",
+    "slug": "berger-homeshield-tile-bond-hi-flex-flexible-polymer-tile-stone-adhesive"
+  },
+  {
+    "id": 10376,
+    "name": "Berger HomeShield Tile Bond Anti-Slip Vertical Wall & Floor Tile Adhesive",
+    "seoTitle": "Berger HomeShield Tile Bond Anti-Slip Wall Tile Adhesive (20kg)",
+    "seoDescription": "Buy Berger HomeShield Tile Bond Anti-Slip (20kg) zero-slip thixotropic cementitious adhesive for hassle-free vertical wall & bathroom tiling.",
+    "seoKeywords": "Berger Tile Bond Anti-Slip, vertical wall tile adhesive 20kg, non sag tile fixing mortar",
+    "description": "High performance, polymer modified, ready mixed, Slip resistant cementitious adhesive. Ideal to fix any type of tiles & stones over both dry and wet areas like saunas and swimming pools. It is classified as C2 T E according to EN 12004:2012 and Type 3T according to IS 15477:2019",
+    "brand": "Berger Paints",
+    "topCategory": "Home Paint",
+    "subCategory": "Tile Adhesives",
+    "price": "₹ 540.00",
+    "sizes": [
+      20
+    ],
+    "sizePrices": {
+      "20": 540
+    },
+    "unit": "kg",
+    "properties": [
+      "Zero vertical slip formula holds wall tiles immediately without spacers sliding",
+      "Smooth creamy consistency spreads easily with notched trowel",
+      "High water resistance for bathroom, kitchen & balcony walls",
+      "Supplied in 20kg bag"
+    ],
+    "popular": false,
+    "isAuthorised": true,
+    "rating": 4.8,
+    "reviews": 145,
+    "image": "https://images.bergerpaints.com/s3fs-public/2024-05/Tile%20Bond%20Anti-slip%20pack%20copy.png?VersionId=El2v53EvhyIIfwP8WEhUDr.5JlohYzRO",
+    "slug": "berger-homeshield-tile-bond-anti-slip-vertical-wall-floor-tile-adhesive"
+  },
+  {
+    "id": 10377,
+    "name": "Berger HomeShield Tile Grout Polymer-Modified Water-Resistant Tile Joint Filler",
+    "seoTitle": "Berger HomeShield Tile Grout Polymer Tile Joint Filler (1kg)",
+    "seoDescription": "Buy Berger HomeShield Tile Grout (1kg / 5kg) unsanded polymer-modified cementitious tile joint filler resisting stains, shrinkage & cracking.",
+    "seoKeywords": "Berger HomeShield Tile Grout 1kg price, waterproof cement tile grout Coimbatore",
+    "description": "Berger's cementitious tile joint filler, HS Tile Grout is a ready-mixed and flexible cement-based powder with additives to improve workability and water resistance. Its formulation also reduces shrinkage and makes it non-sagging for vertical surfaces.",
+    "brand": "Berger Paints",
+    "topCategory": "Home Paint",
+    "subCategory": "Tile Adhesives",
+    "price": "₹ 110.00",
+    "sizes": [
+      1,
+      5
+    ],
+    "sizePrices": {
+      "1": 110,
+      "5": 495
+    },
+    "unit": "kg",
+    "properties": [
+      "Polymer-modified non-shrink cementitious tile joint grout (1–5mm joints)",
+      "Water-repellent & anti-fungal finish prevents blackened bathroom joints",
+      "Smooth crack-free filling for ceramic, vitrified & stone tiles",
+      "Available in 1kg pouch and 5kg pack"
+    ],
+    "popular": true,
+    "isAuthorised": true,
+    "rating": 4.9,
+    "reviews": 168,
+    "image": "https://images.bergerpaints.com/s3fs-public/2024-06/Tile%20Grout%20-%20%20279%20x%20270_1.png?VersionId=iG2sIl8vtylAYC3NEXz58yI17HcgDi4A",
+    "slug": "berger-homeshield-tile-grout-polymer-modified-water-resistant-tile-joint-filler"
+  },
+  {
+    "id": 10378,
+    "name": "Berger HomeShield Tile Cleaner Rapid Cement Stain & Efflorescence Remover",
+    "seoTitle": "Berger HomeShield Tile Cleaner Cement Stain Remover (1L / 5L)",
+    "seoDescription": "Order Berger HomeShield Tile Cleaner (1L / 5L) fast-acting acid-balanced cleaner to remove cement haze, hard-water scale & rust stains from tiles.",
+    "seoKeywords": "Berger HomeShield Tile Cleaner 1L price, tile grout haze remover, bathroom floor stain cleaner",
+    "description": "Berger's high-performing tile and sanitary cleaner is used to remove cementitious stains from tile surfaces and grouts. It is also specially formulated to clear out old mineral deposits, body oil blemishes and soap scum that appear in pools, spas and bathrooms. It can also be used to clear metal marks under gas cylinders and heavy deposits of.",
+    "brand": "Berger Paints",
+    "topCategory": "Home Paint",
+    "subCategory": "Tile Adhesives",
+    "price": "₹ 195.00",
+    "sizes": [
+      1,
+      5
+    ],
+    "sizePrices": {
+      "1": 195,
+      "5": 890
+    },
+    "unit": "L",
+    "properties": [
+      "Rapidly removes post-laying cement haze, lime scale & soap scum",
+      "Safe for glazed ceramic, vitrified & porcelain floor and wall tiles",
+      "Restores original tile brightness without dulling tile glaze",
+      "Available in 1L bottle and 5L bulk can"
+    ],
+    "popular": true,
+    "isAuthorised": true,
+    "rating": 4.9,
+    "reviews": 51,
+    "image": "https://images.bergerpaints.com/s3fs-public/2024-01/Tile%20Cleaner-PhotoRoom.png-PhotoRoom.png?VersionId=SzaTAPpN4Q3NJMWBqLjDGUg32rBonIkn",
+    "slug": "berger-homeshield-tile-cleaner-rapid-cement-stain-efflorescence-remover"
+  },
+  {
+    "id": 10379,
+    "name": "Berger HomeShield Jointseal Super GP Acetoxy Silicone Glass & Gap Sealant",
+    "seoTitle": "Berger HomeShield Jointseal Super GP Silicone Sealant (280ml)",
+    "seoDescription": "Buy Berger HomeShield Jointseal Super GP (280ml cartridge) general-purpose acetoxy silicone sealant for glass, windows, sinks & sanitary gaps.",
+    "seoKeywords": "Berger Jointseal Super GP, acetoxy silicone sealant 280ml price, glass window sealant",
+    "description": "HomeShield Jointseal Super GP is single-component silicone sealant that cures with moisture to create a flexible, durable seal. Ideal for construction and glazing, it sticks well to glass, tiles, and aluminum, and resists extreme temperatures.",
+    "brand": "Berger Paints",
+    "topCategory": "Adhesives",
+    "subCategory": "Contact Adhesives",
+    "price": "₹ 195.00",
+    "sizes": [
+      280
+    ],
+    "sizePrices": {
+      "280": 195
+    },
+    "unit": "ml",
+    "properties": [
+      "Fast-curing one-part acetoxy silicone sealant with permanent elasticity",
+      "Waterproof & UV-resistant seal for glass, ceramic, aluminium & tiles",
+      "Non-sag formula ideal for bathroom sinks, kitchen counters & window frames",
+      "Standard 280ml caulking gun cartridge"
+    ],
+    "popular": true,
+    "isAuthorised": true,
+    "rating": 4.9,
+    "reviews": 74,
+    "image": "https://images.bergerpaints.com/s3fs-public/2024-10/HomeShield%20Jointseal%20Super%20GP%20130%20x%20137%20px%20%281%29.png?VersionId=9Tev8F.0frTYnNOQj2.pw1ypovDVRcdC",
+    "slug": "berger-homeshield-jointseal-super-gp-acetoxy-silicone-glass-gap-sealant"
+  },
+  {
+    "id": 10380,
+    "name": "Berger HomeShield Jointseal Master AS Paintable Acrylic Gap & Crack Sealant",
+    "seoTitle": "Berger HomeShield Jointseal Master AS Acrylic Sealant (300ml)",
+    "seoDescription": "Order Berger HomeShield Jointseal Master AS (300ml) non-sag paintable acrylic gap sealant for door frames, skirting boards & interior wall cracks.",
+    "seoKeywords": "Berger Jointseal Master AS, paintable acrylic gap sealant 300ml, door window frame filler",
+    "description": "HomeShield Jointseal Master AS is a versatile, non-sag acrylic sealant that forms a durable, flexible compound when exposed to air. It's perfect for creating long-lasting, elastic seals.",
+    "brand": "Berger Paints",
+    "topCategory": "Adhesives",
+    "subCategory": "Contact Adhesives",
+    "price": "₹ 175.00",
+    "sizes": [
+      300
+    ],
+    "sizePrices": {
+      "300": 175
+    },
+    "unit": "ml",
+    "properties": [
+      "Versatile non-sag acrylic sealant that can be painted over seamlessly",
+      "Low-odour, solvent-free formula safe for indoor residential use",
+      "Seals perimeter gaps around wooden/uPVC frames, cornices & baseboards",
+      "Standard 300ml cartridge for smooth gunning"
+    ],
+    "popular": false,
+    "isAuthorised": true,
+    "rating": 4.8,
+    "reviews": 97,
+    "image": "https://images.bergerpaints.com/s3fs-public/2024-09/HomeShield%20Jointseal%20Master%20AS%20600%20x%20600%20px.png?VersionId=D6Xkjr2VzsduyEEhgPQ0zs5qNO_1vgNY",
+    "slug": "berger-homeshield-jointseal-master-as-paintable-acrylic-gap-crack-sealant"
+  },
+  {
+    "id": 10381,
+    "name": "Berger HomeShield Jointseal Super NU Neutral Cure Weatherproof Silicone Sealant",
+    "seoTitle": "Berger HomeShield Jointseal Super NU Neutral Silicone (280ml)",
+    "seoDescription": "Buy Berger HomeShield Jointseal Super NU (280ml) non-corrosive neutral cure silicone sealant for uPVC windows, ACP sheets, mirrors & metal facades.",
+    "seoKeywords": "Berger Jointseal Super NU, neutral silicone sealant 280ml price, uPVC ACP weather sealant",
+    "description": "HomeShield Jointseal Super NU is a single-component silicone sealant that cures with moisture to form a flexible, durable seal. Ideal for general sealing and glazing, it sticks well to glass, wood, metal, masonry, and plastics, and is safe for use on bare metals.",
+    "brand": "Berger Paints",
+    "topCategory": "Adhesives",
+    "subCategory": "Contact Adhesives",
+    "price": "₹ 265.00",
+    "sizes": [
+      280
+    ],
+    "sizePrices": {
+      "280": 265
+    },
+    "unit": "ml",
+    "properties": [
+      "Non-corrosive neutral-cure silicone safe on uPVC, mirrors, ACP & coated metals",
+      "Outstanding UV, ozone & extreme monsoon weatherproofing durability",
+      "Low odour with high movement capability for facade glazing & roofing",
+      "Standard 280ml cartridge"
+    ],
+    "popular": true,
+    "isAuthorised": true,
+    "rating": 4.9,
+    "reviews": 120,
+    "image": "https://images.bergerpaints.com/s3fs-public/2024-10/HomeShield%20Jointseal%20Super%20NU%20130%20x%20137%20px%20%281%29.png?VersionId=WTXdSAv0TQprhfEjj7utoLSCmPma5Tln",
+    "slug": "berger-homeshield-jointseal-super-nu-neutral-cure-weatherproof-silicone-sealant"
+  },
+  {
+    "id": 10382,
+    "name": "Berger Woodkeeper 1K PU Single-Pack Clear Polyurethane Wood Polish",
+    "seoTitle": "Berger Woodkeeper 1K PU Clear Wood Polish (1L / 4L) | Buy",
+    "seoDescription": "Buy Berger Woodkeeper 1K PU (0.5L / 1L / 4L) easy-to-apply single-pack interior & exterior polyurethane wood finish for doors, railings & furniture.",
+    "seoKeywords": "Berger Woodkeeper 1K PU price 1L 4L, single pack PU wood polish Coimbatore",
+    "description": "For indoor furniture, external doors, balconies, and railings, Woodkeeper 1K PU wood paint colours provide an easy-to-apply coating that strikes the perfect mix between durability and flexibility. Available options are Natural Matt & Gloss, Interior Teak, Walnut & Oak yellow Transparent colors with a shelf life of 36 months.",
+    "brand": "Berger Paints",
+    "topCategory": "Home Paint",
+    "subCategory": "Wood Finishes",
+    "price": "₹ 245.00",
+    "sizes": [
+      0.5,
+      1,
+      4
+    ],
+    "sizePrices": {
+      "1": 445,
+      "4": 1680,
+      "0.5": 245
+    },
+    "unit": "L",
+    "properties": [
+      "Ready-to-use 1K Polyurethane needs no hardener mixing — brush or spray",
+      "Tough scratch, stain & water resistance for indoor furniture & exterior doors",
+      "Enhances rich natural timber grain in Gloss & Matt finishes",
+      "Available in 500ml, 1L and 4L tins"
+    ],
+    "popular": true,
+    "isAuthorised": true,
+    "rating": 4.9,
+    "reviews": 143,
+    "image": "https://images.bergerpaints.com/s3fs-public/2023-07/Woodkeeper%201K%20PU%20can.png",
+    "slug": "berger-woodkeeper-1k-pu-single-pack-clear-polyurethane-wood-polish"
+  },
+  {
+    "id": 10383,
+    "name": "Berger Woodkeeper Wood Stainer Transparent Timber Grain Colourant",
+    "seoTitle": "Berger Woodkeeper Wood Stainer Teak & Walnut (100ml / 500ml)",
+    "seoDescription": "Order Berger Woodkeeper Wood Stainer (100ml / 500ml) transparent wood stain in Teak, Walnut, Mahogany & Rosewood to enrich natural wood grain.",
+    "seoKeywords": "Berger Woodkeeper Wood Stainer, teak walnut wood stain price, timber grain colourant",
+    "description": "Berger Wood Stainer is available in transparent colours for interior and exterior applications, enhancing the natural grain patterns and aesthetics of wood. Interior shades include Walnut, Teak, Rosewood, Mahogany, Oak, Red Brown, Ebony Black, and Dark Walnut, while exterior shades include Black, Teak, Walnut, Dark Walnut, and Rosewood. It is easy to.",
+    "brand": "Berger Paints",
+    "topCategory": "Home Paint",
+    "subCategory": "Wood Finishes",
+    "price": "₹ 95.00",
+    "sizes": [
+      100,
+      500
+    ],
+    "sizePrices": {
+      "100": 95,
+      "500": 340
+    },
+    "unit": "ml",
+    "properties": [
+      "High-transparency micro-pigments colour wood without hiding natural grain",
+      "Inter-mixable shades (Teak, Walnut, Rosewood, Wenge, Oak) for custom tones",
+      "Compatible under Melamine, NC, 1K PU & 2K Imperia PU clear coats",
+      "Available in 100ml and 500ml bottles"
+    ],
+    "popular": true,
+    "isAuthorised": true,
+    "rating": 4.9,
+    "reviews": 166,
+    "image": "https://images.bergerpaints.com/s3fs-public/2023-07/woodkeeper%20wood%20stainer%20can.png",
+    "slug": "berger-woodkeeper-wood-stainer-transparent-timber-grain-colourant"
+  },
+  {
+    "id": 10384,
+    "name": "Berger Woodkeeper Fill-O-Dent Ready-to-Use Wood Pore & Dent Filler",
+    "seoTitle": "Berger Woodkeeper Fill-O-Dent Wood Filler (500g / 1kg) | Buy",
+    "seoDescription": "Buy Berger Woodkeeper Fill-O-Dent (0.5kg / 1kg) smooth water-based wood dent & grain filler in Teak & Walnut shades for flawless polishing prep.",
+    "seoKeywords": "Berger Woodkeeper Fill-O-Dent, wood dent filler putty 1kg price, teak walnut wood filler",
+    "description": "Available in attractive shades like Teak and Walnut, Berger Fill-O-Dent is the answer to all wall imperfections. Cover up cracks on interior & exterior surfaces with its superior masking technology.",
+    "brand": "Berger Paints",
+    "topCategory": "Home Paint",
+    "subCategory": "Wood Finishes",
+    "price": "₹ 135.00",
+    "sizes": [
+      0.5,
+      1
+    ],
+    "sizePrices": {
+      "1": 245,
+      "0.5": 135
+    },
+    "unit": "kg",
+    "properties": [
+      "Fills nail holes, surface dents & open wood pores smoothly in one pass",
+      "Quick drying and effortless sanding for mirror-smooth wood polishing",
+      "Available in natural Teak & Walnut shades matching Indian timbers",
+      "Compatible with Melamine, NC & PU wood finishes"
+    ],
+    "popular": false,
+    "isAuthorised": true,
+    "rating": 4.8,
+    "reviews": 49,
+    "image": "https://images.bergerpaints.com/s3fs-public/2023-08/woodkeeper%20fil-o-dent%20can.png",
+    "slug": "berger-woodkeeper-fill-o-dent-ready-to-use-wood-pore-dent-filler"
+  },
+  {
+    "id": 10385,
+    "name": "Berger WoodKeeper Ezee Hand Polish Single-Pack Fast-Drying Wood Finish",
+    "seoTitle": "Berger WoodKeeper Ezee Hand Polish (1L / 4L) | Buy Online",
+    "seoDescription": "Order Berger WoodKeeper Ezee Hand Polish (1L / 4L) ready-to-use solvent-based interior wood polish for effortless hand-rag & brush application.",
+    "seoKeywords": "Berger WoodKeeper Ezee Hand Polish, ready made wood polish 1L price, French polish alternative",
+    "description": "WoodKeeper Ezee Hand Polish is a one component solvent based interior wood coating or wood polishing product that offers a glossy look to your interior woodwork. The application process of this product is easy as it can be applied by brush & cloth with minimum fuss. One can get furniture coated easily, making it a great furniture polish.",
+    "brand": "Berger Paints",
+    "topCategory": "Home Paint",
+    "subCategory": "Wood Finishes",
+    "price": "₹ 310.00",
+    "sizes": [
+      1,
+      4
+    ],
+    "sizePrices": {
+      "1": 310,
+      "4": 1180
+    },
+    "unit": "L",
+    "properties": [
+      "One-component solvent-based interior wood polish for quick hand application",
+      "Delivers rich warm sheen far more durable than traditional French polish",
+      "Fast drying reduces dust pick-up during on-site furniture polishing",
+      "Available in 1L and 4L packs"
+    ],
+    "popular": false,
+    "isAuthorised": true,
+    "rating": 4.8,
+    "reviews": 72,
+    "image": "https://images.bergerpaints.com/s3fs-public/2024-08/Wood%20Finishes%20Category%20Page%28CAN%20SHOT%29%20-%20128%20x%20137%202x%20%281%29_1.png?VersionId=uLPiACr_hu8HsujQLogcsMEzNS93CRei",
+    "slug": "berger-woodkeeper-ezee-hand-polish-single-pack-fast-drying-wood-finish"
+  },
+  {
+    "id": 10386,
+    "name": "Berger Wood Protektor Exterior Weatherproof Oil & Deck Wood Coating",
+    "seoTitle": "Berger Wood Protektor Exterior Timber & Deck Coating (1L / 4L)",
+    "seoDescription": "Buy Berger Wood Protektor (1L / 4L) penetrating exterior timber & deck protective finish shielding outdoor wood from rain, UV rays & fungal decay.",
+    "seoKeywords": "Berger Wood Protektor, exterior wood deck polish 1L 4L, outdoor wooden pergola coating",
+    "description": "Whether you need to protect a deck, fence, or any other wooden structure, this product is the perfect choice. With its easy application and non-color-changing formula, you can ensure that your wood will stay beautiful and protected for years to come. Don't let fungus, borers, or termites destroy your wood – protect it with this powerful preservative.",
+    "brand": "Berger Paints",
+    "topCategory": "Home Paint",
+    "subCategory": "Wood Finishes",
+    "price": "₹ 680.00",
+    "sizes": [
+      1,
+      4
+    ],
+    "sizePrices": {
+      "1": 680,
+      "4": 2590
+    },
+    "unit": "L",
+    "properties": [
+      "Engineered for outdoor wooden decks, pergolas, fences & garden furniture",
+      "Penetrating UV & water-repellent shield resists cracking and peeling",
+      "Protects exterior timber against monsoon moisture & fungal discoloration",
+      "Available in 1L and 4L tins"
+    ],
+    "popular": false,
+    "isAuthorised": true,
+    "rating": 4.8,
+    "reviews": 95,
+    "image": "https://images.bergerpaints.com/s3fs-public/2023-07/Wood%20Protektor%20can.png",
+    "slug": "berger-wood-protektor-exterior-weatherproof-oil-deck-wood-coating"
+  },
+  {
+    "id": 10387,
+    "name": "Berger Melamine 24 Carat Advanced Two-Pack High-Build Wood Finish",
+    "seoTitle": "Berger Melamine 24 Carat Advanced 2K Wood Finish (1L / 4L)",
+    "seoDescription": "Buy Berger Melamine 24 Carat Advanced (1L / 4L) premium acid-catalysed 2K interior wood finish in mirror Gloss & silky Matt for luxury furniture.",
+    "seoKeywords": "Berger Melamine 24 Carat price 1L 4L, 2K melamine wood polish Coimbatore",
+    "description": "Whether you prefer a natural matte finish or a luxurious mirror-like gloss, Melamine 24 Carat offers the perfect solution. And for those who desire a satin finish, simply mix the gloss and matte options. Elevate your interior spaces with the outstanding touch and feel of Melamine 24 Carat, the premium choice for wood finishing.",
+    "brand": "Berger Paints",
+    "topCategory": "Home Paint",
+    "subCategory": "Wood Finishes",
+    "price": "₹ 375.00",
+    "sizes": [
+      1,
+      4
+    ],
+    "sizePrices": {
+      "1": 375,
+      "4": 1420
+    },
+    "unit": "L",
+    "properties": [
+      "Premium two-pack acid-catalysed melamine finish with high film clarity",
+      "Resists household beverage spills, scratches & heat marks on dining tables",
+      "Available in brilliant mirror-like Gloss and silky natural Matt finishes",
+      "Supplied with matching hardener in 1L and 4L packs"
+    ],
+    "popular": true,
+    "isAuthorised": true,
+    "rating": 4.9,
+    "reviews": 118,
+    "image": "https://images.bergerpaints.com/s3fs-public/2026-10/Berger%20Woodkeeper%20Melamine%2024%20carat%20Adv%20Can_new.png?VersionId=ZVN3cb35ArESQ5KIj7nCaY1QjBCIbwJK",
+    "slug": "berger-melamine-24-carat-advanced-two-pack-high-build-wood-finish"
+  },
+  {
+    "id": 10388,
+    "name": "Berger Rainbow Plus Clear Protective Polyurethane Wood Coating",
+    "seoTitle": "Berger Rainbow Plus Clear Polyurethane Wood Coating (1L / 4L)",
+    "seoDescription": "Order Berger Rainbow Plus (1L / 4L) plasticizer-balanced clear protective wood coating offering tough flexibility & gloss retention for furniture.",
+    "seoKeywords": "Berger Rainbow Plus wood coating, clear PU furniture polish 1L 4L, Berger wood finish",
+    "description": "Berger Rainbow coating is equipped with plasticizers to strike an optimum balance of toughness & flexibility & with compatibilizers to offer shades with crystal clear hues. Once applied, it truly makes your interior and exterior woodwork stand out.",
+    "brand": "Berger Paints",
+    "topCategory": "Home Paint",
+    "subCategory": "Wood Finishes",
+    "price": "₹ 495.00",
+    "sizes": [
+      1,
+      4
+    ],
+    "sizePrices": {
+      "1": 495,
+      "4": 1890
+    },
+    "unit": "L",
+    "properties": [
+      "Formulated with plasticizers for an ideal balance of toughness & flexibility",
+      "Resists hairline cracking caused by seasonal timber expansion",
+      "Enhances timber beauty with smooth, clear protective film",
+      "Available in 1L and 4L tins"
+    ],
+    "popular": false,
+    "isAuthorised": true,
+    "rating": 4.8,
+    "reviews": 141,
+    "image": "https://images.bergerpaints.com/s3fs-public/2026-10/Berger%20CAN_Rainbow%20Plus.png?VersionId=PiPFYnkbAct5HlIQDwq9oOylgjHnwX8k",
+    "slug": "berger-rainbow-plus-clear-protective-polyurethane-wood-coating"
+  },
+  {
+    "id": 10389,
+    "name": "Berger Imperia & Imperia Grande Clear 2K Italian Polyurethane Wood Finish",
+    "seoTitle": "Berger Imperia Grande Clear 2K Italian PU Wood Finish (1L/4L)",
+    "seoDescription": "Buy Berger Imperia & Imperia Grande Clear (1L / 4L) luxury Italian 2K PU clear wood finish for non-yellowing, scratch-proof interior & exterior wood.",
+    "seoKeywords": "Berger Imperia Grande Clear 2K PU, Italian PU wood finish 1L 4L price, luxury wood polish",
+    "description": "Imperia Grande Clear luxury polyurethane coatings is equipped with plasticizers to strike an optimum balance of toughness & flexibility, UV stabilizers to prevent yellowing of coating, silicones to evade rains & with antifungal agents.",
+    "brand": "Berger Paints",
+    "topCategory": "Home Paint",
+    "subCategory": "Wood Finishes",
+    "price": "₹ 790.00",
+    "sizes": [
+      1,
+      4
+    ],
+    "sizePrices": {
+      "1": 790,
+      "4": 3050
+    },
+    "unit": "L",
+    "properties": [
+      "Luxury Italian-technology 2K Polyurethane clear finish (Gloss & Matt)",
+      "Superior hardness, stain resistance & smooth velvety feel on veneer",
+      "Flexible film resists cracking on doors, wardrobes & designer furniture",
+      "Available in 1L and 4L Base + Hardener sets"
+    ],
+    "popular": true,
+    "isAuthorised": true,
+    "rating": 4.9,
+    "reviews": 164,
+    "image": "https://images.bergerpaints.com/s3fs-public/2024-06/Imperia%20clear%20and%20white_0.png?VersionId=e7aF07mhTAskMximlWU2bXVqE9YUo_U4",
+    "slug": "berger-imperia-imperia-grande-clear-2k-italian-polyurethane-wood-finish"
+  },
+  {
+    "id": 10390,
+    "name": "Berger Imperia & Imperia Grande Whites 2K Ultra-White PU Wood & MDF Paint",
+    "seoTitle": "Berger Imperia Grande Whites 2K PU MDF & Wood Paint (1L / 4L)",
+    "seoDescription": "Order Berger Imperia & Imperia Grande Whites (1L / 4L) ultra-white non-yellowing 2K PU pigmented finish for modular kitchens, wardrobes & MDF.",
+    "seoKeywords": "Berger Imperia Grande Whites, white 2K PU paint for MDF wardrobes, non yellowing white PU",
+    "description": "Imperia & Imperia Grande Whites offer luxurious Polyurethane coatings that provide ultra-white shades for your MDF and particle board furniture. These coatings match the snow-white of your walls, creating a trend-setting look for your room with options in both matte and gloss finishes. Additionally, Imperia & Imperia Grande combine toughness, fade.",
+    "brand": "Berger Paints",
+    "topCategory": "Home Paint",
+    "subCategory": "Wood Finishes",
+    "price": "₹ 860.00",
+    "sizes": [
+      1,
+      4
+    ],
+    "sizePrices": {
+      "1": 860,
+      "4": 3320
+    },
+    "unit": "L",
+    "properties": [
+      "Ultra-white non-yellowing pigmented 2K PU coating for MDF & solid wood",
+      "Ideal for luxury modular kitchen shutters, wardrobes & modern cabinetry",
+      "Scratch, moisture & household chemical resistant factory-like finish",
+      "Available in 1L and 4L two-pack sets"
+    ],
+    "popular": true,
+    "isAuthorised": true,
+    "rating": 4.9,
+    "reviews": 47,
+    "image": "https://images.bergerpaints.com/s3fs-public/2024-06/Imperia%20clear%20and%20white_1.png?VersionId=HRFrCRoMzUNm0U1gv0iGgwMbZqGT1iL7",
+    "slug": "berger-imperia-imperia-grande-whites-2k-ultra-white-pu-wood-mdf-paint"
+  },
+  {
+    "id": 10391,
+    "name": "Berger Imperia Breathe Easy Low-VOC Anti-Microbial Water-Based PU Wood Finish",
+    "seoTitle": "Berger Imperia Breathe Easy Water-Based PU Wood Finish (1L/4L)",
+    "seoDescription": "Buy Berger Imperia Breathe Easy (1L / 4L) German-technology non-toxic, low-odour, anti-microbial water-based PU wood coating for healthy homes.",
+    "seoKeywords": "Berger Imperia Breathe Easy, water based PU wood polish, low VOC non toxic wood finish",
+    "description": "Formulated with Superior German Technology, Berger Imperia Breathe Easy is a non-toxic and anti-microbial solution for your wooden surfaces. Secure and embellish your hotels or offices with this finishing to improve the air quality and extend the life of your interior & exterior surfaces, including walls and wooden floors.",
+    "brand": "Berger Paints",
+    "topCategory": "Home Paint",
+    "subCategory": "Wood Finishes",
+    "price": "₹ 920.00",
+    "sizes": [
+      1,
+      4
+    ],
+    "sizePrices": {
+      "1": 920,
+      "4": 3550
+    },
+    "unit": "L",
+    "properties": [
+      "German-technology water-based PU — non-toxic, low-VOC & virtually odourless",
+      "Anti-microbial surface protection ideal for children’s rooms & dining tables",
+      "Non-yellowing crystal clarity preserves light-toned ash, oak & beech wood",
+      "Fast drying; available in 1L and 4L packs"
+    ],
+    "popular": false,
+    "isAuthorised": true,
+    "rating": 4.8,
+    "reviews": 70,
+    "image": "https://images.bergerpaints.com/s3fs-public/2024-08/Imperia%20Breathe%20Easy%20-%20384%20x%20412.png?VersionId=_yqMok5q0cdr_Sfn7eKio0e7OLaNnShh",
+    "slug": "berger-imperia-breathe-easy-low-voc-anti-microbial-water-based-pu-wood-finish"
+  },
+  {
+    "id": 10392,
+    "name": "Berger Imperia Durakoat Crystal-Clear 2K Epoxy Casting & Tabletop Resin",
+    "seoTitle": "Berger Imperia Durakoat 2K Epoxy Casting Resin (4L) | Buy",
+    "seoDescription": "Order Berger Imperia Durakoat (4L) crystal-clear high-build two-component epoxy resin for river tables, wooden tabletops & thick designer castings.",
+    "seoKeywords": "Berger Imperia Durakoat, 2K epoxy casting resin river table India, clear tabletop epoxy",
+    "description": "Imperia Durakoat is a two-component, solvent-based interior wood coating that forms transparent casts and shapes when moulded. Tinted with transparent dyes, it creates coloured casts like a frozen river. After the first layer cures overnight, objects such as stone chips, twigs, and plastic aquatic models can be embedded before applying the second layer.",
+    "brand": "Berger Paints",
+    "topCategory": "Home Paint",
+    "subCategory": "Wood Finishes",
+    "price": "₹ 4150.00",
+    "sizes": [
+      4
+    ],
+    "sizePrices": {
+      "4": 4150
+    },
+    "unit": "L",
+    "properties": [
+      "High-clarity two-component epoxy resin for deep pours & glass-like tabletops",
+      "Self-levelling bubble-release chemistry creates mirror-gloss wood finishes",
+      "Tough chemical, water & heat-resistant bar-top durability",
+      "Supplied in 4L Resin + Hardener kit"
+    ],
+    "popular": false,
+    "isAuthorised": true,
+    "rating": 4.8,
+    "reviews": 93,
+    "image": "https://images.bergerpaints.com/s3fs-public/2024-08/Imperia%20Durakoat%20384%20x%20412%20%28updated%29%20.png?VersionId=pYU8Q_wSUI22yRxgleI8.CYOT7uRZrRn",
+    "slug": "berger-imperia-durakoat-crystal-clear-2k-epoxy-casting-tabletop-resin"
+  },
+  {
+    "id": 10393,
+    "name": "Berger Imperia Polyester 3K High-Build Mirror-Gloss Wood Coating System",
+    "seoTitle": "Berger Imperia Polyester 3K Mirror-Gloss Wood Finish (4L)",
+    "seoDescription": "Buy Berger Imperia Polyester (4L) three-component high-solids luxury wood finish delivering piano-grade mirror gloss & zero shrinkage on veneer.",
+    "seoKeywords": "Berger Imperia Polyester, 3K polyester wood polish India, piano gloss veneer finish",
+    "description": "Imperia Polyester is a 3-component product which offers a mirror like gloss with a high reflecting finish. It provides a glass slab finish on a flat wooden surface.",
+    "brand": "Berger Paints",
+    "topCategory": "Home Paint",
+    "subCategory": "Wood Finishes",
+    "price": "₹ 3650.00",
+    "sizes": [
+      4
+    ],
+    "sizePrices": {
+      "4": 3650
+    },
+    "unit": "L",
+    "properties": [
+      "Three-component unsaturated polyester system for ultra-deep piano gloss",
+      "Exceptional film build fills deep veneer pores with zero long-term shrinkage",
+      "Buffable to glass-like reflectivity for luxury interiors & hotel lobbies",
+      "Supplied in 4L complete Base + Accelerator + Catalyst system"
+    ],
+    "popular": false,
+    "isAuthorised": true,
+    "rating": 4.8,
+    "reviews": 116,
+    "image": "https://images.bergerpaints.com/s3fs-public/2023-07/imperia%20polyester%20can.png",
+    "slug": "berger-imperia-polyester-3k-high-build-mirror-gloss-wood-coating-system"
+  },
+  {
+    "id": 10394,
+    "name": "Berger Imperia Trendz 2K Acrylic PU Designer & Special-Effect Wood Finish",
+    "seoTitle": "Berger Imperia Trendz 2K Acrylic PU Designer Wood Finish (1L)",
+    "seoDescription": "Order Berger Imperia Trendz (1L / 4L) high-end 2K acrylic polyurethane designer & metallic special-effect coatings for statement furniture & panels.",
+    "seoKeywords": "Berger Imperia Trendz, designer PU wood finish, metallic special effect MDF coating",
+    "description": "Imperia Trendz is a collection of high-end acrylic 2k PU systems and designer finishes that will create awe and complement the interior home decor in a way that will surely catch everyone's eye.",
+    "brand": "Berger Paints",
+    "topCategory": "Home Paint",
+    "subCategory": "Wood Finishes",
+    "price": "₹ 980.00",
+    "sizes": [
+      1,
+      4
+    ],
+    "sizePrices": {
+      "1": 980,
+      "4": 3750
+    },
+    "unit": "L",
+    "properties": [
+      "High-end 2K acrylic PU designer & special-effect architectural finishes",
+      "Superior colour stability & non-yellowing clarity on furniture & wall panels",
+      "Smooth spray application for contemporary designer kitchens & doors",
+      "Available in 1L and 4L packs"
+    ],
+    "popular": false,
+    "isAuthorised": true,
+    "rating": 4.8,
+    "reviews": 139,
+    "image": "https://images.bergerpaints.com/s3fs-public/2024-12/Imperia-trendz-can-shot-1ltr.png?VersionId=rvQVKkhV82x1AXMM4aldTDCYDujtfyrV",
+    "slug": "berger-imperia-trendz-2k-acrylic-pu-designer-special-effect-wood-finish"
+  },
+  {
+    "id": 10395,
+    "name": "Berger Bison Wall Putty White Cement-Based Interior & Exterior Putty",
+    "seoTitle": "Berger Bison Wall Putty White Cement (20kg / 40kg) | Buy",
+    "seoDescription": "Buy Berger Bison Wall Putty (20kg / 40kg bag) superfine white cement wall putty for smooth, moisture-resistant interior & exterior plastered walls.",
+    "seoKeywords": "Berger Bison Wall Putty 40kg price, white cement wall putty Coimbatore, Bison putty dealer",
+    "description": "A powder-based cement putty, Bison Wall Putty is a unique blend of super fine cement with high-quality additives. Perfect for exterior and interior walls for a smooth, uniform surface.",
+    "brand": "Berger Paints",
+    "topCategory": "Home Paint",
+    "subCategory": "Primers",
+    "price": "₹ 440.00",
+    "sizes": [
+      20,
+      40
+    ],
+    "sizePrices": {
+      "20": 440,
+      "40": 820
+    },
+    "unit": "kg",
+    "properties": [
+      "Superfine white cement putty with polymer additives for extra smoothness",
+      "Strong adhesion & water resistance for both interior and exterior walls",
+      "Increases topcoat paint coverage & prevents premature flaking",
+      "Available in 20kg and 40kg bags"
+    ],
+    "popular": true,
+    "isAuthorised": true,
+    "rating": 4.9,
+    "reviews": 162,
+    "image": "https://images.bergerpaints.com/s3fs-public/2024-05/Bison%20wall%20putty%20222%20x%20239%20px_1.png?VersionId=vLlSVjFPYVCRbU2zattwJbQZoCiP5A4F",
+    "slug": "berger-bison-wall-putty-white-cement-based-interior-exterior-putty"
+  },
+  {
+    "id": 10396,
+    "name": "Berger Bison Levelling Putty Coarse Base-Coat Cement Plaster Leveller",
+    "seoTitle": "Berger Bison Levelling Putty Base-Coat Cement Putty (40kg)",
+    "seoDescription": "Order Berger Bison Levelling Putty (40kg) coarse white cement base-coat putty to rapidly level undulating plaster & rough concrete walls.",
+    "seoKeywords": "Berger Bison Levelling Putty 40kg, coarse wall levelling putty price, uneven wall putty",
+    "description": "Bison Levelling Putty is specifically formulated cement putty for a base coat. It smoothens the undulated substrate, provides weather resistance, and works on almost all uneven surfaces for a perfect paint application.",
+    "brand": "Berger Paints",
+    "topCategory": "Home Paint",
+    "subCategory": "Primers",
+    "price": "₹ 760.00",
+    "sizes": [
+      40
+    ],
+    "sizePrices": {
+      "40": 760
+    },
+    "unit": "kg",
+    "properties": [
+      "Specially graded cement base-coat putty flattens undulating wall plaster",
+      "Higher single-coat build thickness without sagging or hairline cracking",
+      "Ideal levelling base beneath Bison Wall Putty & luxury emulsions",
+      "Supplied in 40kg bag"
+    ],
+    "popular": false,
+    "isAuthorised": true,
+    "rating": 4.8,
+    "reviews": 45,
+    "image": "https://images.bergerpaints.com/s3fs-public/2024-06/Bison-levelling-putty.png?VersionId=Nm.yxYs.wAYZLRlkkhcwsxB0GAZK8Ahz",
+    "slug": "berger-bison-levelling-putty-coarse-base-coat-cement-plaster-leveller"
+  },
+  {
+    "id": 10397,
+    "name": "Berger Bison Flex Putty Crack-Resistant Flexible White Cement Wall Putty",
+    "seoTitle": "Berger Bison Flex Putty Crack-Resistant Wall Putty (20kg/40kg)",
+    "seoDescription": "Buy Berger Bison Flex Putty (20kg / 40kg) polymer-fortified flexible white cement wall putty that hides surface dents & prevents hairline cracks.",
+    "seoKeywords": "Berger Bison Flex Putty 40kg, flexible crack resistant wall putty, white cement putty India",
+    "description": "Say goodbye to cracks and dents with the Bison Flex Putty. This white cement putty covers the imperfections of your surface, delivering a smooth, clear finish and enhancing paint performance.",
+    "brand": "Berger Paints",
+    "topCategory": "Home Paint",
+    "subCategory": "Primers",
+    "price": "₹ 495.00",
+    "sizes": [
+      20,
+      40
+    ],
+    "sizePrices": {
+      "20": 495,
+      "40": 940
+    },
+    "unit": "kg",
+    "properties": [
+      "Flexible polymer-fortified white cement putty resists hairline cracking",
+      "Covers masonry undulations, pinholes & minor plaster dents effortlessly",
+      "High whiteness boosts brightness of interior & exterior emulsions",
+      "Available in 20kg and 40kg bags"
+    ],
+    "popular": false,
+    "isAuthorised": true,
+    "rating": 4.8,
+    "reviews": 68,
+    "image": "https://images.bergerpaints.com/s3fs-public/2023-08/BISON%20FLEX%20PUTTY%20can.png",
+    "slug": "berger-bison-flex-putty-crack-resistant-flexible-white-cement-wall-putty"
+  },
+  {
+    "id": 10398,
+    "name": "Berger Happy Wall Acrylic Putty Ready-to-Use Water-Based Interior Putty",
+    "seoTitle": "Berger Happy Wall Acrylic Putty (1kg / 5kg / 20kg) | Buy Online",
+    "seoDescription": "Buy Berger Happy Wall Acrylic Putty (1kg / 5kg / 20kg) ready-to-apply water-based acrylic wall putty for silky-smooth interior paint finishes.",
+    "seoKeywords": "Berger Happy Wall Acrylic Putty 20kg price, ready mix acrylic wall putty Coimbatore",
+    "description": "Happy Wall Acrylic Putty is a water based putty used on alkali resistant Primer, which provides rich, smooth finish when applied on masonry walls to fill substrate imperfections. Acrylic putty's unique design and butter like consistency ensures easy applicability, excellent fitting, levelling and sanding properties",
+    "brand": "Berger Paints",
+    "topCategory": "Home Paint",
+    "subCategory": "Primers",
+    "price": "₹ 95.00",
+    "sizes": [
+      1,
+      5,
+      20
+    ],
+    "sizePrices": {
+      "1": 95,
+      "5": 380,
+      "20": 1290
+    },
+    "unit": "kg",
+    "properties": [
+      "Ready-to-use smooth water-based acrylic putty — zero mixing mess",
+      "Butter-like workability fills fine wall pinholes over alkali-resistant primer",
+      "Fast drying and easy sanding for rich sheen interior emulsions",
+      "Available in 1kg, 5kg and 20kg buckets"
+    ],
+    "popular": true,
+    "isAuthorised": true,
+    "rating": 4.9,
+    "reviews": 91,
+    "image": "https://images.bergerpaints.com/s3fs-public/2025-01/happy-wall-acrylic-putty-can-shot.png?VersionId=DEfjkqKeuiOITt4Z__qrjXUt1Y2hbPFE",
+    "slug": "berger-happy-wall-acrylic-putty-ready-to-use-water-based-interior-putty"
+  },
+  {
+    "id": 10399,
+    "name": "Berger Silk Acrylic Putty Ultra-Smooth Luxury Interior Repainting Putty",
+    "seoTitle": "Berger Silk Acrylic Putty Luxury Interior Putty (5kg / 20kg)",
+    "seoDescription": "Order Berger Silk Acrylic Putty (5kg / 20kg) ultra-fine luxury interior acrylic wall putty engineered for Berger Silk Glamor & premium repainting.",
+    "seoKeywords": "Berger Silk Acrylic Putty 20kg price, luxury interior acrylic putty, repainting wall putty",
+    "description": "An ideal base coat for luxury and premium interior emulsion which is best in class for repainting surfaces.",
+    "brand": "Berger Paints",
+    "topCategory": "Home Paint",
+    "subCategory": "Primers",
+    "price": "₹ 440.00",
+    "sizes": [
+      5,
+      20
+    ],
+    "sizePrices": {
+      "5": 440,
+      "20": 1550
+    },
+    "unit": "kg",
+    "properties": [
+      "Ultra-smooth luxury acrylic putty tailored for high-sheen Silk emulsions",
+      "Best-in-class adhesion & coverage for interior wall repainting projects",
+      "Minimizes paint absorption so luxury topcoats achieve deeper gloss",
+      "Available in 5kg and 20kg buckets"
+    ],
+    "popular": false,
+    "isAuthorised": true,
+    "rating": 4.8,
+    "reviews": 114,
+    "image": "https://images.bergerpaints.com/s3fs-public/2025-01/silk-acylic-putty-can-shot.png?VersionId=swtha4x6K2tTO5zUq7nQM7sk3.CghGPF",
+    "slug": "berger-silk-acrylic-putty-ultra-smooth-luxury-interior-repainting-putty"
+  },
+  {
+    "id": 10400,
+    "name": "Berger Durocem Extra Waterproof White Cement-Based Exterior Wall Paint",
+    "seoTitle": "Berger Durocem Extra Waterproof Cement Paint (5kg / 25kg) | Buy",
+    "seoDescription": "Buy Berger Durocem Extra (5kg / 25kg) economical waterproof white cement paint for durable, weather-resistant compound walls & exteriors.",
+    "seoKeywords": "Berger Durocem Extra 25kg price, waterproof cement paint Coimbatore, exterior cement paint",
+    "description": "Durocem Extra is a unique product that supports beauty, durability, and affordability. It is made with white cement, pigments, extenders, and a few additives for interior and exterior surfaces or walls.",
+    "brand": "Berger Paints",
+    "topCategory": "Home Paint",
+    "subCategory": "Exterior Paint",
+    "price": "₹ 310.00",
+    "sizes": [
+      5,
+      25
+    ],
+    "sizePrices": {
+      "5": 310,
+      "25": 1190
+    },
+    "unit": "kg",
+    "properties": [
+      "White cement-based waterproof exterior paint with UV-stable pigments",
+      "Provides hard, breathable, weather-resistant coating on rough plaster",
+      "Economical protection for compound walls, boundary walls & outbuildings",
+      "Available in 5kg and 25kg bags"
+    ],
+    "popular": true,
+    "isAuthorised": true,
+    "rating": 4.9,
+    "reviews": 137,
+    "image": "https://images.bergerpaints.com/s3fs-public/2024-06/2.png?VersionId=JEkqGt_DuU8CdGeXQivSWOlmNftOV_4u",
+    "slug": "berger-durocem-extra-waterproof-white-cement-based-exterior-wall-paint"
+  },
+  {
+    "id": 10401,
+    "name": "Berger Durocem Neo Polymer-Modified Premium Waterproof Cement Paint",
+    "seoTitle": "Berger Durocem Neo Polymer Cement Paint (25kg) | Buy Online",
+    "seoDescription": "Order Berger Durocem Neo (25kg) polymer-modified premium cement paint for superior adhesion, chalk resistance & brighter exterior plastered walls.",
+    "seoKeywords": "Berger Durocem Neo 25kg, polymer modified cement paint price, exterior plastered wall paint",
+    "description": "Durocem Neo is a polymer modified premium quality cement paint suitable for application on concrete plastered surfaces. It has been specially designed for use on exterior and interior walls giving excellent coverage, hiding and durability.",
+    "brand": "Berger Paints",
+    "topCategory": "Home Paint",
+    "subCategory": "Exterior Paint",
+    "price": "₹ 1380.00",
+    "sizes": [
+      25
+    ],
+    "sizePrices": {
+      "25": 1380
+    },
+    "unit": "kg",
+    "properties": [
+      "Polymer-modified formulation reduces chalking & enhances water repellency",
+      "Superior adhesion and coverage on cured concrete & plastered exteriors",
+      "Resists monsoon algae and harsh tropical sunlight",
+      "Supplied in 25kg moisture-sealed bag"
+    ],
+    "popular": false,
+    "isAuthorised": true,
+    "rating": 4.8,
+    "reviews": 160,
+    "image": "https://images.bergerpaints.com/s3fs-public/2024-06/Durocem%20Neo%20279%20x%20270.png?VersionId=LH4zJ4Vnxt8a.7rFxSarzAdTpC83KCjt",
+    "slug": "berger-durocem-neo-polymer-modified-premium-waterproof-cement-paint"
+  },
+  {
+    "id": 10402,
+    "name": "Berger Luxol Lustre Solvent-Based Pearl Semi-Gloss Wall, Wood & Metal Paint",
+    "seoTitle": "Berger Luxol Lustre Pearl Semi-Gloss Paint (1L / 4L / 20L)",
+    "seoDescription": "Buy Berger Luxol Lustre (1L / 4L / 20L) washable solvent-based semi-gloss pearl finish paint for interior walls, doors, wood & metal surfaces.",
+    "seoKeywords": "Berger Luxol Lustre price 1L 4L, pearl lustre interior wall paint Coimbatore",
+    "description": "Berger Luxol Lustre is a solvent based luster paint for wood, metal and wall surfaces for interiors only. It gives a semi gloss film with stylish pearl like finish and high clean ability properties. On suitable roller application, it gives orange peel finish (dana finish).",
+    "brand": "Berger Paints",
+    "topCategory": "Home Paint",
+    "subCategory": "Enamel Paint",
+    "price": "₹ 410.00",
+    "sizes": [
+      1,
+      4,
+      20
+    ],
+    "sizePrices": {
+      "1": 410,
+      "4": 1580,
+      "20": 7450
+    },
+    "unit": "L",
+    "properties": [
+      "Rich pearl-like semi-gloss lustre finish for interior walls, wood & metal",
+      "Highly washable oil-based film wipes clean of tough household stains",
+      "Long-lasting durability ideal for hallways, stairwells & kitchens",
+      "Available in 1L, 4L and 20L tins"
+    ],
+    "popular": true,
+    "isAuthorised": true,
+    "rating": 4.9,
+    "reviews": 43,
+    "image": "https://images.bergerpaints.com/s3fs-public/2023-08/Luxol%20Lustre%20can.png",
+    "slug": "berger-luxol-lustre-solvent-based-pearl-semi-gloss-wall-wood-metal-paint"
+  },
+  {
+    "id": 10403,
+    "name": "Berger Luxol Metallics Lustrous Gold, Silver & Copper Metallic Paint",
+    "seoTitle": "Berger Luxol Metallics Gold & Silver Paint (500ml / 1L / 4L)",
+    "seoDescription": "Order Berger Luxol Metallics (0.5L / 1L / 4L) shimmering metallic finish paint in Gold, Silver & Copper for gates, grills, puja rooms & decor.",
+    "seoKeywords": "Berger Luxol Metallics gold paint price, metallic enamel paint 1L, gate grill gold paint",
+    "description": "Luxol Metallics offers a lustrous metallic finish that can be used for both exterior and interior surfaces, mainly on mild steel, wooden, and suitably prepared masonry surfaces. Formulated with specially designed proprietary polyurethane resins, it provides a long-lasting sheen with superior coverage.",
+    "brand": "Berger Paints",
+    "topCategory": "Home Paint",
+    "subCategory": "Enamel Paint",
+    "price": "₹ 340.00",
+    "sizes": [
+      0.5,
+      1,
+      4
+    ],
+    "sizePrices": {
+      "1": 640,
+      "4": 2450,
+      "0.5": 340
+    },
+    "unit": "L",
+    "properties": [
+      "Rich shimmering metallic lustre in Gold, Silver, Copper & Bronze shades",
+      "Suitable for both exterior & interior metal grills, gates, wood & masonry",
+      "Non-tarnishing weather-resistant metallic pigment film",
+      "Available in 500ml, 1L and 4L tins"
+    ],
+    "popular": true,
+    "isAuthorised": true,
+    "rating": 4.9,
+    "reviews": 66,
+    "image": "https://images.bergerpaints.com/s3fs-public/2025-07/1000323395.png?VersionId=gkyZ5r0ZnesjJUVUP5NI90EoBFhsb75n",
+    "slug": "berger-luxol-metallics-lustrous-gold-silver-copper-metallic-paint"
+  },
+  {
+    "id": 10404,
+    "name": "Berger Silk Breathe Easy Eco-Friendly Anti-Pollution Interior Luxury Emulsion",
+    "seoTitle": "Berger Silk Breathe Easy Eco-Friendly Luxury Paint (1L-20L)",
+    "seoDescription": "Buy Berger Silk Breathe Easy (1L / 4L / 10L / 20L) Singapore Green Label certified low-VOC anti-bacterial luxury interior emulsion that purifies air.",
+    "seoKeywords": "Berger Silk Breathe Easy price 1L 4L 20L, anti pollution interior paint Coimbatore",
+    "description": "Embrace eco-friendly paint for healthy homes. Berger Silk Breathe Easy reduces indoor air pollutants, earning Singapore Green Label Certification and Indian Medical Association approval.",
+    "brand": "Berger Paints",
+    "topCategory": "Home Paint",
+    "subCategory": "Interior Paint",
+    "price": "₹ 590.00",
+    "sizes": [
+      1,
+      4,
+      10,
+      20
+    ],
+    "sizePrices": {
+      "1": 590,
+      "4": 2290,
+      "10": 5590,
+      "20": 10850
+    },
+    "unit": "L",
+    "properties": [
+      "Reduces indoor formaldehyde & air pollutants — Singapore Green Label certified",
+      "Anti-bacterial & ultra-low VOC formulation ideal for kids & asthma-safe homes",
+      "Silky luxury sheen with superior washability & stain resistance",
+      "Available in 1L, 4L, 10L and 20L buckets"
+    ],
+    "popular": true,
+    "isAuthorised": true,
+    "rating": 4.9,
+    "reviews": 89,
+    "image": "https://images.bergerpaints.com/s3fs-public/2023-09/Silk%20BreatheEasy%20can%20%281%29.png?VersionId=tdrDAU2qc8Y8wqJOmOeWv8V6A6VLOACC",
+    "slug": "berger-silk-breathe-easy-eco-friendly-anti-pollution-interior-luxury-emulsion"
+  },
+  {
+    "id": 10405,
+    "name": "Berger Easy Clean Advanced Stain-Repellent Washable Interior Luxury Emulsion",
+    "seoTitle": "Berger Easy Clean Advanced Washable Interior Paint (1L-20L)",
+    "seoDescription": "Order Berger Easy Clean Advanced (1L / 4L / 10L / 20L) cross-linking washable interior emulsion engineered to wipe away stubborn wall stains easily.",
+    "seoKeywords": "Berger Easy Clean Advanced price 4L 20L, washable stain resistant interior paint India",
+    "description": "Easy Clean Advanced elevates your walls with a premium, rich finish. It brightens your space while easily cleaning stubborn stains from the walls with its Cross-Linking Polymers.",
+    "brand": "Berger Paints",
+    "topCategory": "Home Paint",
+    "subCategory": "Interior Paint",
+    "price": "₹ 495.00",
+    "sizes": [
+      1,
+      4,
+      10,
+      20
+    ],
+    "sizePrices": {
+      "1": 495,
+      "4": 1920,
+      "10": 4690,
+      "20": 9150
+    },
+    "unit": "L",
+    "properties": [
+      "Upgraded Cross-Linking Polymers make wiping crayons, coffee & food stains effortless",
+      "Rich luxurious soft-sheen finish brightens modern living spaces",
+      "High scrub resistance preserves colour vibrancy after repeated washing",
+      "Available in 1L, 4L, 10L and 20L packs"
+    ],
+    "popular": true,
+    "isAuthorised": true,
+    "rating": 4.9,
+    "reviews": 112,
+    "image": "https://images.bergerpaints.com/s3fs-public/2025-05/Pack_600x600_Pxl-04.png?VersionId=Uq5vhCPPJA.ysnwW7LfNaPEefvZ3UkwV",
+    "slug": "berger-easy-clean-advanced-stain-repellent-washable-interior-luxury-emulsion"
+  },
+  {
+    "id": 10406,
+    "name": "Berger Bison Acrylic Distemper Water-Based Smooth Matt Interior Wall Paint",
+    "seoTitle": "Berger Bison Acrylic Distemper Interior Paint (5kg / 10kg / 20kg)",
+    "seoDescription": "Buy Berger Bison Acrylic Distemper (5kg / 10kg / 20kg) 100% water-based acrylic co-polymer interior distemper with smooth matt finish & high whiteness.",
+    "seoKeywords": "Berger Bison Acrylic Distemper 20kg price, water based interior distemper Coimbatore",
+    "description": "Bison Acrylic Distemper Paint is a 100% water based acrylic co-polymer emulsion designed for interior walls. Available in both factory-made ready shades and in a tintable format, it gives surfaces an elegant and durable mat finish.",
+    "brand": "Berger Paints",
+    "topCategory": "Home Paint",
+    "subCategory": "Interior Paint",
+    "price": "₹ 330.00",
+    "sizes": [
+      5,
+      10,
+      20
+    ],
+    "sizePrices": {
+      "5": 330,
+      "10": 610,
+      "20": 1120
+    },
+    "unit": "kg",
+    "properties": [
+      "100% water-based acrylic co-polymer distemper for bright matt interiors",
+      "Superior whiteness, smooth finish & wash-resistance over ordinary limewash",
+      "Economical high-coverage choice for rental homes, ceilings & large projects",
+      "Available in 5kg, 10kg and 20kg buckets"
+    ],
+    "popular": true,
+    "isAuthorised": true,
+    "rating": 4.9,
+    "reviews": 135,
+    "image": "https://images.bergerpaints.com/s3fs-public/2023-04/bison-distemper-can.png",
+    "slug": "berger-bison-acrylic-distemper-water-based-smooth-matt-interior-wall-paint"
+  },
+  {
+    "id": 10407,
+    "name": "Berger Bison Plus Acrylic Distemper High-Coverage Washable Interior Paint",
+    "seoTitle": "Berger Bison Plus Acrylic Distemper (10kg / 20kg) | Buy Online",
+    "seoDescription": "Order Berger Bison Plus Acrylic Distemper (10kg / 20kg) new-age value interior wall distemper offering smoother finish, higher coverage & durability.",
+    "seoKeywords": "Berger Bison Plus Acrylic Distemper 20kg price, high coverage interior distemper",
+    "description": "Bison Plus Acrylic Distemper is a new-age, value-for-money distemper that brings superior smoothness, coverage, and durability at an affordable cost. Its advanced acrylic formulation with higher volume solids ensures a smoother application and richer finish compared to regular distempers. Designed for that smooth matt finish, it’s the perfect choice.",
+    "brand": "Berger Paints",
+    "topCategory": "Home Paint",
+    "subCategory": "Interior Paint",
+    "price": "₹ 690.00",
+    "sizes": [
+      10,
+      20
+    ],
+    "sizePrices": {
+      "10": 690,
+      "20": 1290
+    },
+    "unit": "kg",
+    "properties": [
+      "Upgraded polymer-rich distemper delivers smoother film & higher coverage",
+      "Better dry-rub resistance and lasting brightness on interior plastered walls",
+      "Low-odour, quick-drying formula for budget-friendly home painting",
+      "Available in 10kg and 20kg buckets"
+    ],
+    "popular": false,
+    "isAuthorised": true,
+    "rating": 4.8,
+    "reviews": 158,
+    "image": "https://images.bergerpaints.com/s3fs-public/2025-11/Bison%20Plus%20Distemper%20-%20without%20Background.png?VersionId=9CjeD.Qn7Cvp_84sH5igJeQDVrD4eKGK",
+    "slug": "berger-bison-plus-acrylic-distemper-high-coverage-washable-interior-paint"
+  },
+  {
+    "id": 10408,
+    "name": "Berger BP INEX Emulsion Dual-Purpose Interior & Exterior Acrylic Wall Paint",
+    "seoTitle": "Berger BP INEX Interior & Exterior Acrylic Emulsion (10L / 20L)",
+    "seoDescription": "Buy Berger BP INEX Emulsion (10L / 20L) versatile water-based acrylic wall emulsion engineered for both interior and exterior masonry surfaces.",
+    "seoKeywords": "Berger BP INEX Emulsion 20L price, interior exterior acrylic emulsion paint India",
+    "description": "BP INEX Emulsion is a water-based acrylic emulsion suitable for both interior and exterior wall surface. The paint provides a soft sheen finish and superior durability as compared to regular emulsions.",
+    "brand": "Berger Paints",
+    "topCategory": "Home Paint",
+    "subCategory": "Exterior Paint",
+    "price": "₹ 1490.00",
+    "sizes": [
+      10,
+      20
+    ],
+    "sizePrices": {
+      "10": 1490,
+      "20": 2850
+    },
+    "unit": "L",
+    "properties": [
+      "Versatile water-based acrylic emulsion works on both interior & exterior walls",
+      "Good opacity, smooth matt finish & anti-chalking durability",
+      "Economical single-product solution for apartments & commercial projects",
+      "Available in 10L and 20L buckets"
+    ],
+    "popular": false,
+    "isAuthorised": true,
+    "rating": 4.8,
+    "reviews": 41,
+    "image": "https://images.bergerpaints.com/s3fs-public/2024-11/BP%20INEX%20Emulsion%20Can%20Shot_1.png?VersionId=ej5mlLU_ewBbV6rrV0o3fIwBbMxSuXsQ",
+    "slug": "berger-bp-inex-emulsion-dual-purpose-interior-exterior-acrylic-wall-paint"
+  },
+  {
+    "id": 10409,
+    "name": "Berger WeatherCoat Glow Advanced Stay-Clean High-Sheen Exterior Emulsion",
+    "seoTitle": "Berger WeatherCoat Glow Advanced Exterior Paint (4L / 10L / 20L)",
+    "seoDescription": "Buy Berger WeatherCoat Glow Advanced (4L / 10L / 20L) 100% acrylic exterior paint with Stay-Clean technology, rich sheen & all-weather durability.",
+    "seoKeywords": "Berger WeatherCoat Glow Advanced 20L price, high sheen exterior wall paint Coimbatore",
+    "description": "Weathercoat Glow Advanced is 100% acrylic outdoor wall paint that can withstand diverse weather conditions. Its stay-clean technology helps wash off dust with rain and prevents algal and fungal growth.",
+    "brand": "Berger Paints",
+    "topCategory": "Home Paint",
+    "subCategory": "Exterior Paint",
+    "price": "₹ 1560.00",
+    "sizes": [
+      4,
+      10,
+      20
+    ],
+    "sizePrices": {
+      "4": 1560,
+      "10": 3790,
+      "20": 7350
+    },
+    "unit": "L",
+    "properties": [
+      "100% acrylic exterior emulsion with Stay-Clean dust-repellent technology",
+      "Radiant soft sheen enhances exterior architectural facade appeal",
+      "Resists heavy monsoon rain, UV fading & exterior algal/fungal patches",
+      "Available in 4L, 10L and 20L packs"
+    ],
+    "popular": true,
+    "isAuthorised": true,
+    "rating": 4.9,
+    "reviews": 64,
+    "image": "https://images.bergerpaints.com/s3fs-public/2025-04/Pack_600x600_Pxl-03.png?VersionId=pgiMuYEl0Vjzeq42Z_ZC_8so2BIbQD6X",
+    "slug": "berger-weathercoat-glow-advanced-stay-clean-high-sheen-exterior-emulsion"
+  },
+  {
+    "id": 10410,
+    "name": "Berger Walmasta Glow Plus Soft-Sheen Weather-Resistant Exterior Emulsion",
+    "seoTitle": "Berger Walmasta Glow Plus Exterior Emulsion (4L / 10L / 20L)",
+    "seoDescription": "Order Berger Walmasta Glow Plus (4L / 10L / 20L) value-packed soft-sheen acrylic exterior wall paint with upgraded durability & rain resistance.",
+    "seoKeywords": "Berger Walmasta Glow Plus 20L price, affordable sheen exterior paint Coimbatore",
+    "description": "It is a water based acrylic emulsion for exterior walls. The paint provides soft sheen finish and superior durability as compared to regular emulsions at an incremental price. It also comes with a 4 years performance warranty.",
+    "brand": "Berger Paints",
+    "topCategory": "Home Paint",
+    "subCategory": "Exterior Paint",
+    "price": "₹ 1120.00",
+    "sizes": [
+      4,
+      10,
+      20
+    ],
+    "sizePrices": {
+      "4": 1120,
+      "10": 2690,
+      "20": 5190
+    },
+    "unit": "L",
+    "properties": [
+      "Water-based acrylic exterior emulsion with attractive soft sheen finish",
+      "Superior weather durability & anti-algal defense over standard economy paints",
+      "High hiding power and smooth brush/roller application",
+      "Available in 4L, 10L and 20L buckets"
+    ],
+    "popular": false,
+    "isAuthorised": true,
+    "rating": 4.8,
+    "reviews": 87,
+    "image": "https://images.bergerpaints.com/s3fs-public/2025-04/Pack_600x600_Pxl-06.png?VersionId=CqDqlK9qOcN1JpPh4Vm1r06niXwTgXhV",
+    "slug": "berger-walmasta-glow-plus-soft-sheen-weather-resistant-exterior-emulsion"
+  },
+  {
+    "id": 10411,
+    "name": "Berger Walmasta Advanced Anti-Algal Water-Based Exterior Wall Emulsion",
+    "seoTitle": "Berger Walmasta Advanced Exterior Wall Paint (4L / 10L / 20L)",
+    "seoDescription": "Buy Berger Walmasta Advanced (4L / 10L / 20L) durable water-based exterior acrylic emulsion formulated for dry & moderate-humidity climates.",
+    "seoKeywords": "Berger Walmasta Advanced 20L price, exterior acrylic emulsion Coimbatore",
+    "description": "Walmasta Advanced is a water based acrylic exterior emulsion suitable for for dry and low humid climatic condition. It is a matt finish paint and provides protection against algal and fungal growth. The paint comes with 4 years performance warranty.",
+    "brand": "Berger Paints",
+    "topCategory": "Home Paint",
+    "subCategory": "Exterior Paint",
+    "price": "₹ 940.00",
+    "sizes": [
+      4,
+      10,
+      20
+    ],
+    "sizePrices": {
+      "4": 940,
+      "10": 2250,
+      "20": 4290
+    },
+    "unit": "L",
+    "properties": [
+      "Upgraded acrylic exterior emulsion resists fading in hot, dry Indian climates",
+      "Provides smooth matt exterior protection with strong anti-algal additives",
+      "High coverage makes painting large facades & boundary walls economical",
+      "Available in 4L, 10L and 20L buckets"
+    ],
+    "popular": false,
+    "isAuthorised": true,
+    "rating": 4.8,
+    "reviews": 110,
+    "image": "https://images.bergerpaints.com/s3fs-public/2025-04/Pack_600x600_Pxl-05.png?VersionId=16ItrFeCELCjEQzcnzbUi4AZuLjEIegF",
+    "slug": "berger-walmasta-advanced-anti-algal-water-based-exterior-wall-emulsion"
+  },
+  {
+    "id": 10412,
+    "name": "Berger WeatherCoat Biowash Anti-Algal & Anti-Fungal Exterior Wall Wash",
+    "seoTitle": "Berger WeatherCoat Biowash Anti-Fungal Wall Wash (1L / 5L)",
+    "seoDescription": "Buy Berger WeatherCoat Biowash (1L / 5L) ready-to-use fast-acting exterior wall cleaner that kills algae, moss & fungal spores before repainting.",
+    "seoKeywords": "Berger WeatherCoat Biowash 1L 5L, anti fungal wall cleaner, exterior moss algae wash",
+    "description": "WeatherCoat Biowash is a ready-to-use solution that can be applied directly to exterior surfaces. It is a fast-acting anti-fungal pre-treatment that prevents the growth of mold, mildew, and other types of fungal and microbial activity on exterior surfaces.",
+    "brand": "Berger Paints",
+    "topCategory": "Home Paint",
+    "subCategory": "Primers",
+    "price": "₹ 265.00",
+    "sizes": [
+      1,
+      5
+    ],
+    "sizePrices": {
+      "1": 265,
+      "5": 1240
+    },
+    "unit": "L",
+    "properties": [
+      "Ready-to-use biocide wash eliminates stubborn exterior moss, algae & fungi",
+      "Sanitizes masonry pores before priming to extend exterior paint lifespan",
+      "Fast-acting liquid applied directly by brush or garden sprayer",
+      "Available in 1L bottle and 5L jar"
+    ],
+    "popular": true,
+    "isAuthorised": true,
+    "rating": 4.9,
+    "reviews": 133,
+    "image": "https://images.bergerpaints.com/s3fs-public/2023-08/WeatherCoat%20Biowash%20can.png",
+    "slug": "berger-weathercoat-biowash-anti-algal-anti-fungal-exterior-wall-wash"
+  },
+  {
+    "id": 10413,
+    "name": "Berger Silk Luxury Basecoat High-Opacity Water-Based Masonry Wall Primer",
+    "seoTitle": "Berger Silk Luxury Basecoat Interior Wall Primer (1L-20L)",
+    "seoDescription": "Order Berger Silk Luxury Basecoat (1L / 4L / 10L / 20L) high-opacity premium water-based primer for radiant Silk luxury emulsion finishes.",
+    "seoKeywords": "Berger Silk Luxury Basecoat 20L price, luxury interior wall primer Coimbatore",
+    "description": "Silk Luxury Basecoat is a premium quality high-performance water-based primer for application on masonary surfaces. It is an eco-friendly undercoat designed for interior surfaces with low VOC and low smell. It gives good opacity, flow, & levelling and reduces the porosity of the surface which improves the performance of the finish coat.",
+    "brand": "Berger Paints",
+    "topCategory": "Home Paint",
+    "subCategory": "Primers",
+    "price": "₹ 275.00",
+    "sizes": [
+      1,
+      4,
+      10,
+      20
+    ],
+    "sizePrices": {
+      "1": 275,
+      "4": 1040,
+      "10": 2490,
+      "20": 4790
+    },
+    "unit": "L",
+    "properties": [
+      "High-whiteness luxury water-based primer maximizes Silk topcoat brilliance",
+      "Seals porous wall putty & plaster uniformly to eliminate patchy sheen",
+      "Superior alkali resistance protects interior walls from efflorescence",
+      "Available in 1L, 4L, 10L and 20L packs"
+    ],
+    "popular": true,
+    "isAuthorised": true,
+    "rating": 4.9,
+    "reviews": 156,
+    "image": "https://images.bergerpaints.com/s3fs-public/2024-01/silk-luxury-basecoat-can.png?VersionId=TxRu9Piers1bk103_rUA8QdamuuViQ3a",
+    "slug": "berger-silk-luxury-basecoat-high-opacity-water-based-masonry-wall-primer"
+  },
+  {
+    "id": 10414,
+    "name": "Berger Parrot Wood Primer Synthetic Alkyd Sealing Primer for Timber",
+    "seoTitle": "Berger Parrot Wood Primer Alkyd Timber Primer (1L / 4L / 20L)",
+    "seoDescription": "Buy Berger Parrot Wood Primer (1L / 4L / 20L) synthetic alkyd wood primer that seals timber pores & protects doors and windows under enamel.",
+    "seoKeywords": "Berger Parrot Wood Primer 1L 4L price, alkyd wood primer pink white Coimbatore",
+    "description": "Parrot Wood Primer is manufactured with micro fine pigments, extenders and a synthetic alkyd binder. Offering a tough film, the primer is free from heavy metals like chromium.",
+    "brand": "Berger Paints",
+    "topCategory": "Home Paint",
+    "subCategory": "Primers",
+    "price": "₹ 235.00",
+    "sizes": [
+      1,
+      4,
+      20
+    ],
+    "sizePrices": {
+      "1": 235,
+      "4": 890,
+      "20": 4190
+    },
+    "unit": "L",
+    "properties": [
+      "Micro-fine pigments & synthetic alkyd binder seal open wood pores tightly",
+      "Prevents resin bleed and boosts gloss & adhesion of Luxol enamel topcoats",
+      "Tough protective film shields interior & exterior wooden doors & frames",
+      "Available in 1L, 4L and 20L tins"
+    ],
+    "popular": false,
+    "isAuthorised": true,
+    "rating": 4.8,
+    "reviews": 39,
+    "image": "https://images.bergerpaints.com/s3fs-public/2023-08/Parrot%20Wood%20Primer%20can_0.png",
+    "slug": "berger-parrot-wood-primer-synthetic-alkyd-sealing-primer-for-timber"
+  },
+  {
+    "id": 10415,
+    "name": "Berger Butterfly AC Metal Primer Red Oxide Anti-Corrosive Steel Primer",
+    "seoTitle": "Berger Butterfly AC Red Oxide Metal Primer (1L / 4L / 20L)",
+    "seoDescription": "Order Berger Butterfly AC Metal Primer Red Oxide (1L / 4L / 20L) economical anti-corrosive synthetic alkyd red oxide primer for iron gates & grills.",
+    "seoKeywords": "Berger Butterfly Red Oxide Metal Primer 4L 20L price, anti rust iron grill primer",
+    "description": "Butterfly A/C Metal Primer RO has a synthetic alkyd binder and micro fine red oxide powder along with extenders and different additives. It’s free from metals like lead and chromium.",
+    "brand": "Berger Paints",
+    "topCategory": "Home Paint",
+    "subCategory": "Primers",
+    "price": "₹ 185.00",
+    "sizes": [
+      1,
+      4,
+      20
+    ],
+    "sizePrices": {
+      "1": 185,
+      "4": 690,
+      "20": 3190
+    },
+    "unit": "L",
+    "properties": [
+      "Synthetic alkyd binder with micro-fine red oxide fights rust on mild steel",
+      "Smooth brushing & fast drying for iron gates, window grills & trusses",
+      "High opacity base coat for Luxol & Butterfly synthetic enamels",
+      "Available in 1L, 4L and 20L packs"
+    ],
+    "popular": true,
+    "isAuthorised": true,
+    "rating": 4.9,
+    "reviews": 62,
+    "image": "https://images.bergerpaints.com/s3fs-public/2023-08/Butterfly%20A_C%20Metal%20Primer%20RO%20can.png",
+    "slug": "berger-butterfly-ac-metal-primer-red-oxide-anti-corrosive-steel-primer"
+  },
+  {
+    "id": 10416,
+    "name": "Berger BP INEX Primer Value Interior & Exterior Water-Based Wall Primer",
+    "seoTitle": "Berger BP INEX Interior & Exterior Wall Primer (4L / 10L / 20L)",
+    "seoDescription": "Buy Berger BP INEX Primer (4L / 10L / 20L) value-for-money water-based interior & exterior masonry primer offering strong opacity and adhesion.",
+    "seoKeywords": "Berger BP INEX Primer 20L price, interior exterior water based wall primer",
+    "description": "BP INEX Primer is a specially formulated value for money primer which gives excellent whiteness & opacity, superior adhesion to top coat, has a good resistance to chalking and is suitable for both exterior and interior walls.",
+    "brand": "Berger Paints",
+    "topCategory": "Home Paint",
+    "subCategory": "Primers",
+    "price": "₹ 590.00",
+    "sizes": [
+      4,
+      10,
+      20
+    ],
+    "sizePrices": {
+      "4": 590,
+      "10": 1390,
+      "20": 2590
+    },
+    "unit": "L",
+    "properties": [
+      "Dual-use interior & exterior water-based primer for masonry surfaces",
+      "Delivers bright whiteness, strong opacity & alkali resistance at great value",
+      "Reduces topcoat emulsion consumption on fresh plastered walls",
+      "Available in 4L, 10L and 20L buckets"
+    ],
+    "popular": false,
+    "isAuthorised": true,
+    "rating": 4.8,
+    "reviews": 85,
+    "image": "https://images.bergerpaints.com/s3fs-public/2024-11/BP%20Primer%20INEX-3.png?VersionId=_FF6zBJtR.jMK.Z6lqCHFVOVR2LJdJwm",
+    "slug": "berger-bp-inex-primer-value-interior-exterior-water-based-wall-primer"
+  },
+  {
+    "id": 10417,
+    "name": "Berger BP Exterior Cement Primer Water-Thinnable Acrylic Wall Primer",
+    "seoTitle": "Berger BP Exterior Cement Primer (1L / 4L / 10L / 20L) | Buy",
+    "seoDescription": "Order Berger BP Exterior Cement Primer (1L / 4L / 10L / 20L) acrylic water-based exterior wall primer with extra whiteness & alkali blocking.",
+    "seoKeywords": "Berger BP Exterior Cement Primer 20L price, exterior acrylic wall primer Coimbatore",
+    "description": "BP Exterior Cement Primer is prepared with a special grade of acrylic binder and pigment that provides extra whiteness with excellent opacity. It reduces wall porosity and efflorescence.",
+    "brand": "Berger Paints",
+    "topCategory": "Home Paint",
+    "subCategory": "Primers",
+    "price": "₹ 195.00",
+    "sizes": [
+      1,
+      4,
+      10,
+      20
+    ],
+    "sizePrices": {
+      "1": 195,
+      "4": 740,
+      "10": 1750,
+      "20": 3290
+    },
+    "unit": "L",
+    "properties": [
+      "Special acrylic binder & bright pigments deliver superior exterior whiteness",
+      "Blocks cement alkalinity to prevent patchy fading of WeatherCoat paints",
+      "Water-thinnable, low-odour & quick drying for faster exterior painting",
+      "Available in 1L, 4L, 10L and 20L packs"
+    ],
+    "popular": true,
+    "isAuthorised": true,
+    "rating": 4.9,
+    "reviews": 108,
+    "image": "https://images.bergerpaints.com/s3fs-public/2024-03/BPexteriorCementPrimer2.png?VersionId=zYE77WEPH469PQS8BY2xPzzd0SZ0bofg",
+    "slug": "berger-bp-exterior-cement-primer-water-thinnable-acrylic-wall-primer"
+  },
+  {
+    "id": 10418,
+    "name": "Berger BP Cement Primer (WT) 100% Acrylic Water-Thinnable Interior Primer",
+    "seoTitle": "Berger BP Cement Primer (WT) Water-Based Primer (1L-20L)",
+    "seoDescription": "Buy Berger BP Cement Primer WT (1L / 4L / 10L / 20L) 100% acrylic air-drying water-thinnable primer for freshly plastered & puttied interior walls.",
+    "seoKeywords": "Berger BP Cement Primer WT 20L price, water thinnable cement primer India",
+    "description": "BP Cement Primer (WT) is prepared with 100% acrylic binder and micro fined pigments along with extenders. It’s an air drying low smell primer with a tough film.",
+    "brand": "Berger Paints",
+    "topCategory": "Home Paint",
+    "subCategory": "Primers",
+    "price": "₹ 185.00",
+    "sizes": [
+      1,
+      4,
+      10,
+      20
+    ],
+    "sizePrices": {
+      "1": 185,
+      "4": 690,
+      "10": 1640,
+      "20": 3090
+    },
+    "unit": "L",
+    "properties": [
+      "100% acrylic water-thinnable primer seals porous plaster & wall putty",
+      "Fast air-drying with smooth matt film ready for any water-based emulsion",
+      "Excellent alkali resistance prevents yellowing & flaking on new masonry",
+      "Available in 1L, 4L, 10L and 20L buckets"
+    ],
+    "popular": true,
+    "isAuthorised": true,
+    "rating": 4.9,
+    "reviews": 131,
+    "image": "https://images.bergerpaints.com/s3fs-public/2023-08/BP%20Cement%20Primer%20%28WT%29%20can.png",
+    "slug": "berger-bp-cement-primer-wt-100-acrylic-water-thinnable-interior-primer"
+  },
+  {
+    "id": 10419,
+    "name": "Berger BP White Primer (ST) Solvent-Thinnable Oil-Modified Wall Primer",
+    "seoTitle": "Berger BP White Primer (ST) Solvent-Based Primer (1L / 4L / 20L)",
+    "seoDescription": "Order Berger BP White Primer ST (1L / 4L / 20L) oil-modified alkyd solvent-thinnable white wall primer for high penetration & damp sealing.",
+    "seoKeywords": "Berger BP White Primer ST 4L 20L price, solvent based white wall primer Coimbatore",
+    "description": "BP White Primer (ST) is an oil modified alkyd based primer pigmented with micro fine pigments and extenders. This is ideal for plaster surfaces, wooden and ferrous –metallic substrate.",
+    "brand": "Berger Paints",
+    "topCategory": "Home Paint",
+    "subCategory": "Primers",
+    "price": "₹ 245.00",
+    "sizes": [
+      1,
+      4,
+      20
+    ],
+    "sizePrices": {
+      "1": 245,
+      "4": 920,
+      "20": 4290
+    },
+    "unit": "L",
+    "properties": [
+      "Oil-modified alkyd solvent primer penetrates deeply into chalky plaster",
+      "Superior moisture & alkali sealing for damp-prone interior & exterior walls",
+      "Hard tough undercoat compatible with synthetic enamels & luxury emulsions",
+      "Available in 1L, 4L and 20L tins"
+    ],
+    "popular": true,
+    "isAuthorised": true,
+    "rating": 4.9,
+    "reviews": 154,
+    "image": "https://images.bergerpaints.com/s3fs-public/2023-08/BP%20White%20Primer%20%28ST%29%20can_0.png",
+    "slug": "berger-bp-white-primer-st-solvent-thinnable-oil-modified-wall-primer"
+  },
+  {
+    "id": 10420,
+    "name": "Berger BP White Primer Lite Economical Water-Based Interior Wall Primer",
+    "seoTitle": "Berger BP White Primer Lite Water-Based Primer (4L / 10L / 20L)",
+    "seoDescription": "Buy Berger BP White Primer Lite (4L / 10L / 20L) economical air-drying water-based masonry primer providing a hard, tough base for emulsions.",
+    "seoKeywords": "Berger BP White Primer Lite 20L price, budget interior wall primer India",
+    "description": "It is an air-drying primer providing a hard tough film. BP White Primer-Lite is suitable for well prepared masonry surfaces such as interior walls, POP sheets, asbestos boards etc.",
+    "brand": "Berger Paints",
+    "topCategory": "Home Paint",
+    "subCategory": "Primers",
+    "price": "₹ 540.00",
+    "sizes": [
+      4,
+      10,
+      20
+    ],
+    "sizePrices": {
+      "4": 540,
+      "10": 1280,
+      "20": 2390
+    },
+    "unit": "L",
+    "properties": [
+      "Budget-friendly water-based primer forms a hard, adherent masonry base",
+      "Good whiteness & coverage for interior ceilings, walls & housing projects",
+      "Quick drying and easy water dilution",
+      "Available in 4L, 10L and 20L buckets"
+    ],
+    "popular": false,
+    "isAuthorised": true,
+    "rating": 4.8,
+    "reviews": 37,
+    "image": "https://images.bergerpaints.com/s3fs-public/2024-01/bp-white-primer-lite-wt-can.png?VersionId=XzjYBBXDqAhxDWpGkldzCIhKVh5g4FEN",
+    "slug": "berger-bp-white-primer-lite-economical-water-based-interior-wall-primer"
+  },
+  {
+    "id": 10421,
+    "name": "Berger BP Anti-Corrosive 1K Epoxy Metal Primer Lead & Chrome Free",
+    "seoTitle": "Berger BP Anti-Corrosive 1K Epoxy Metal Primer (1L / 4L / 20L)",
+    "seoDescription": "Order Berger BP Anti-Corrosive 1K Epoxy Primer (1L / 4L / 20L) ready-to-use heavy-metal-free single-pack epoxy primer for superior steel rust defense.",
+    "seoKeywords": "Berger BP Anti Corrosive 1K Epoxy Primer, 1K epoxy metal primer 4L 20L price",
+    "description": "BP Anti Corrosive 1K Epoxy Primer is a one-pack, Lead/ Chrome and Heavy Metal free specially formulated anti-corrosive primer for metal surfaces for interior as well as exterior use. It is easy to apply, sand and offers excellent adhesion. Enamel paint can be used as top coat on the primer surface.",
+    "brand": "Berger Paints",
+    "topCategory": "Industrial",
+    "subCategory": "Epoxy Paint",
+    "price": "₹ 375.00",
+    "sizes": [
+      1,
+      4,
+      20
+    ],
+    "sizePrices": {
+      "1": 375,
+      "4": 1420,
+      "20": 6550
+    },
+    "unit": "L",
+    "properties": [
+      "Single-pack ready-to-use epoxy ester metal primer — no hardener mixing",
+      "100% Lead-free, Chrome-free & heavy-metal-free anti-corrosive formula",
+      "Superior rust inhibition & adhesion over conventional red oxide primers",
+      "Available in 1L, 4L and 20L tins for fabrication, gates & steelwork"
+    ],
+    "popular": true,
+    "isAuthorised": true,
+    "rating": 4.9,
+    "reviews": 60,
+    "image": "https://images.bergerpaints.com/s3fs-public/2024-01/BP%20Anti-Corrosive%201K_300x321%20pxl_1.png?VersionId=DBamjEmHrafe9mnYgMkfcUTVVkFEH3gg",
+    "slug": "berger-bp-anti-corrosive-1k-epoxy-metal-primer-lead-chrome-free"
+  },
+  {
+    "id": 10422,
+    "name": "Berger iPaint Enamel Spray Paint Quick-Dry Aerosol Can for Wood & Metal",
+    "seoTitle": "Berger iPaint Enamel Spray Paint Aerosol Can (400ml) | Buy",
+    "seoDescription": "Buy Berger iPaint Enamel Spray Paint (400ml) ready-to-use quick-drying aerosol spray paint for smooth glossy DIY finishes on metal, wood & crafts.",
+    "seoKeywords": "Berger iPaint Enamel Spray Paint 400ml price, DIY aerosol spray paint India",
+    "description": "Complete with a ready-to-use aerosol can, IPaint spray paints enhance the appeal of wooden and metallic surfaces. They offer a smooth and glossy finish while granting durability to your surfaces.",
+    "brand": "Berger Paints",
+    "topCategory": "Home Paint",
+    "subCategory": "Enamel Paint",
+    "price": "₹ 275.00",
+    "sizes": [
+      400
+    ],
+    "sizePrices": {
+      "400": 275
+    },
+    "unit": "ml",
+    "properties": [
+      "Ready-to-use 400ml aerosol spray delivers streak-free glossy finishes",
+      "Fast drying for effortless DIY makeovers on furniture, metal & decor",
+      "Smooth even atomization without brushes, rollers or thinner",
+      "Suitable for interior & exterior wooden and metallic objects"
+    ],
+    "popular": true,
+    "isAuthorised": true,
+    "rating": 4.9,
+    "reviews": 83,
+    "image": "https://images.bergerpaints.com/s3fs-public/2023-10/ipaint%20enamel%20spray%20paint.png",
+    "slug": "berger-ipaint-enamel-spray-paint-quick-dry-aerosol-can-for-wood-metal"
+  },
+  {
+    "id": 10423,
+    "name": "Berger iPaint Enamel Paint DIY Kit with Brush, Sandpaper & Enamel Paint",
+    "seoTitle": "Berger iPaint Enamel Paint DIY Makeover Kit | Buy Online",
+    "seoDescription": "Order Berger iPaint Enamel Paint DIY Kit containing enamel paint, sandpaper & brush for mirror-gloss home restoration of wooden & metal items.",
+    "seoKeywords": "Berger iPaint Enamel Paint Kit, DIY metal wood painting kit India",
+    "description": "Achieve a mirror-like gloss for your wooden and metallic surfaces. Comprising a sandpaper, brush and enamel paint in various shades, the kit helps give an enviable touch to your home.",
+    "brand": "Berger Paints",
+    "topCategory": "Home Paint",
+    "subCategory": "Enamel Paint",
+    "price": "₹ 390.00",
+    "sizes": [
+      1
+    ],
+    "sizePrices": {
+      "1": 390
+    },
+    "unit": "Set",
+    "properties": [
+      "All-in-one DIY kit includes enamel paint, brush & preparation sandpaper",
+      "Delivers rich mirror-like gloss on doors, chairs, railings & metal decor",
+      "Zero hassle for weekend home touch-ups & upcycling projects",
+      "Complete ready-to-paint 1 Set box"
+    ],
+    "popular": false,
+    "isAuthorised": true,
+    "rating": 4.8,
+    "reviews": 106,
+    "image": "https://images.bergerpaints.com/s3fs-public/2023-10/ipaint%20enamel%20paint.png",
+    "slug": "berger-ipaint-enamel-paint-diy-kit-with-brush-sandpaper-enamel-paint"
+  },
+  {
+    "id": 10424,
+    "name": "Berger iPaint Basic Repair DIY Kit for Wall Crack Filling & Tile Grouting",
+    "seoTitle": "Berger iPaint Basic Repair DIY Kit (Crack Fill & Grout) | Buy",
+    "seoDescription": "Buy Berger iPaint Basic Repair Kit for easy home DIY wall crack filling, pinhole patching & bathroom tile grouting with tools included.",
+    "seoKeywords": "Berger iPaint Basic Repair Kit, DIY wall crack repair tile grout kit India",
+    "description": "iPaint Basic Repair Kit is an easy solution for basic repairs like Crack Filling and Tile Grouting to your homes",
+    "brand": "Berger Paints",
+    "topCategory": "Home Paint",
+    "subCategory": "Painting Tools",
+    "price": "₹ 360.00",
+    "sizes": [
+      1
+    ],
+    "sizePrices": {
+      "1": 360
+    },
+    "unit": "Set",
+    "properties": [
+      "Complete homeowner DIY kit for quick wall crack filling & tile grouting",
+      "Includes ready-to-use repair compounds & handy application tools",
+      "Fixes minor plaster cracks & worn bathroom tile joints cleanly",
+      "Compact 1 Set household maintenance pack"
+    ],
+    "popular": false,
+    "isAuthorised": true,
+    "rating": 4.8,
+    "reviews": 129,
+    "image": "https://images.bergerpaints.com/s3fs-public/2023-04/diyProduct3.png",
+    "slug": "berger-ipaint-basic-repair-diy-kit-for-wall-crack-filling-tile-grouting"
+  },
+  {
+    "id": 10425,
+    "name": "Berger iPaint Self Painting DIY Wall Painting Tool & Roller Kit",
+    "seoTitle": "Berger iPaint Self Painting DIY Wall Roller Kit | Buy Online",
+    "seoDescription": "Order Berger iPaint Self Painting Kit with roller, paint tray, masking tape & drop cloth for neat, professional-looking DIY water-based wall painting.",
+    "seoKeywords": "Berger iPaint Self Painting Kit, DIY home wall painting roller kit India",
+    "description": "Add your own touch to your walls with the IPaint self-painting kit. Perfect for water-based emulsions, the kit grants the flexibility and convenience to paint as per your aesthetics.",
+    "brand": "Berger Paints",
+    "topCategory": "Home Paint",
+    "subCategory": "Painting Tools",
+    "price": "₹ 690.00",
+    "sizes": [
+      1
+    ],
+    "sizePrices": {
+      "1": 690
+    },
+    "unit": "Set",
+    "properties": [
+      "Designed specifically for water-based interior & exterior emulsions",
+      "Includes high-density roller, tray & painting accessories for smooth coats",
+      "Minimizes paint splatter for tidy weekend room makeovers",
+      "Reusable DIY 1 Set kit"
+    ],
+    "popular": true,
+    "isAuthorised": true,
+    "rating": 4.9,
+    "reviews": 152,
+    "image": "https://images.bergerpaints.com/s3fs-public/2023-10/ipaint%20enamel%20self%20paint%20kit.png",
+    "slug": "berger-ipaint-self-painting-diy-wall-painting-tool-roller-kit"
+  },
+  {
+    "id": 10426,
+    "name": "Berger iPaint Glow in the Dark DIY Radium Wall & Switchboard Painting Kit",
+    "seoTitle": "Berger iPaint Glow in the Dark DIY Wall Painting Kit | Buy",
+    "seoDescription": "Buy Berger iPaint Glow in the Dark DIY Kit with luminous glow paint & stencils for kids’ bedrooms, ceilings & switchboard night highlights.",
+    "seoKeywords": "Berger iPaint Glow in the Dark Kit, glow paint wall stencil kit kids room India",
+    "description": "Render a unique ambiance to your space with the IPaint Wall Stencil Kit. A one-stop solution to create attractive wall patterns, it's beginner-friendly and available in multiple stencil designs!",
+    "brand": "Berger Paints",
+    "topCategory": "Home Paint",
+    "subCategory": "Painting Tools",
+    "price": "₹ 420.00",
+    "sizes": [
+      1
+    ],
+    "sizePrices": {
+      "1": 420
+    },
+    "unit": "Set",
+    "properties": [
+      "Luminous glow-in-the-dark paint absorbs daylight & glows softly at night",
+      "Includes playful designer stencils & applicator for quick DIY wall art",
+      "Safe water-based formula ideal for kids’ bedrooms & switchboards",
+      "Complete 1 Set creative kit"
+    ],
+    "popular": false,
+    "isAuthorised": true,
+    "rating": 4.8,
+    "reviews": 35,
+    "image": "https://images.bergerpaints.com/s3fs-public/2023-10/ipaint%20glow%20in%20dark%20kit.png",
+    "slug": "berger-ipaint-glow-in-the-dark-diy-radium-wall-switchboard-painting-kit"
+  },
+  {
+    "id": 10427,
+    "name": "Berger iPaint Wall Stencil DIY Designer Accent Wall Pattern Kit",
+    "seoTitle": "Berger iPaint Wall Stencil DIY Accent Wall Kit | Buy Online",
+    "seoDescription": "Order Berger iPaint Wall Stencil Kit with reusable precision-cut stencils to create designer feature walls & decorative patterns at home.",
+    "seoKeywords": "Berger iPaint Wall Stencil Kit, reusable wall design stencil DIY kit India",
+    "description": "Render a unique ambiance to your space with the IPaint Wall Stencil Kit. A one-stop solution to create attractive wall patterns, it's beginner-friendly and available in multiple stencil designs!",
+    "brand": "Berger Paints",
+    "topCategory": "Home Paint",
+    "subCategory": "Painting Tools",
+    "price": "₹ 495.00",
+    "sizes": [
+      1
+    ],
+    "sizePrices": {
+      "1": 495
+    },
+    "unit": "Set",
+    "properties": [
+      "Reusable precision laser-cut plastic stencils for crisp feature wall art",
+      "Works effortlessly with Silk Metallics & interior wall emulsions",
+      "Create boutique designer accent walls in bedrooms & living rooms",
+      "Complete 1 Set DIY stencil pack"
+    ],
+    "popular": false,
+    "isAuthorised": true,
+    "rating": 4.8,
+    "reviews": 58,
+    "image": "https://images.bergerpaints.com/s3fs-public/2023-10/ipaint%20wall%20stencil%20kit_0.png",
+    "slug": "berger-ipaint-wall-stencil-diy-designer-accent-wall-pattern-kit"
+  },
+  {
+    "id": 10428,
+    "name": "Berger iPaint Wall Stickers Peel-and-Stick Decorative Accent Wall Decals",
+    "seoTitle": "Berger iPaint Decorative Wall Stickers & Accent Decals | Buy",
+    "seoDescription": "Buy Berger iPaint Wall Stickers with strong, clean-peel adhesive backing for instant paint-free room makeovers on smooth painted walls.",
+    "seoKeywords": "Berger iPaint Wall Stickers, decorative peel and stick wall decals India",
+    "description": "Say goodbye to dull walls with the IPaint stickers for walls. All stickers come with a strong adhesive bond that enables them to get affixed to the surface while ensuring easy removal.",
+    "brand": "Berger Paints",
+    "topCategory": "Home Paint",
+    "subCategory": "Painting Tools",
+    "price": "₹ 340.00",
+    "sizes": [
+      1
+    ],
+    "sizePrices": {
+      "1": 340
+    },
+    "unit": "Set",
+    "properties": [
+      "Peel-and-stick decorative wall decals transform plain walls in minutes",
+      "Strong adhesive bond stays flat on smooth painted interior surfaces",
+      "Zero mess, zero drying time — ideal for living rooms & kids’ spaces",
+      "Supplied as 1 Set decorative decal pack"
+    ],
+    "popular": false,
+    "isAuthorised": true,
+    "rating": 4.8,
+    "reviews": 81,
+    "image": "https://images.bergerpaints.com/s3fs-public/2023-10/ipaint%20wall%20sticker%20kit%20%281%29.png",
+    "slug": "berger-ipaint-wall-stickers-peel-and-stick-decorative-accent-wall-decals"
+  },
+  {
+    "id": 10501,
+    "name": "MRF Vapocure Epidec RTC (V582) Rust-Tolerant Two-Pack Epoxy Primer Grey",
+    "seoTitle": "MRF Vapocure Epidec RTC V582 Epoxy Primer Grey | Buy Online",
+    "seoDescription": "Buy MRF Vapocure Epidec RTC (V582) Rust-Tolerant 2K Epoxy Metal Primer Grey for industrial steel structures, bridges & plant machinery across India.",
+    "seoKeywords": "MRF Vapocure Epidec RTC V582, MRF rust tolerant epoxy primer grey, industrial epoxy primer India, two pack epoxy metal primer",
+    "description": "MRF Vapocure Epidec RTC (V582) is a heavy-duty two-pack rust-tolerant epoxy primer in grey designed for industrial steelwork, pipelines, tanks, and machinery where blast cleaning is impractical. It adheres tightly over manually cleaned, marginally rusted mild steel and forms a tough chemical- and corrosion-resistant barrier under Epidec epoxy or PU topcoats.",
+    "brand": "MRF Vapocure",
+    "topCategory": "Industrial",
+    "subCategory": "Epoxy Paint",
+    "price": "₹ 590.00",
+    "sizes": [
+      1,
+      4,
+      20
+    ],
+    "sizePrices": {
+      "1": 590,
+      "4": 2280,
+      "20": 10800
+    },
+    "unit": "L",
+    "properties": [
+      "Two-pack rust-tolerant epoxy primer (V582) engineered for marginally prepared steel",
+      "Strong chemical, moisture, and salt-spray corrosion resistance for industrial plants",
+      "Compatible under MRF Epidec epoxy, Durothane, and MetalCoat 2K PU topcoats",
+      "Available in 1 L, 4 L, and 20 L industrial packs"
+    ],
+    "popular": true,
+    "isAuthorised": true,
+    "rating": 4.9,
+    "reviews": 64,
+    "image": "https://cdn.moglix.com/p/I/9/E/d/MINI9EA65DF81-xxlarge.jpg",
+    "slug": "mrf-vapocure-epidec-rtc-v582-rust-tolerant-two-pack-epoxy-primer-grey"
+  },
+  {
+    "id": 10502,
+    "name": "MRF Vapocure V111 Two-Pack Epoxy Zinc Phosphate Anti-Corrosive Primer Dark Grey",
+    "seoTitle": "MRF Vapocure V111 Epoxy Zinc Phosphate Primer | Buy Online",
+    "seoDescription": "Shop MRF Vapocure V111 Two-Pack Epoxy Zinc Phosphate Primer Dark Grey for heavy-duty structural steel, factories, and marine corrosion protection.",
+    "seoKeywords": "MRF Vapocure V111, MRF epoxy zinc phosphate primer dark grey, anti corrosive industrial steel primer India, 2K epoxy primer",
+    "description": "MRF Vapocure V111 is an industrial two-component polyamide-cured epoxy primer pigmented with zinc phosphate for active anti-corrosive protection on structural steel, chemical equipment, and coastal installations. Delivers superior metal adhesion, abrasion resistance, and compatibility with epoxy and polyurethane topcoats.",
+    "brand": "MRF Vapocure",
+    "topCategory": "Industrial",
+    "subCategory": "Epoxy Paint",
+    "price": "₹ 620.00",
+    "sizes": [
+      1,
+      4,
+      20
+    ],
+    "sizePrices": {
+      "1": 620,
+      "4": 2400,
+      "20": 11400
+    },
+    "unit": "L",
+    "properties": [
+      "Zinc phosphate-pigmented 2K epoxy primer (V111) for active rust inhibition",
+      "Heavy-duty protection for structural steel, pipelines, storage tanks, and plants",
+      "Tough abrasion-resistant Dark Grey film with superior intercoat adhesion",
+      "Available in 1 L, 4 L, and 20 L industrial containers"
+    ],
+    "popular": true,
+    "isAuthorised": true,
+    "rating": 4.9,
+    "reviews": 78,
+    "image": "https://cdn.moglix.com/p/I/1/F/d/MINI1FEW5DYG4-xxlarge.jpg",
+    "slug": "mrf-vapocure-v111-two-pack-epoxy-zinc-phosphate-anti-corrosive-primer-dark-grey"
+  },
+  {
+    "id": 10503,
+    "name": "MRF Vapocure V113 Two-Pack Epoxy Primer Surfacer Grey for Metal & Machinery",
+    "seoTitle": "MRF Vapocure V113 Epoxy Primer Surfacer Grey | Buy Online",
+    "seoDescription": "Buy MRF Vapocure V113 2K Epoxy Primer Surfacer Grey for smooth high-build filling, corrosion protection, and topcoat holdout on metal & machinery.",
+    "seoKeywords": "MRF Vapocure V113, MRF epoxy primer surfacer grey, industrial epoxy surfacer India, 2K epoxy undercoat metal",
+    "description": "MRF Vapocure V113 Epoxy Primer Surfacer Grey is a high-build two-pack epoxy undercoat formulated to fill minor surface imperfections while delivering industrial corrosion protection on fabricated steel, machinery, and automotive/OEM assemblies. Sands smoothly for a flawless PU or epoxy finish.",
+    "brand": "MRF Vapocure",
+    "topCategory": "Industrial",
+    "subCategory": "Epoxy Paint",
+    "price": "₹ 560.00",
+    "sizes": [
+      4,
+      20
+    ],
+    "sizePrices": {
+      "4": 2180,
+      "20": 10200
+    },
+    "unit": "L",
+    "properties": [
+      "Two-pack high-build epoxy primer surfacer (V113) in smooth industrial Grey",
+      "Fills grinding marks and minor metal pits for superior topcoat gloss holdout",
+      "Excellent wet/dry sanding and strong chemical & moisture barrier protection",
+      "Supplied in 4 L and 20 L industrial packs"
+    ],
+    "popular": false,
+    "isAuthorised": true,
+    "rating": 4.8,
+    "reviews": 52,
+    "image": "https://cdn.moglix.com/p/I/9/1/d/MINI91F15DR4W-xxlarge.jpg",
+    "slug": "mrf-vapocure-v113-two-pack-epoxy-primer-surfacer-grey-for-metal-and-machinery"
+  },
+  {
+    "id": 10504,
+    "name": "MRF Vapocure V116 Two-Pack Epoxy Red Oxide Anti-Corrosive Metal Primer",
+    "seoTitle": "MRF Vapocure V116 Epoxy Red Oxide Metal Primer | Buy Online",
+    "seoDescription": "Buy MRF Vapocure V116 Two-Pack Epoxy Red Oxide Primer for durable anti-rust protection on mild steel frames, gates, machinery & structural steel.",
+    "seoKeywords": "MRF Vapocure V116, MRF epoxy primer oxide red, two pack red oxide epoxy primer India, industrial metal primer",
+    "description": "MRF Vapocure V116 Epoxy Primer Oxide Red is a two-component industrial anti-corrosive metal primer formulated with iron oxide pigments in a tough epoxy resin system. Ideal for priming mild steel trusses, industrial sheds, storage tanks, and heavy fabrication prior to epoxy or PU finishing.",
+    "brand": "MRF Vapocure",
+    "topCategory": "Industrial",
+    "subCategory": "Epoxy Paint",
+    "price": "₹ 520.00",
+    "sizes": [
+      1,
+      4,
+      20
+    ],
+    "sizePrices": {
+      "1": 520,
+      "4": 1980,
+      "20": 9400
+    },
+    "unit": "L",
+    "properties": [
+      "Two-pack Oxide Red epoxy metal primer (V116) for industrial steel protection",
+      "Superior corrosion, solvent, and alkali resistance compared to alkyd primers",
+      "Forms a hard, adherent base coat for MRF Epidec and PU topcoats",
+      "Available in 1 L, 4 L, and 20 L packs"
+    ],
+    "popular": false,
+    "isAuthorised": true,
+    "rating": 4.8,
+    "reviews": 61,
+    "image": "https://cdn.moglix.com/p/I/1/F/d/MINI1FEW5DR4W-xxlarge.jpg",
+    "slug": "mrf-vapocure-v116-two-pack-epoxy-red-oxide-anti-corrosive-metal-primer"
+  },
+  {
+    "id": 10505,
+    "name": "MRF Vapocure V118 High-Build Epoxy MIO Anti-Corrosive Intermediate Primer Grey",
+    "seoTitle": "MRF Vapocure V118 HB Epoxy MIO Primer Grey | Buy Online",
+    "seoDescription": "Buy MRF Vapocure V118 High-Build Epoxy MIO (Micaceous Iron Oxide) Primer Grey for heavy-duty industrial bridges, refineries & coastal steelwork.",
+    "seoKeywords": "MRF Vapocure V118, MRF HB epoxy MIO primer grey, micaceous iron oxide epoxy intermediate coat India",
+    "description": "MRF Vapocure V118 is a high-build two-pack epoxy intermediate/primer coating pigmented with lamellar Micaceous Iron Oxide (MIO) for extreme barrier protection against moisture, salt spray, and chemical fumes. Engineered for steel bridges, petrochemical plants, coastal structures, and heavy industrial assets.",
+    "brand": "MRF Vapocure",
+    "topCategory": "Industrial",
+    "subCategory": "Epoxy Paint",
+    "price": "₹ 640.00",
+    "sizes": [
+      4,
+      20
+    ],
+    "sizePrices": {
+      "4": 2520,
+      "20": 11800
+    },
+    "unit": "L",
+    "properties": [
+      "High-build Micaceous Iron Oxide (MIO) epoxy barrier coating (V118) in Grey",
+      "Lamellar pigment structure blocks moisture & corrosive chemical penetration",
+      "Ideal intermediate coat for bridges, refineries, marine & coastal steel",
+      "Supplied in 4 L and 20 L industrial packs"
+    ],
+    "popular": false,
+    "isAuthorised": true,
+    "rating": 4.9,
+    "reviews": 47,
+    "image": "https://cdn.moglix.com/p/I/Q/M/d/MINIQM5O5DR4W-xxlarge.jpg",
+    "slug": "mrf-vapocure-v118-high-build-epoxy-mio-anti-corrosive-intermediate-primer-grey"
+  },
+  {
+    "id": 10506,
+    "name": "MRF Vapocure V851 Two-Pack Industrial Epoxy Putty White for Metal & Surfaces",
+    "seoTitle": "MRF Vapocure V851 Industrial Epoxy Putty White | Buy Online",
+    "seoDescription": "Buy MRF Vapocure V851 Two-Pack Epoxy Putty White for high-strength filling, fairing, and leveling of metal, machinery, and industrial surfaces.",
+    "seoKeywords": "MRF Vapocure V851, MRF epoxy putty white, industrial 2K epoxy metal putty India, heavy duty filler putty",
+    "description": "MRF Vapocure V851 Epoxy Putty White is a heavy-duty two-component solvent-free/low-shrinkage epoxy surfacing putty formulated to level weld seams, dents, pinholes, and surface irregularities on primed steel, machinery, and industrial fabrications. Cures to a hard, sandable, chemical-resistant finish.",
+    "brand": "MRF Vapocure",
+    "topCategory": "Industrial",
+    "subCategory": "Epoxy Paint",
+    "price": "₹ 540.00",
+    "sizes": [
+      1,
+      4,
+      20
+    ],
+    "sizePrices": {
+      "1": 540,
+      "4": 2050,
+      "20": 9600
+    },
+    "unit": "L",
+    "properties": [
+      "Two-pack industrial epoxy surfacing putty (V851) in smooth White",
+      "Non-shrinking, high-adhesion filler for metal weld seams, pits & machinery",
+      "Cures hard with excellent mechanical strength and easy sanding",
+      "Available in 1 L, 4 L, and 20 L industrial containers"
+    ],
+    "popular": false,
+    "isAuthorised": true,
+    "rating": 4.8,
+    "reviews": 43,
+    "image": "https://cdn.moglix.com/p/I/T/H/d/MINITHO65DM70-xxlarge.jpg",
+    "slug": "mrf-vapocure-v851-two-pack-industrial-epoxy-putty-white-for-metal-and-surfaces"
+  },
+  {
+    "id": 10507,
+    "name": "MRF Vapocure V935 Industrial Hardener for Epidec Glossy Two-Pack Epoxy",
+    "seoTitle": "MRF Vapocure V935 Hardener for Epidec Glossy | Buy Online",
+    "seoDescription": "Order genuine MRF Vapocure V935 Hardener for Epidec Glossy Two-Pack Epoxy paint systems. Ensures full curing, gloss & chemical resistance.",
+    "seoKeywords": "MRF Vapocure V935, MRF Epidec glossy hardener, epoxy curing agent India, MRF 2K epoxy hardener",
+    "description": "MRF Vapocure V935 is the official industrial curing agent (hardener) engineered specifically for MRF Epidec Glossy two-pack epoxy finish systems. Mixing in the recommended base-to-hardener ratio ensures complete cross-linking, maximum film hardness, high gloss retention, and long-term chemical resistance.",
+    "brand": "MRF Vapocure",
+    "topCategory": "Industrial",
+    "subCategory": "Epoxy Paint",
+    "price": "₹ 680.00",
+    "sizes": [
+      1,
+      5
+    ],
+    "sizePrices": {
+      "1": 680,
+      "5": 3250
+    },
+    "unit": "L",
+    "properties": [
+      "Official MRF Vapocure curing agent (V935) for Epidec Glossy 2K Epoxy",
+      "Promotes complete cross-linking for hard, chemical-resistant epoxy films",
+      "Ensures reliable pot life, smooth flow, and superior gloss development",
+      "Available in 1 L and 5 L sealed industrial tins"
+    ],
+    "popular": false,
+    "isAuthorised": true,
+    "rating": 4.9,
+    "reviews": 39,
+    "image": "https://cdn.moglix.com/p/I/P/J/d/MINIPJQ45DM70-xxlarge.jpg",
+    "slug": "mrf-vapocure-v935-industrial-hardener-for-epidec-glossy-two-pack-epoxy"
+  },
+  {
+    "id": 10508,
+    "name": "MRF Vapocure V572 Durochlor Chlorinated Rubber Chemical & Water-Resistant Coating",
+    "seoTitle": "MRF Vapocure V572 Durochlor Chlorinated Rubber Paint | Buy",
+    "seoDescription": "Buy MRF Vapocure V572 Durochlor Chlorinated Rubber Finish for pools, water tanks, chemical plants, marine structures & industrial corrosion control.",
+    "seoKeywords": "MRF Vapocure V572, MRF Durochlor chlorinated rubber paint, chemical resistant industrial coating India, swimming pool paint MRF",
+    "description": "MRF Vapocure V572 Durochlor Finish is a single-pack chlorinated rubber industrial protective coating designed for severe corrosive, wet, and chemical environments. Resists acids, alkalis, salt spray, and continuous water immersion on effluent treatment plants, coastal steel, chemical factories, and concrete tanks.",
+    "brand": "MRF Vapocure",
+    "topCategory": "Industrial",
+    "subCategory": "Industrial Paint and Coatings",
+    "price": "₹ 650.00",
+    "sizes": [
+      1,
+      4,
+      20
+    ],
+    "sizePrices": {
+      "1": 650,
+      "4": 2480,
+      "20": 11200
+    },
+    "unit": "L",
+    "properties": [
+      "Single-pack chlorinated rubber finish (V572) for aggressive industrial exposure",
+      "Resistant to water immersion, salt spray, mild acids, and chemical fumes",
+      "Fast air-drying with easy recoatability for plant maintenance schedules",
+      "Available in 1 L, 4 L, and 20 L industrial packs"
+    ],
+    "popular": true,
+    "isAuthorised": true,
+    "rating": 4.9,
+    "reviews": 56,
+    "image": "https://cdn.moglix.com/p/J/H/U/d/MINJHUP65DR4W-xxlarge.jpg",
+    "slug": "mrf-vapocure-v572-durochlor-chlorinated-rubber-chemical-and-water-resistant-coating"
+  },
+  {
+    "id": 10509,
+    "name": "MRF Vapocure V309 MetalCoat 2K Etch Primer Base Yellow for GI & Aluminium",
+    "seoTitle": "MRF Vapocure V309 MetalCoat Etch Primer Yellow | Buy Online",
+    "seoDescription": "Buy MRF Vapocure V309 MetalCoat Etch Primer Yellow for unbeatable paint adhesion on galvanized iron (GI), aluminium, brass & stainless steel.",
+    "seoKeywords": "MRF Vapocure V309, MRF Metalcoat etch primer yellow, wash primer for GI aluminium India, non ferrous metal primer",
+    "description": "MRF Vapocure V309 MetalCoat Etch Primer Base Yellow is a specialized industrial wash/etch primer formulated to chemically etch and bond tightly onto smooth non-ferrous metals such as galvanized iron (GI), aluminium, zinc, stainless steel, and light alloys where conventional primers peel.",
+    "brand": "MRF Vapocure",
+    "topCategory": "Industrial",
+    "subCategory": "Industrial Paint and Coatings",
+    "price": "₹ 580.00",
+    "sizes": [
+      1,
+      4,
+      20
+    ],
+    "sizePrices": {
+      "1": 580,
+      "4": 2220,
+      "20": 10400
+    },
+    "unit": "L",
+    "properties": [
+      "Industrial etch/wash primer (V309) engineered for GI, aluminium & alloys",
+      "Creates strong chemical adhesion to prevent topcoat peeling on smooth metals",
+      "Ideal adhesion promoter under MRF MetalCoat, Durothane, and Epidec finishes",
+      "Available in 1 L, 4 L, and 20 L containers"
+    ],
+    "popular": true,
+    "isAuthorised": true,
+    "rating": 4.9,
+    "reviews": 71,
+    "image": "https://cdn.moglix.com/p/I/9/1/d/MINI91F15DRWO-xxlarge.jpg",
+    "slug": "mrf-vapocure-v309-metalcoat-2k-etch-primer-base-yellow-for-gi-and-aluminium"
+  },
+  {
+    "id": 10510,
+    "name": "MRF Vapocure V300 E-Type Fast-Drying Industrial Metal Primer Grey",
+    "seoTitle": "MRF Vapocure V300 E-Type Industrial Primer Grey | Buy Online",
+    "seoDescription": "Shop MRF Vapocure V300 E-Type Primer Grey for quick-drying anti-corrosive metal priming on industrial equipment, fabricated steel & machinery.",
+    "seoKeywords": "MRF Vapocure V300, MRF E-Type primer grey, fast drying industrial metal primer India, OEM metal primer",
+    "description": "MRF Vapocure V300 E-Type Primer Grey is a fast-drying industrial metal primer designed for high-throughput OEM fabrication shops, machinery housings, electrical panels, and general steelwork. Provides rapid handling dry times, smooth film build, and dependable anti-rust protection under PU or enamel topcoats.",
+    "brand": "MRF Vapocure",
+    "topCategory": "Industrial",
+    "subCategory": "Industrial Paint and Coatings",
+    "price": "₹ 440.00",
+    "sizes": [
+      1,
+      4,
+      20
+    ],
+    "sizePrices": {
+      "1": 440,
+      "4": 1680,
+      "20": 7900
+    },
+    "unit": "L",
+    "properties": [
+      "Fast-drying E-Type industrial metal primer (V300) in uniform Grey shade",
+      "High production efficiency for machinery, fabrication shops & steel panels",
+      "Smooth sandable film with reliable rust inhibition and topcoat adhesion",
+      "Available in 1 L, 4 L, and 20 L packs"
+    ],
+    "popular": false,
+    "isAuthorised": true,
+    "rating": 4.8,
+    "reviews": 44,
+    "image": "https://cdn.moglix.com/p/I/W/2/d/MINIW2LK5DME1-xxlarge.jpg",
+    "slug": "mrf-vapocure-v300-e-type-fast-drying-industrial-metal-primer-grey"
+  },
+  {
+    "id": 10511,
+    "name": "MRF Vapocure V310 FRP Primer White for Fiberglass Reinforced Plastic Surfaces",
+    "seoTitle": "MRF Vapocure V310 FRP Primer White | Buy Online India",
+    "seoDescription": "Buy MRF Vapocure V310 FRP Primer White for strong adhesion and smooth priming on fiberglass reinforced plastic (FRP) panels, boats & domes.",
+    "seoKeywords": "MRF Vapocure V310, MRF FRP primer white, fiberglass reinforced plastic primer India, FRP coating primer",
+    "description": "MRF Vapocure V310 FRP Primer White is a specialized industrial primer engineered specifically for Fiberglass Reinforced Plastic (FRP) and composite substrates. Seals surface porosity, delivers high adhesion on gel-coated or molded fiberglass, and creates a uniform white foundation for PU and industrial finishes.",
+    "brand": "MRF Vapocure",
+    "topCategory": "Industrial",
+    "subCategory": "Industrial Paint and Coatings",
+    "price": "₹ 560.00",
+    "sizes": [
+      1,
+      4,
+      20
+    ],
+    "sizePrices": {
+      "1": 560,
+      "4": 2150,
+      "20": 9900
+    },
+    "unit": "L",
+    "properties": [
+      "Specialized FRP primer (V310) formulated for fiberglass & composite surfaces",
+      "Seals fiberglass micro-pores for blister-free PU and industrial topcoats",
+      "Clean White undercoat enhances topcoat hiding and shade accuracy",
+      "Available in 1 L, 4 L, and 20 L packs"
+    ],
+    "popular": false,
+    "isAuthorised": true,
+    "rating": 4.8,
+    "reviews": 38,
+    "image": "https://cdn.moglix.com/p/I/Q/M/d/MINIQM5O5DGNF-xxlarge.jpg",
+    "slug": "mrf-vapocure-v310-frp-primer-white-for-fiberglass-reinforced-plastic-surfaces"
+  },
+  {
+    "id": 10512,
+    "name": "MRF Vapocure V200 Air-Drying Polypropylene (PP) & Plastic Adhesion Primer",
+    "seoTitle": "MRF Vapocure V200 Air Drying PP Plastic Primer | Buy Online",
+    "seoDescription": "Buy MRF Vapocure V200 Air-Drying PP Primer for industrial polypropylene, automotive bumpers & molded plastic parts prior to PU topcoating.",
+    "seoKeywords": "MRF Vapocure V200, MRF air drying PP primer, polypropylene plastic adhesion promoter India, bumper primer",
+    "description": "MRF Vapocure V200 is a specialized air-drying polypropylene (PP) primer developed to promote strong paint adhesion on low-surface-energy plastics such as PP automotive bumpers, appliance housings, and molded industrial components without flame treatment. Enables durable 2K PU finishing on plastics.",
+    "brand": "MRF Vapocure",
+    "topCategory": "Industrial",
+    "subCategory": "Industrial Paint and Coatings",
+    "price": "₹ 690.00",
+    "sizes": [
+      1,
+      4,
+      20
+    ],
+    "sizePrices": {
+      "1": 690,
+      "4": 2650,
+      "20": 12400
+    },
+    "unit": "L",
+    "properties": [
+      "Air-drying Polypropylene (PP) plastic adhesion primer (V200)",
+      "Eliminates flaking on automotive bumpers, plastic trims & OEM housings",
+      "Fast flash-off time for direct overcoating with MRF 2K PU finishes",
+      "Available in 1 L, 4 L, and 20 L industrial containers"
+    ],
+    "popular": false,
+    "isAuthorised": true,
+    "rating": 4.8,
+    "reviews": 35,
+    "image": "https://cdn.moglix.com/p/6dt6McangzWly-xxlarge.jpg",
+    "slug": "mrf-vapocure-v200-air-drying-polypropylene-pp-and-plastic-adhesion-primer"
+  },
+  {
+    "id": 10513,
+    "name": "MRF Vapocure V220 Clear Air-Drying Polypropylene (PP) & Plastic Primer",
+    "seoTitle": "MRF Vapocure V220 Clear Air Drying PP Primer | Buy Online",
+    "seoDescription": "Buy MRF Vapocure V220 Clear Air-Drying PP Primer for transparent adhesion promotion on polypropylene, ABS & plastic substrates across India.",
+    "seoKeywords": "MRF Vapocure V220, MRF clear air drying PP primer, transparent plastic adhesion promoter India, PP primer clear",
+    "description": "MRF Vapocure V220 Clear Air-Drying PP Primer is a transparent single-pack adhesion promoter formulated for polypropylene (PP) and difficult-to-paint thermoplastic parts. Dries rapidly to an invisible bonding tie-coat ready for metallic, solid, or clear polyurethane topcoats.",
+    "brand": "MRF Vapocure",
+    "topCategory": "Industrial",
+    "subCategory": "Industrial Paint and Coatings",
+    "price": "₹ 720.00",
+    "sizes": [
+      1,
+      4,
+      20
+    ],
+    "sizePrices": {
+      "1": 720,
+      "4": 2780,
+      "20": 12900
+    },
+    "unit": "L",
+    "properties": [
+      "Transparent Clear air-drying PP adhesion primer (V220) for thermoplastics",
+      "Ensures reliable topcoat grip on automotive trims, moldings & appliances",
+      "Quick air-dry cycle ready for immediate 2K PU or metallic overcoating",
+      "Available in 1 L, 4 L, and 20 L packs"
+    ],
+    "popular": false,
+    "isAuthorised": true,
+    "rating": 4.8,
+    "reviews": 31,
+    "image": "https://cdn.moglix.com/p/qwVuLRcekLVsR-xxlarge.jpg",
+    "slug": "mrf-vapocure-v220-clear-air-drying-polypropylene-pp-and-plastic-adhesion-primer"
+  },
+  {
+    "id": 10514,
+    "name": "MRF MC+ (MetalCoat Plus) Multipurpose 2K Polyurethane Finish Paint",
+    "seoTitle": "MRF MC+ MetalCoat Plus Multipurpose 2K PU Finish | Buy",
+    "seoDescription": "Buy MRF MC+ Multipurpose 2K PU Finish—100% polyurethane salt-spray certified topcoat for metal, wood & industrial surfaces in 2000 shades.",
+    "seoKeywords": "MRF MC+ multipurpose PU finish, MRF MetalCoat Plus 2K PU paint, salt spray certified PU coating India",
+    "description": "MRF MC+ (MetalCoat Plus) is a premium two-pack 100% polyurethane multipurpose topcoat engineered for metal, wood, machinery, gates, grills, and industrial structures. Salt-spray test certified with an anti-aging UV-resistant formula that preserves gloss, moisture resistance, and shade accuracy across 2,000 shades.",
+    "brand": "MRF Vapocure",
+    "topCategory": "Industrial",
+    "subCategory": "PU Paint",
+    "price": "₹ 940.00",
+    "sizes": [
+      1,
+      4,
+      20
+    ],
+    "sizePrices": {
+      "1": 940,
+      "4": 3620,
+      "20": 17200
+    },
+    "unit": "L",
+    "properties": [
+      "100% Polyurethane two-pack multipurpose finish for metal, wood & industrial use",
+      "Salt-spray test certified with anti-aging UV and moisture resistance",
+      "Available across 2,000 shades with high gloss and non-yellowing durability",
+      "Supplied in 1 L, 4 L, and 20 L packs"
+    ],
+    "popular": true,
+    "isAuthorised": true,
+    "rating": 4.9,
+    "reviews": 84,
+    "image": "https://www.mrfpaint.com/wp-content/uploads/2024/11/mc.png",
+    "slug": "mrf-mc-plus-metalcoat-plus-multipurpose-2k-polyurethane-finish-paint"
+  },
+  {
+    "id": 10515,
+    "name": "MRF Vapocure V934 Thinner 3831 Industrial Polyurethane & Specialty Solvent",
+    "seoTitle": "MRF Vapocure V934 Thinner 3831 Industrial Solvent | Buy",
+    "seoDescription": "Buy genuine MRF Vapocure V934 Thinner 3831 for controlled viscosity, smooth spray atomization, and gloss retention in MRF industrial coatings.",
+    "seoKeywords": "MRF Vapocure V934, MRF Thinner 3831, industrial PU thinner India, MRF paint solvent",
+    "description": "MRF Vapocure V934 Thinner 3831 is a balanced industrial solvent blend formulated specifically for thinning MRF Vapocure polyurethane and specialty industrial finishes. Promotes smooth leveling, consistent spray atomization, and defect-free film curing without blushing or gloss drop.",
+    "brand": "MRF Vapocure",
+    "topCategory": "Industrial",
+    "subCategory": "Industrial Paint and Coatings",
+    "price": "₹ 340.00",
+    "sizes": [
+      1,
+      5,
+      20
+    ],
+    "sizePrices": {
+      "1": 340,
+      "5": 1620,
+      "20": 5900
+    },
+    "unit": "L",
+    "properties": [
+      "Official MRF Vapocure Thinner 3831 (V934) for industrial coating systems",
+      "Controlled evaporation rate prevents pinholing, blushing, and orange peel",
+      "Ideal for spray application viscosity adjustment and gun cleaning",
+      "Available in 1 L, 5 L, and 20 L sealed packs"
+    ],
+    "popular": false,
+    "isAuthorised": true,
+    "rating": 4.8,
+    "reviews": 49,
+    "image": "https://cdn.moglix.com/p/I/Q/C/d/MINIQCHK5DM70-xxlarge.jpg",
+    "slug": "mrf-vapocure-v934-thinner-3831-industrial-polyurethane-and-specialty-solvent"
+  },
+  {
+    "id": 10516,
+    "name": "MRF Vapocure V924 Autoglow Thinner for Automotive & Industrial 2K PU Coatings",
+    "seoTitle": "MRF Vapocure V924 Thinner For Autoglow 2K PU | Buy Online",
+    "seoDescription": "Buy MRF Vapocure V924 Autoglow Thinner for automotive refinish and industrial 2K PU paints—delivers mirror flow, high gloss & clean drying.",
+    "seoKeywords": "MRF Vapocure V924, MRF Autoglow thinner, automotive 2K PU thinner India, MRF Vapocure solvent",
+    "description": "MRF Vapocure V924 Thinner for Autoglow is a high-purity moisture-free polyurethane thinner formulated for MRF Autoglow automotive refinish and high-gloss 2K PU industrial coatings. Ensures uniform flow-out, mirror-like gloss development, and blush-free curing in Indian humidity.",
+    "brand": "MRF Vapocure",
+    "topCategory": "Industrial",
+    "subCategory": "Industrial Paint and Coatings",
+    "price": "₹ 380.00",
+    "sizes": [
+      1,
+      5,
+      20
+    ],
+    "sizePrices": {
+      "1": 380,
+      "5": 1820,
+      "20": 6600
+    },
+    "unit": "L",
+    "properties": [
+      "Moisture-free polyurethane thinner (V924) tailored for MRF Autoglow 2K PU",
+      "Delivers superior spray atomization, smooth leveling, and mirror gloss",
+      "Prevents solvent pop and moisture blushing during automotive/OEM spraying",
+      "Available in 1 L, 5 L, and 20 L containers"
+    ],
+    "popular": false,
+    "isAuthorised": true,
+    "rating": 4.8,
+    "reviews": 42,
+    "image": "https://cdn.moglix.com/p/I/Q/M/d/MINIQM5O5DF81-xxlarge.jpg",
+    "slug": "mrf-vapocure-v924-autoglow-thinner-for-automotive-and-industrial-2k-pu-coatings"
+  },
+  {
+    "id": 10517,
+    "name": "MRF Augusta Premium Matt Interior Acrylic Emulsion Wall Paint",
+    "seoTitle": "MRF Augusta Premium Matt Interior Emulsion | Buy Online",
+    "seoDescription": "Buy MRF Augusta Premium Interior Emulsion—low-VOC smooth matt wall paint with rich shades, superior washability & 6-year performance warranty.",
+    "seoKeywords": "MRF Augusta premium interior emulsion, MRF matt interior wall paint, low VOC interior paint India",
+    "description": "MRF Augusta Premium Interior Emulsion is a refined, low-VOC water-based interior acrylic wall paint delivering an ultra-smooth matt finish with rich colour depth and dependable long-term wall protection. Backed by a 6-year performance warranty for living rooms, bedrooms, and modern interiors.",
+    "brand": "MRF Vapocure",
+    "topCategory": "Home Paint",
+    "subCategory": "Interior Paint",
+    "price": "₹ 540.00",
+    "sizes": [
+      1,
+      4,
+      10,
+      20
+    ],
+    "sizePrices": {
+      "1": 540,
+      "4": 2050,
+      "10": 4950,
+      "20": 9600
+    },
+    "unit": "L",
+    "properties": [
+      "Premium smooth matt finish interior acrylic emulsion with rich colour depth",
+      "Low VOC, eco-friendly water-based formulation with gentle low-odour drying",
+      "Backed by a 6-year interior performance warranty against flaking & fading",
+      "Available in 1 L, 4 L, 10 L, and 20 L packs"
+    ],
+    "popular": true,
+    "isAuthorised": true,
+    "rating": 4.9,
+    "reviews": 69,
+    "image": "https://www.mrfpaint.com/wp-content/uploads/2026/09/Augusta.webp",
+    "slug": "mrf-augusta-premium-matt-interior-acrylic-emulsion-wall-paint"
+  },
+  {
+    "id": 10518,
+    "name": "MRF Altura 2-in-1 Shine (V505) High-Sheen Washable Interior & Exterior Emulsion",
+    "seoTitle": "MRF Altura 2-in-1 Shine V505 Emulsion Paint | Buy Online",
+    "seoDescription": "Buy MRF Altura 2-in-1 Shine (V505) washable high-sheen emulsion for interior & exterior walls. GreenPro certified with 6-year warranty.",
+    "seoKeywords": "MRF Altura 2 in 1 Shine V505, MRF Altura Shine emulsion, washable interior exterior sheen paint India",
+    "description": "MRF Altura 2-in-1 Shine Emulsion (V505) is a GreenPro-certified, washable water-based acrylic emulsion engineered for both interior and exterior walls. Delivers a striking smooth sheen finish, stain washability, and all-weather durability backed by a 6-year warranty.",
+    "brand": "MRF Vapocure",
+    "topCategory": "Home Paint",
+    "subCategory": "Interior Paint",
+    "price": "₹ 480.00",
+    "sizes": [
+      1,
+      4,
+      10,
+      20
+    ],
+    "sizePrices": {
+      "1": 480,
+      "4": 1840,
+      "10": 4450,
+      "20": 8600
+    },
+    "unit": "L",
+    "properties": [
+      "Versatile 2-in-1 Shine emulsion (V505) suitable for both interior & exterior walls",
+      "GreenPro certified low-VOC formula with washable high-sheen smooth finish",
+      "6-year warranty with scratch resistance and outdoor weather durability",
+      "Available in 1 L, 4 L, 10 L, and 20 L packs"
+    ],
+    "popular": true,
+    "isAuthorised": true,
+    "rating": 4.8,
+    "reviews": 74,
+    "image": "https://www.mrfpaint.com/wp-content/uploads/2025/08/Untitled-design-15.png",
+    "slug": "mrf-altura-2-in-1-shine-v505-high-sheen-washable-interior-and-exterior-emulsion"
+  },
+  {
+    "id": 10519,
+    "name": "MRF Visa Shine High-Sheen Budget Interior Acrylic Wall Emulsion",
+    "seoTitle": "MRF Visa Shine High-Sheen Interior Emulsion | Buy Online",
+    "seoDescription": "Buy MRF Visa Shine Interior Emulsion—economical GreenPro certified wall paint with high sheen, superior coverage, 1110 shades & 4-year warranty.",
+    "seoKeywords": "MRF Visa Shine emulsion, MRF budget sheen interior paint, GreenPro interior emulsion India",
+    "description": "MRF Visa Shine Emulsion is a budget-friendly GreenPro-certified interior water-based acrylic emulsion that delivers a bright, smooth high-sheen look without stretching your painting budget. Offers superior hiding, low dirt pickup, 1,110 Nebula shades, and a 4-year warranty.",
+    "brand": "MRF Vapocure",
+    "topCategory": "Home Paint",
+    "subCategory": "Interior Paint",
+    "price": "₹ 340.00",
+    "sizes": [
+      1,
+      4,
+      10,
+      20
+    ],
+    "sizePrices": {
+      "1": 340,
+      "4": 1290,
+      "10": 3120,
+      "20": 5950
+    },
+    "unit": "L",
+    "properties": [
+      "Economical interior acrylic emulsion offering a bright high-sheen finish",
+      "GreenPro certified with low dirt pickup, high coverage & 1,110 Nebula shades",
+      "Backed by a 4-year performance warranty for smart residential repainting",
+      "Available in 1 L, 4 L, 10 L, and 20 L packs"
+    ],
+    "popular": false,
+    "isAuthorised": true,
+    "rating": 4.7,
+    "reviews": 63,
+    "image": "https://www.mrfpaint.com/wp-content/uploads/2024/11/Untitled-design-17.png",
+    "slug": "mrf-visa-shine-high-sheen-budget-interior-acrylic-wall-emulsion"
+  },
+  {
+    "id": 10520,
+    "name": "MRF Campus (V531) Economical Weather-Resistant Exterior Acrylic Wall Emulsion",
+    "seoTitle": "MRF Campus V531 Exterior Acrylic Emulsion | Buy Online",
+    "seoDescription": "Buy MRF Campus Exterior Emulsion (V531)—budget GreenPro certified exterior wall paint with high opacity, extra coverage & 4-year warranty.",
+    "seoKeywords": "MRF Campus emulsion V531, MRF budget exterior wall paint, economical acrylic exterior emulsion India",
+    "description": "MRF Campus Emulsion (V531) is an economical GreenPro-certified water-based acrylic exterior wall paint formulated for dependable outdoor weather protection. Provides high opacity, extra coverage, low dirt pickup, and 931 Nebula exterior shades backed by a 4-year warranty.",
+    "brand": "MRF Vapocure",
+    "topCategory": "Home Paint",
+    "subCategory": "Exterior Paint",
+    "price": "₹ 310.00",
+    "sizes": [
+      1,
+      4,
+      10,
+      20
+    ],
+    "sizePrices": {
+      "1": 310,
+      "4": 1180,
+      "10": 2850,
+      "20": 5450
+    },
+    "unit": "L",
+    "properties": [
+      "Budget-range exterior acrylic emulsion (V531) with 4-year exterior warranty",
+      "GreenPro certified low-odour formula with high opacity & extra coverage",
+      "Low dirt pickup protects facades across 931 Nebula exterior shades",
+      "Available in 1 L, 4 L, 10 L, and 20 L buckets"
+    ],
+    "popular": false,
+    "isAuthorised": true,
+    "rating": 4.7,
+    "reviews": 58,
+    "image": "https://www.mrfpaint.com/wp-content/uploads/2024/09/campus-copy.png",
+    "slug": "mrf-campus-v531-economical-weather-resistant-exterior-acrylic-wall-emulsion"
+  },
+  {
+    "id": 10521,
+    "name": "MRF Damp Defence Interior Moisture & Damp Protection Waterproofing Wall Primer",
+    "seoTitle": "MRF Damp Defence Interior Damp-Proof Primer | Buy Online",
+    "seoDescription": "Buy MRF Damp Defence Interior Primer—moisture-resistant waterproofing undercoat that guards interior walls against dampness, peeling & bubbling.",
+    "seoKeywords": "MRF Damp Defence primer, interior damp proof wall primer India, moisture barrier primer MRF",
+    "description": "MRF Damp Defence is an eco-friendly interior waterproofing wall primer engineered as a moisture and damp protection system for interior masonry walls. Forms a tight moisture-resistant barrier that prevents damp-related paint peeling, bubbling, and efflorescence while providing a smooth base for topcoats.",
+    "brand": "MRF Vapocure",
+    "topCategory": "Home Paint",
+    "subCategory": "Waterproofing",
+    "price": "₹ 440.00",
+    "sizes": [
+      1,
+      4,
+      10,
+      20
+    ],
+    "sizePrices": {
+      "1": 440,
+      "4": 1680,
+      "10": 4050,
+      "20": 7800
+    },
+    "unit": "L",
+    "properties": [
+      "Interior moisture & damp protection primer engineered for damp-prone walls",
+      "Guards against damp-related paint peeling, blistering, and bubbling",
+      "Eco-friendly water-based formula creates a smooth, uniform topcoat base",
+      "Available in 1 L, 4 L, 10 L, and 20 L packs"
+    ],
+    "popular": true,
+    "isAuthorised": true,
+    "rating": 4.9,
+    "reviews": 82,
+    "image": "https://www.mrfpaint.com/wp-content/uploads/2026/07/dampdefence-v2.0-2.webp",
+    "slug": "mrf-damp-defence-interior-moisture-and-damp-protection-waterproofing-wall-primer"
+  },
+  {
+    "id": 10522,
+    "name": "MRF Terafix (V501) Water-Repellent Terrace & Roof Waterproofing Primer",
+    "seoTitle": "MRF Terafix V501 Water-Repellent Terrace Primer | Buy Online",
+    "seoDescription": "Buy MRF Terafix (V501) Water-Repellent Terrace Primer to seal concrete roof slabs, prevent seepage, and boost terrace waterproofing coat adhesion.",
+    "seoKeywords": "MRF Terafix V501, MRF water repellent terrace primer, roof waterproofing primer India, terrace sealer MRF",
+    "description": "MRF Terafix (V501) is a penetrating water-repellent terrace primer designed to seal porous concrete slabs, screeds, and parapets prior to applying terrace waterproofing systems like MRF AquaFresh Cool. Enhances substrate bonding and blocks capillary water ingress during heavy monsoons.",
+    "brand": "MRF Vapocure",
+    "topCategory": "Home Paint",
+    "subCategory": "Waterproofing",
+    "price": "₹ 460.00",
+    "sizes": [
+      1,
+      4,
+      10,
+      20
+    ],
+    "sizePrices": {
+      "1": 460,
+      "4": 1760,
+      "10": 4200,
+      "20": 8100
+    },
+    "unit": "L",
+    "properties": [
+      "Water-repellent terrace waterproofing primer (V501) for concrete roof slabs",
+      "Deeply seals masonry pores and reduces water seepage & damp patches",
+      "Strengthens adhesion for MRF AquaFresh Cool and terrace coatings",
+      "Available in 1 L, 4 L, 10 L, and 20 L containers"
+    ],
+    "popular": false,
+    "isAuthorised": true,
+    "rating": 4.8,
+    "reviews": 51,
+    "image": "https://cdn.moglix.com/p/VcyIwNqETaU3c-xxlarge.jpg",
+    "slug": "mrf-terafix-v501-water-repellent-terrace-and-roof-waterproofing-primer"
+  },
+  {
+    "id": 10523,
+    "name": "MRF Vapocure V100 Penetration Deep-Sealing Exterior Masonry Wall Primer",
+    "seoTitle": "MRF Vapocure V100 Penetration Exterior Wall Primer | Buy",
+    "seoDescription": "Buy MRF Vapocure V100 Penetration Exterior Wall Primer for deep masonry sealing, chalk binding, and alkali resistance on exterior facades.",
+    "seoKeywords": "MRF Vapocure V100, MRF penetration exterior wall primer, deep sealing masonry primer India",
+    "description": "MRF Vapocure V100 Penetration Exterior Wall Primer is a deep-penetrating masonry primer developed to consolidate porous cement plaster, bind mildly chalky exterior surfaces, and resist masonry alkalinity. Creates a tough anchor coat that extends the life of exterior wall coatings.",
+    "brand": "MRF Vapocure",
+    "topCategory": "Home Paint",
+    "subCategory": "Primers",
+    "price": "₹ 380.00",
+    "sizes": [
+      1,
+      4,
+      10,
+      20
+    ],
+    "sizePrices": {
+      "1": 380,
+      "4": 1460,
+      "10": 3500,
+      "20": 6750
+    },
+    "unit": "L",
+    "properties": [
+      "Deep-penetrating exterior masonry primer (V100) for cement & plastered walls",
+      "Seals hairline porosity and binds chalky facades for stronger topcoat grip",
+      "High alkali resistance prevents patchy efflorescence and early peeling",
+      "Available in 1 L, 4 L, 10 L, and 20 L packs"
+    ],
+    "popular": false,
+    "isAuthorised": true,
+    "rating": 4.8,
+    "reviews": 46,
+    "image": "https://cdn.moglix.com/p/I/9/X/d/MINI9X6J5DSOS-xxlarge.jpg",
+    "slug": "mrf-vapocure-v100-penetration-deep-sealing-exterior-masonry-wall-primer"
+  },
+  {
+    "id": 10524,
+    "name": "MRF AquaFresh Hygienic Wall Primer (V443) Anti-Microbial Wall Undercoat",
+    "seoTitle": "MRF AquaFresh Hygienic Wall Primer V443 | Buy Online India",
+    "seoDescription": "Buy MRF AquaFresh Hygienic Wall Primer (V443)—anti-microbial water-based wall primer ideal for hospitals, clinics, kitchens & clean home interiors.",
+    "seoKeywords": "MRF AquaFresh Hygienic Wall Primer V443, anti microbial wall primer India, hospital hygienic primer MRF",
+    "description": "MRF AquaFresh Hygienic Wall Primer (V443) is a specialized water-based Vapocure wall primer engineered to inhibit fungal, algal, and microbial wall contamination beneath interior and exterior emulsions. Ideal for hospitals, kitchens, clinics, food-prep spaces, and humid homes.",
+    "brand": "MRF Vapocure",
+    "topCategory": "Home Paint",
+    "subCategory": "Primers",
+    "price": "₹ 390.00",
+    "sizes": [
+      1,
+      4,
+      10,
+      20
+    ],
+    "sizePrices": {
+      "1": 390,
+      "4": 1490,
+      "10": 3580,
+      "20": 6900
+    },
+    "unit": "L",
+    "properties": [
+      "Hygienic anti-microbial water-based wall primer (V443) by MRF Vapocure",
+      "Resists fungal and microbial growth in kitchens, hospitals & humid rooms",
+      "Delivers bright opacity and smooth bonding under AquaFresh emulsions",
+      "Available in 1 L, 4 L, 10 L, and 20 L packs"
+    ],
+    "popular": false,
+    "isAuthorised": true,
+    "rating": 4.8,
+    "reviews": 40,
+    "image": "https://cdn.moglix.com/p/ZToZ9h4a8r9wZ-xxlarge.jpg",
+    "slug": "mrf-aquafresh-hygienic-wall-primer-v443-anti-microbial-wall-undercoat"
+  },
+  {
+    "id": 10525,
+    "name": "MRF AquaFresh Matt Wall Primer (V445) High-Opacity Water-Based Undercoat",
+    "seoTitle": "MRF AquaFresh Matt Wall Primer V445 | Buy Online India",
+    "seoDescription": "Buy MRF AquaFresh Matt Wall Primer (V445) for superior wall sealing, high whiteness, and smooth adhesion under interior & exterior emulsions.",
+    "seoKeywords": "MRF AquaFresh Matt Wall Primer V445, water based matt wall primer India, MRF Vapocure wall primer",
+    "description": "MRF AquaFresh Matt Wall Primer (V445) is a high-opacity, water-based Vapocure wall primer offering an even matt undercoat that seals plastered walls and reduces topcoat consumption. Ensures uniform finish gloss and strong alkali protection under MRF interior and exterior emulsions.",
+    "brand": "MRF Vapocure",
+    "topCategory": "Home Paint",
+    "subCategory": "Primers",
+    "price": "₹ 350.00",
+    "sizes": [
+      1,
+      4,
+      10,
+      20
+    ],
+    "sizePrices": {
+      "1": 350,
+      "4": 1340,
+      "10": 3200,
+      "20": 6150
+    },
+    "unit": "L",
+    "properties": [
+      "Smooth matt water-based Vapocure wall primer (V445) with high whiteness",
+      "Reduces masonry suction so topcoat emulsions achieve better coverage",
+      "Quick-drying, low-odour formula suitable for freshly plastered & repainted walls",
+      "Available in 1 L, 4 L, 10 L, and 20 L packs"
+    ],
+    "popular": false,
+    "isAuthorised": true,
+    "rating": 4.7,
+    "reviews": 37,
+    "image": "https://cdn.moglix.com/p/vCWTSyhsmrYPz-xxlarge.jpg",
+    "slug": "mrf-aquafresh-matt-wall-primer-v445-high-opacity-water-based-undercoat"
+  },
+  {
+    "id": 10526,
+    "name": "MRF Vapocure V132 WallGarde White Exterior Masonry Wall Primer",
+    "seoTitle": "MRF Vapocure V132 WallGarde Exterior Primer | Buy Online",
+    "seoDescription": "Buy MRF Vapocure V132 WallGarde White Exterior Primer for heavy-duty masonry sealing and adhesion under WallGarde exterior coatings.",
+    "seoKeywords": "MRF Vapocure V132, MRF WallGarde primer white, exterior masonry primer India",
+    "description": "MRF Vapocure V132 WallGarde Primer White is a heavy-duty exterior masonry primer formulated to pair with MRF WallGarde exterior wall finishes. Penetrates cement plaster, resists efflorescence and coastal moisture, and creates a durable bright white undercoat for long-lasting facade protection.",
+    "brand": "MRF Vapocure",
+    "topCategory": "Home Paint",
+    "subCategory": "Primers",
+    "price": "₹ 390.00",
+    "sizes": [
+      1,
+      4,
+      10,
+      20
+    ],
+    "sizePrices": {
+      "1": 390,
+      "4": 1490,
+      "10": 3600,
+      "20": 6950
+    },
+    "unit": "L",
+    "properties": [
+      "Exterior WallGarde masonry primer (V132) in high-hiding White",
+      "Locks down plaster porosity and strengthens topcoat weather resistance",
+      "Specially engineered as the base coat for MRF V133 WallGarde Finish",
+      "Available in 1 L, 4 L, 10 L, and 20 L packs"
+    ],
+    "popular": false,
+    "isAuthorised": true,
+    "rating": 4.8,
+    "reviews": 34,
+    "image": "https://cdn.moglix.com/p/I/O/J/d/MINIOJAE5DME1-xxlarge.jpg",
+    "slug": "mrf-vapocure-v132-wallgarde-white-exterior-masonry-wall-primer"
+  },
+  {
+    "id": 10527,
+    "name": "MRF Vapocure V133 WallGarde Weather-Resistant Exterior Wall Coating",
+    "seoTitle": "MRF Vapocure V133 WallGarde Exterior Wall Paint | Buy",
+    "seoDescription": "Buy MRF Vapocure V133 WallGarde Exterior Wall Coating for superior UV, rain, and algae protection on residential & commercial building facades.",
+    "seoKeywords": "MRF Vapocure V133, MRF WallGarde finish paint, exterior protective wall coating India",
+    "description": "MRF Vapocure V133 WallGarde Finish Paint is a high-durability protective exterior wall coating engineered to shield residential, commercial, and institutional facades from heavy monsoon rain, harsh UV rays, and fungal growth. Retains clean colour stability season after season.",
+    "brand": "MRF Vapocure",
+    "topCategory": "Home Paint",
+    "subCategory": "Exterior Paint",
+    "price": "₹ 560.00",
+    "sizes": [
+      1,
+      4,
+      20
+    ],
+    "sizePrices": {
+      "1": 560,
+      "4": 2150,
+      "20": 10200
+    },
+    "unit": "L",
+    "properties": [
+      "High-durability WallGarde exterior protective finish (V133) by MRF Vapocure",
+      "Resists monsoon rain, harsh tropical UV radiation, algae, and chalking",
+      "Ideal over MRF V132 WallGarde Primer on commercial & residential facades",
+      "Available in 1 L, 4 L, and 20 L packs"
+    ],
+    "popular": false,
+    "isAuthorised": true,
+    "rating": 4.8,
+    "reviews": 45,
+    "image": "https://cdn.moglix.com/p/I/1/M/d/MINI1MYB5DF23-xxlarge.jpg",
+    "slug": "mrf-vapocure-v133-wallgarde-weather-resistant-exterior-wall-coating"
+  },
+  {
+    "id": 10528,
+    "name": "MRF Vapocure V141 Wallcoat Protective Exterior Wall Finish Paint",
+    "seoTitle": "MRF Vapocure V141 Wallcoat Exterior Wall Finish | Buy Online",
+    "seoDescription": "Buy MRF Vapocure V141 Wallcoat Exterior Wall Coating for weather-proof, colour-fast protection on exterior masonry, compounds & commercial walls.",
+    "seoKeywords": "MRF Vapocure V141, MRF Wallcoat exterior finish paint, heavy duty exterior wall coating India",
+    "description": "MRF Vapocure V141 Wallcoat Finish Paint is a robust exterior protective wall coating from MRF Vapocure built to endure severe outdoor weather, heat, and rain. Delivers strong film adhesion, colour fastness, and low dirt retention on exterior masonry facades and compound walls.",
+    "brand": "MRF Vapocure",
+    "topCategory": "Home Paint",
+    "subCategory": "Exterior Paint",
+    "price": "₹ 580.00",
+    "sizes": [
+      1,
+      4,
+      20
+    ],
+    "sizePrices": {
+      "1": 580,
+      "4": 2240,
+      "20": 10500
+    },
+    "unit": "L",
+    "properties": [
+      "Heavy-duty Wallcoat exterior finish (V141) engineered for harsh climates",
+      "Excellent weather resistance, colour retention, and anti-fungal shielding",
+      "Tough weather-tight film ideal for facades, villas & commercial buildings",
+      "Available in 1 L, 4 L, and 20 L containers"
+    ],
+    "popular": false,
+    "isAuthorised": true,
+    "rating": 4.8,
+    "reviews": 39,
+    "image": "https://cdn.moglix.com/p/I/Q/O/d/MINIQOBV5DF81-xxlarge.jpg",
+    "slug": "mrf-vapocure-v141-wallcoat-protective-exterior-wall-finish-paint"
+  },
+  {
+    "id": 10529,
+    "name": "MRF Vapocure V137 TileGarde Protective Exterior Roof & Cladding Tile Coating",
+    "seoTitle": "MRF Vapocure V137 TileGarde Exterior Tile Paint | Buy Online",
+    "seoDescription": "Buy MRF Vapocure V137 TileGarde Exterior Tile Coating to protect Mangalore clay roof tiles, terracotta & cladding from algae, rain & fading.",
+    "seoKeywords": "MRF Vapocure V137, MRF TileGarde exterior tile paint, clay roof tile coating India, terracotta tile paint",
+    "description": "MRF Vapocure V137 TileGarde Finishes is a specialized protective exterior coating crafted for clay roof tiles, Mangalore tiles, terracotta, and exterior cladding tiles. Prevents black algal moss buildup, repels rainwater, and restores vibrant long-lasting roof aesthetics.",
+    "brand": "MRF Vapocure",
+    "topCategory": "Home Paint",
+    "subCategory": "Exterior Paint",
+    "price": "₹ 590.00",
+    "sizes": [
+      1,
+      4,
+      20
+    ],
+    "sizePrices": {
+      "1": 590,
+      "4": 2280,
+      "20": 10600
+    },
+    "unit": "L",
+    "properties": [
+      "Specialized exterior tile coating (V137) for clay, Mangalore & terracotta tiles",
+      "Prevents moss, black algae staining, water absorption, and UV colour fade",
+      "Available in terracotta/colour and clear finishes for vibrant pitched roofs",
+      "Supplied in 1 L, 4 L, and 20 L packs"
+    ],
+    "popular": true,
+    "isAuthorised": true,
+    "rating": 4.9,
+    "reviews": 62,
+    "image": "https://cdn.moglix.com/p/I/O/7/d/MINIO7Q95DME1-xxlarge.jpg",
+    "slug": "mrf-vapocure-v137-tilegarde-protective-exterior-roof-and-cladding-tile-coating"
+  },
+  {
+    "id": 10530,
+    "name": "MRF Acrylic Super Fine (V227) 1K Metallic Acrylic Paint for Metal & Decor",
+    "seoTitle": "MRF Acrylic Super Fine V227 1K Metallic Paint | Buy Online",
+    "seoDescription": "Buy MRF Acrylic Super Fine (V227) Single-Pack Metallic Acrylic Paint—ultra-smooth water-resistant metallic topcoat for metal, grills & decor.",
+    "seoKeywords": "MRF Acrylic Super Fine V227, MRF 1K metallic acrylic paint, gold silver metallic metal finish India",
+    "description": "MRF Acrylic Super Fine (V227) is a premium single-pack (1K) metallic acrylic multipurpose topcoat offering an ultra-smooth, lustrous metallic finish on metal gates, ornamental grills, wood, POP trims, and outdoor fixtures. Combines moisture resistance with excellent outdoor durability.",
+    "brand": "MRF Vapocure",
+    "topCategory": "Home Paint",
+    "subCategory": "Enamel Paint",
+    "price": "₹ 640.00",
+    "sizes": [
+      1,
+      4
+    ],
+    "sizePrices": {
+      "1": 640,
+      "4": 2450
+    },
+    "unit": "L",
+    "properties": [
+      "Single-pack (1K) metallic acrylic finish (V227) with ultra-smooth lustre",
+      "Water-resistant with excellent outdoor durability on metal, wood & decor",
+      "Easy brush or spray application in rich metallic shades including Gold",
+      "Available in 1 L and 4 L packs"
+    ],
+    "popular": false,
+    "isAuthorised": true,
+    "rating": 4.8,
+    "reviews": 54,
+    "image": "https://www.mrfpaint.com/wp-content/uploads/2024/10/Arcylic-super-fine-New.webp",
+    "slug": "mrf-acrylic-super-fine-v227-1k-metallic-acrylic-paint-for-metal-and-decor"
+  },
+  {
+    "id": 10531,
+    "name": "MRF AquaCoat 2K PU (V424) Water-Based Exterior Clear Polyurethane Wood Finish",
+    "seoTitle": "MRF AquaCoat 2K PU V424 Water-Based Wood Finish | Buy",
+    "seoDescription": "Buy MRF AquaCoat 2K PU (V424) GreenPro-certified water-based exterior clear polyurethane wood finish. Low-odour, UV & all-weather resistant.",
+    "seoKeywords": "MRF AquaCoat 2K PU V424, water based 2K PU exterior wood finish India, eco friendly wood polish MRF",
+    "description": "MRF AquaCoat 2K PU (V424) is a GreenPro-certified, two-pack 100% water-based polyurethane clear wood finish specially formulated for exterior doors, wooden pergolas, cladding, and garden furniture. Low-odour, quick-drying, non-yellowing, and available in Glossy and Matt finishes.",
+    "brand": "MRF Vapocure",
+    "topCategory": "Home Paint",
+    "subCategory": "Wood Finishes",
+    "price": "₹ 1,180.00",
+    "sizes": [
+      1,
+      4,
+      20
+    ],
+    "sizePrices": {
+      "1": 1180,
+      "4": 4550,
+      "20": 21800
+    },
+    "unit": "L",
+    "properties": [
+      "GreenPro certified 2-pack water-based 100% PU clear exterior wood finish (V424)",
+      "All-weather UV, rain, and moisture resistance with non-yellowing clarity",
+      "Eco-friendly, low-odour, quick-drying formula in Glossy and Matt finishes",
+      "Available in 1 L, 4 L, and 20 L packs"
+    ],
+    "popular": true,
+    "isAuthorised": true,
+    "rating": 4.9,
+    "reviews": 67,
+    "image": "https://www.mrfpaint.com/wp-content/uploads/2024/11/aquacoat-2k-pu.png",
+    "slug": "mrf-aquacoat-2k-pu-v424-water-based-exterior-clear-polyurethane-wood-finish"
+  },
+  {
+    "id": 10532,
+    "name": "MRF AquaCoat 2K PU Floor Coat (V427) Water-Based Wooden Floor Coating",
+    "seoTitle": "MRF AquaCoat 2K PU Floor Coat V427 Wooden Floor | Buy",
+    "seoDescription": "Buy MRF AquaCoat 2K PU Floor Coat (V427)—clear water-based polyurethane coating for wooden flooring, stairs & indoor sports courts. Scratch-resistant.",
+    "seoKeywords": "MRF AquaCoat 2K PU Floor Coat V427, water based wooden floor PU coating India, parquet floor polish MRF",
+    "description": "MRF AquaCoat 2K PU Floor Coat (V427) is a clear, heavy-duty two-pack water-based polyurethane coating specially engineered to protect hardwood floors, wooden staircases, parquet flooring, and indoor wooden courts. Resists heavy foot-traffic abrasion, scratches, water spills, stains, and UV yellowing.",
+    "brand": "MRF Vapocure",
+    "topCategory": "Home Paint",
+    "subCategory": "Wood Finishes",
+    "price": "₹ 1,290.00",
+    "sizes": [
+      1,
+      4,
+      20
+    ],
+    "sizePrices": {
+      "1": 1290,
+      "4": 4980,
+      "20": 23900
+    },
+    "unit": "L",
+    "properties": [
+      "Two-pack water-based 100% PU clear wooden floor coating (V427)",
+      "High scratch, scuff, water, and household stain resistance for foot traffic",
+      "Low-odour eco-friendly application preserves natural timber grain & brightness",
+      "Available in 1 L, 4 L, and 20 L containers"
+    ],
+    "popular": true,
+    "isAuthorised": true,
+    "rating": 4.9,
+    "reviews": 59,
+    "image": "https://www.mrfpaint.com/wp-content/uploads/2024/10/FloorCoat.jpg",
+    "slug": "mrf-aquacoat-2k-pu-floor-coat-v427-water-based-wooden-floor-coating"
+  },
+  {
+    "id": 10533,
+    "name": "MRF EezeeWood 2-in-1 (V359/V360) Single-Pack PU Interior & Exterior Wood Finish",
+    "seoTitle": "MRF EezeeWood 2-in-1 1K PU Clear Wood Finish | Buy Online",
+    "seoDescription": "Buy MRF EezeeWood 2-in-1 (V359/V360) DIY-friendly single-pack PU clear wood finish for interior & exterior furniture. Scratch & stain resistant.",
+    "seoKeywords": "MRF EezeeWood 2 in 1, MRF EezeeWood V359 V360, single pack 1K PU wood polish India, DIY wood finish",
+    "description": "MRF EezeeWood 2-in-1 (V359 Glossy / V360 Matt) is a DIY-friendly, economical single-pack solvent-based polyurethane clear wood finish suitable for both interior and exterior wooden doors, frames, and furniture. Requires no hardener mixing while providing reliable scratch and stain resistance.",
+    "brand": "MRF Vapocure",
+    "topCategory": "Home Paint",
+    "subCategory": "Wood Finishes",
+    "price": "₹ 520.00",
+    "sizes": [
+      1,
+      4,
+      20
+    ],
+    "sizePrices": {
+      "1": 520,
+      "4": 1990,
+      "20": 9400
+    },
+    "unit": "L",
+    "properties": [
+      "DIY-friendly single-pack 1K PU clear finish (V359 Glossy / V360 Matt)",
+      "2-in-1 formulation suitable for both interior furniture & exterior wood doors",
+      "Ready-to-use without hardener mixing with good scratch & stain resistance",
+      "Available in 1 L, 4 L, and 20 L packs"
+    ],
+    "popular": true,
+    "isAuthorised": true,
+    "rating": 4.8,
+    "reviews": 73,
+    "image": "https://www.mrfpaint.com/wp-content/uploads/2024/11/Eezeewood-2in1-copy.png",
+    "slug": "mrf-eezeewood-2-in-1-v359-v360-single-pack-pu-interior-and-exterior-wood-finish"
+  },
+  {
+    "id": 10534,
+    "name": "MRF EezeeWood 1K PU Clear Wood Sanding Sealer (V249)",
+    "seoTitle": "MRF EezeeWood 1K PU Sanding Sealer V249 | Buy Online India",
+    "seoDescription": "Buy MRF EezeeWood 1K PU Clear Wood Sanding Sealer (V249) to fill timber grain pores and build a smooth base under EezeeWood 1K PU topcoats.",
+    "seoKeywords": "MRF EezeeWood sealer V249, 1K PU clear wood sanding sealer India, single pack wood sealer MRF",
+    "description": "MRF EezeeWood 1K PU Sanding Sealer (V249) is a single-pack clear polyurethane wood sealer designed to seal open wood grain, prevent topcoat absorption, and sand effortlessly to a silky-smooth foundation prior to applying MRF EezeeWood 2-in-1 PU Clear topcoats.",
+    "brand": "MRF Vapocure",
+    "topCategory": "Home Paint",
+    "subCategory": "Wood Finishes",
+    "price": "₹ 480.00",
+    "sizes": [
+      1,
+      4,
+      20
+    ],
+    "sizePrices": {
+      "1": 480,
+      "4": 1840,
+      "20": 8700
+    },
+    "unit": "L",
+    "properties": [
+      "Single-pack clear 1K PU wood sanding sealer (V249) with easy dry sanding",
+      "Fills natural wood grain pores quickly to save topcoat material",
+      "Ideal foundation coat for MRF EezeeWood 2-in-1 Glossy & Matt finishes",
+      "Available in 1 L, 4 L, and 20 L containers"
+    ],
+    "popular": false,
+    "isAuthorised": true,
+    "rating": 4.8,
+    "reviews": 41,
+    "image": "https://cdn.moglix.com/p/ayUQgIpga5g1u-xxlarge.jpg",
+    "slug": "mrf-eezeewood-1k-pu-clear-wood-sanding-sealer-v249"
+  },
+  {
+    "id": 10535,
+    "name": "MRF FreshWood Interior (V355/V356) Two-Pack PU Clear Interior Wood Finish",
+    "seoTitle": "MRF FreshWood Interior 2K PU Clear Wood Finish | Buy Online",
+    "seoDescription": "Buy MRF FreshWood Interior (V355/V356) economical two-pack 100% PU clear wood finish for furniture, wardrobes & doors in Glossy & Matt.",
+    "seoKeywords": "MRF FreshWood Interior V355 V356, MRF 2K PU interior wood finish, economical polyurethane wood polish India",
+    "description": "MRF FreshWood Interior (V355 Matt / V356 Glossy) is a durable, economical two-pack solvent-based 100% polyurethane clear wood finish tailored for interior furniture, doors, wardrobes, and panelling. Protects wood from moisture, household stains, and everyday wear.",
+    "brand": "MRF Vapocure",
+    "topCategory": "Home Paint",
+    "subCategory": "Wood Finishes",
+    "price": "₹ 640.00",
+    "sizes": [
+      1,
+      4,
+      20
+    ],
+    "sizePrices": {
+      "1": 640,
+      "4": 2450,
+      "20": 11600
+    },
+    "unit": "L",
+    "properties": [
+      "100% PU two-pack solvent-based interior clear wood finish (V355 / V356)",
+      "Economical 2K durability against scratches, moisture & household spills",
+      "Available in both Glossy and Matt finishes for interior wood furniture",
+      "Supplied in 1 L, 4 L, and 20 L packs"
+    ],
+    "popular": false,
+    "isAuthorised": true,
+    "rating": 4.8,
+    "reviews": 57,
+    "image": "https://www.mrfpaint.com/wp-content/uploads/2024/11/freshwood-interior.png",
+    "slug": "mrf-freshwood-interior-v355-v356-two-pack-pu-clear-interior-wood-finish"
+  },
+  {
+    "id": 10536,
+    "name": "MRF FreshWood Exterior (V357/V358) Two-Pack PU Clear Exterior Wood Finish",
+    "seoTitle": "MRF FreshWood Exterior 2K PU Clear Wood Finish | Buy Online",
+    "seoDescription": "Buy MRF FreshWood Exterior (V357/V358) two-pack 100% PU clear wood finish for main doors, windows & outdoor wood. UV & moisture resistant.",
+    "seoKeywords": "MRF FreshWood Exterior V357 V358, MRF exterior 2K PU wood finish, outdoor clear wood polish India",
+    "description": "MRF FreshWood Exterior (V357 Matt / V358 Glossy) is an economical two-pack 100% polyurethane clear wood finish formulated to protect exterior wooden main doors, window frames, gates, and balconies from rain, humidity, and UV degradation. Available in Glossy and Matt finishes.",
+    "brand": "MRF Vapocure",
+    "topCategory": "Home Paint",
+    "subCategory": "Wood Finishes",
+    "price": "₹ 720.00",
+    "sizes": [
+      1,
+      4,
+      20
+    ],
+    "sizePrices": {
+      "1": 720,
+      "4": 2760,
+      "20": 13100
+    },
+    "unit": "L",
+    "properties": [
+      "100% PU two-pack exterior clear wood finish (V357 Matt / V358 Glossy)",
+      "Shields outdoor wood doors & frames from rain, UV rays & cracking",
+      "High clarity enhances natural teak and hardwood grain beauty",
+      "Available in 1 L, 4 L, and 20 L packs"
+    ],
+    "popular": false,
+    "isAuthorised": true,
+    "rating": 4.8,
+    "reviews": 53,
+    "image": "https://www.mrfpaint.com/wp-content/uploads/2024/11/freshwood-exterior.png",
+    "slug": "mrf-freshwood-exterior-v357-v358-two-pack-pu-clear-exterior-wood-finish"
+  },
+  {
+    "id": 10537,
+    "name": "MRF FreshWood PU Clear Wood Sanding Sealer (V262)",
+    "seoTitle": "MRF FreshWood PU Clear Wood Sealer V262 | Buy Online India",
+    "seoDescription": "Buy MRF FreshWood PU Clear Wood Sanding Sealer (V262) for rapid pore filling, high clarity, and effortless sanding under FreshWood 2K PU finishes.",
+    "seoKeywords": "MRF FreshWood sealer V262, MRF 2K PU clear wood sealer, polyurethane sanding sealer India",
+    "description": "MRF FreshWood PU Clear Sealer (V262) is a two-pack solvent-based polyurethane sanding sealer formulated to pair with MRF FreshWood Interior and Exterior finishes. Quickly seals open timber pores, blocks resin bleed, and sands cleanly for a mirror-smooth clear PU topcoat.",
+    "brand": "MRF Vapocure",
+    "topCategory": "Home Paint",
+    "subCategory": "Wood Finishes",
+    "price": "₹ 590.00",
+    "sizes": [
+      1,
+      4,
+      20
+    ],
+    "sizePrices": {
+      "1": 590,
+      "4": 2260,
+      "20": 10600
+    },
+    "unit": "L",
+    "properties": [
+      "Two-pack clear PU sanding sealer (V262) for MRF FreshWood systems",
+      "High pore-filling build reduces topcoat consumption on teak & veneer",
+      "Fast dry-sanding powdering ensures ultra-smooth grain preparation",
+      "Available in 1 L, 4 L, and 20 L packs"
+    ],
+    "popular": false,
+    "isAuthorised": true,
+    "rating": 4.8,
+    "reviews": 36,
+    "image": "https://cdn.moglix.com/p/vFudVxwepJgAn-xxlarge.jpg",
+    "slug": "mrf-freshwood-pu-clear-wood-sanding-sealer-v262"
+  },
+  {
+    "id": 10538,
+    "name": "MRF TreatWood Interior (V362/V363) Economical 2K PU Clear Interior Wood Finish",
+    "seoTitle": "MRF TreatWood Interior 2K PU Clear Wood Finish | Buy Online",
+    "seoDescription": "Buy MRF TreatWood Interior (V362/V363) economical two-pack 100% PU clear wood finish for furniture & interior wood in Glossy and Matt.",
+    "seoKeywords": "MRF TreatWood Interior V362 V363, economical 2K PU wood finish India, MRF interior wood polish",
+    "description": "MRF TreatWood Interior (V362 Glossy / V363 Matt) is an economical two-pack 100% solvent-based polyurethane clear wood finish designed for budget-conscious residential and commercial interior carpentry. Provides moisture resistance, clear grain enhancement, and lasting surface durability.",
+    "brand": "MRF Vapocure",
+    "topCategory": "Home Paint",
+    "subCategory": "Wood Finishes",
+    "price": "₹ 560.00",
+    "sizes": [
+      1,
+      4,
+      20
+    ],
+    "sizePrices": {
+      "1": 560,
+      "4": 2140,
+      "20": 9950
+    },
+    "unit": "L",
+    "properties": [
+      "Economical 100% PU two-pack clear interior wood finish (V362 / V363)",
+      "Guards interior wood tables, doors & cabinets against moisture & stains",
+      "Available in smooth Glossy and Matt finishes for natural wood elegance",
+      "Supplied in 1 L, 4 L, and 20 L packs"
+    ],
+    "popular": false,
+    "isAuthorised": true,
+    "rating": 4.7,
+    "reviews": 48,
+    "image": "https://www.mrfpaint.com/wp-content/uploads/2024/11/treatwood-interior.png",
+    "slug": "mrf-treatwood-interior-v362-v363-economical-2k-pu-clear-interior-wood-finish"
+  },
+  {
+    "id": 10539,
+    "name": "MRF TreatWood PU Clear Interior Wood Sanding Sealer (V240)",
+    "seoTitle": "MRF TreatWood PU Clear Wood Sealer V240 | Buy Online India",
+    "seoDescription": "Buy MRF TreatWood PU Clear Sanding Sealer (V240) for fast wood pore sealing and smooth sanding prior to MRF TreatWood 2K PU interior finishes.",
+    "seoKeywords": "MRF TreatWood sealer V240, economical PU wood sanding sealer India, interior wood sealer MRF",
+    "description": "MRF TreatWood PU Clear Sealer (V240) is an economical two-pack polyurethane clear wood sanding sealer designed to fill pores and create a smooth, non-absorbent base on interior veneers, plywood, and solid wood before topcoating with MRF TreatWood Interior PU finish.",
+    "brand": "MRF Vapocure",
+    "topCategory": "Home Paint",
+    "subCategory": "Wood Finishes",
+    "price": "₹ 510.00",
+    "sizes": [
+      1,
+      4,
+      20
+    ],
+    "sizePrices": {
+      "1": 510,
+      "4": 1960,
+      "20": 9100
+    },
+    "unit": "L",
+    "properties": [
+      "Economical 2K PU clear interior wood sanding sealer (V240)",
+      "Fills porous veneers & solid wood for superior topcoat holdout",
+      "Easy sanding and clear transparency that preserves wood tone",
+      "Available in 1 L, 4 L, and 20 L packs"
+    ],
+    "popular": false,
+    "isAuthorised": true,
+    "rating": 4.7,
+    "reviews": 33,
+    "image": "https://cdn.moglix.com/p/c9aHprMU9hZNa-xxlarge.jpg",
+    "slug": "mrf-treatwood-pu-clear-interior-wood-sanding-sealer-v240"
+  },
+  {
+    "id": 10540,
+    "name": "MRF WoodCoat High Solid 2K PU Clear Exterior Sanding Sealer (V236)",
+    "seoTitle": "MRF WoodCoat High Solid 2K PU Sealer V236 | Buy Online",
+    "seoDescription": "Buy MRF WoodCoat High Solid Sealer (V236)—premium 2K PU clear wood sanding sealer for exterior & luxury furniture with superior grain filling.",
+    "seoKeywords": "MRF WoodCoat High Solid Sealer V236, premium 2K PU wood sanding sealer India, MRF WoodCoat sealer",
+    "description": "MRF WoodCoat High Solid Sealer (V236) is a premium two-pack high-solids polyurethane clear wood sanding sealer designed for luxury exterior and interior woodwork. Delivers superior single-coat pore filling, crystal clarity, and effortless sanding under MRF WoodCoat Exterior, Italia, and Ultra finishes.",
+    "brand": "MRF Vapocure",
+    "topCategory": "Home Paint",
+    "subCategory": "Wood Finishes",
+    "price": "₹ 790.00",
+    "sizes": [
+      1,
+      4,
+      20
+    ],
+    "sizePrices": {
+      "1": 790,
+      "4": 3040,
+      "20": 14400
+    },
+    "unit": "L",
+    "properties": [
+      "Premium High-Solid 2K PU clear wood sanding sealer (V236) by MRF WoodCoat",
+      "Exceptional pore filling on open-grain teak, oak & exotic veneers",
+      "Recommended base sealer under MRF WoodCoat Exterior, Italia & Ultra",
+      "Available in 1 L, 4 L, and 20 L packs"
+    ],
+    "popular": true,
+    "isAuthorised": true,
+    "rating": 4.9,
+    "reviews": 65,
+    "image": "https://cdn.moglix.com/p/ryM6wke9glrPK-xxlarge.jpg",
+    "slug": "mrf-woodcoat-high-solid-2k-pu-clear-exterior-sanding-sealer-v236"
+  },
+  {
+    "id": 10541,
+    "name": "MRF WoodCoat Ultra (V377/V378/V396) Premium 2K PU Clear Wood Finish",
+    "seoTitle": "MRF WoodCoat Ultra 2K PU Clear Wood Finish | Buy Online",
+    "seoDescription": "Buy MRF WoodCoat Ultra (V377/V378/V396) luxury 2K PU clear wood finish in Glossy, Silky Matt & Matt—scratch, heat & UV resistant wood polish.",
+    "seoKeywords": "MRF WoodCoat Ultra V377 V378 V396, luxury 2K PU wood finish India, MRF WoodCoat silky matt gloss",
+    "description": "MRF WoodCoat Ultra (V377 Silky Matt / V378 Glossy / V396 Matt) is a flagship two-pack premium polyurethane clear wood finish crafted for luxury furniture, architectural woodwork, and designer doors. Delivers crystal-clear grain richness with exceptional resistance to scratches, hot beverages, stains, and yellowing.",
+    "brand": "MRF Vapocure",
+    "topCategory": "Home Paint",
+    "subCategory": "Wood Finishes",
+    "price": "₹ 1,090.00",
+    "sizes": [
+      1,
+      4,
+      20
+    ],
+    "sizePrices": {
+      "1": 1090,
+      "4": 4220,
+      "20": 19900
+    },
+    "unit": "L",
+    "properties": [
+      "Flagship luxury 2K PU clear wood finish (V377 Silky Matt / V378 Glossy / V396 Matt)",
+      "Superior scratch, heat, household chemical, and non-yellowing UV resistance",
+      "Crystal-clear film build accentuates luxury teak, walnut, and veneer grains",
+      "Available in 1 L, 4 L, and 20 L packs"
+    ],
+    "popular": true,
+    "isAuthorised": true,
+    "rating": 4.9,
+    "reviews": 76,
+    "image": "https://cdn.moglix.com/p/FZZKK8kXciVlC-xxlarge.jpg",
+    "slug": "mrf-woodcoat-ultra-v377-v378-v396-premium-2k-pu-clear-wood-finish"
+  },
+  {
+    "id": 10542,
+    "name": "MRF Melamine Clear Interior Wood Sanding Sealer (V239)",
+    "seoTitle": "MRF Melamine Clear Wood Sanding Sealer V239 | Buy Online",
+    "seoDescription": "Buy MRF Melamine Clear Sanding Sealer (V239)—economical 2K interior wood sealer for fast pore filling and smooth sanding under Melamine Aura.",
+    "seoKeywords": "MRF Melamine sealer V239, MRF clear wood sanding sealer, economical melamine wood sealer India",
+    "description": "MRF Melamine Clear Wood Sealer (V239) is an economical two-pack acid-cured melamine sanding sealer formulated to fill wood pores quickly and provide a hard, sandable foundation beneath MRF Melamine Aura Glossy, Satin, or Matt interior wood finishes.",
+    "brand": "MRF Vapocure",
+    "topCategory": "Home Paint",
+    "subCategory": "Wood Finishes",
+    "price": "₹ 430.00",
+    "sizes": [
+      1,
+      4,
+      20
+    ],
+    "sizePrices": {
+      "1": 430,
+      "4": 1640,
+      "20": 7750
+    },
+    "unit": "L",
+    "properties": [
+      "Economical two-pack clear melamine sanding sealer (V239) for interior wood",
+      "Rapid drying and easy dry-sanding fills pores before Melamine Aura topcoats",
+      "Hard, moisture-resistant foundation improves final finish clarity and sheen",
+      "Available in 1 L, 4 L, and 20 L containers"
+    ],
+    "popular": false,
+    "isAuthorised": true,
+    "rating": 4.8,
+    "reviews": 45,
+    "image": "https://cdn.moglix.com/p/bDHgnSMzXbA5X-xxlarge.jpg",
+    "slug": "mrf-melamine-clear-interior-wood-sanding-sealer-v239"
+  },
+  {
+    "id": 10601,
+    "name": "Asian Paints PPG Apcodur 141 High-Build DTM Zinc Phosphate Epoxy Coating",
+    "seoTitle": "Asian Paints PPG Apcodur 141 DTM Epoxy Coating | Buy Online",
+    "seoDescription": "Buy Asian Paints PPG Apcodur 141 High-Solid Direct-to-Metal Zinc Phosphate Epoxy Primer-cum-Finish for PEBs, bridges, railways & structural steel.",
+    "seoKeywords": "Asian Paints Apcodur 141, PPG Asian Paints DTM epoxy coating, zinc phosphate epoxy primer cum finish India, structural steel epoxy",
+    "description": "Asian Paints PPG Apcodur 141 is a high-solids, high-build two-pack zinc phosphate epoxy direct-to-metal (DTM) primer-cum-finish engineered for pre-engineered buildings (PEBs), bridges, railways, and OEM steel fabrication. Provides single-system corrosion protection, rapid handling dry times, and strong chemical resistance.",
+    "brand": "PPG Asian Paints",
+    "topCategory": "Industrial",
+    "subCategory": "Epoxy Paint",
+    "price": "₹ 490.00",
+    "sizes": [
+      4,
+      20
+    ],
+    "sizePrices": {
+      "4": 1920,
+      "20": 9100
+    },
+    "unit": "L",
+    "properties": [
+      "High-build 2K zinc phosphate epoxy DTM primer-cum-finish (Apcodur 141)",
+      "Self-priming corrosion barrier ideal for PEBs, bridges & structural steel",
+      "Fast drying with high mechanical toughness and chemical splash resistance",
+      "Available in 4 L and 20 L industrial base + hardener packs"
+    ],
+    "popular": true,
+    "isAuthorised": true,
+    "rating": 4.9,
+    "reviews": 82,
+    "image": "https://5.imimg.com/data5/SELLER/Default/2023/3/295760263/KS/JU/GF/137936487/asian-paints-ppg-apcodur-141-protective-coatings-1000x1000.jpg",
+    "slug": "asian-paints-ppg-apcodur-141-high-build-dtm-zinc-phosphate-epoxy-coating"
+  },
+  {
+    "id": 10602,
+    "name": "Asian Paints PPG Apcodur 204 Two-Pack Epoxy Zinc Phosphate Primer Grey",
+    "seoTitle": "Asian Paints PPG Apcodur 204 Epoxy ZP Primer | Buy Online",
+    "seoDescription": "Buy Asian Paints PPG Apcodur 204 Epoxy Zinc Phosphate Primer Grey for anti-corrosive structural steel, plant pipelines & industrial machinery.",
+    "seoKeywords": "Asian Paints Apcodur 204, Apcodur zinc phosphate primer grey, 2K epoxy metal primer India, industrial anti corrosive primer",
+    "description": "Asian Paints PPG Apcodur 204 is a two-component polyamide-cured epoxy metal primer pigmented with zinc phosphate for active rust inhibition on blast-cleaned or power-tool-cleaned mild steel. Delivers high adhesion and barrier protection under Apcodur epoxy or Apcothane PU topcoats.",
+    "brand": "PPG Asian Paints",
+    "topCategory": "Industrial",
+    "subCategory": "Epoxy Paint",
+    "price": "₹ 460.00",
+    "sizes": [
+      4,
+      20
+    ],
+    "sizePrices": {
+      "4": 1800,
+      "20": 8500
+    },
+    "unit": "L",
+    "properties": [
+      "Two-pack polyamide epoxy zinc phosphate anti-corrosive primer (Apcodur 204)",
+      "Active corrosion inhibition for steel structures, tanks, and plant pipelines",
+      "Excellent intercoat adhesion with Apcodur epoxy and Apcothane PU finishes",
+      "Supplied in 4 L and 20 L industrial packs"
+    ],
+    "popular": true,
+    "isAuthorised": true,
+    "rating": 4.9,
+    "reviews": 74,
+    "image": "https://5.imimg.com/data5/SELLER/Default/2024/12/469595494/PF/YH/RN/11348985/asian-paints-apcodur-zinc-phospahte-primer-grey-20l-1000x1000.jpg",
+    "slug": "asian-paints-ppg-apcodur-204-two-pack-epoxy-zinc-phosphate-primer-grey"
+  },
+  {
+    "id": 10603,
+    "name": "Asian Paints PPG Apcodur 202 High-Build Epoxy Zinc Phosphate Primer",
+    "seoTitle": "Asian Paints PPG Apcodur 202 HB Epoxy ZP Primer | Buy Online",
+    "seoDescription": "Buy Asian Paints PPG Apcodur 202 High-Build Epoxy Zinc Phosphate Primer for heavy-duty corrosion protection in coastal & chemical plants.",
+    "seoKeywords": "Asian Paints Apcodur 202, Apcodur HB zinc phosphate primer, high build epoxy steel primer India",
+    "description": "Asian Paints PPG Apcodur 202 is a high-build two-component epoxy zinc phosphate primer designed to achieve higher dry film thickness per coat on heavy industrial steelwork, refineries, and coastal factories. Offers dependable chemical, salt-spray, and moisture protection.",
+    "brand": "PPG Asian Paints",
+    "topCategory": "Industrial",
+    "subCategory": "Epoxy Paint",
+    "price": "₹ 485.00",
+    "sizes": [
+      4,
+      20
+    ],
+    "sizePrices": {
+      "4": 1890,
+      "20": 8950
+    },
+    "unit": "L",
+    "properties": [
+      "High-build 2K epoxy zinc phosphate primer (Apcodur 202) for severe exposure",
+      "Higher dry film thickness per coat speeds up heavy structural priming",
+      "Resists coastal salinity, industrial fumes, and splash chemicals",
+      "Available in 4 L and 20 L packs"
+    ],
+    "popular": false,
+    "isAuthorised": true,
+    "rating": 4.8,
+    "reviews": 59,
+    "image": "https://5.imimg.com/data5/SELLER/Default/2025/4/506511206/HE/ZC/DA/99829363/apcodur-hb-zinc-phosphate-primer-500x500.jpeg",
+    "slug": "asian-paints-ppg-apcodur-202-high-build-epoxy-zinc-phosphate-primer"
+  },
+  {
+    "id": 10604,
+    "name": "Asian Paints PPG Apcodur 200 ZP Extra High-Build Epoxy Primer",
+    "seoTitle": "Asian Paints PPG Apcodur 200 ZP EHB Epoxy Primer | Buy",
+    "seoDescription": "Buy Asian Paints PPG Apcodur 200 ZP Extra High-Build (EHB) Epoxy Zinc Phosphate Primer for marine, petrochemical & heavy steel infrastructure.",
+    "seoKeywords": "Asian Paints Apcodur 200 ZP, Apcodur EHB ZP primer, extra high build epoxy primer India",
+    "description": "Asian Paints PPG Apcodur 200 ZP (EHB ZP Primer) is an extra high-build polyamide-cured epoxy zinc phosphate primer engineered for aggressive marine, offshore, and petrochemical environments where thick protective barrier coats are specified.",
+    "brand": "PPG Asian Paints",
+    "topCategory": "Industrial",
+    "subCategory": "Epoxy Paint",
+    "price": "₹ 510.00",
+    "sizes": [
+      4,
+      20
+    ],
+    "sizePrices": {
+      "4": 1990,
+      "20": 9400
+    },
+    "unit": "L",
+    "properties": [
+      "Extra high-build (EHB) zinc phosphate epoxy primer (Apcodur 200 ZP)",
+      "Thick barrier film for aggressive marine, refinery & bridge structures",
+      "Tough abrasion resistance and strong adhesion on blast-cleaned steel",
+      "Supplied in 4 L and 20 L industrial packs"
+    ],
+    "popular": false,
+    "isAuthorised": true,
+    "rating": 4.8,
+    "reviews": 46,
+    "image": "https://5.imimg.com/data5/SELLER/Default/2025/4/506768525/ZB/TY/WC/99829363/apcodur-hb-zp-primer-500x500.jpg",
+    "slug": "asian-paints-ppg-apcodur-200-zp-extra-high-build-epoxy-primer"
+  },
+  {
+    "id": 10605,
+    "name": "Asian Paints PPG Apcodur 210 Two-Pack Industrial Epoxy Finish Paint",
+    "seoTitle": "Asian Paints PPG Apcodur 210 Epoxy Finish Paint | Buy Online",
+    "seoDescription": "Buy Asian Paints PPG Apcodur 210 Two-Pack Epoxy Finish Paint for durable chemical, oil, and abrasion resistance on factory steel & machinery.",
+    "seoKeywords": "Asian Paints Apcodur 210, Asian Epoxy Finish Paint, 2K epoxy topcoat steel India, industrial epoxy finish",
+    "description": "Asian Paints PPG Apcodur 210 (Asian Epoxy Finish Paint) is a versatile two-pack polyamide-cured glossy epoxy finish coat for primed steel, concrete walls, machinery, and plant pipelines. Resists industrial chemicals, mild acids, alkalis, oils, and heavy mechanical wear.",
+    "brand": "PPG Asian Paints",
+    "topCategory": "Industrial",
+    "subCategory": "Epoxy Paint",
+    "price": "₹ 470.00",
+    "sizes": [
+      4,
+      20
+    ],
+    "sizePrices": {
+      "4": 1840,
+      "20": 8700
+    },
+    "unit": "L",
+    "properties": [
+      "Two-pack glossy polyamide epoxy topcoat (Apcodur 210) for steel & concrete",
+      "Resists solvents, oils, alkalis, salt spray, and factory chemical splashes",
+      "Hard, washable, abrasion-resistant film in standard industrial & RAL shades",
+      "Available in 4 L and 20 L industrial containers"
+    ],
+    "popular": true,
+    "isAuthorised": true,
+    "rating": 4.9,
+    "reviews": 77,
+    "image": "https://5.imimg.com/data5/SELLER/Default/2026/12/666990511/ZT/GE/VT/127295342/apcodur-210-500x500.jpg",
+    "slug": "asian-paints-ppg-apcodur-210-two-pack-industrial-epoxy-finish-paint"
+  },
+  {
+    "id": 10606,
+    "name": "Asian Paints PPG Apcodur 220 High-Build Two-Pack Epoxy Finish Coating",
+    "seoTitle": "Asian Paints PPG Apcodur 220 HB Epoxy Finish | Buy Online",
+    "seoDescription": "Buy Asian Paints PPG Apcodur 220 High-Build 2K Epoxy Finish for superior chemical & corrosion protection on industrial steel, tanks & factories.",
+    "seoKeywords": "Asian Paints Apcodur 220, Asian Epoxy HB Finish, high build epoxy coating India, industrial epoxy paint",
+    "description": "Asian Paints PPG Apcodur 220 (Asian Epoxy HB Finish) is a high-build two-pack epoxy protective coating delivering thicker chemical- and abrasion-resistant films in fewer coats. Engineered for chemical processing plants, structural steelwork, storage tanks, and heavy machinery.",
+    "brand": "PPG Asian Paints",
+    "topCategory": "Industrial",
+    "subCategory": "Epoxy Paint",
+    "price": "₹ 510.00",
+    "sizes": [
+      4,
+      20
+    ],
+    "sizePrices": {
+      "4": 1990,
+      "20": 9450
+    },
+    "unit": "L",
+    "properties": [
+      "High-build two-pack epoxy finish coating (Apcodur 220) for severe industry",
+      "Achieves heavy protective DFT in fewer coats for faster plant turnarounds",
+      "Outstanding resistance to industrial chemicals, water, and mechanical wear",
+      "Available in 4 L and 20 L industrial packs"
+    ],
+    "popular": false,
+    "isAuthorised": true,
+    "rating": 4.8,
+    "reviews": 55,
+    "image": "https://5.imimg.com/data5/SELLER/Default/2026/12/666989364/AG/QK/JO/127295342/apcodur-220-500x500.jpg",
+    "slug": "asian-paints-ppg-apcodur-220-high-build-two-pack-epoxy-finish-coating"
+  },
+  {
+    "id": 10607,
+    "name": "Asian Paints PPG Apcodur 230 Heavy-Duty High-Build Epoxy Coating",
+    "seoTitle": "Asian Paints PPG Apcodur 230 HB Epoxy Coating | Buy Online",
+    "seoDescription": "Buy Asian Paints PPG Apcodur 230 High-Build Epoxy Coating for long-term corrosion & chemical defense on refineries, pipelines & steel assets.",
+    "seoKeywords": "Asian Paints Apcodur 230, Asian Epoxy HB Coating, heavy duty 2K epoxy paint India",
+    "description": "Asian Paints PPG Apcodur 230 (Asian Epoxy HB Coating) is a heavy-duty high-build polyamide-cured two-component epoxy coating formulated for severe industrial and coastal atmospheres. Forms a dense, low-permeability barrier film over zinc or epoxy primers.",
+    "brand": "PPG Asian Paints",
+    "topCategory": "Industrial",
+    "subCategory": "Epoxy Paint",
+    "price": "₹ 525.00",
+    "sizes": [
+      4,
+      20
+    ],
+    "sizePrices": {
+      "4": 2050,
+      "20": 9700
+    },
+    "unit": "L",
+    "properties": [
+      "Heavy-duty high-build two-pack epoxy coating (Apcodur 230)",
+      "Low-permeability barrier against moisture, coastal salt & chemical vapours",
+      "Suitable as a tough intermediate or finish coat on structural steelwork",
+      "Supplied in 4 L and 20 L packs"
+    ],
+    "popular": false,
+    "isAuthorised": true,
+    "rating": 4.8,
+    "reviews": 48,
+    "image": "https://5.imimg.com/data5/SELLER/Default/2026/12/666991207/HE/QF/LX/127295342/apcodur-230-500x500.jpg",
+    "slug": "asian-paints-ppg-apcodur-230-heavy-duty-high-build-epoxy-coating"
+  },
+  {
+    "id": 10608,
+    "name": "Asian Paints PPG Apcodur CF 641 Chemical & Radiation-Resistant Epoxy Finish",
+    "seoTitle": "Asian Paints PPG Apcodur CF 641 Chemical Epoxy | Buy Online",
+    "seoDescription": "Buy Asian Paints PPG Apcodur CF 641 Chemical & Radiation-Resistant 2K Epoxy Finish for power plants, chemical units & nuclear-grade concrete/steel.",
+    "seoKeywords": "Asian Paints Apcodur CF 641, chemical resistant epoxy coating India, radiation resistant epoxy paint, power plant epoxy",
+    "description": "Asian Paints PPG Apcodur CF 641 is a specialized high-build two-pack chemical- and radiation-resistant epoxy coating engineered for power plants, pharmaceutical cleanrooms, chemical processing units, and decontaminable steel or concrete surfaces.",
+    "brand": "PPG Asian Paints",
+    "topCategory": "Industrial",
+    "subCategory": "Epoxy Paint",
+    "price": "₹ 620.00",
+    "sizes": [
+      4,
+      20
+    ],
+    "sizePrices": {
+      "4": 2420,
+      "20": 11400
+    },
+    "unit": "L",
+    "properties": [
+      "Specialized chemical- & radiation-resistant 2K epoxy finish (Apcodur CF 641)",
+      "Engineered for power stations, cleanrooms, and aggressive chemical zones",
+      "Easy-to-decontaminate smooth, dense film on steel and concrete",
+      "Available in 4 L and 20 L industrial containers"
+    ],
+    "popular": false,
+    "isAuthorised": true,
+    "rating": 4.9,
+    "reviews": 44,
+    "image": "https://5.imimg.com/data5/SELLER/Default/2026/2/580368078/BU/WD/WJ/27816480/apcodur-cf-641-1000x1000.jpeg",
+    "slug": "asian-paints-ppg-apcodur-cf-641-chemical-and-radiation-resistant-epoxy-finish"
+  },
+  {
+    "id": 10609,
+    "name": "Asian Paints PPG Apcodur CF 699 Potable Water Food-Grade Epoxy Tank Lining",
+    "seoTitle": "Asian Paints PPG Apcodur CF 699 Potable Water Epoxy | Buy",
+    "seoDescription": "Buy Asian Paints PPG Apcodur CF 699 certified potable-water food-grade epoxy tank lining for drinking water tanks, pipelines & food plants.",
+    "seoKeywords": "Asian Paints Apcodur CF 699, potable water epoxy tank lining India, food grade epoxy paint water tank",
+    "description": "Asian Paints PPG Apcodur CF 699 is a certified food-grade, potable-water-safe two-pack epoxy tank lining engineered for the internal protection of drinking water storage tanks, municipal overhead reservoirs, and food/beverage pipelines without imparting taste or odour.",
+    "brand": "PPG Asian Paints",
+    "topCategory": "Industrial",
+    "subCategory": "Epoxy Paint",
+    "price": "₹ 660.00",
+    "sizes": [
+      4,
+      20
+    ],
+    "sizePrices": {
+      "4": 2580,
+      "20": 12200
+    },
+    "unit": "L",
+    "properties": [
+      "Certified potable-water-safe two-pack epoxy tank lining (Apcodur CF 699)",
+      "Non-toxic, taste- and odour-free barrier for drinking water steel & concrete tanks",
+      "Excellent continuous water immersion and mild chemical resistance",
+      "Available in 4 L and 20 L industrial kits"
+    ],
+    "popular": true,
+    "isAuthorised": true,
+    "rating": 4.9,
+    "reviews": 66,
+    "image": "https://5.imimg.com/data5/SELLER/Default/2025/6/517602184/NL/JS/XN/11348985/apcodur-cf-699-epoxy-tank-lining-1000x1000.jpg",
+    "slug": "asian-paints-ppg-apcodur-cf-699-potable-water-food-grade-epoxy-tank-lining"
+  },
+  {
+    "id": 10610,
+    "name": "Asian Paints PPG Apcodur 415 Epoxy MIO Anti-Corrosive Intermediate Coating",
+    "seoTitle": "Asian Paints PPG Apcodur 415 Epoxy MIO Intermediate | Buy",
+    "seoDescription": "Buy Asian Paints PPG Apcodur 415 Epoxy MIO (Micaceous Iron Oxide) Intermediate Barrier Coating for bridges, coastal steel & industrial plants.",
+    "seoKeywords": "Asian Paints Apcodur 415, Apcodur MIO intermediate coat, micaceous iron oxide epoxy coating India",
+    "description": "Asian Paints PPG Apcodur 415 is a two-pack polyamide-cured epoxy intermediate barrier coating pigmented with lamellar Micaceous Iron Oxide (MIO). The overlapping metallic flakes block moisture and salt-ion ingress on coastal bridges, refineries, and power plant steelwork.",
+    "brand": "PPG Asian Paints",
+    "topCategory": "Industrial",
+    "subCategory": "Epoxy Paint",
+    "price": "₹ 540.00",
+    "sizes": [
+      4,
+      20
+    ],
+    "sizePrices": {
+      "4": 2100,
+      "20": 9900
+    },
+    "unit": "L",
+    "properties": [
+      "Lamellar Micaceous Iron Oxide (MIO) epoxy intermediate coat (Apcodur 415)",
+      "Superior moisture & salt-spray barrier between zinc primer and PU finish",
+      "Extended recoatability window for shop-primed structural steel erection",
+      "Available in 4 L and 20 L packs"
+    ],
+    "popular": false,
+    "isAuthorised": true,
+    "rating": 4.9,
+    "reviews": 51,
+    "image": "https://5.imimg.com/data5/SELLER/Default/2026/12/666955854/NB/TV/PO/127295342/apcodur-415-500x500.jpg",
+    "slug": "asian-paints-ppg-apcodur-415-epoxy-mio-anti-corrosive-intermediate-coating"
+  },
+  {
+    "id": 10611,
+    "name": "Asian Paints PPG Apcodur 420 High-Build Epoxy MIO Barrier Coating",
+    "seoTitle": "Asian Paints PPG Apcodur 420 Epoxy MIO Coating | Buy Online",
+    "seoDescription": "Buy Asian Paints PPG Apcodur 420 High-Build Epoxy MIO Coating for heavy-duty marine, bridge, and chemical plant corrosion barrier protection.",
+    "seoKeywords": "Asian Paints Apcodur 420, Apcodur MIO coating, high build epoxy MIO barrier paint India",
+    "description": "Asian Paints PPG Apcodur 420 is a high-build two-pack epoxy Micaceous Iron Oxide (MIO) coating designed for aggressive industrial, marine, and coastal infrastructure. Delivers thick, abrasion-resistant mid-coat reinforcement over zinc silicate or epoxy primers.",
+    "brand": "PPG Asian Paints",
+    "topCategory": "Industrial",
+    "subCategory": "Epoxy Paint",
+    "price": "₹ 560.00",
+    "sizes": [
+      4,
+      20
+    ],
+    "sizePrices": {
+      "4": 2180,
+      "20": 10300
+    },
+    "unit": "L",
+    "properties": [
+      "High-build two-pack epoxy MIO barrier coating (Apcodur 420)",
+      "Shields heavy steelwork from extreme humidity, salt mist, and abrasion",
+      "Ideal mid-coat beneath Apcothane aliphatic PU and Apcofine topcoats",
+      "Supplied in 4 L and 20 L industrial containers"
+    ],
+    "popular": false,
+    "isAuthorised": true,
+    "rating": 4.8,
+    "reviews": 43,
+    "image": "https://5.imimg.com/data5/SELLER/Default/2026/12/666955518/DN/QD/NI/127295342/apcodur-420-500x500.jpg",
+    "slug": "asian-paints-ppg-apcodur-420-high-build-epoxy-mio-barrier-coating"
+  },
+  {
+    "id": 10612,
+    "name": "Asian Paints PPG Apcodur 802 Coal Tar Epoxy Heavy-Duty Immersion Paint",
+    "seoTitle": "Asian Paints PPG Apcodur 802 Coal Tar Epoxy Paint | Buy",
+    "seoDescription": "Buy Asian Paints PPG Apcodur 802 Coal Tar Epoxy Paint for underground pipelines, sewage treatment plants, marine pilings & ballast tanks.",
+    "seoKeywords": "Asian Paints Apcodur 802, Asian Coal Tar Epoxy Paint, sewage plant epoxy coating India, underground pipe coating",
+    "description": "Asian Paints PPG Apcodur 802 (Asian Coal Tar Epoxy Paint) is a two-pack high-build polyamide-cured coal tar epoxy protective coating engineered for continuous immersion in seawater, sewage, effluents, and underground soil burial on steel and concrete structures.",
+    "brand": "PPG Asian Paints",
+    "topCategory": "Industrial",
+    "subCategory": "Epoxy Paint",
+    "price": "₹ 430.00",
+    "sizes": [
+      4,
+      20
+    ],
+    "sizePrices": {
+      "4": 1680,
+      "20": 7900
+    },
+    "unit": "L",
+    "properties": [
+      "Heavy-duty 2K Coal Tar Epoxy coating (Apcodur 802) in Black / Brown",
+      "Impervious to seawater, sewage, effluent chemicals & underground moisture",
+      "Ideal for STP/ETP tanks, buried pipes, marine jetties & concrete foundations",
+      "Available in 4 L and 20 L industrial packs"
+    ],
+    "popular": true,
+    "isAuthorised": true,
+    "rating": 4.9,
+    "reviews": 63,
+    "image": "https://5.imimg.com/data5/SELLER/Default/2026/12/666996807/ZN/VQ/RD/127295342/apcodur-802-500x500.jpg",
+    "slug": "asian-paints-ppg-apcodur-802-coal-tar-epoxy-heavy-duty-immersion-paint"
+  },
+  {
+    "id": 10613,
+    "name": "Asian Paints PPG Apcoguard SF 156 Solvent-Free Epoxy Tank Lining Coating",
+    "seoTitle": "Asian Paints PPG Apcoguard SF 156 Solvent-Free Epoxy | Buy",
+    "seoDescription": "Buy Asian Paints PPG Apcoguard SF 156 100% Solids Solvent-Free Epoxy Coating for potable water tanks, fuel tanks, pipelines & chemical units.",
+    "seoKeywords": "Asian Paints Apcoguard SF 156, solvent free epoxy tank lining India, potable water tank coating PPG",
+    "description": "Asian Paints PPG Apcoguard SF 156 is a high-build, solvent-free two-pack epoxy lining certified for potable water contact as well as internal pipeline, fuel tank, and chemical plant lining. Zero solvent emissions ensure safe application in confined tank interiors.",
+    "brand": "PPG Asian Paints",
+    "topCategory": "Industrial",
+    "subCategory": "Epoxy Paint",
+    "price": "₹ 720.00",
+    "sizes": [
+      4,
+      20
+    ],
+    "sizePrices": {
+      "4": 2800,
+      "20": 13200
+    },
+    "unit": "L",
+    "properties": [
+      "Solvent-free high-build 2K epoxy tank & pipeline lining (Apcoguard SF 156)",
+      "Certified for potable water storage tanks with zero solvent odour",
+      "Resists crude oil, brine, alkalis, and continuous liquid immersion",
+      "Supplied in 4 L and 20 L packs"
+    ],
+    "popular": true,
+    "isAuthorised": true,
+    "rating": 4.9,
+    "reviews": 57,
+    "image": "https://5.imimg.com/data5/SELLER/Default/2025/6/520698287/OY/PW/XE/11348985/apcoguard-sf-156-solvent-free-epoxy-coating-1000x1000.jpeg",
+    "slug": "asian-paints-ppg-apcoguard-sf-156-solvent-free-epoxy-tank-lining-coating"
+  },
+  {
+    "id": 10614,
+    "name": "Asian Paints PPG Apcoguard CF 707 Epoxy Phenolic Chemical Tank Lining",
+    "seoTitle": "Asian Paints PPG Apcoguard CF 707 Tank Lining Epoxy | Buy",
+    "seoDescription": "Buy Asian Paints PPG Apcoguard CF 707 Epoxy Phenolic Tank Lining for refineries, chemical storage tanks & aggressive solvent immersion.",
+    "seoKeywords": "Asian Paints Apcoguard CF 707, epoxy phenolic tank lining India, refinery chemical tank coating",
+    "description": "Asian Paints PPG Apcoguard CF 707 is a heavy-duty two-pack epoxy phenolic tank lining formulated for aggressive chemical storage tanks, aviation fuel tanks, and refinery process vessels. Withstands aromatic solvents, crude oil, and elevated immersion temperatures.",
+    "brand": "PPG Asian Paints",
+    "topCategory": "Industrial",
+    "subCategory": "Epoxy Paint",
+    "price": "₹ 760.00",
+    "sizes": [
+      4,
+      20
+    ],
+    "sizePrices": {
+      "4": 2960,
+      "20": 13900
+    },
+    "unit": "L",
+    "properties": [
+      "Two-pack epoxy phenolic tank lining (Apcoguard CF 707) for oil & gas",
+      "Resists aggressive hydrocarbons, solvents, acids, and hot immersion",
+      "Dense cross-linked film protects refinery vessels & chemical storage tanks",
+      "Supplied in 4 L and 20 L industrial containers"
+    ],
+    "popular": false,
+    "isAuthorised": true,
+    "rating": 4.8,
+    "reviews": 39,
+    "image": "https://5.imimg.com/data5/SELLER/Default/2026/12/667000401/BJ/EI/YE/127295342/apcoguard-cf-707-500x500.jpg",
+    "slug": "asian-paints-ppg-apcoguard-cf-707-epoxy-phenolic-chemical-tank-lining"
+  },
+  {
+    "id": 10615,
+    "name": "Asian Paints PPG Apcothane CF 675 Two-Pack Aliphatic Polyurethane (PU) Finish",
+    "seoTitle": "Asian Paints PPG Apcothane CF 675 2K PU Finish | Buy Online",
+    "seoDescription": "Buy Asian Paints PPG Apcothane CF 675 Acrylic Aliphatic 2K PU Finish for UV-stable high gloss on pipelines, machinery & exterior steel.",
+    "seoKeywords": "Asian Paints Apcothane CF 675, Asian Paints 2K PU paint, aliphatic polyurethane finish India, industrial PU coating",
+    "description": "Asian Paints PPG Apcothane CF 675 is a flagship two-pack acrylic aliphatic polyurethane (PU) finish coat delivering long-term UV stability, non-chalking high gloss, and chemical/weather resistance on industrial pipelines, structural steel, bridges, and OEM equipment.",
+    "brand": "PPG Asian Paints",
+    "topCategory": "Industrial",
+    "subCategory": "PU Paint",
+    "price": "₹ 620.00",
+    "sizes": [
+      4,
+      20
+    ],
+    "sizePrices": {
+      "4": 2420,
+      "20": 11400
+    },
+    "unit": "L",
+    "properties": [
+      "Flagship 2K acrylic aliphatic polyurethane finish (Apcothane CF 675)",
+      "Exceptional UV stability, colour retention, and non-yellowing gloss outdoors",
+      "Ideal topcoat over Apcodur epoxy primers & MIO intermediates in RAL shades",
+      "Available in 4 L and 20 L industrial base + hardener packs"
+    ],
+    "popular": true,
+    "isAuthorised": true,
+    "rating": 4.9,
+    "reviews": 89,
+    "image": "https://5.imimg.com/data5/SELLER/Default/2025/1/480462709/WU/FO/BV/11348985/asian-paints-ppg-apcothane-cf-675-pu-paint-20l-1000x1000.jpg",
+    "slug": "asian-paints-ppg-apcothane-cf-675-two-pack-aliphatic-polyurethane-pu-finish"
+  },
+  {
+    "id": 10616,
+    "name": "Asian Paints PPG Apcothane CF 674 Two-Pack Acrylic Aliphatic PU Topcoat",
+    "seoTitle": "Asian Paints PPG Apcothane CF 674 Aliphatic PU | Buy Online",
+    "seoDescription": "Buy Asian Paints PPG Apcothane CF 674 Two-Pack Aliphatic PU Finish Coat for coastal steel structures, power plants & industrial infrastructure.",
+    "seoKeywords": "Asian Paints Apcothane CF 674, Apcothane 674 PU paint, industrial polyurethane topcoat India",
+    "description": "Asian Paints PPG Apcothane CF 674 is a durable two-component acrylic aliphatic polyurethane topcoat engineered for infrastructure, power stations, and coastal steel assets. Combines weather resistance, tough abrasion resistance, and lasting aesthetic gloss.",
+    "brand": "PPG Asian Paints",
+    "topCategory": "Industrial",
+    "subCategory": "PU Paint",
+    "price": "₹ 595.00",
+    "sizes": [
+      4,
+      20
+    ],
+    "sizePrices": {
+      "4": 2320,
+      "20": 10900
+    },
+    "unit": "L",
+    "properties": [
+      "Two-pack acrylic aliphatic polyurethane topcoat (Apcothane CF 674)",
+      "High gloss and colour retention in harsh coastal and industrial climates",
+      "Resists mild chemical splashes, mineral oils, and outdoor chalking",
+      "Available in 4 L and 20 L industrial packs"
+    ],
+    "popular": false,
+    "isAuthorised": true,
+    "rating": 4.9,
+    "reviews": 61,
+    "image": "https://5.imimg.com/data5/SELLER/Default/2025/12/566699340/WZ/FX/ZN/1866315/apcothane-cf-674-asian-polyurethane-1000x1000.jpg",
+    "slug": "asian-paints-ppg-apcothane-cf-674-two-pack-acrylic-aliphatic-pu-topcoat"
+  },
+  {
+    "id": 10617,
+    "name": "Asian Paints PPG Apcothane 680 High-Build Two-Pack Polyurethane (HB PU) Finish",
+    "seoTitle": "Asian Paints PPG Apcothane 680 HB PU Finish | Buy Online",
+    "seoDescription": "Buy Asian Paints PPG Apcothane 680 High-Build 2K Polyurethane Finish for heavy-duty single-coat thickness, UV protection & industrial gloss.",
+    "seoKeywords": "Asian Paints Apcothane 680, Apcothane HB PU finish, high build polyurethane paint India",
+    "description": "Asian Paints PPG Apcothane 680 (Apcothane HB PU Finish) is a high-build two-pack aliphatic polyurethane finish designed to deliver higher film thickness and robust weather/chemical resistance in a single topcoat application over epoxy primers.",
+    "brand": "PPG Asian Paints",
+    "topCategory": "Industrial",
+    "subCategory": "PU Paint",
+    "price": "₹ 645.00",
+    "sizes": [
+      4,
+      20
+    ],
+    "sizePrices": {
+      "4": 2520,
+      "20": 11850
+    },
+    "unit": "L",
+    "properties": [
+      "High-build 2K aliphatic polyurethane finish (Apcothane 680 / HB PU)",
+      "Delivers thick UV-resistant topcoat build in fewer spray passes",
+      "Tough impact, abrasion, and weathering durability for exterior steel",
+      "Available in 4 L and 20 L packs"
+    ],
+    "popular": false,
+    "isAuthorised": true,
+    "rating": 4.8,
+    "reviews": 49,
+    "image": "https://5.imimg.com/data5/SELLER/Default/2025/5/507563044/YL/EG/MK/99829363/apcothane-hbpu-fn-500x500.jpg",
+    "slug": "asian-paints-ppg-apcothane-680-high-build-two-pack-polyurethane-hb-pu-finish"
+  },
+  {
+    "id": 10618,
+    "name": "Asian Paints PPG Apcothane CF 676 AL Two-Pack Aluminium Polyurethane Paint",
+    "seoTitle": "Asian Paints PPG Apcothane CF 676 AL Aluminium PU | Buy",
+    "seoDescription": "Buy Asian Paints PPG Apcothane CF 676 AL Metallic Aluminium 2K PU Finish for weather-resistant, heat-reflective protection on tanks & pipelines.",
+    "seoKeywords": "Asian Paints Apcothane 676 AL, aluminium PU paint India, metallic polyurethane industrial coating",
+    "description": "Asian Paints PPG Apcothane CF 676 AL is a two-pack metallic aluminium-pigmented polyurethane finish designed for external storage tanks, industrial pipelines, and process plant structures requiring solar reflectance, corrosion protection, and sleek metallic appearance.",
+    "brand": "PPG Asian Paints",
+    "topCategory": "Industrial",
+    "subCategory": "PU Paint",
+    "price": "₹ 660.00",
+    "sizes": [
+      4,
+      20
+    ],
+    "sizePrices": {
+      "4": 2580,
+      "20": 12100
+    },
+    "unit": "L",
+    "properties": [
+      "Metallic Aluminium 2K polyurethane finish (Apcothane CF 676 AL)",
+      "Reflects solar heat on external fuel/water tanks and overhead pipelines",
+      "Excellent weatherability, moisture barrier, and chemical fume resistance",
+      "Supplied in 4 L and 20 L packs"
+    ],
+    "popular": false,
+    "isAuthorised": true,
+    "rating": 4.8,
+    "reviews": 41,
+    "image": "https://5.imimg.com/data5/SELLER/Default/2026/12/666956428/EX/FA/ID/127295342/apcothane-676-al-500x500.jpg",
+    "slug": "asian-paints-ppg-apcothane-cf-676-al-two-pack-aluminium-polyurethane-paint"
+  },
+  {
+    "id": 10619,
+    "name": "Asian Paints PPG Apcothane 1K 142 Single-Pack DTM Polyurethane Finish",
+    "seoTitle": "Asian Paints PPG Apcothane 1K 142 DTM PU Paint | Buy Online",
+    "seoDescription": "Buy Asian Paints PPG Apcothane 1K 142 Single-Pack Direct-to-Metal Polyurethane Finish for easy, fast-drying industrial metal & machinery painting.",
+    "seoKeywords": "Asian Paints Apcothane 1K 142, single pack PU metal paint India, DTM 1K polyurethane coating",
+    "description": "Asian Paints PPG Apcothane 1K 142 is a convenient single-pack (1K) direct-to-metal polyurethane finish requiring no hardener mixing. Engineered for rapid maintenance painting, machinery fabrication, and structural steel requiring superior gloss over conventional enamels.",
+    "brand": "PPG Asian Paints",
+    "topCategory": "Industrial",
+    "subCategory": "PU Paint",
+    "price": "₹ 530.00",
+    "sizes": [
+      4,
+      20
+    ],
+    "sizePrices": {
+      "4": 2060,
+      "20": 9700
+    },
+    "unit": "L",
+    "properties": [
+      "Single-pack (1K) direct-to-metal polyurethane finish (Apcothane 1K 142)",
+      "Zero mixing ratio errors or pot-life wastage for fast plant maintenance",
+      "Better weatherability and gloss retention than standard alkyd enamels",
+      "Available in 4 L and 20 L industrial containers"
+    ],
+    "popular": false,
+    "isAuthorised": true,
+    "rating": 4.8,
+    "reviews": 47,
+    "image": "https://5.imimg.com/data5/SELLER/Default/2025/5/515428523/WN/OI/JN/99829363/apcothane-1k-142-500x500.jpg",
+    "slug": "asian-paints-ppg-apcothane-1k-142-single-pack-dtm-polyurethane-finish"
+  },
+  {
+    "id": 10620,
+    "name": "Asian Paints PPG Apcothane WB 200 Water-Based Anti-Microbial PU Coating",
+    "seoTitle": "Asian Paints PPG Apcothane WB 200 Water-Based PU | Buy",
+    "seoDescription": "Buy Asian Paints PPG Apcothane WB 200 Certified Anti-Fungal & Anti-Microbial Water-Based 2K PU Coating for pharma cleanrooms, hospitals & food plants.",
+    "seoKeywords": "Asian Paints Apcothane WB 200, water based PU cleanroom paint India, anti microbial hygienic PU coating",
+    "description": "Asian Paints PPG Apcothane WB 200 is a certified anti-fungal and anti-microbial two-pack water-based polyurethane wall and equipment coating designed for pharmaceutical cleanrooms, hospitals, food processing plants, and laboratories requiring low-VOC hygienic washability.",
+    "brand": "PPG Asian Paints",
+    "topCategory": "Industrial",
+    "subCategory": "PU Paint",
+    "price": "₹ 780.00",
+    "sizes": [
+      4,
+      20
+    ],
+    "sizePrices": {
+      "4": 3040,
+      "20": 14300
+    },
+    "unit": "L",
+    "properties": [
+      "Certified anti-fungal & anti-microbial water-based 2K PU (Apcothane WB 200)",
+      "Ultra-low VOC, virtually odourless for occupied pharma & food facilities",
+      "Withstands frequent sanitization, disinfectant washdowns & chemical cleaning",
+      "Supplied in 4 L and 20 L packs"
+    ],
+    "popular": true,
+    "isAuthorised": true,
+    "rating": 4.9,
+    "reviews": 52,
+    "image": "https://5.imimg.com/data5/SELLER/Default/2026/12/666956651/OB/AY/XX/127295342/apcothane-wb-200-500x500.jpg",
+    "slug": "asian-paints-ppg-apcothane-wb-200-water-based-anti-microbial-pu-coating"
+  },
+  {
+    "id": 10621,
+    "name": "Asian Paints PPG Apcoflor TC 510 Solvent-Free High-Build Epoxy Floor Coating",
+    "seoTitle": "Asian Paints PPG Apcoflor TC 510 Epoxy Floor Coating | Buy",
+    "seoDescription": "Buy Asian Paints PPG Apcoflor TC 510 Solvent-Free High-Build Epoxy Floor Topcoat for factories, warehouses, pharma labs & car showrooms.",
+    "seoKeywords": "Asian Paints Apcoflor TC 510, Apcoflor epoxy floor paint India, industrial warehouse epoxy floor coating",
+    "description": "Asian Paints PPG Apcoflor TC 510 is a premium two-pack solvent-free high-build epoxy floor coating designed for industrial manufacturing floors, warehouses, automobile workshops, and pharmaceutical units. Forms a seamless, dust-free, glossy, chemical- and abrasion-resistant floor surface.",
+    "brand": "PPG Asian Paints",
+    "topCategory": "Industrial",
+    "subCategory": "Epoxy Paint",
+    "price": "₹ 560.00",
+    "sizes": [
+      4,
+      20
+    ],
+    "sizePrices": {
+      "4": 2180,
+      "20": 10200
+    },
+    "unit": "L",
+    "properties": [
+      "Solvent-free high-build 2K epoxy floor topcoat (Apcoflor TC 510)",
+      "Seamless, dust-free glossy finish resists oil, grease, forklift traffic & chemicals",
+      "Ideal for factory floors, warehouses, cleanrooms, and auto workshops",
+      "Available in 4 L and 20 L industrial floor packs"
+    ],
+    "popular": true,
+    "isAuthorised": true,
+    "rating": 4.9,
+    "reviews": 73,
+    "image": "https://5.imimg.com/data5/SELLER/Default/2026/6/616102899/AZ/QL/GC/68689071/asian-apcoflor-tc-510-1000x1000.jpg",
+    "slug": "asian-paints-ppg-apcoflor-tc-510-solvent-free-high-build-epoxy-floor-coating"
+  },
+  {
+    "id": 10622,
+    "name": "Asian Paints PPG Apcoflor SL 2 Self-Levelling Seamless Epoxy Floor Coating",
+    "seoTitle": "Asian Paints PPG Apcoflor SL 2 Self-Levelling Epoxy Floor",
+    "seoDescription": "Buy Asian Paints PPG Apcoflor SL 2 2mm Self-Levelling Epoxy Flooring System for cleanrooms, pharma units, food factories & heavy warehouses.",
+    "seoKeywords": "Asian Paints Apcoflor SL 2, Apcoflor self levelling epoxy flooring India, 2mm epoxy floor system",
+    "description": "Asian Paints PPG Apcoflor SL 2 is a three-component solvent-free self-levelling epoxy flooring system engineered for 2mm seamless industrial floors in pharmaceutical facilities, electronics assembly, hospitals, and food plants. Delivers mirror-smooth hygiene and high load-bearing abrasion resistance.",
+    "brand": "PPG Asian Paints",
+    "topCategory": "Industrial",
+    "subCategory": "Epoxy Paint",
+    "price": "₹ 590.00",
+    "sizes": [
+      4,
+      20
+    ],
+    "sizePrices": {
+      "4": 2300,
+      "20": 10800
+    },
+    "unit": "L",
+    "properties": [
+      "Self-levelling seamless epoxy flooring system (Apcoflor SL 2) for 2mm build",
+      "Hygienic, dust-free, jointless surface resists oils, acids & heavy abrasion",
+      "Preferred in pharma cleanrooms, electronics plants, labs & warehouses",
+      "Available in 4 L and 20 L packs"
+    ],
+    "popular": true,
+    "isAuthorised": true,
+    "rating": 4.9,
+    "reviews": 68,
+    "image": "https://5.imimg.com/data5/SELLER/Default/2025/3/493570113/LP/ZQ/ZM/8397724/smartcare-apcoflor-1000x1000.jpeg",
+    "slug": "asian-paints-ppg-apcoflor-sl-2-self-levelling-seamless-epoxy-floor-coating"
+  },
+  {
+    "id": 10623,
+    "name": "Asian Paints PPG Apcozinc 302 Epoxy Zinc-Rich Anti-Corrosive Primer",
+    "seoTitle": "Asian Paints PPG Apcozinc 302 Epoxy Zinc-Rich Primer | Buy",
+    "seoDescription": "Buy Asian Paints PPG Apcozinc 302 (Asian EZRP) Epoxy Zinc-Rich Primer for galvanic cathodic steel protection on bridges, coastal & oil-gas plants.",
+    "seoKeywords": "Asian Paints Apcozinc 302, Asian EZRP epoxy zinc rich primer, cold galvanizing epoxy primer India",
+    "description": "Asian Paints PPG Apcozinc 302 (Asian EZRP) is a two-pack metallic zinc-dust-pigmented epoxy zinc-rich primer delivering galvanic cathodic rust protection on blast-cleaned structural steel, bridges, cranes, and marine infrastructure.",
+    "brand": "PPG Asian Paints",
+    "topCategory": "Industrial",
+    "subCategory": "Epoxy Paint",
+    "price": "₹ 790.00",
+    "sizes": [
+      4,
+      20
+    ],
+    "sizePrices": {
+      "4": 3080,
+      "20": 14600
+    },
+    "unit": "L",
+    "properties": [
+      "Two-pack Epoxy Zinc-Rich Primer (Apcozinc 302 / EZRP) for cathodic protection",
+      "High metallic zinc content prevents under-film rust creep on steel",
+      "Fast drying with tough mechanical durability for shop & field priming",
+      "Supplied in 4 L and 20 L packs"
+    ],
+    "popular": true,
+    "isAuthorised": true,
+    "rating": 4.9,
+    "reviews": 54,
+    "image": "https://5.imimg.com/data5/SELLER/Default/2026/12/666955182/ED/GU/GN/127295342/apcozinc-302-500x500.jpg",
+    "slug": "asian-paints-ppg-apcozinc-302-epoxy-zinc-rich-anti-corrosive-primer"
+  },
+  {
+    "id": 10624,
+    "name": "Asian Paints PPG Apcozinc 306 Apcodur Epoxy Zinc-Rich Steel Primer",
+    "seoTitle": "Asian Paints PPG Apcozinc 306 Zinc-Rich Primer | Buy Online",
+    "seoDescription": "Buy Asian Paints PPG Apcozinc 306 Apcodur Epoxy Zinc-Rich Primer for heavy-duty refinery, offshore, and bridge corrosion protection.",
+    "seoKeywords": "Asian Paints Apcozinc 306, Apcodur epoxy zinc rich primer, industrial zinc primer India",
+    "description": "Asian Paints PPG Apcozinc 306 (Apcodur Epoxy Zinc Rich Primer) is a heavy-duty two-pack polyamide epoxy zinc-rich primer formulated for long-term galvanic protection of steel assets in refineries, power plants, and severe marine exposures.",
+    "brand": "PPG Asian Paints",
+    "topCategory": "Industrial",
+    "subCategory": "Epoxy Paint",
+    "price": "₹ 840.00",
+    "sizes": [
+      4,
+      20
+    ],
+    "sizePrices": {
+      "4": 3280,
+      "20": 15500
+    },
+    "unit": "L",
+    "properties": [
+      "Heavy-duty Apcodur Epoxy Zinc-Rich Primer (Apcozinc 306)",
+      "Sacrificial galvanic protection stops corrosion even at mechanical scratches",
+      "Compatible with Apcodur MIO intermediates and Apcothane PU finishes",
+      "Available in 4 L and 20 L industrial containers"
+    ],
+    "popular": false,
+    "isAuthorised": true,
+    "rating": 4.9,
+    "reviews": 45,
+    "image": "https://5.imimg.com/data5/SELLER/Default/2026/12/666955370/EV/AD/NR/127295342/apcozinc-306-500x500.jpg",
+    "slug": "asian-paints-ppg-apcozinc-306-apcodur-epoxy-zinc-rich-steel-primer"
+  },
+  {
+    "id": 10625,
+    "name": "Asian Paints PPG Apcosil 605 Inorganic Ethyl Zinc Silicate Primer",
+    "seoTitle": "Asian Paints PPG Apcosil 605 Inorganic Zinc Silicate | Buy",
+    "seoDescription": "Buy Asian Paints PPG Apcosil 605 Two-Pack Inorganic Ethyl Zinc Silicate Primer for extreme corrosion & heat resistance up to 400°C on steel.",
+    "seoKeywords": "Asian Paints Apcosil 605, inorganic zinc silicate primer India, ethyl silicate zinc primer PPG",
+    "description": "Asian Paints PPG Apcosil 605 is a moisture-curing two-pack inorganic ethyl zinc silicate primer providing maximum galvanic corrosion protection and dry heat resistance up to 400°C on blast-cleaned steel structures, petrochemical stacks, pipelines, and bridges.",
+    "brand": "PPG Asian Paints",
+    "topCategory": "Industrial",
+    "subCategory": "Industrial Paint and Coatings",
+    "price": "₹ 890.00",
+    "sizes": [
+      4,
+      20
+    ],
+    "sizePrices": {
+      "4": 3480,
+      "20": 16500
+    },
+    "unit": "L",
+    "properties": [
+      "Two-pack Inorganic Ethyl Zinc Silicate Primer (Apcosil 605) for extreme corrosion",
+      "Outstanding solvent, abrasion, and dry heat resistance up to 400°C",
+      "Chemically bonds to blast-cleaned steel for decades of cathodic defense",
+      "Available in 4 L and 20 L industrial kits"
+    ],
+    "popular": true,
+    "isAuthorised": true,
+    "rating": 4.9,
+    "reviews": 58,
+    "image": "https://5.imimg.com/data5/SELLER/Default/2026/12/666954915/HE/PY/MZ/127295342/apcosil-605-500x500.jpg",
+    "slug": "asian-paints-ppg-apcosil-605-inorganic-ethyl-zinc-silicate-primer"
+  },
+  {
+    "id": 10626,
+    "name": "Asian Paints PPG Apcosil 615 (605 85% Zinc) Inorganic Zinc Silicate Primer",
+    "seoTitle": "Asian Paints PPG Apcosil 615 85% Zinc Silicate Primer | Buy",
+    "seoDescription": "Buy Asian Paints PPG Apcosil 615 (Apcosil 605 85% Zinc) High-Zinc Inorganic Silicate Primer for offshore, refinery & heavy steel specs.",
+    "seoKeywords": "Asian Paints Apcosil 615, Apcosil 605 85% zinc primer, high zinc inorganic silicate India",
+    "description": "Asian Paints PPG Apcosil 615 (Apcosil 605 85% Zinc) is a high-metallic-zinc inorganic ethyl silicate primer containing 85% zinc in the dry film, engineered to meet stringent refinery, oil & gas, and marine anti-corrosion specifications.",
+    "brand": "PPG Asian Paints",
+    "topCategory": "Industrial",
+    "subCategory": "Industrial Paint and Coatings",
+    "price": "₹ 960.00",
+    "sizes": [
+      4,
+      20
+    ],
+    "sizePrices": {
+      "4": 3750,
+      "20": 17800
+    },
+    "unit": "L",
+    "properties": [
+      "85% Metallic Zinc dry-film Inorganic Zinc Silicate Primer (Apcosil 615)",
+      "Meets stringent refinery, petrochemical, and offshore steel specifications",
+      "Extreme abrasion, solvent, and thermal resistance on blast-cleaned steel",
+      "Supplied in 4 L and 20 L industrial kits"
+    ],
+    "popular": false,
+    "isAuthorised": true,
+    "rating": 4.9,
+    "reviews": 37,
+    "image": "https://5.imimg.com/data5/SELLER/Default/2026/12/668268639/TD/GG/ND/127295342/apcosil-610-apcosil-605-z-85-500x500.jpg",
+    "slug": "asian-paints-ppg-apcosil-615-85-percent-zinc-inorganic-zinc-silicate-primer"
+  },
+  {
+    "id": 10627,
+    "name": "Asian Paints PPG Rust-O-Cap 22 Surface-Tolerant High-Build Epoxy Mastic",
+    "seoTitle": "Asian Paints PPG Rust-O-Cap 22 Epoxy Mastic | Buy Online",
+    "seoDescription": "Buy Asian Paints PPG Rust-O-Cap 22 Surface-Tolerant Self-Priming Epoxy Mastic for rusted steel maintenance in coastal & industrial plants.",
+    "seoKeywords": "Asian Paints Rust-O-Cap 22, surface tolerant epoxy mastic India, rust encapsulating epoxy paint PPG",
+    "description": "Asian Paints PPG Rust-O-Cap 22 is a two-component, high-build, self-priming, surface-tolerant modified epoxy mastic engineered to encapsulate tightly adhering rust on manually or power-tool-cleaned steel where abrasive blasting is not feasible.",
+    "brand": "PPG Asian Paints",
+    "topCategory": "Industrial",
+    "subCategory": "Epoxy Paint",
+    "price": "₹ 590.00",
+    "sizes": [
+      4,
+      20
+    ],
+    "sizePrices": {
+      "4": 2300,
+      "20": 10800
+    },
+    "unit": "L",
+    "properties": [
+      "Self-priming surface-tolerant epoxy mastic (Rust-O-Cap 22) for rusted steel",
+      "Penetrates and encapsulates tightly bound rust without sandblasting",
+      "High-solids moisture & chemical barrier for coastal plant maintenance",
+      "Available in 4 L and 20 L industrial packs"
+    ],
+    "popular": true,
+    "isAuthorised": true,
+    "rating": 4.9,
+    "reviews": 71,
+    "image": "https://5.imimg.com/data5/SELLER/Default/2026/12/666997998/NY/IX/DA/127295342/rust-o-cap-22-500x500.jpg",
+    "slug": "asian-paints-ppg-rust-o-cap-22-surface-tolerant-high-build-epoxy-mastic"
+  },
+  {
+    "id": 10628,
+    "name": "Asian Paints PPG Rust-O-Cap MIO Surface-Tolerant Epoxy MIO Coating",
+    "seoTitle": "Asian Paints PPG Rust-O-Cap MIO Epoxy Coating | Buy Online",
+    "seoDescription": "Buy Asian Paints PPG Rust-O-Cap MIO Surface-Tolerant Micaceous Iron Oxide Epoxy Mastic for maintenance over marginally prepared rusted steel.",
+    "seoKeywords": "Asian Paints Rust-O-Cap MIO, surface tolerant MIO epoxy mastic India, maintenance epoxy steel coating",
+    "description": "Asian Paints PPG Rust-O-Cap MIO combines surface-tolerant rust-encapsulating epoxy mastic technology with lamellar Micaceous Iron Oxide (MIO) reinforcement for heavy-duty industrial maintenance on coastal sheds, bridges, and plant pipe racks.",
+    "brand": "PPG Asian Paints",
+    "topCategory": "Industrial",
+    "subCategory": "Epoxy Paint",
+    "price": "₹ 625.00",
+    "sizes": [
+      4,
+      20
+    ],
+    "sizePrices": {
+      "4": 2440,
+      "20": 11500
+    },
+    "unit": "L",
+    "properties": [
+      "Surface-tolerant epoxy mastic reinforced with lamellar MIO (Rust-O-Cap MIO)",
+      "Dual rust-encapsulation plus impermeable MIO moisture-blocking barrier",
+      "Ideal for factory shutdowns and maintenance where grit blasting is restricted",
+      "Available in 4 L and 20 L containers"
+    ],
+    "popular": false,
+    "isAuthorised": true,
+    "rating": 4.9,
+    "reviews": 44,
+    "image": "https://5.imimg.com/data5/SELLER/Default/2026/12/666998310/MZ/EW/TI/127295342/rust-o-cap-mio-500x500.jpg",
+    "slug": "asian-paints-ppg-rust-o-cap-mio-surface-tolerant-epoxy-mio-coating"
+  },
+  {
+    "id": 10629,
+    "name": "Asian Paints PPG Apcotherm 250 Heat-Resistant Aluminium Paint (Up to 250°C)",
+    "seoTitle": "Asian Paints PPG Apcotherm 250 Heat-Resistant Paint | Buy",
+    "seoDescription": "Buy Asian Paints PPG Apcotherm 250 Heat-Resistant Aluminium Paint withstanding dry heat up to 250°C on boilers, ducts, mufflers & hot pipes.",
+    "seoKeywords": "Asian Paints Apcotherm 250, heat resistant aluminium paint 250C India, boiler exhaust paint",
+    "description": "Asian Paints PPG Apcotherm 250 is a synthetic heat-resistant metallic aluminium protective coating formulated to withstand continuous dry temperatures up to 250°C on boiler exteriors, hot air ducts, steam lines, chimneys, and industrial exhaust units.",
+    "brand": "PPG Asian Paints",
+    "topCategory": "Industrial",
+    "subCategory": "Industrial Paint and Coatings",
+    "price": "₹ 540.00",
+    "sizes": [
+      4,
+      20
+    ],
+    "sizePrices": {
+      "4": 2100,
+      "20": 9800
+    },
+    "unit": "L",
+    "properties": [
+      "Heat-resistant metallic aluminium coating (Apcotherm 250) rated to 250°C",
+      "Protects boilers, hot pipelines, ducts, and exhaust housings from oxidation",
+      "Bright reflective aluminium finish reduces heat radiation and scaling",
+      "Supplied in 4 L and 20 L industrial packs"
+    ],
+    "popular": false,
+    "isAuthorised": true,
+    "rating": 4.8,
+    "reviews": 48,
+    "image": "https://5.imimg.com/data5/SELLER/Default/2026/12/666999498/BQ/ZZ/TE/127295342/apcotherm-250-500x500.jpg",
+    "slug": "asian-paints-ppg-apcotherm-250-heat-resistant-aluminium-paint-250c"
+  },
+  {
+    "id": 10630,
+    "name": "Asian Paints PPG Apcotherm 540 Silicone Heat-Resistant Aluminium Paint (540°C)",
+    "seoTitle": "Asian Paints PPG Apcotherm 540 Silicone HR Paint | Buy",
+    "seoDescription": "Buy Asian Paints PPG Apcotherm 540 Silicone Heat-Resistant Aluminium Coating rated up to 540°C for furnace stacks, chimneys & turbines.",
+    "seoKeywords": "Asian Paints Apcotherm 540, silicone heat resistant aluminium paint 540C India, high temperature chimney paint",
+    "description": "Asian Paints PPG Apcotherm 540 is a pure silicone-resin heat-resisting aluminium coating engineered for continuous dry heat exposure up to 540°C on industrial chimneys, exhaust stacks, furnaces, heat exchangers, and refinery hot piping.",
+    "brand": "PPG Asian Paints",
+    "topCategory": "Industrial",
+    "subCategory": "Industrial Paint and Coatings",
+    "price": "₹ 1,050.00",
+    "sizes": [
+      4,
+      20
+    ],
+    "sizePrices": {
+      "4": 4100,
+      "20": 19500
+    },
+    "unit": "L",
+    "properties": [
+      "Silicone heat-resisting aluminium coating (Apcotherm 540) up to 540°C",
+      "Ideal for refinery stacks, furnace shells, kilns, and high-temp exhausts",
+      "Resists thermal shock and prevents high-temperature steel scaling",
+      "Available in 4 L and 20 L packs"
+    ],
+    "popular": true,
+    "isAuthorised": true,
+    "rating": 4.9,
+    "reviews": 53,
+    "image": "https://5.imimg.com/data5/SELLER/Default/2026/12/666953571/NW/ZF/DD/127295342/apcotherm-540-500x500.jpg",
+    "slug": "asian-paints-ppg-apcotherm-540-silicone-heat-resistant-aluminium-paint-540c"
+  },
+  {
+    "id": 10631,
+    "name": "Asian Paints PPG Apcotherm HR 600 Ultra-High Temperature Silicone Coating (600°C)",
+    "seoTitle": "Asian Paints PPG Apcotherm HR 600 High-Temp Coating | Buy",
+    "seoDescription": "Buy Asian Paints PPG Apcotherm HR 600 Silicone High-Temperature Coating rated up to 600°C for power plants, refineries, flare stacks & boilers.",
+    "seoKeywords": "Asian Paints Apcotherm HR 600, Apcotherm 600 silicone paint 600C, high temperature industrial coating India",
+    "description": "Asian Paints PPG Apcotherm HR 600 is an ultra-high-temperature silicone-based heat-resistant coating engineered for extreme continuous thermal exposure up to 600°C on power plant stacks, flare headers, incinerator chimneys, and refinery heater shells.",
+    "brand": "PPG Asian Paints",
+    "topCategory": "Industrial",
+    "subCategory": "Industrial Paint and Coatings",
+    "price": "₹ 1,180.00",
+    "sizes": [
+      4,
+      20
+    ],
+    "sizePrices": {
+      "4": 4600,
+      "20": 21800
+    },
+    "unit": "L",
+    "properties": [
+      "Ultra-high-temperature silicone coating (Apcotherm HR 600) rated to 600°C",
+      "Engineered for flare stacks, refinery heaters, turbines & extreme exhausts",
+      "Strong thermal cycling stability without blistering or flaking",
+      "Available in 4 L and 20 L industrial containers"
+    ],
+    "popular": false,
+    "isAuthorised": true,
+    "rating": 4.9,
+    "reviews": 42,
+    "image": "https://5.imimg.com/data5/SELLER/Default/2026/12/666953660/HP/HK/KJ/127295342/apcotherm-600-500x500.jpg",
+    "slug": "asian-paints-ppg-apcotherm-hr-600-ultra-high-temperature-silicone-coating-600c"
+  },
+  {
+    "id": 10632,
+    "name": "Asian Paints PPG Apcofine 910 Super-Durable Polysiloxane Topcoat",
+    "seoTitle": "Asian Paints PPG Apcofine 910 Polysiloxane Topcoat | Buy",
+    "seoDescription": "Buy Asian Paints PPG Apcofine 910 High-Solid Isocyanate-Free Polysiloxane Topcoat for unmatched UV gloss retention on bridges & coastal steel.",
+    "seoKeywords": "Asian Paints Apcofine 910, polysiloxane industrial topcoat India, isocyanate free super durable coating",
+    "description": "Asian Paints PPG Apcofine 910 is an advanced two-pack high-solids, isocyanate-free polysiloxane topcoat delivering vastly superior UV gloss retention and weather durability compared to conventional polyurethane topcoats on signature bridges, power plants, and coastal infrastructure.",
+    "brand": "PPG Asian Paints",
+    "topCategory": "Industrial",
+    "subCategory": "Industrial Paint and Coatings",
+    "price": "₹ 920.00",
+    "sizes": [
+      4,
+      20
+    ],
+    "sizePrices": {
+      "4": 3580,
+      "20": 16900
+    },
+    "unit": "L",
+    "properties": [
+      "Super-durable isocyanate-free polysiloxane finish coat (Apcofine 910)",
+      "Outperforms standard 2K PU in long-term gloss retention & UV resistance",
+      "High-build low-VOC system can replace epoxy mid-coat + PU finish",
+      "Available in 4 L and 20 L industrial packs"
+    ],
+    "popular": false,
+    "isAuthorised": true,
+    "rating": 4.9,
+    "reviews": 36,
+    "image": "https://5.imimg.com/data5/SELLER/Default/2026/12/666995658/VC/RJ/WL/127295342/apcofine-910-500x500.jpg",
+    "slug": "asian-paints-ppg-apcofine-910-super-durable-polysiloxane-topcoat"
+  },
+  {
+    "id": 10633,
+    "name": "Asian Paints PPG Apcoflex CF 811 Anti-Carbonation Concrete Protective Coating",
+    "seoTitle": "Asian Paints PPG Apcoflex CF 811 Anti-Carbonation | Buy",
+    "seoDescription": "Buy Asian Paints PPG Apcoflex CF 811 Certified Anti-Carbonation Elastomeric Coating for RCC flyovers, metro viaducts, bridges & concrete facades.",
+    "seoKeywords": "Asian Paints Apcoflex CF 811, anti carbonation concrete coating India, bridge RCC protective paint PPG",
+    "description": "Asian Paints PPG Apcoflex CF 811 is a certified aliphatic elastomeric anti-carbonation coating formulated to protect reinforced concrete (RCC) bridges, metro piers, flyovers, cooling towers, and coastal concrete buildings from CO2 diffusion, chloride ingress, and hairline cracking.",
+    "brand": "PPG Asian Paints",
+    "topCategory": "Industrial",
+    "subCategory": "Industrial Paint and Coatings",
+    "price": "₹ 560.00",
+    "sizes": [
+      4,
+      20
+    ],
+    "sizePrices": {
+      "4": 2180,
+      "20": 10200
+    },
+    "unit": "L",
+    "properties": [
+      "Certified Anti-Carbonation protective RCC concrete coating (Apcoflex CF 811)",
+      "Blocks CO2 & chloride penetration while letting trapped concrete moisture breathe",
+      "Bridges hairline cracks on metro viaducts, flyovers, bridges & coastal towers",
+      "Available in 4 L and 20 L buckets"
+    ],
+    "popular": true,
+    "isAuthorised": true,
+    "rating": 4.9,
+    "reviews": 49,
+    "image": "https://5.imimg.com/data5/SELLER/Default/2026/12/666995922/LK/MB/OK/127295342/apcoflex-cf-811-500x500.jpg",
+    "slug": "asian-paints-ppg-apcoflex-cf-811-anti-carbonation-concrete-protective-coating"
+  },
+  {
+    "id": 10634,
+    "name": "Asian Paints PPG Apconyl WP 636 Two-Pack Etch / Wash Primer for GI & Aluminium",
+    "seoTitle": "Asian Paints PPG Apconyl WP 636 Etch Wash Primer | Buy",
+    "seoDescription": "Buy Asian Paints PPG Apconyl WP 636 Two-Pack Wash/Etch Primer for rock-solid paint adhesion on galvanized iron (GI), aluminium & light alloys.",
+    "seoKeywords": "Asian Paints Apconyl WP 636, wash etch primer GI aluminium India, non ferrous metal primer PPG",
+    "description": "Asian Paints PPG Apconyl WP 636 is a two-pack polyvinyl butyral (PVB) phosphoric-acid etch/wash primer specially engineered to passivate and chemically bond onto smooth non-ferrous metals including galvanized iron (GI), aluminium, zinc, and stainless steel.",
+    "brand": "PPG Asian Paints",
+    "topCategory": "Industrial",
+    "subCategory": "Industrial Paint and Coatings",
+    "price": "₹ 510.00",
+    "sizes": [
+      4,
+      20
+    ],
+    "sizePrices": {
+      "4": 1980,
+      "20": 9300
+    },
+    "unit": "L",
+    "properties": [
+      "Two-pack PVB etch/wash primer (Apconyl WP 636) for GI & aluminium",
+      "Prevents topcoat peeling on smooth galvanized sheets & non-ferrous alloys",
+      "Fast flash-off ready for overcoating with Apcodur epoxy or Apcothane PU",
+      "Supplied in 4 L and 20 L industrial kits"
+    ],
+    "popular": false,
+    "isAuthorised": true,
+    "rating": 4.8,
+    "reviews": 47,
+    "image": "https://5.imimg.com/data5/SELLER/Default/2025/4/506507285/VF/MG/HD/99829363/asian-paints-apconyl-wp-636-500x500.jpg",
+    "slug": "asian-paints-ppg-apconyl-wp-636-two-pack-etch-wash-primer-for-gi-and-aluminium"
+  },
+  {
+    "id": 10635,
+    "name": "Asian Paints PPG Apcomin 100 Industrial Anti-Corrosive Alkyd Metal Primer",
+    "seoTitle": "Asian Paints PPG Apcomin 100 Industrial Metal Primer | Buy",
+    "seoDescription": "Buy Asian Paints PPG Apcomin 100 Anti-Corrosive Alkyd Primer for mild steel trusses, sheds, gates & machinery under industrial enamels.",
+    "seoKeywords": "Asian Paints Apcomin 100, industrial alkyd metal primer India, steel fabrication primer PPG",
+    "description": "Asian Paints PPG Apcomin 100 is an economical, dependable single-pack industrial alkyd anti-corrosive metal primer designed for priming structural steelwork, factory trusses, machinery frames, and general steel fabrication prior to Apcomin synthetic enamels.",
+    "brand": "PPG Asian Paints",
+    "topCategory": "Industrial",
+    "subCategory": "Synthetic Enamels",
+    "price": "₹ 260.00",
+    "sizes": [
+      4,
+      20
+    ],
+    "sizePrices": {
+      "4": 1020,
+      "20": 4750
+    },
+    "unit": "L",
+    "properties": [
+      "Single-pack anti-corrosive industrial alkyd metal primer (Apcomin 100)",
+      "Good wetting, adhesion, and rust protection for general mild steelwork",
+      "Ideal base coat beneath Apcomin 110, 120, and 140 industrial enamels",
+      "Available in 4 L and 20 L packs"
+    ],
+    "popular": false,
+    "isAuthorised": true,
+    "rating": 4.8,
+    "reviews": 52,
+    "image": "https://5.imimg.com/data5/SELLER/Default/2025/5/507798100/HE/SS/PP/99829363/apcomin-100-500x500.jpg",
+    "slug": "asian-paints-ppg-apcomin-100-industrial-anti-corrosive-alkyd-metal-primer"
+  },
+  {
+    "id": 10636,
+    "name": "Asian Paints PPG Apcomin IS 2074 Red Oxide Zinc Chrome Metal Primer",
+    "seoTitle": "Asian Paints PPG Apcomin IS 2074 ROZC Metal Primer | Buy",
+    "seoDescription": "Buy Asian Paints PPG Apcomin IS 2074 Red Oxide Zinc Chrome (ROZC) Metal Primer conforming to IS 2074 for railways, PWD & industrial steel.",
+    "seoKeywords": "Asian Paints Apcomin IS 2074, Asian ROZC 2074 primer, red oxide zinc chrome primer IS 2074 India",
+    "description": "Asian Paints PPG Apcomin IS 2074 (Asian ROZC 2074 Primer) is a specification-grade Red Oxide Zinc Chrome anti-corrosive metal primer conforming to Indian Standard IS 2074. Widely specified for railway coaches, PWD steel bridges, industrial sheds, and heavy engineering fabrications.",
+    "brand": "PPG Asian Paints",
+    "topCategory": "Industrial",
+    "subCategory": "Synthetic Enamels",
+    "price": "₹ 285.00",
+    "sizes": [
+      4,
+      20
+    ],
+    "sizePrices": {
+      "4": 1120,
+      "20": 5200
+    },
+    "unit": "L",
+    "properties": [
+      "Conforms to Indian Standard IS 2074 Red Oxide Zinc Chrome (ROZC) spec",
+      "Dual barrier red oxide + active zinc chrome anti-rust protection",
+      "Widely approved for government infrastructure, sheds & OEM fabrication",
+      "Available in 4 L and 20 L industrial drums"
+    ],
+    "popular": true,
+    "isAuthorised": true,
+    "rating": 4.9,
+    "reviews": 64,
+    "image": "https://5.imimg.com/data5/SELLER/Default/2026/12/666954249/TQ/OS/EN/127295342/apcomin-is-2074-500x500.jpg",
+    "slug": "asian-paints-ppg-apcomin-is-2074-red-oxide-zinc-chrome-metal-primer"
+  },
+  {
+    "id": 10637,
+    "name": "Asian Paints PPG Apcomin 110 Industrial Synthetic Enamel Paint",
+    "seoTitle": "Asian Paints PPG Apcomin 110 Industrial Enamel | Buy Online",
+    "seoDescription": "Buy Asian Paints PPG Apcomin 110 Industrial Synthetic Enamel for high-gloss, weather-resistant painting on steel structures, sheds & equipment.",
+    "seoKeywords": "Asian Paints Apcomin 110, Apcomin industrial synthetic enamel, heavy duty alkyd enamel paint India",
+    "description": "Asian Paints PPG Apcomin 110 is a tough, high-gloss single-pack industrial synthetic alkyd enamel engineered for structural steel, plant equipment, factory sheds, gates, and industrial pipelines. Delivers strong weather durability and rich industrial shade coverage.",
+    "brand": "PPG Asian Paints",
+    "topCategory": "Industrial",
+    "subCategory": "Synthetic Enamels",
+    "price": "₹ 310.00",
+    "sizes": [
+      4,
+      20
+    ],
+    "sizePrices": {
+      "4": 1210,
+      "20": 5650
+    },
+    "unit": "L",
+    "properties": [
+      "High-gloss industrial synthetic alkyd enamel (Apcomin 110) in RAL/IS shades",
+      "Durable film resists weathering, mild oils, and industrial dust",
+      "Easy brush or spray application for factory maintenance & fabrication",
+      "Supplied in 4 L and 20 L packs"
+    ],
+    "popular": true,
+    "isAuthorised": true,
+    "rating": 4.8,
+    "reviews": 69,
+    "image": "https://5.imimg.com/data5/SELLER/Default/2024/12/469604219/MJ/IU/TG/11348985/asian-paints-ppg-apcomin-industrial-synthetic-enamel-20l-1000x1000.jpg",
+    "slug": "asian-paints-ppg-apcomin-110-industrial-synthetic-enamel-paint"
+  },
+  {
+    "id": 10638,
+    "name": "Asian Paints PPG Apcomin 120 Heavy-Duty Industrial Alkyd Enamel",
+    "seoTitle": "Asian Paints PPG Apcomin 120 Heavy-Duty Enamel | Buy Online",
+    "seoDescription": "Buy Asian Paints PPG Apcomin 120 Industrial Enamel for superior gloss retention, hiding & durability on machinery, cranes & steel structures.",
+    "seoKeywords": "Asian Paints Apcomin 120, industrial enamel paint 20L India, machinery synthetic enamel PPG",
+    "description": "Asian Paints PPG Apcomin 120 is a heavy-duty industrial alkyd enamel offering enhanced film build, superior hiding power, and lasting gloss retention on cranes, transformers, factory machinery, and outdoor steel structures.",
+    "brand": "PPG Asian Paints",
+    "topCategory": "Industrial",
+    "subCategory": "Synthetic Enamels",
+    "price": "₹ 335.00",
+    "sizes": [
+      4,
+      20
+    ],
+    "sizePrices": {
+      "4": 1310,
+      "20": 6100
+    },
+    "unit": "L",
+    "properties": [
+      "Heavy-duty industrial synthetic enamel (Apcomin 120) for tough service",
+      "High opacity, smooth flow, and lasting exterior gloss retention",
+      "Ideal for factory machinery, cranes, sheds, and electrical panels",
+      "Available in 4 L and 20 L industrial containers"
+    ],
+    "popular": false,
+    "isAuthorised": true,
+    "rating": 4.8,
+    "reviews": 47,
+    "image": "https://5.imimg.com/data5/SELLER/Default/2026/12/666993716/UG/SX/LR/127295342/apcomin-120-500x500.jpg",
+    "slug": "asian-paints-ppg-apcomin-120-heavy-duty-industrial-alkyd-enamel"
+  },
+  {
+    "id": 10639,
+    "name": "Asian Paints PPG Apcomin 140 Direct-to-Metal (DTM) Fast-Drying Alkyd Enamel",
+    "seoTitle": "Asian Paints PPG Apcomin 140 DTM Fast-Dry Enamel | Buy",
+    "seoDescription": "Buy Asian Paints PPG Apcomin 140 Direct-to-Metal Fast-Drying Alkyd Enamel—primer-cum-finish for rapid OEM steel, motors & equipment painting.",
+    "seoKeywords": "Asian Paints Apcomin 140, DTM alkyd enamel paint India, direct to metal fast drying enamel PPG",
+    "description": "Asian Paints PPG Apcomin 140 is a fast-drying direct-to-metal (DTM) modified alkyd primer-cum-finish containing anti-corrosive pigments. Eliminates the separate primer step to boost painting throughput for OEM pumps, motors, farm implements, and fabricated steel.",
+    "brand": "PPG Asian Paints",
+    "topCategory": "Industrial",
+    "subCategory": "Synthetic Enamels",
+    "price": "₹ 365.00",
+    "sizes": [
+      4,
+      20
+    ],
+    "sizePrices": {
+      "4": 1420,
+      "20": 6650
+    },
+    "unit": "L",
+    "properties": [
+      "Direct-to-Metal (DTM) fast-drying alkyd primer-cum-finish (Apcomin 140)",
+      "Anti-corrosive pigmentation saves a full priming coat in OEM workshops",
+      "Rapid touch-dry & handling time for motors, pumps, valves & steel frames",
+      "Available in 4 L and 20 L industrial packs"
+    ],
+    "popular": true,
+    "isAuthorised": true,
+    "rating": 4.9,
+    "reviews": 55,
+    "image": "https://5.imimg.com/data5/SELLER/Default/2025/5/507800709/IA/NJ/ZE/99829363/apcomin-140-500x500.jpg",
+    "slug": "asian-paints-ppg-apcomin-140-direct-to-metal-fast-drying-alkyd-enamel"
+  },
+  {
+    "id": 10640,
+    "name": "Asian Paints PPG Apcomin 150 AL Industrial Aluminium Paint",
+    "seoTitle": "Asian Paints PPG Apcomin 150 AL Aluminium Paint | Buy",
+    "seoDescription": "Buy Asian Paints PPG Apcomin 150 AL (Asian Aluminium Paint) dual-pack leafing aluminium coating for storage tanks, poles, roofs & pipelines.",
+    "seoKeywords": "Asian Paints Apcomin 150 AL, Asian industrial aluminium paint, leafing aluminium coating tanks India",
+    "description": "Asian Paints PPG Apcomin 150 AL (Asian Aluminium Paint) is a bright, leafing metallic aluminium industrial alkyd coating supplied in dual-container packaging to preserve maximum brilliance. Reflects solar radiation and shields storage tanks, electric poles, and steel roofs from corrosion.",
+    "brand": "PPG Asian Paints",
+    "topCategory": "Industrial",
+    "subCategory": "Synthetic Enamels",
+    "price": "₹ 380.00",
+    "sizes": [
+      4,
+      20
+    ],
+    "sizePrices": {
+      "4": 1480,
+      "20": 6900
+    },
+    "unit": "L",
+    "properties": [
+      "Bright leafing industrial aluminium finish (Apcomin 150 AL)",
+      "High solar reflectance lowers heat gain on storage tanks & metal roofs",
+      "Strong moisture barrier and weather durability on outdoor steel assets",
+      "Available in 4 L and 20 L dual packs"
+    ],
+    "popular": false,
+    "isAuthorised": true,
+    "rating": 4.8,
+    "reviews": 46,
+    "image": "https://5.imimg.com/data5/SELLER/Default/2026/12/666994775/NR/ZF/EF/127295342/apcomin-150-al-500x500.jpg",
+    "slug": "asian-paints-ppg-apcomin-150-al-industrial-aluminium-paint"
+  },
+  {
+    "id": 10641,
+    "name": "Asian Paints PPG IS 158 Black Bituminous Anti-Corrosive Protective Coating",
+    "seoTitle": "Asian Paints PPG IS 158 Black Bituminous Paint | Buy Online",
+    "seoDescription": "Buy Asian Paints PPG IS 158 Black Bituminous Anti-Corrosive Coating for buried pipes, water tanks, concrete foundations & steel waterproofing.",
+    "seoKeywords": "Asian Paints PPG IS 158 bituminous paint, black anti corrosive bituminous coating India, underground pipe paint",
+    "description": "Asian Paints PPG IS 158 Black Bituminous Coating is a heavy-duty solvent-based anti-corrosive bituminous protective paint conforming to IS 158. Forms a waterproof, acid- and alkali-resistant black barrier on buried steel pipelines, concrete foundations, and submerged metalwork.",
+    "brand": "PPG Asian Paints",
+    "topCategory": "Industrial",
+    "subCategory": "Industrial Paint and Coatings",
+    "price": "₹ 220.00",
+    "sizes": [
+      4,
+      20
+    ],
+    "sizePrices": {
+      "4": 860,
+      "20": 3950
+    },
+    "unit": "L",
+    "properties": [
+      "Conforms to IS 158 anti-corrosive black bituminous protective coating",
+      "Waterproof barrier protects buried metal pipes, foundations & retaining walls",
+      "Resists mild acids, alkalis, and damp underground soil corrosion",
+      "Available in 4 L and 20 L drums"
+    ],
+    "popular": false,
+    "isAuthorised": true,
+    "rating": 4.8,
+    "reviews": 51,
+    "image": "https://5.imimg.com/data5/SELLER/Default/2024/12/469601783/XK/MI/GJ/11348985/asian-paints-ppg-is-158-bituminous-ctg-20l-1000x1000.jpg",
+    "slug": "asian-paints-ppg-is-158-black-bituminous-anti-corrosive-protective-coating"
+  },
+  {
+    "id": 10642,
+    "name": "Asian Paints PPG Apcomark Hot-Melt Thermoplastic Road Marking Paint (MoRTH)",
+    "seoTitle": "Asian Paints PPG Apcomark Thermoplastic Road Paint | Buy",
+    "seoDescription": "Buy Asian Paints PPG Apcomark MoRTH 803.4 Hot-Melt Thermoplastic Road Marking Compound for highways, expressways, zebra crossings & runways.",
+    "seoKeywords": "Asian Paints Apcomark, thermoplastic road marking paint MoRTH 803.4 India, highway reflective road paint",
+    "description": "Asian Paints PPG Apcomark is a hot-melt hydrocarbon thermoplastic road marking powder conforming to MoRTH Clause 803.4 specifications. Engineered with glass beads for high night-time retro-reflectivity, skid resistance, and long-life abrasion durability on national highways and city roads.",
+    "brand": "PPG Asian Paints",
+    "topCategory": "Industrial",
+    "subCategory": "Industrial Paint and Coatings",
+    "price": "₹ 145.00",
+    "sizes": [
+      25
+    ],
+    "sizePrices": {
+      "25": 3450
+    },
+    "unit": "kg",
+    "properties": [
+      "Conforms to MoRTH Clause 803.4 hot-melt thermoplastic road marking spec",
+      "High retro-reflectivity, fast traffic-open dry time & extreme tyre wear resistance",
+      "Ideal for highways, zebra crossings, parking bays & airport markings",
+      "Supplied in 25 kg industrial bags (White & Yellow)"
+    ],
+    "popular": true,
+    "isAuthorised": true,
+    "rating": 4.9,
+    "reviews": 62,
+    "image": "https://5.imimg.com/data5/SELLER/Default/2025/8/535864919/YX/DY/SG/5567264/apcomark-thermoplastic-road-marking-paint-powder-1000x1000.jpeg",
+    "slug": "asian-paints-ppg-apcomark-hot-melt-thermoplastic-road-marking-paint-morth"
+  },
+  {
+    "id": 10643,
+    "name": "Asian Paints PPG Apcotrak Water-Based Acrylic Road Marking Paint",
+    "seoTitle": "Asian Paints PPG Apcotrak Acrylic Road Marking Paint | Buy",
+    "seoDescription": "Buy Asian Paints PPG Apcotrak Water-Based Acrylic Traffic & Road Marking Paint for parking lots, kerbs, factory aisles & city roads.",
+    "seoKeywords": "Asian Paints Apcotrak, water based acrylic road marking paint India, parking lot traffic paint PPG",
+    "description": "Asian Paints PPG Apcotrak is a fast-drying water-based acrylic traffic and road marking paint designed for parking lots, factory safety aisles, kerb markings, speed breakers, and urban roads. Offers bright daylight visibility, low VOC, and strong asphalt/concrete adhesion.",
+    "brand": "PPG Asian Paints",
+    "topCategory": "Industrial",
+    "subCategory": "Industrial Paint and Coatings",
+    "price": "₹ 290.00",
+    "sizes": [
+      4,
+      20
+    ],
+    "sizePrices": {
+      "4": 1140,
+      "20": 5300
+    },
+    "unit": "L",
+    "properties": [
+      "Fast-drying water-based acrylic road & traffic marking paint (Apcotrak)",
+      "Excellent adhesion on bitumen/asphalt roads, concrete decks & kerbs",
+      "Low-VOC formula ideal for basements, parking lots & factory safety lanes",
+      "Available in 4 L and 20 L buckets"
+    ],
+    "popular": false,
+    "isAuthorised": true,
+    "rating": 4.8,
+    "reviews": 44,
+    "image": "https://5.imimg.com/data5/SELLER/Default/2026/12/666957269/ZZ/JF/LJ/127295342/apcotrak-500x500.jpg",
+    "slug": "asian-paints-ppg-apcotrak-water-based-acrylic-road-marking-paint"
+  },
+  {
+    "id": 10644,
+    "name": "Asian Paints PPG Apcotrak IS Water-Based Traffic Marking Paint (IS 164)",
+    "seoTitle": "Asian Paints PPG Apcotrak IS 164 Road Marking Paint | Buy",
+    "seoDescription": "Buy Asian Paints PPG Apcotrak IS Water-Based Traffic Paint conforming to IS 164 for government roads, kerbs, airports & municipal projects.",
+    "seoKeywords": "Asian Paints Apcotrak IS, IS 164 road marking paint India, municipal traffic marking paint PPG",
+    "description": "Asian Paints PPG Apcotrak IS is a water-based acrylic road and traffic marking paint manufactured to conform with Indian Standard IS 164. Delivers rapid drying, crisp edge retention, and weather-resistant visibility on highways, municipal roads, and airport aprons.",
+    "brand": "PPG Asian Paints",
+    "topCategory": "Industrial",
+    "subCategory": "Industrial Paint and Coatings",
+    "price": "₹ 315.00",
+    "sizes": [
+      4,
+      20
+    ],
+    "sizePrices": {
+      "4": 1240,
+      "20": 5750
+    },
+    "unit": "L",
+    "properties": [
+      "Conforms to Indian Standard IS 164 traffic & road marking specification",
+      "Quick-drying water-borne acrylic resists tyre scuffing and outdoor rain",
+      "Ideal for municipal roads, kerb stripes, pedestrian crossings & runways",
+      "Available in 4 L and 20 L buckets"
+    ],
+    "popular": false,
+    "isAuthorised": true,
+    "rating": 4.8,
+    "reviews": 39,
+    "image": "https://5.imimg.com/data5/SELLER/Default/2026/12/666957146/NI/YW/FK/127295342/asian-paint-apcotrak-is-500x500.jpg",
+    "slug": "asian-paints-ppg-apcotrak-is-water-based-traffic-marking-paint-is-164"
+  },
+  {
+    "id": 10645,
+    "name": "Asian Paints PPG Apcotrak SB Solvent-Based Acrylic Road Marking Paint",
+    "seoTitle": "Asian Paints PPG Apcotrak SB Solvent Road Marking | Buy",
+    "seoDescription": "Buy Asian Paints PPG Apcotrak SB Solvent-Based Acrylic Road Marking Paint for ultra-fast drying and heavy abrasion durability on asphalt & concrete.",
+    "seoKeywords": "Asian Paints Apcotrak SB, solvent based road marking paint India, traffic lane marking paint PPG",
+    "description": "Asian Paints PPG Apcotrak SB is a fast-drying solvent-based acrylic road marking paint designed for high-traffic roads, industrial warehouse driveways, speed breakers, and concrete parking decks where rapid traffic reopening and high wear resistance are essential.",
+    "brand": "PPG Asian Paints",
+    "topCategory": "Industrial",
+    "subCategory": "Industrial Paint and Coatings",
+    "price": "₹ 340.00",
+    "sizes": [
+      4,
+      20
+    ],
+    "sizePrices": {
+      "4": 1320,
+      "20": 6150
+    },
+    "unit": "L",
+    "properties": [
+      "Solvent-based fast-drying acrylic road marking paint (Apcotrak SB)",
+      "Superior abrasion resistance against heavy trucks and forklift tyres",
+      "High night visibility when paired with drop-on glass beads",
+      "Available in 4 L and 20 L industrial packs"
+    ],
+    "popular": false,
+    "isAuthorised": true,
+    "rating": 4.8,
+    "reviews": 41,
+    "image": "https://5.imimg.com/data5/SELLER/Default/2026/12/666956989/CP/VW/PB/127295342/asian-paints-apcotrak-sb-500x500.jpg",
+    "slug": "asian-paints-ppg-apcotrak-sb-solvent-based-acrylic-road-marking-paint"
+  },
+  {
+    "id": 10646,
+    "name": "Asian Paints PPG Sigmacover 280 Universal Anti-Corrosive Epoxy Primer",
+    "seoTitle": "Asian Paints PPG Sigmacover 280 Epoxy Primer | Buy Online",
+    "seoDescription": "Buy Asian Paints PPG Sigmacover 280 Universal 2K Epoxy Primer for marine, OEM, and structural steel—fast curing with wide recoatability.",
+    "seoKeywords": "PPG Sigmacover 280, Asian Paints PPG universal epoxy primer, marine steel epoxy primer India",
+    "description": "Asian Paints PPG Sigmacover 280 is a globally renowned two-component universal epoxy primer engineered for structural steel, OEM machinery, and marine vessels. Offers excellent adhesion on steel and non-ferrous metals, rapid drying, and compatibility with virtually all industrial topcoats.",
+    "brand": "PPG Asian Paints",
+    "topCategory": "Industrial",
+    "subCategory": "Epoxy Paint",
+    "price": "₹ 640.00",
+    "sizes": [
+      4,
+      20
+    ],
+    "sizePrices": {
+      "4": 2490,
+      "20": 11700
+    },
+    "unit": "L",
+    "properties": [
+      "Global-spec universal two-pack epoxy primer (PPG Sigmacover 280)",
+      "Strong adhesion to steel, galvanized steel, and non-ferrous substrates",
+      "Resists water immersion, coastal corrosion, and cathodic protection",
+      "Available in 4 L and 20 L packs"
+    ],
+    "popular": true,
+    "isAuthorised": true,
+    "rating": 4.9,
+    "reviews": 61,
+    "image": "https://5.imimg.com/data5/SELLER/Default/2025/8/535497294/EI/XA/SP/99829363/sigmacover-280-500x500.jpg",
+    "slug": "asian-paints-ppg-sigmacover-280-universal-anti-corrosive-epoxy-primer"
+  },
+  {
+    "id": 10647,
+    "name": "Asian Paints PPG Sigmafast 278 High-Build Zinc Phosphate Epoxy Primer",
+    "seoTitle": "Asian Paints PPG Sigmafast 278 Fast-Dry Epoxy Primer | Buy",
+    "seoDescription": "Buy Asian Paints PPG Sigmafast 278 Fast-Curing High-Build Zinc Phosphate Epoxy Primer for bridges, wind towers, PEBs & rapid fabrication.",
+    "seoKeywords": "PPG Sigmafast 278, Asian Paints PPG fast dry epoxy primer, zinc phosphate high build epoxy India",
+    "description": "Asian Paints PPG Sigmafast 278 is a fast-curing, high-solids, high-build two-pack zinc phosphate epoxy primer/coating widely specified for wind turbine towers, heavy steel bridges, PEB factories, and fast-turnaround steel fabrication shops.",
+    "brand": "PPG Asian Paints",
+    "topCategory": "Industrial",
+    "subCategory": "Epoxy Paint",
+    "price": "₹ 680.00",
+    "sizes": [
+      4,
+      20
+    ],
+    "sizePrices": {
+      "4": 2650,
+      "20": 12450
+    },
+    "unit": "L",
+    "properties": [
+      "Fast-curing high-solids zinc phosphate epoxy primer (PPG Sigmafast 278)",
+      "Rapid handling and recoating boosts steel shop and wind OEM output",
+      "High-build barrier protection engineered for ISO 12944 C4/C5 systems",
+      "Available in 4 L and 20 L industrial packs"
+    ],
+    "popular": true,
+    "isAuthorised": true,
+    "rating": 4.9,
+    "reviews": 56,
+    "image": "https://5.imimg.com/data5/SELLER/Default/2026/12/666935446/US/CO/KY/127295342/sigmafast-278-500x500.jpg",
+    "slug": "asian-paints-ppg-sigmafast-278-high-build-zinc-phosphate-epoxy-primer"
+  },
+  {
+    "id": 10648,
+    "name": "Asian Paints PPG Sigmadur 550 Two-Pack Aliphatic Acrylic Polyurethane Finish",
+    "seoTitle": "Asian Paints PPG Sigmadur 550 Aliphatic PU Finish | Buy",
+    "seoDescription": "Buy Asian Paints PPG Sigmadur 550 Two-Pack Aliphatic Acrylic Polyurethane Finish—world-class UV gloss retention & chemical resistance.",
+    "seoKeywords": "PPG Sigmadur 550, Asian Paints PPG aliphatic PU topcoat, marine industrial polyurethane finish India",
+    "description": "Asian Paints PPG Sigmadur 550 is PPG's flagship two-component aliphatic acrylic polyurethane finish coat engineered for severe atmospheric and marine environments. Delivers unlimited recoatability, non-chalking gloss, and chemical splash resistance over epoxy systems.",
+    "brand": "PPG Asian Paints",
+    "topCategory": "Industrial",
+    "subCategory": "PU Paint",
+    "price": "₹ 740.00",
+    "sizes": [
+      4,
+      20
+    ],
+    "sizePrices": {
+      "4": 2880,
+      "20": 13600
+    },
+    "unit": "L",
+    "properties": [
+      "Flagship global-spec aliphatic acrylic 2K PU finish (PPG Sigmadur 550)",
+      "Non-chalking, non-yellowing gloss retention in intense tropical UV",
+      "Unlimited recoatability and resistant to industrial chemical splashes",
+      "Available in 4 L and 20 L packs"
+    ],
+    "popular": true,
+    "isAuthorised": true,
+    "rating": 4.9,
+    "reviews": 72,
+    "image": "https://5.imimg.com/data5/SELLER/Default/2026/3/593140213/CX/MX/HO/99829363/sigmadur-550-500x500.jpg",
+    "slug": "asian-paints-ppg-sigmadur-550-two-pack-aliphatic-acrylic-polyurethane-finish"
+  },
+  {
+    "id": 10649,
+    "name": "Asian Paints PPG Sigmadur 550 H High-Build Direct-to-Metal Aliphatic PU Finish",
+    "seoTitle": "Asian Paints PPG Sigmadur 550 H DTM Aliphatic PU | Buy",
+    "seoDescription": "Buy Asian Paints PPG Sigmadur 550 H High-Build High-Solid Aliphatic Polyurethane Finish—direct-to-metal zinc phosphate PU for OEM & steel.",
+    "seoKeywords": "PPG Sigmadur 550 H, direct to metal aliphatic PU paint India, high solid 2K PU coating PPG",
+    "description": "Asian Paints PPG Sigmadur 550 H is a high-build, high-solids two-pack aliphatic polyurethane coating formulated with zinc phosphate anti-corrosive pigments for direct-to-metal (DTM) application on steel infrastructure, railcars, and heavy construction equipment.",
+    "brand": "PPG Asian Paints",
+    "topCategory": "Industrial",
+    "subCategory": "PU Paint",
+    "price": "₹ 790.00",
+    "sizes": [
+      4,
+      20
+    ],
+    "sizePrices": {
+      "4": 3080,
+      "20": 14500
+    },
+    "unit": "L",
+    "properties": [
+      "High-build DTM zinc-phosphate aliphatic 2K PU finish (PPG Sigmadur 550 H)",
+      "Applies directly to steel as a single-coat anti-corrosive UV-stable system",
+      "Low VOC high-solids formulation with outstanding outdoor gloss retention",
+      "Supplied in 4 L and 20 L industrial containers"
+    ],
+    "popular": false,
+    "isAuthorised": true,
+    "rating": 4.9,
+    "reviews": 47,
+    "image": "https://5.imimg.com/data5/SELLER/Default/2026/12/666892354/UV/FY/RK/127295342/sigmadur-550-h-500x500.jpg",
+    "slug": "asian-paints-ppg-sigmadur-550-h-high-build-dtm-aliphatic-pu-finish"
+  },
+  {
+    "id": 10650,
+    "name": "Asian Paints PPG Amerlock 400 High-Solid Self-Priming Surface-Tolerant Epoxy",
+    "seoTitle": "Asian Paints PPG Amerlock 400 High-Solid Epoxy | Buy Online",
+    "seoDescription": "Buy Asian Paints PPG Amerlock 400 High-Solids Self-Priming Surface-Tolerant Epoxy Coating for bridges, tanks, offshore & heavy maintenance.",
+    "seoKeywords": "PPG Amerlock 400, Asian Paints PPG surface tolerant epoxy, high solids self priming epoxy India",
+    "description": "Asian Paints PPG Amerlock 400 is an industry-benchmark high-solids (85% volume solids), self-priming, surface-tolerant two-pack epoxy coating designed to deliver thick, low-VOC barrier protection over marginally prepared or rusted steel in marine, power, and industrial facilities.",
+    "brand": "PPG Asian Paints",
+    "topCategory": "Industrial",
+    "subCategory": "Epoxy Paint",
+    "price": "₹ 750.00",
+    "sizes": [
+      4,
+      20
+    ],
+    "sizePrices": {
+      "4": 2920,
+      "20": 13800
+    },
+    "unit": "L",
+    "properties": [
+      "85% high-solids self-priming surface-tolerant epoxy (PPG Amerlock 400)",
+      "Bonds tightly over hand- or power-tool-cleaned steel & intact old paint",
+      "Extreme barrier resistance to seawater, chemicals, and severe abrasion",
+      "Available in 4 L and 20 L industrial packs"
+    ],
+    "popular": true,
+    "isAuthorised": true,
+    "rating": 4.9,
+    "reviews": 59,
+    "image": "https://5.imimg.com/data5/SELLER/Default/2025/4/507080967/RT/BQ/IP/99829363/amerlock-400-500x500.jpg",
+    "slug": "asian-paints-ppg-amerlock-400-high-solid-self-priming-surface-tolerant-epoxy"
+  },
+  {
+    "id": 10651,
+    "name": "Asian Paints PPG Sigmashield 880 High-Build Surface-Tolerant Marine Epoxy",
+    "seoTitle": "Asian Paints PPG Sigmashield 880 Marine Epoxy | Buy Online",
+    "seoDescription": "Buy Asian Paints PPG Sigmashield 880 High-Build Abrasion-Resistant Epoxy Coating for offshore splash zones, jetties & coastal structures.",
+    "seoKeywords": "PPG Sigmashield 880, abrasion resistant marine epoxy coating India, splash zone epoxy PPG",
+    "description": "Asian Paints PPG Sigmashield 880 is a high-build, abrasion-resistant two-pack polyamine-adduct epoxy coating engineered for harsh marine splash zones, coastal steel pilings, offshore platforms, and heavy industrial structures. Continues curing even when immersed in water.",
+    "brand": "PPG Asian Paints",
+    "topCategory": "Industrial",
+    "subCategory": "Epoxy Paint",
+    "price": "₹ 780.00",
+    "sizes": [
+      4,
+      20
+    ],
+    "sizePrices": {
+      "4": 3040,
+      "20": 14300
+    },
+    "unit": "L",
+    "properties": [
+      "Heavy-duty abrasion- & impact-resistant epoxy coating (PPG Sigmashield 880)",
+      "Continues curing under water immersion—ideal for marine splash zones",
+      "Superior seawater, crude oil, and corrosion resistance on steelwork",
+      "Available in 4 L and 20 L industrial drums"
+    ],
+    "popular": false,
+    "isAuthorised": true,
+    "rating": 4.9,
+    "reviews": 44,
+    "image": "https://5.imimg.com/data5/SELLER/Default/2026/12/666896393/DX/QM/PR/127295342/sigmashield-880-500x500.jpg",
+    "slug": "asian-paints-ppg-sigmashield-880-high-build-surface-tolerant-marine-epoxy"
+  },
+  {
+    "id": 10652,
+    "name": "Asian Paints PPG Sigmatherm 230 Epoxy Phenolic CUI High-Temp Coating (230°C)",
+    "seoTitle": "Asian Paints PPG Sigmatherm 230 CUI Epoxy Coating | Buy",
+    "seoDescription": "Buy Asian Paints PPG Sigmatherm 230 Epoxy Phenolic Coating for Corrosion Under Insulation (CUI) protection from cryogenic up to 230°C.",
+    "seoKeywords": "PPG Sigmatherm 230, epoxy phenolic CUI coating India, corrosion under insulation paint PPG",
+    "description": "Asian Paints PPG Sigmatherm 230 is a specialized two-pack epoxy phenolic coating designed to prevent Corrosion Under Insulation (CUI) on insulated and uninsulated refinery pipelines, process vessels, and boilers operating continuously from -196°C up to 230°C.",
+    "brand": "PPG Asian Paints",
+    "topCategory": "Industrial",
+    "subCategory": "Epoxy Paint",
+    "price": "₹ 940.00",
+    "sizes": [
+      4,
+      20
+    ],
+    "sizePrices": {
+      "4": 3660,
+      "20": 17300
+    },
+    "unit": "L",
+    "properties": [
+      "Epoxy phenolic Corrosion Under Insulation (CUI) coating (PPG Sigmatherm 230)",
+      "Withstands extreme thermal cycling from cryogenic (-196°C) up to 230°C",
+      "Trusted across oil refineries, petrochemical plants, and steam pipelines",
+      "Supplied in 4 L and 20 L industrial containers"
+    ],
+    "popular": false,
+    "isAuthorised": true,
+    "rating": 4.9,
+    "reviews": 41,
+    "image": "https://5.imimg.com/data5/SELLER/Default/2026/12/666935042/HZ/LU/OV/127295342/sigmatherm-230-500x500.jpg",
+    "slug": "asian-paints-ppg-sigmatherm-230-epoxy-phenolic-cui-high-temp-coating-230c"
+  },
+  {
+    "id": 10653,
+    "name": "Asian Paints PPG Hi-Temp 1027 Corrosion Under Insulation Coating (Up to 650°C)",
+    "seoTitle": "Asian Paints PPG Hi-Temp 1027 CUI Coating 650°C | Buy",
+    "seoDescription": "Buy Asian Paints PPG Hi-Temp 1027 Inert Multipolymeric Matrix Coating for extreme CUI & high-temperature steel protection up to 650°C.",
+    "seoKeywords": "PPG Hi-Temp 1027, corrosion under insulation 650C coating India, high temperature refinery paint PPG",
+    "description": "Asian Paints PPG Hi-Temp 1027 is an ambient-curing, high-build inert multipolymeric matrix coating formulated specifically to stop Corrosion Under Insulation (CUI) on carbon and stainless steel process equipment operating in thermal cycles from -196°C to 650°C.",
+    "brand": "PPG Asian Paints",
+    "topCategory": "Industrial",
+    "subCategory": "Industrial Paint and Coatings",
+    "price": "₹ 1,450.00",
+    "sizes": [
+      4,
+      20
+    ],
+    "sizePrices": {
+      "4": 5650,
+      "20": 26800
+    },
+    "unit": "L",
+    "properties": [
+      "Inert multipolymeric matrix CUI coating (PPG Hi-Temp 1027) up to 650°C",
+      "Prevents stress corrosion cracking on austenitic stainless & carbon steel",
+      "Single-pack ambient curing with no heat cure required prior to service",
+      "Supplied in 4 L and 20 L industrial containers"
+    ],
+    "popular": false,
+    "isAuthorised": true,
+    "rating": 4.9,
+    "reviews": 35,
+    "image": "https://5.imimg.com/data5/SELLER/Default/2026/12/666935213/UA/QX/HC/127295342/ppg-hi-temp-1027-500x500.jpg",
+    "slug": "asian-paints-ppg-hi-temp-1027-corrosion-under-insulation-coating-650c"
+  },
+  {
+    "id": 10654,
+    "name": "Asian Paints PPG Sigmaguard CSF 650 Solvent-Free Epoxy Tank Lining",
+    "seoTitle": "Asian Paints PPG Sigmaguard CSF 650 Epoxy Tank Lining | Buy",
+    "seoDescription": "Buy Asian Paints PPG Sigmaguard CSF 650 100% Solids Solvent-Free Epoxy Tank Lining for crude oil, fuel & chemical storage tanks.",
+    "seoKeywords": "PPG Sigmaguard CSF 650, solvent free epoxy tank lining India, crude oil fuel tank coating PPG",
+    "description": "Asian Paints PPG Sigmaguard CSF 650 is a high-build, solvent-free two-component amine-cured epoxy tank lining engineered for internal protection of crude oil storage tanks, refined hydrocarbon vessels, and chemical process tanks in a single heavy-duty coat.",
+    "brand": "PPG Asian Paints",
+    "topCategory": "Industrial",
+    "subCategory": "Epoxy Paint",
+    "price": "₹ 820.00",
+    "sizes": [
+      4,
+      20
+    ],
+    "sizePrices": {
+      "4": 3200,
+      "20": 15100
+    },
+    "unit": "L",
+    "properties": [
+      "100% solids solvent-free amine-cured epoxy tank lining (Sigmaguard CSF 650)",
+      "Single-coat heavy-duty chemical & crude oil resistance reduces tank downtime",
+      "Eliminates solvent explosion hazard inside confined industrial storage tanks",
+      "Available in 4 L and 20 L industrial kits"
+    ],
+    "popular": false,
+    "isAuthorised": true,
+    "rating": 4.9,
+    "reviews": 38,
+    "image": "https://5.imimg.com/data5/SELLER/Default/2026/12/666895316/HK/ZR/EC/127295342/sigmaguard-csf-650-500x500.jpg",
+    "slug": "asian-paints-ppg-sigmaguard-csf-650-solvent-free-epoxy-tank-lining"
   }
 ];
 

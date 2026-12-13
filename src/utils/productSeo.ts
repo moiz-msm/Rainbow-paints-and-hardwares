@@ -43,11 +43,12 @@ export interface GeneratedProductSeo {
 
 const BRAND_LEAD_ALIASES: Record<string, string[]> = {
   'asian paints': ['asian paints'],
-  'ppg asian paints': ['ppg asian paints', 'ppg'],
+  'ppg asian paints': ['ppg asian paints', 'ppg', 'asian paints ppg'],
   'berger paints': ['berger', 'berger paints'],
   'mrf vapocure': ['mrf', 'mrf vapocure'],
   'dr. fixit': ['dr. fixit', 'dr fixit'],
   'fosroc': ['fosroc'],
+  'sika': ['sika'],
   'birla white': ['birla white', 'birla'],
   'fevicol': ['fevicol'],
   'sheenlac': ['sheenlac'],

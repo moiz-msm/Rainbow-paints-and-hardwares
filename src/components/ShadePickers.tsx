@@ -1,9 +1,10 @@
-import React, { useState, useEffect, useRef } from "react";
-import { Search, X, Info } from "lucide-react";
+import React, { useState, useEffect, useRef, useMemo } from "react";
+import { Search, X, Info, Check } from "lucide-react";
 import { motion, AnimatePresence } from "framer-motion";
 import { Link } from "react-router-dom";
 import { shadeService, Shade } from "../services/shadeService";
 import { useDebounce } from "../hooks/useDebounce";
+import type { NilayaArcPalette, NilayaArcShade } from "../data/nilayaArcShades";
 
 export const DEFAULT_WHITES: Record<
   string,
@@ -392,3 +393,234 @@ export const RalShadePicker = ({
     </div>
   );
 };
+
+export const NilayaArcShadePicker = ({
+  palette,
+  currentShade,
+  onSelect,
+  compact = false,
+}: {
+  palette: NilayaArcPalette;
+  currentShade?: Shade | any | null;
+  onSelect: (shade: Shade) => void;
+  compact?: boolean;
+}) => {
+  const [query, setQuery] = useState("");
+  const [activeFamily, setActiveFamily] = useState<string>("All");
+
+  const familyOrder = [
+    "Whites & Off-Whites",
+    "Creams & Beiges",
+    "Yellows & Ochres",
+    "Oranges & Terracottas",
+    "Pinks & Reds",
+    "Purples & Mauves",
+    "Blues & Teals",
+    "Greens & Olives",
+    "Greys & Neutrals",
+    "Browns & Earthy",
+  ];
+
+  const families = useMemo(() => {
+    const counts = new Map<string, number>();
+    for (const s of palette.shades) {
+      counts.set(s.family, (counts.get(s.family) || 0) + 1);
+    }
+    const ordered = familyOrder
+      .filter((f) => counts.has(f))
+      .map((f) => ({ name: f, count: counts.get(f) || 0 }));
+    for (const [f, count] of counts.entries()) {
+      if (!familyOrder.includes(f)) ordered.push({ name: f, count });
+    }
+    return ordered;
+  }, [palette.shades]);
+
+  const filteredShades = useMemo(() => {
+    const q = query.trim().toLowerCase();
+    return palette.shades.filter((shade) => {
+      if (activeFamily !== "All" && shade.family !== activeFamily) return false;
+      if (!q) return true;
+      return (
+        shade.code.toLowerCase().includes(q) ||
+        shade.name.toLowerCase().includes(q) ||
+        shade.family.toLowerCase().includes(q)
+      );
+    });
+  }, [palette.shades, query, activeFamily]);
+
+  const handleSelect = (shade: NilayaArcShade) => {
+    onSelect({
+      id: `nilaya-arc-${shade.code.toLowerCase()}`,
+      name: shade.name,
+      shadeCode: shade.code,
+      hex: shade.hex,
+      brand: "Asian Paints",
+      finish: `Nilaya Arc ${shade.finish}`,
+      family: shade.family,
+    } as Shade);
+  };
+
+  const isPearlescent = palette.finish === "Pearlescent";
+  const exampleCode = isPearlescent ? "NP034" : "NM028";
+
+  return (
+    <div className="w-full flex flex-col gap-3">
+      {/* Selected Shade Preview Bar */}
+      <div className="flex items-center justify-between gap-3 bg-zinc-50 border border-zinc-200/90 rounded-xl p-2.5 sm:p-3">
+        <div className="flex items-center gap-3 min-w-0">
+          <div
+            className="w-10 h-10 sm:w-11 sm:h-11 rounded-lg border border-black/15 shadow-xs shrink-0 relative overflow-hidden"
+            style={{ backgroundColor: currentShade?.hex || palette.shades[0]?.hex || "#F0E7DE" }}
+          >
+            {isPearlescent && (
+              <div
+                className="absolute inset-0 pointer-events-none"
+                style={{
+                  background:
+                    "linear-gradient(135deg, rgba(255,255,255,0.48) 0%, rgba(255,255,255,0) 55%, rgba(255,255,255,0.22) 100%)",
+                }}
+              />
+            )}
+          </div>
+          <div className="min-w-0">
+            <div className="flex items-center gap-2 flex-wrap">
+              <span className="text-xs sm:text-sm font-bold text-zinc-900 truncate">
+                {currentShade?.name || palette.shades[0]?.name}
+              </span>
+              <span className="text-[10px] sm:text-xs font-mono font-bold text-gold bg-gold/10 border border-gold/25 px-1.5 py-0.5 rounded">
+                {currentShade?.shadeCode || palette.shades[0]?.code}
+              </span>
+            </div>
+            <p className="text-[10px] sm:text-[11px] text-zinc-500 mt-0.5 truncate">
+              {palette.shortLabel} · {palette.shades.length} Official Tintable Shades ({palette.codeRange})
+            </p>
+          </div>
+        </div>
+      </div>
+
+      {/* Search Bar */}
+      <div className="relative">
+        <Search className="w-3.5 h-3.5 text-zinc-400 absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none" />
+        <input
+          type="text"
+          value={query}
+          onChange={(e) => setQuery(e.target.value)}
+          placeholder={`Search by code (e.g. ${exampleCode}) or shade name...`}
+          className="w-full bg-white border border-zinc-200 rounded-lg py-2 pl-8 pr-8 text-xs text-zinc-900 placeholder:text-zinc-400 focus:outline-none focus:border-gold focus:ring-1 focus:ring-gold/30"
+        />
+        {query && (
+          <button
+            type="button"
+            onClick={() => setQuery("")}
+            aria-label="Clear shade search"
+            className="absolute right-2.5 top-1/2 -translate-y-1/2 text-zinc-400 hover:text-zinc-700"
+          >
+            <X className="w-3.5 h-3.5" />
+          </button>
+        )}
+      </div>
+
+      {/* Colour Family Filter Bar */}
+      <div className="flex items-center gap-1.5 overflow-x-auto pb-1 custom-scrollbar">
+        <button
+          type="button"
+          onClick={() => setActiveFamily("All")}
+          className={`px-2.5 py-1 rounded-md text-[10px] font-semibold whitespace-nowrap border transition-colors shrink-0 ${
+            activeFamily === "All"
+              ? "bg-zinc-900 text-white border-zinc-900"
+              : "bg-zinc-50 text-zinc-600 border-zinc-200 hover:border-zinc-300 hover:text-zinc-900"
+          }`}
+        >
+          All ({palette.shades.length})
+        </button>
+        {families.map((fam) => (
+          <button
+            key={fam.name}
+            type="button"
+            onClick={() => setActiveFamily(fam.name)}
+            className={`px-2.5 py-1 rounded-md text-[10px] font-semibold whitespace-nowrap border transition-colors shrink-0 ${
+              activeFamily === fam.name
+                ? "bg-zinc-900 text-white border-zinc-900"
+                : "bg-zinc-50 text-zinc-600 border-zinc-200 hover:border-zinc-300 hover:text-zinc-900"
+            }`}
+          >
+            {fam.name} ({fam.count})
+          </button>
+        ))}
+      </div>
+
+      {/* Scrollable Swatch Grid */}
+      {filteredShades.length > 0 ? (
+        <div
+          className={`grid ${
+            compact ? "grid-cols-2 sm:grid-cols-3 max-h-[210px]" : "grid-cols-3 sm:grid-cols-4 max-h-[280px]"
+          } gap-2 overflow-y-auto pr-1 custom-scrollbar`}
+        >
+          {filteredShades.map((shade) => {
+            const isSelected = currentShade?.shadeCode === shade.code;
+            return (
+              <button
+                key={shade.code}
+                type="button"
+                onClick={() => handleSelect(shade)}
+                title={`${shade.code} — ${shade.name}`}
+                className={`group flex flex-col rounded-lg border overflow-hidden text-left transition-all ${
+                  isSelected
+                    ? "border-gold ring-2 ring-gold/30 bg-gold/5 shadow-xs"
+                    : "border-zinc-200 bg-white hover:border-zinc-400"
+                }`}
+              >
+                <div
+                  className="w-full h-10 sm:h-11 relative border-b border-black/10"
+                  style={{ backgroundColor: shade.hex }}
+                >
+                  {isPearlescent && (
+                    <div
+                      className="absolute inset-0 pointer-events-none"
+                      style={{
+                        background:
+                          "linear-gradient(135deg, rgba(255,255,255,0.42) 0%, rgba(255,255,255,0) 55%, rgba(255,255,255,0.18) 100%)",
+                      }}
+                    />
+                  )}
+                  {isSelected && (
+                    <span className="absolute top-1 right-1 w-4 h-4 rounded-full bg-zinc-900/85 text-white flex items-center justify-center shadow-xs">
+                      <Check className="w-2.5 h-2.5" />
+                    </span>
+                  )}
+                </div>
+                <div className="px-1.5 py-1.5">
+                  <p className="text-[9.5px] font-mono font-bold text-gold leading-none">
+                    {shade.code}
+                  </p>
+                  <p className="text-[10px] font-semibold text-zinc-800 truncate mt-0.5 leading-tight">
+                    {shade.name}
+                  </p>
+                </div>
+              </button>
+            );
+          })}
+        </div>
+      ) : (
+        <div className="py-6 text-center bg-zinc-50 rounded-lg border border-dashed border-zinc-200">
+          <p className="text-xs font-semibold text-zinc-600">No matching {palette.shortLabel} shades</p>
+          <button
+            type="button"
+            onClick={() => {
+              setQuery("");
+              setActiveFamily("All");
+            }}
+            className="mt-1.5 text-[11px] font-bold text-gold hover:underline"
+          >
+            Show all {palette.shades.length} shades
+          </button>
+        </div>
+      )}
+
+      <p className="text-[10px] text-zinc-500">
+        Official Asian Paints {palette.shortLabel} shade palette ({palette.codeRange}) — freshly tinted to order before dispatch.
+      </p>
+    </div>
+  );
+};
+

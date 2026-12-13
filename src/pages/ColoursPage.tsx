@@ -507,6 +507,36 @@ function ShadeMiniFrame({
             </Link>
           </div>
 
+          {/* Direct Buy CTA for Nilaya Arc NM / NP Shades */}
+          {(() => {
+            const codeUpper = (shade.shadeCode || '').toUpperCase();
+            if (codeUpper.startsWith('NM')) {
+              return (
+                <Link
+                  to={`/p/nilaya-arc-matt?shade=${encodeURIComponent(codeUpper)}`}
+                  onClick={onClose}
+                  className="h-9 px-3 rounded-lg bg-gold hover:bg-gold/90 text-white text-xs font-semibold flex items-center justify-center gap-1.5 transition-colors whitespace-nowrap"
+                >
+                  <span>Buy Nilaya Arc Matt ({codeUpper})</span>
+                  <ArrowRight className="w-3.5 h-3.5 shrink-0" />
+                </Link>
+              );
+            }
+            if (codeUpper.startsWith('NP')) {
+              return (
+                <Link
+                  to={`/p/nilaya-arc-pearlescent?shade=${encodeURIComponent(codeUpper)}`}
+                  onClick={onClose}
+                  className="h-9 px-3 rounded-lg bg-gold hover:bg-gold/90 text-white text-xs font-semibold flex items-center justify-center gap-1.5 transition-colors whitespace-nowrap"
+                >
+                  <span>Buy Nilaya Arc Pearlescent ({codeUpper})</span>
+                  <ArrowRight className="w-3.5 h-3.5 shrink-0" />
+                </Link>
+              );
+            }
+            return null;
+          })()}
+
           {/* Match Across Other Brands Quick Action */}
           <Link
             to={`/color-picker?shade=${encodeURIComponent(shade.id)}`}
@@ -587,6 +617,7 @@ export default function ColoursPage() {
   );
 
   const [searchQuery, setSearchQuery] = useState(() => searchParams.get('q') || '');
+  const [nilayaFinishFilter, setNilayaFinishFilter] = useState<'all' | 'nm' | 'np'>('all');
   const [visibleCount, setVisibleCount] = useState(INITIAL_BATCH);
   const [brandShades, setBrandShades] = useState<Shade[]>([]);
   const [allShades, setAllShades] = useState<Shade[]>([]);
@@ -644,10 +675,17 @@ export default function ColoursPage() {
     };
   }, []);
 
-  // Reset pagination whenever brand, family, or search changes
+  // Reset pagination whenever brand, family, finish, or search changes
   useEffect(() => {
     setVisibleCount(INITIAL_BATCH);
-  }, [activeBrand.id, activeFamilySlug, trimmedQuery]);
+  }, [activeBrand.id, activeFamilySlug, nilayaFinishFilter, trimmedQuery]);
+
+  // Reset Nilaya finish sub-filter when leaving Nilaya Arc tab
+  useEffect(() => {
+    if (activeBrand.id !== 'nilaya' && nilayaFinishFilter !== 'all') {
+      setNilayaFinishFilter('all');
+    }
+  }, [activeBrand.id, nilayaFinishFilter]);
 
   // Load the active brand's full shade deck (use synchronous cache to avoid layout flicker)
   useEffect(() => {
@@ -707,15 +745,21 @@ export default function ColoursPage() {
     };
   }, [isUniversalSearch, allShades.length]);
 
-  // Compute exact per-family shade counts for the active brand
+  const scopedBrandShades = useMemo(() => {
+    if (activeBrand.id !== 'nilaya' || nilayaFinishFilter === 'all') return brandShades;
+    const prefix = nilayaFinishFilter === 'nm' ? 'NM' : 'NP';
+    return brandShades.filter((s) => (s.shadeCode || '').toUpperCase().startsWith(prefix));
+  }, [activeBrand.id, brandShades, nilayaFinishFilter]);
+
+  // Compute exact per-family shade counts for the active brand (respecting NM/NP sub-filter)
   const familyCounts = useMemo(() => {
     const counts: Record<string, number> = {};
-    for (const s of brandShades) {
+    for (const s of scopedBrandShades) {
       const fam = normalizeFamilySlug(s.family || 'neutrals');
       counts[fam] = (counts[fam] || 0) + 1;
     }
     return counts;
-  }, [brandShades]);
+  }, [scopedBrandShades]);
 
   // Universal search across ALL brands & ALL families when query is present;
   // otherwise harmoniously sorted single-brand & family view.
@@ -761,14 +805,14 @@ export default function ColoursPage() {
       ];
     }
 
-    if (brandShades.length === 0) return [];
+    if (scopedBrandShades.length === 0) return [];
     const filtered =
       activeFamilySlug === 'all'
-        ? brandShades
-        : brandShades.filter((s) => normalizeFamilySlug(s.family) === activeFamilySlug);
+        ? scopedBrandShades
+        : scopedBrandShades.filter((s) => normalizeFamilySlug(s.family) === activeFamilySlug);
 
     return sortHarmoniously(filtered, activeFamilySlug);
-  }, [isUniversalSearch, trimmedQuery, allShades, brandShades, activeFamilySlug]);
+  }, [isUniversalSearch, trimmedQuery, allShades, brandShades, scopedBrandShades, activeFamilySlug]);
 
   const totalCatalogCount = useMemo(
     () => Object.values(brandCounts).reduce((acc, n) => acc + n, 0),
@@ -882,8 +926,8 @@ export default function ColoursPage() {
               }}
               placeholder={
                 totalCatalogCount > 0
-                  ? `Search all ${totalCatalogCount.toLocaleString()} colours across Asian Paints, Berger, MRF & RAL...`
-                  : 'Search any colour name or shade code across all brands...'
+                  ? `Search all ${totalCatalogCount.toLocaleString()} colours across Asian Paints, Nilaya Arc (NM/NP), Berger, MRF & RAL...`
+                  : 'Search any colour name or shade code (e.g. Ivory, NM028, NP034)...'
               }
               className="w-full min-h-[50px] pl-12 pr-11 rounded-full bg-white border border-royale-accent text-sm text-ivory placeholder:text-ivory/40 shadow-[0_2px_14px_-6px_rgba(26,54,93,0.08)] focus:outline-none focus:border-ivory/50 focus:shadow-[0_6px_24px_-8px_rgba(26,54,93,0.16)] transition-all"
             />
@@ -927,11 +971,11 @@ export default function ColoursPage() {
           </div>
         ) : (
           <div className="mb-7 space-y-5">
-            {/* Editorial Underline Brand Tabs — All 4 Brands Visible Without Scrolling, Counts Below */}
+            {/* Editorial Underline Brand Tabs — Responsive 5-Brand Strip */}
             <div
               role="tablist"
               aria-label="Paint Brands"
-              className="grid grid-cols-4 sm:flex sm:items-end sm:gap-10 border-b border-royale-accent"
+              className="flex items-end gap-5 sm:gap-10 overflow-x-auto hide-scrollbar border-b border-royale-accent"
             >
               {COLOR_BRAND_META.map((brand) => {
                 const isActive = activeBrand.id === brand.id;
@@ -947,7 +991,7 @@ export default function ColoursPage() {
                     state={{ preserveScroll: true }}
                     role="tab"
                     aria-selected={isActive}
-                    className={`relative pb-3 pt-1 px-1 sm:px-0 flex flex-col items-center sm:items-start text-center sm:text-left transition-colors ${
+                    className={`relative pb-3 pt-1 px-1 sm:px-0 flex flex-col items-center sm:items-start text-center sm:text-left shrink-0 transition-colors ${
                       isActive
                         ? 'text-ivory'
                         : 'text-ivory/50 hover:text-ivory/85'
@@ -974,6 +1018,58 @@ export default function ColoursPage() {
               })}
             </div>
 
+            {/* Nilaya Arc Finish Sub-Filter (Matt NM vs Pearlescent NP) */}
+            {activeBrand.id === 'nilaya' && (
+              <div className="flex flex-wrap items-center justify-between gap-3 bg-white border border-royale-accent rounded-2xl p-2.5 sm:px-4">
+                <div className="flex items-center gap-1.5 flex-wrap">
+                  {[
+                    { id: 'all' as const, label: 'All Nilaya Arc', count: brandShades.length },
+                    {
+                      id: 'nm' as const,
+                      label: 'Matt · NM001–NM108',
+                      count: brandShades.filter((s) => s.shadeCode.toUpperCase().startsWith('NM')).length,
+                    },
+                    {
+                      id: 'np' as const,
+                      label: 'Pearlescent · NP001–NP108',
+                      count: brandShades.filter((s) => s.shadeCode.toUpperCase().startsWith('NP')).length,
+                    },
+                  ].map((opt) => (
+                    <button
+                      key={opt.id}
+                      type="button"
+                      onClick={() => setNilayaFinishFilter(opt.id)}
+                      className={`px-3 py-1.5 rounded-lg text-xs font-semibold transition-colors cursor-pointer ${
+                        nilayaFinishFilter === opt.id
+                          ? 'bg-ivory text-white'
+                          : 'bg-royale-surface text-ivory/75 hover:bg-royale-accent hover:text-ivory'
+                      }`}
+                    >
+                      {opt.label}{' '}
+                      <span className={nilayaFinishFilter === opt.id ? 'text-white/75 font-mono' : 'text-ivory/45 font-mono'}>
+                        ({opt.count})
+                      </span>
+                    </button>
+                  ))}
+                </div>
+                <div className="flex items-center gap-2 text-xs">
+                  <Link
+                    to="/p/nilaya-arc-matt"
+                    className="font-semibold text-gold hover:underline whitespace-nowrap"
+                  >
+                    Shop Nilaya Arc Matt →
+                  </Link>
+                  <span className="text-ivory/25">|</span>
+                  <Link
+                    to="/p/nilaya-arc-pearlescent"
+                    className="font-semibold text-gold hover:underline whitespace-nowrap"
+                  >
+                    Shop Pearlescent →
+                  </Link>
+                </div>
+              </div>
+            )}
+
             {/* Balanced Fixed-12 Colour Category Grid — Zero Scrolling, Zero Height Shift */}
             <div className="space-y-3">
               <div className="grid grid-cols-4 sm:grid-cols-6 lg:grid-cols-12 gap-1.5 sm:gap-2">
@@ -999,14 +1095,14 @@ export default function ColoursPage() {
                       !familyMeta ? 'text-white/75' : 'text-ivory/45'
                     }`}
                   >
-                    {brandShades.length > 0 ? brandShades.length.toLocaleString() : '—'}
+                    {scopedBrandShades.length > 0 ? scopedBrandShades.length.toLocaleString() : '—'}
                   </span>
                 </Link>
 
                 {COLOR_FAMILY_META.map((fam) => {
                   const isActive = activeFamilySlug === fam.slug;
                   const count = familyCounts[fam.slug] || 0;
-                  const isEmpty = !loading && brandShades.length > 0 && count === 0;
+                  const isEmpty = !loading && scopedBrandShades.length > 0 && count === 0;
                   return (
                     <Link
                       key={fam.slug}
@@ -1167,7 +1263,7 @@ export default function ColoursPage() {
             <h2 className="text-sm font-medium uppercase tracking-[0.14em] text-ivory/55 mb-6">
               Shade Card Directory
             </h2>
-            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8">
+            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-8">
               {COLOR_BRAND_META.map((brand) => {
                 const totalCount = brandCounts[brand.id];
                 return (

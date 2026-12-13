@@ -142,6 +142,7 @@ export function scoreDeltaE(deltaE: number): {
 
 function getBrandKey(brandName: string): string {
   const lower = brandName.toLowerCase();
+  if (lower.includes('nilaya')) return 'nilaya';
   if (lower.includes('asian')) return 'asian';
   if (lower.includes('berger')) return 'berger';
   if (lower.includes('mrf')) return 'mrf';

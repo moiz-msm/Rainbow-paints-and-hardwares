@@ -11,7 +11,8 @@ import { motion, AnimatePresence } from 'framer-motion';
 import PolicyHighlights from '../components/PolicyHighlights';
 import DeliveryEstimator from '../components/DeliveryEstimator';
 import PincodeChecker from '../components/PincodeChecker';
-import { InlineShadePicker, RalShadePicker, DEFAULT_WHITES } from '../components/ShadePickers';
+import { InlineShadePicker, RalShadePicker, NilayaArcShadePicker, DEFAULT_WHITES } from '../components/ShadePickers';
+import { getNilayaArcPalette } from '../data/nilayaArcShades';
 import { Shade } from '../services/shadeService';
 import SEO from '../components/SEO';
 import Breadcrumb from '../components/Breadcrumb';
@@ -882,6 +883,22 @@ export default function ProductDetailPage() {
   const [selectedShade, setSelectedShade] = useState<Shade | any>(() => {
     const p = initialLocal.product;
     if (!p) return null;
+    const nilaya = getNilayaArcPalette(p);
+    if (nilaya && nilaya.shades.length > 0) {
+      const requestedCode = searchParams.get('shade')?.trim().toUpperCase();
+      const matched = requestedCode
+        ? nilaya.shades.find((s) => s.code === requestedCode) || nilaya.shades[0]
+        : nilaya.shades[0];
+      return {
+        id: `nilaya-arc-${matched.code.toLowerCase()}`,
+        name: matched.name,
+        shadeCode: matched.code,
+        hex: matched.hex,
+        brand: p.brand,
+        finish: `Nilaya Arc ${matched.finish}`,
+        family: matched.family,
+      };
+    }
     if (p.shades && p.shades.length > 0) {
       return {
         id: `custom-shade-${p.id}-${p.shades[0].code}`,
@@ -910,6 +927,8 @@ export default function ProductDetailPage() {
     return null;
   });
 
+  const nilayaPalette = useMemo(() => getNilayaArcPalette(product), [product]);
+
   const isPaint = useMemo(() => {
     if (!product) return false;
     return product.subCategory?.toLowerCase().includes('wall') ||
@@ -927,7 +946,22 @@ export default function ProductDetailPage() {
 
   useEffect(() => {
     if (product) {
-      if (product.shades && product.shades.length > 0) {
+      const nilaya = getNilayaArcPalette(product);
+      if (nilaya && nilaya.shades.length > 0) {
+        const requestedCode = searchParams.get('shade')?.trim().toUpperCase();
+        const matched = requestedCode
+          ? nilaya.shades.find((s) => s.code === requestedCode) || nilaya.shades[0]
+          : nilaya.shades[0];
+        setSelectedShade({
+          id: `nilaya-arc-${matched.code.toLowerCase()}`,
+          name: matched.name,
+          shadeCode: matched.code,
+          hex: matched.hex,
+          brand: product.brand,
+          finish: `Nilaya Arc ${matched.finish}`,
+          family: matched.family,
+        });
+      } else if (product.shades && product.shades.length > 0) {
         setSelectedShade({
           id: `custom-shade-${product.id}-${product.shades[0].code}`,
           name: product.shades[0].name,
@@ -2702,8 +2736,29 @@ const PRODUCT_FACTUAL_SPECS: Record<string, any> = {
               <DeliveryEstimator />
             </div>
 
+            {/* Official Nilaya Arc Matt (NM001-NM108) / Pearlescent (NP001-NP108) Shade Picker */}
+            {nilayaPalette && (
+              <div className="mb-8">
+                <div className="flex items-center justify-between gap-2 mb-3">
+                  <h2 className="text-[11px] text-zinc-800 font-display uppercase tracking-widest font-semibold flex items-center gap-1.5">
+                    <Info className="w-3.5 h-3.5 text-gold"/> Select {nilayaPalette.shortLabel} Shade
+                  </h2>
+                  <span className="text-[10px] font-mono font-bold text-gold bg-gold/10 px-2 py-0.5 rounded">
+                    {nilayaPalette.codeRange}
+                  </span>
+                </div>
+                <div className="bg-white border border-zinc-200 p-3.5 sm:p-4 rounded-xl shadow-xs">
+                  <NilayaArcShadePicker
+                    palette={nilayaPalette}
+                    currentShade={selectedShade}
+                    onSelect={(shade) => setSelectedShade(shade)}
+                  />
+                </div>
+              </div>
+            )}
+
             {/* Custom Embedded Shades Selector */}
-            {hasShades && product.shades && (
+            {!nilayaPalette && hasShades && product.shades && (
               <div className="mb-8">
                 <div className="flex items-center justify-between gap-2 mb-3">
                   <h2 className="text-[11px] text-zinc-800 font-display uppercase tracking-widest font-semibold flex items-center gap-1.5">
@@ -2766,7 +2821,7 @@ const PRODUCT_FACTUAL_SPECS: Record<string, any> = {
             )}
 
             {/* Standard Shade Selector */}
-            {!hasShades && isPaint && (
+            {!nilayaPalette && !hasShades && isPaint && (
               <div className="mb-8">
                 <div className="flex items-center justify-between mb-3">
                   <h2 className="text-[11px] text-zinc-800 font-display uppercase tracking-widest font-semibold flex items-center gap-1.5">

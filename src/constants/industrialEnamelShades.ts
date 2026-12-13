@@ -52,6 +52,12 @@ export const isEnamelOrIndustrialShadeApplicable = (product: any): boolean => {
     'insulator',
     'triblock',
     'clear',
+    'road marking',
+    'traffic marking',
+    'heat-resistant',
+    'high-temp',
+    'ultra-high temperature',
+    'corrosion under insulation',
   ];
 
   if (excludedTerms.some((term) => nameLower.includes(term))) {
