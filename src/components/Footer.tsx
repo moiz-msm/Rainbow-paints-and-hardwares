@@ -247,6 +247,8 @@ export default function Footer() {
               <Link to="/brands/mrf-vapocure" className="hover:text-gold transition">MRF Vapocure PU</Link>
               <span className="opacity-30">&bull;</span>
               <Link to="/brands/dr-fixit" className="hover:text-gold transition">Dr Fixit Waterproofing</Link>
+              <span className="opacity-30">&bull;</span>
+              <Link to="/brands/fosroc" className="hover:text-gold transition">Fosroc Chemicals</Link>
             </div>
           </div>
         </div>

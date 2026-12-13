@@ -40,6 +40,7 @@ export const brands = [
   "Asian Paints",
   "Berger Paints",
   "Dr. Fixit",
+  "Fosroc",
   "MRF Vapocure",
   "PPG Asian Paints",
   "Astral Gem",
@@ -89,6 +90,15 @@ export const brandDetails: BrandDetail[] = [
     description:
       "The trusted name in structural waterproofing and construction chemicals for permanent protection against water damage.",
     tags: ["Waterproofing", "Roofseal", "Bathseal"],
+    isAuthorised: true
+  },
+
+  {
+    name: "Fosroc",
+    logo: "https://www.fosroc.com/_resources/themes/fosroc/assets/img/header-logo.svg",
+    description:
+      "World-leading construction chemicals — Brushbond waterproofing, Conplast admixtures, Conbextra non-shrink grouts, Renderoc repair mortars, Nitotile adhesives & Nitoflor industrial epoxy floorings.",
+    tags: ["Waterproofing", "Grouts", "Tile Adhesives", "Epoxy Flooring", "Admixtures"],
     isAuthorised: true
   },
 
@@ -2591,7 +2601,7 @@ const rawMockProducts = [
       5,
       10
     ],
-    "unit": " kg",
+    "unit": "kg",
     "properties": [
       "Super-Absorbent Pure Cotton Hosiery Waste Material",
       "Absolutely Lint-Free, Leaves Zero Hair or Strands behind",
@@ -2907,7 +2917,7 @@ const rawMockProducts = [
       1,
       25
     ],
-    "unit": " kg",
+    "unit": "kg",
     "properties": [
       "Ultra-fine premium grade metal oxide pigments",
       "Outstanding UV-resistance and lightfastness, never fades",
@@ -11302,7 +11312,7 @@ const rawMockProducts = [
     "price": "₹ 280.00",
     "sizes": [1],
     "sizePrices": { "1": 280 },
-    "unit": " Roll",
+    "unit": "Roll",
     "properties": [
       "Reusable protective plastic film shields sofas, beds, and cabinets",
       "Prevents paint splatter, mist, and putty sanding dust on household items",
@@ -11329,7 +11339,7 @@ const rawMockProducts = [
     "price": "₹ 260.00",
     "sizes": [1],
     "sizePrices": { "1": 260 },
-    "unit": " piece",
+    "unit": "piece",
     "properties": [
       "Reusable heavy-duty protective sheet guards tiles, marble & wood floors",
       "Cotton backing layer adds safe anti-slip grip under ladders and footsteps",
@@ -11356,7 +11366,7 @@ const rawMockProducts = [
     "price": "₹ 7000.00",
     "sizes": [1],
     "sizePrices": { "1": 7000 },
-    "unit": " piece",
+    "unit": "piece",
     "properties": [
       "Random orbital action delivers swirl-free smooth wood preparation",
       "Integrated dust filter keeps workshops and interiors cleaner",
@@ -11383,7 +11393,7 @@ const rawMockProducts = [
     "price": "₹ 82000.00",
     "sizes": [1],
     "sizePrices": { "1": 82000 },
-    "unit": " piece",
+    "unit": "piece",
     "properties": [
       "Multipurpose airless sprayer for interior, exterior, and wood coatings",
       "Delivers ultra-uniform factory-grade spray finish with increased material savings",
@@ -11410,7 +11420,7 @@ const rawMockProducts = [
     "price": "₹ 195000.00",
     "sizes": [1],
     "sizePrices": { "1": 195000 },
-    "unit": " piece",
+    "unit": "piece",
     "properties": [
       "Heavy-duty airless sprayer handles architectural paints and sprayable putty",
       "Superior consistent finish with high daily sq.ft output on large sites",
@@ -11437,7 +11447,7 @@ const rawMockProducts = [
     "price": "₹ 550000.00",
     "sizes": [1],
     "sizePrices": { "1": 550000 },
-    "unit": " piece",
+    "unit": "piece",
     "properties": [
       "Purpose-built high-output sprayer for waterproofing and heavy texture coats",
       "Dramatically accelerates completion on large terraces and commercial facades",
@@ -11450,6 +11460,2289 @@ const rawMockProducts = [
     "reviews": 28,
     "image": "https://static.asianpaints.com/content/dam/asian_paints/products/Tools/packshots/mech-tools/8057AI03122-asian-paints.png",
     "slug": "rtx-5500-waterproofing-texture-sprayer"
+  },
+  {
+    "id": 10101,
+    "name": "Fosroc Brushbond Acrylic Polymer Modified Cementitious Waterproofing Coating",
+    "seoTitle": "Fosroc Brushbond Waterproofing Coating | Buy Online in Coimbatore",
+    "seoDescription": "Buy genuine Fosroc Brushbond 2-part acrylic cementitious waterproofing coating for toilets, terraces & water tanks in Coimbatore at wholesale prices.",
+    "seoKeywords": "Fosroc Brushbond, Fosroc Brushbond price, cementitious waterproofing coating, bathroom terrace waterproofing Coimbatore",
+    "description": "Fosroc Brushbond is a two-component acrylic polymer modified cementitious waterproofing coating formulated for wet areas, bathrooms, balconies, swimming pools, and overhead water tanks. It forms a tough, breathable, seamless elastomeric membrane with excellent adhesion to concrete and masonry.",
+    "brand": "Fosroc",
+    "topCategory": "Home Paint",
+    "subCategory": "Waterproofing",
+    "price": "₹ 760.00",
+    "sizes": [
+      4.5,
+      23
+    ],
+    "sizePrices": {
+      "23": 3250,
+      "4.5": 760
+    },
+    "unit": "kg",
+    "properties": [
+      "Two-component acrylic modified cementitious waterproof membrane",
+      "Ideal for bathrooms, sunken slabs, balconies & water tanks",
+      "Breathable film bridges hairline cracks up to 1 mm",
+      "Easy brush or roller application on damp concrete surfaces"
+    ],
+    "popular": true,
+    "isAuthorised": true,
+    "rating": 4.9,
+    "reviews": 186,
+    "image": "https://5.imimg.com/data5/XU/LS/RC/SELLER-1774309/fosroc-brushbond-1000x1000.jpg",
+    "slug": "fosroc-brushbond-cementitious-waterproofing-coating"
+  },
+  {
+    "id": 10102,
+    "name": "Fosroc Brushbond RFX Elastomeric Flexible Cementitious Waterproofing Coating",
+    "seoTitle": "Fosroc Brushbond RFX Flexible Waterproofing Coating | Coimbatore",
+    "seoDescription": "Shop Fosroc Brushbond RFX high-flexibility elastomeric cementitious waterproofing coating for roofs, terraces, podiums & sunken slabs. Genuine dealer stock.",
+    "seoKeywords": "Fosroc Brushbond RFX, Brushbond RFX 20kg price, flexible elastomeric waterproofing, terrace roof waterproofing Coimbatore",
+    "description": "Fosroc Brushbond RFX is a high-performance elastomeric flexible cementitious waterproofing coating engineered with superior polymer ratios to accommodate thermal movement and bridge cracks up to 2 mm on roofs, terraces, podium slabs, and water retaining structures.",
+    "brand": "Fosroc",
+    "topCategory": "Home Paint",
+    "subCategory": "Waterproofing",
+    "price": "₹ 1095.00",
+    "sizes": [
+      4.5,
+      20
+    ],
+    "sizePrices": {
+      "20": 4360,
+      "4.5": 1095
+    },
+    "unit": "kg",
+    "properties": [
+      "High-flexibility elastomeric waterproof membrane bridges 2 mm cracks",
+      "Excellent resistance to UV rays, carbon dioxide & chloride ions",
+      "Ideal for RCC roofs, terraces, podiums & sunken bathrooms",
+      "Non-toxic & certified safe for potable water retaining structures"
+    ],
+    "popular": true,
+    "isAuthorised": true,
+    "rating": 4.9,
+    "reviews": 214,
+    "image": "https://5.imimg.com/data5/SELLER/Default/2026/4/597146547/LN/TE/DV/265726736/fosroc-brushbond-rfx-1000x1000.jpg",
+    "slug": "fosroc-brushbond-rfx-elastomeric-waterproofing-coating"
+  },
+  {
+    "id": 10103,
+    "name": "Fosroc Brushbond Roofguard Fibre Reinforced Acrylic Terrace Waterproofing Coating",
+    "seoTitle": "Fosroc Brushbond Roofguard Terrace Waterproofing | Buy Online",
+    "seoDescription": "Buy Fosroc Brushbond Roofguard fibre-reinforced elastomeric acrylic roof waterproofing coating for exposed terraces & sloped roofs in Coimbatore. UV resistant.",
+    "seoKeywords": "Fosroc Brushbond Roofguard, Roofguard 20L price, terrace waterproofing coating, heat reflective roof waterproof paint",
+    "description": "Fosroc Brushbond Roofguard is a single-component, fibre-reinforced elastomeric acrylic waterproofing coating designed specifically for exposed RCC terraces, sloping roofs, and parapets. It delivers seamless UV-resistant, crack-bridging weather protection without requiring a protective screed.",
+    "brand": "Fosroc",
+    "topCategory": "Home Paint",
+    "subCategory": "Waterproofing",
+    "price": "₹ 400.00",
+    "sizes": [
+      1,
+      4,
+      20
+    ],
+    "sizePrices": {
+      "1": 400,
+      "4": 1505,
+      "20": 6945
+    },
+    "unit": "L",
+    "properties": [
+      "Fibre-reinforced elastomeric acrylic membrane for exposed roofs",
+      "High elongation & solar heat reflectance reduces indoor temperature",
+      "UV-resistant, foot-trafficable finish needs no extra screed",
+      "Prevents dampness, algae growth & terrace seepage year-round"
+    ],
+    "popular": true,
+    "isAuthorised": true,
+    "rating": 4.8,
+    "reviews": 162,
+    "image": "https://5.imimg.com/data5/SELLER/Default/2022/11/JY/YX/FV/25481597/fosroc-brushbond-roofguard-1000x1000.jpg",
+    "slug": "fosroc-brushbond-roofguard-acrylic-terrace-waterproofing"
+  },
+  {
+    "id": 10104,
+    "name": "Fosroc Brushbond TGP Crystalline Capillary Concrete Waterproofing Slurry",
+    "seoTitle": "Fosroc Brushbond TGP Crystalline Waterproofing | Rainbow Paints",
+    "seoDescription": "Order Fosroc Brushbond TGP crystalline penetrating waterproofing slurry for basements, sumps & lift pits. Resists positive & negative water pressure.",
+    "seoKeywords": "Fosroc Brushbond TGP, crystalline waterproofing coating, negative side basement waterproofing, sump tank waterproofing",
+    "description": "Fosroc Brushbond TGP is a single-component crystalline capillary waterproofing treatment that penetrates deep into concrete pores, forming insoluble needle-like crystals that block water penetration from both positive and negative hydrostatic pressure sides.",
+    "brand": "Fosroc",
+    "topCategory": "Home Paint",
+    "subCategory": "Waterproofing",
+    "price": "₹ 4055.00",
+    "sizes": [
+      15,
+      25
+    ],
+    "sizePrices": {
+      "15": 4055,
+      "25": 6525
+    },
+    "unit": "kg",
+    "properties": [
+      "Deep-penetrating crystalline technology seals concrete capillaries",
+      "Withstands high positive and negative side hydrostatic pressure",
+      "Self-heals static hairline shrinkage cracks up to 0.4 mm",
+      "Ideal for basements, underground sumps, tunnels & retaining walls"
+    ],
+    "popular": false,
+    "isAuthorised": true,
+    "rating": 4.8,
+    "reviews": 94,
+    "image": "https://5.imimg.com/data5/SELLER/Default/2025/8/538836894/ML/VB/IL/1774309/fosroc-brushbond-tgp-1000x1000.jpg",
+    "slug": "fosroc-brushbond-tgp-crystalline-waterproofing-slurry"
+  },
+  {
+    "id": 10105,
+    "name": "Fosroc Brushbond FLX III High Elongation Polyurethane Modified Waterproofing Coating",
+    "seoTitle": "Fosroc Brushbond FLX III High Elongation Waterproofing | Buy",
+    "seoDescription": "Buy Fosroc Brushbond FLX III heavy-duty flexible waterproofing membrane for podium slabs, expansion joints, swimming pools & inverted roofs in Coimbatore.",
+    "seoKeywords": "Fosroc Brushbond FLX III, heavy duty flexible waterproofing, podium slab waterproofing membrane Coimbatore",
+    "description": "Fosroc Brushbond FLX III is a premium two-component, ultra-flexible polymer-modified cementitious waterproofing membrane delivering exceptional crack-bridging capacity for swimming pools, podiums, water tanks, and structural concrete exposed to dynamic movement.",
+    "brand": "Fosroc",
+    "topCategory": "Home Paint",
+    "subCategory": "Waterproofing",
+    "price": "₹ 7200.00",
+    "sizes": [
+      30
+    ],
+    "sizePrices": {
+      "30": 7200
+    },
+    "unit": "kg",
+    "properties": [
+      "Superior crack-bridging up to 2 mm under dynamic structural movement",
+      "High-build elastomeric waterproof barrier for podiums & pools",
+      "Resistant to aggressive ground water salts, chlorides & sulphates",
+      "Strong monolithic bond to damp concrete and brick masonry"
+    ],
+    "popular": false,
+    "isAuthorised": true,
+    "rating": 4.9,
+    "reviews": 63,
+    "image": "https://dhawanassociates.co.in/wp-content/uploads/2026/07/da-prod-fosroc-brushbond-flxiii.jpg",
+    "slug": "fosroc-brushbond-flx-iii-high-elongation-waterproofing"
+  },
+  {
+    "id": 10106,
+    "name": "Fosroc Brushbond Coolcoat Solar Heat Reflective Elastomeric Roof Coating",
+    "seoTitle": "Fosroc Brushbond Coolcoat Heat Reflective Roof Coating | Buy",
+    "seoDescription": "Shop Fosroc Brushbond Coolcoat solar-reflective elastomeric waterproofing roof coating. Reduces rooftop surface temperature while preventing terrace seepage.",
+    "seoKeywords": "Fosroc Brushbond Coolcoat, cool roof paint Coimbatore, heat reflective waterproofing terrace coating",
+    "description": "Fosroc Brushbond Coolcoat is a high-albedo solar heat reflective elastomeric acrylic roof coating that lowers rooftop temperatures while providing a durable waterproof shield against monsoon rains, hairline cracks, and UV degradation.",
+    "brand": "Fosroc",
+    "topCategory": "Home Paint",
+    "subCategory": "Waterproofing",
+    "price": "₹ 1860.00",
+    "sizes": [
+      4,
+      20
+    ],
+    "sizePrices": {
+      "4": 1860,
+      "20": 8730
+    },
+    "unit": "L",
+    "properties": [
+      "High SRI solar reflectance significantly lowers indoor heat",
+      "Elastomeric seamless waterproof film bridges micro-cracks",
+      "Anti-fungal, dust-resistant & UV-stable brilliant white finish",
+      "Single-pack ready-to-use brush or roller application on terraces"
+    ],
+    "popular": false,
+    "isAuthorised": true,
+    "rating": 4.8,
+    "reviews": 87,
+    "image": "https://5.imimg.com/data5/RK/HH/MF/SELLER-1774309/fosroc-brushbond-coolcoat-1000x1000.jpg",
+    "slug": "fosroc-brushbond-coolcoat-heat-reflective-roof-coating"
+  },
+  {
+    "id": 10107,
+    "name": "Fosroc Nitocote CM210 Potable Water Approved Elastomeric Cementitious Coating",
+    "seoTitle": "Fosroc Nitocote CM210 Water Tank Waterproofing | Coimbatore",
+    "seoDescription": "Buy Fosroc Nitocote CM210 WRAS-approved potable water tank elastomeric waterproofing coating. Ideal for overhead water tanks, reservoirs & swimming pools.",
+    "seoKeywords": "Fosroc Nitocote CM210, potable water tank waterproofing, drinking water sump coating Coimbatore",
+    "description": "Fosroc Nitocote CM210 is a two-component elastomeric cementitious waterproofing coating certified safe for continuous contact with potable drinking water. Engineered for overhead tanks, underground sumps, reservoirs, and water treatment plants.",
+    "brand": "Fosroc",
+    "topCategory": "Home Paint",
+    "subCategory": "Waterproofing",
+    "price": "₹ 5925.00",
+    "sizes": [
+      23
+    ],
+    "sizePrices": {
+      "23": 5925
+    },
+    "unit": "kg",
+    "properties": [
+      "Certified non-toxic & safe for potable drinking water contact",
+      "Withstands high positive and negative hydrostatic water pressure",
+      "Elastomeric crack-bridging film resists freeze-thaw & carbonation",
+      "Ideal for overhead tanks, sumps, water reservoirs & pools"
+    ],
+    "popular": false,
+    "isAuthorised": true,
+    "rating": 4.9,
+    "reviews": 112,
+    "image": "https://5.imimg.com/data5/SELLER/Default/2026/9/641800453/TK/RC/UC/87803334/fosroc-nitocote-cm210-brushbond-aquaprotect-23-kg-1000x1000.jpeg",
+    "slug": "fosroc-nitocote-cm210-potable-water-tank-coating"
+  },
+  {
+    "id": 10108,
+    "name": "Fosroc Nitocote SN522 Clear Silane Siloxane Water Repellent Impregnation Coating",
+    "seoTitle": "Fosroc Nitocote SN522 Clear Water Repellent Coating | Buy",
+    "seoDescription": "Order Fosroc Nitocote SN522 clear silane-siloxane water repellent sealer for exposed brick, natural stone & concrete facades without changing surface look.",
+    "seoKeywords": "Fosroc Nitocote SN522, clear stone water repellent, exposed brick waterproofing sealer Coimbatore",
+    "description": "Fosroc Nitocote SN522 is a colourless, deep-penetrating silane-siloxane water repellent impregnation that shields exposed concrete, brickwork, terracotta, and natural stone facades against rainwater ingress, chloride attack, and efflorescence without altering natural appearance.",
+    "brand": "Fosroc",
+    "topCategory": "Home Paint",
+    "subCategory": "Waterproofing",
+    "price": "₹ 2855.00",
+    "sizes": [
+      5,
+      20
+    ],
+    "sizePrices": {
+      "5": 2855,
+      "20": 10770
+    },
+    "unit": "L",
+    "properties": [
+      "Invisible, non-glossy water repellent preserves stone & brick aesthetics",
+      "Deep-penetrating hydrophobic barrier stops rainwater & efflorescence",
+      "Allows water vapour permeability so masonry breathes naturally",
+      "Reduces chloride ion penetration & reinforcement corrosion"
+    ],
+    "popular": false,
+    "isAuthorised": true,
+    "rating": 4.8,
+    "reviews": 76,
+    "image": "https://5.imimg.com/data5/SELLER/Default/2024/1/375216085/EK/QB/VP/25481597/fosroc-nitocote-sn522-1000x1000.jpg",
+    "slug": "fosroc-nitocote-sn522-clear-silane-water-repellent"
+  },
+  {
+    "id": 10109,
+    "name": "Fosroc Nitoproof 600 Single Component Polyurethane Liquid Waterproofing Membrane",
+    "seoTitle": "Fosroc Nitoproof 600 Polyurethane Waterproofing Membrane | Buy",
+    "seoDescription": "Buy Fosroc Nitoproof 600 high-build moisture-cured polyurethane liquid waterproofing membrane for podiums, wet areas, balconies & planter boxes in Coimbatore.",
+    "seoKeywords": "Fosroc Nitoproof 600, polyurethane waterproofing membrane, PU liquid membrane price Coimbatore",
+    "description": "Fosroc Nitoproof 600 is a single-component, pitch-free elastomeric polyurethane liquid waterproofing membrane that cures by reaction with atmospheric moisture into a tough, seamless, root-resistant rubberized barrier for podiums, planter boxes, and inverted roofs.",
+    "brand": "Fosroc",
+    "topCategory": "Home Paint",
+    "subCategory": "Waterproofing",
+    "price": "₹ 9685.00",
+    "sizes": [
+      20
+    ],
+    "sizePrices": {
+      "20": 9685
+    },
+    "unit": "L",
+    "properties": [
+      "Single-pack moisture-cured elastomeric polyurethane liquid membrane",
+      "Over 400% elongation effortlessly bridges active structural cracks",
+      "Seamless, joint-free & root-resistant for podiums and planter boxes",
+      "Excellent chemical resistance to ground salts & mild acids"
+    ],
+    "popular": false,
+    "isAuthorised": true,
+    "rating": 4.9,
+    "reviews": 98,
+    "image": "https://5.imimg.com/data5/SELLER/Default/2025/3/496072158/UY/FV/RP/1774309/fosroc-nitoproof-600-pf-1000x1000.jpeg",
+    "slug": "fosroc-nitoproof-600-polyurethane-waterproofing-membrane"
+  },
+  {
+    "id": 10110,
+    "name": "Fosroc Nitoproof 120 Rubberised Bitumen Emulsion Waterproofing Coating",
+    "seoTitle": "Fosroc Nitoproof 120 Bitumen Emulsion Waterproofing | Buy Online",
+    "seoDescription": "Shop Fosroc Nitoproof 120 rubberised bitumen emulsion waterproofing coating for foundations, retaining walls, basements & wet area under-tile protection.",
+    "seoKeywords": "Fosroc Nitoproof 120, bitumen waterproofing emulsion, foundation retaining wall waterproof coating",
+    "description": "Fosroc Nitoproof 120 is a cold-applied, single-component rubberised bitumen emulsion that dries to form a flexible, black, seamless waterproof and vapour-proof membrane for concrete foundations, retaining walls, sub-structures, and damp-proof courses.",
+    "brand": "Fosroc",
+    "topCategory": "Home Paint",
+    "subCategory": "Waterproofing",
+    "price": "₹ 3760.00",
+    "sizes": [
+      20
+    ],
+    "sizePrices": {
+      "20": 3760
+    },
+    "unit": "L",
+    "properties": [
+      "Cold-applied rubberised bitumen emulsion — zero heating required",
+      "Forms a tough, flexible damp-proof barrier on concrete foundations",
+      "Protects buried concrete against aggressive soil sulphates & chlorides",
+      "Safe water-based, non-flammable formula for confined basements"
+    ],
+    "popular": false,
+    "isAuthorised": true,
+    "rating": 4.7,
+    "reviews": 64,
+    "image": "https://dhawanassociates.co.in/wp-content/uploads/2026/07/da-prod-fosroc-nitoproof-120.jpg",
+    "slug": "fosroc-nitoproof-120-rubberised-bitumen-waterproofing"
+  },
+  {
+    "id": 10111,
+    "name": "Fosroc Hydroproof Xtra Flexible Acrylic Polymer Waterproofing & Damp Proof Coating",
+    "seoTitle": "Fosroc Hydroproof Xtra Waterproofing Polymer | Rainbow Paints",
+    "seoDescription": "Buy Fosroc Hydroproof Xtra acrylic polymer waterproofing coating & cement modifier for terraces, chajjas, exterior walls & bathrooms at wholesale rates.",
+    "seoKeywords": "Fosroc Hydroproof Xtra, acrylic waterproofing polymer, terrace damp proof coating Coimbatore",
+    "description": "Fosroc Hydroproof Xtra is an economical, high-solid acrylic polymer waterproofing compound that blends with Portland cement to create a flexible, crack-resistant waterproof barrier for terraces, chajjas, exterior plaster, and wet-area slabs.",
+    "brand": "Fosroc",
+    "topCategory": "Home Paint",
+    "subCategory": "Waterproofing",
+    "price": "₹ 375.00",
+    "sizes": [
+      1,
+      5,
+      20
+    ],
+    "sizePrices": {
+      "1": 375,
+      "5": 1760,
+      "20": 6565
+    },
+    "unit": "L",
+    "properties": [
+      "High-solid acrylic polymer mixes with cement for waterproof slurry",
+      "Excellent bond strength to old & new concrete and masonry surfaces",
+      "Reduces water permeability and prevents exterior wall dampness",
+      "Cost-effective protection for terraces, chajjas & sunken toilets"
+    ],
+    "popular": false,
+    "isAuthorised": true,
+    "rating": 4.8,
+    "reviews": 109,
+    "image": "https://dhawanassociates.co.in/wp-content/uploads/2026/07/da-prod-fosroc-hydroproof-xtra.jpg",
+    "slug": "fosroc-hydroproof-xtra-acrylic-waterproofing-coating"
+  },
+  {
+    "id": 10112,
+    "name": "Fosroc Proofex Torchseal 3P APP Modified Bitumen Torch-On Waterproofing Membrane",
+    "seoTitle": "Fosroc Proofex Torchseal 3P APP Waterproofing Membrane Roll",
+    "seoDescription": "Order Fosroc Proofex Torchseal APP modified bituminous torch-on waterproofing membrane roll (1m x 10m) for flat roofs, basements & bridges in Coimbatore.",
+    "seoKeywords": "Fosroc Proofex Torchseal, APP waterproofing membrane roll, torch-on bitumen sheet Coimbatore",
+    "description": "Fosroc Proofex Torchseal 3P is a 3 mm thick APP-modified bituminous torch-on waterproofing membrane reinforced with a spun-bonded polyester core. Engineered for flat RCC roofs, podium decks, foundations, and wet-area waterproofing with high puncture resistance.",
+    "brand": "Fosroc",
+    "topCategory": "Home Paint",
+    "subCategory": "Waterproofing",
+    "price": "₹ 3760.00",
+    "sizes": [
+      1
+    ],
+    "sizePrices": {
+      "1": 3760
+    },
+    "unit": "Roll",
+    "properties": [
+      "3 mm APP-modified bitumen membrane with polyester reinforcement (1m x 10m)",
+      "High tensile, tear & puncture resistance for roofs and basements",
+      "Impermeable to standing water & resistant to thermal shock",
+      "Consistent factory-controlled thickness across the entire slab"
+    ],
+    "popular": false,
+    "isAuthorised": true,
+    "rating": 4.8,
+    "reviews": 82,
+    "image": "https://5.imimg.com/data5/SELLER/Default/2024/1/374296426/LJ/EF/PQ/185598018/fosroc-proofex-torch-seal-1000x1000.jpg",
+    "slug": "fosroc-proofex-torchseal-3p-app-waterproofing-membrane"
+  },
+  {
+    "id": 10113,
+    "name": "Fosroc Proofex 3000 Self-Adhesive SBS Bituminous Waterproofing Membrane Roll",
+    "seoTitle": "Fosroc Proofex 3000 Self-Adhesive Waterproofing Membrane | Buy",
+    "seoDescription": "Buy Fosroc Proofex 3000 cold-applied self-adhesive SBS bituminous waterproofing membrane roll for basements, retaining walls & podium decks in Coimbatore.",
+    "seoKeywords": "Fosroc Proofex 3000, self adhesive waterproofing membrane, basement waterproofing sheet Coimbatore",
+    "description": "Fosroc Proofex 3000 is a high-performance cold-applied self-adhesive bituminous waterproofing membrane laminated to a cross-laminated HDPE carrier film. Provides instant flame-free waterproofing for basements, tunnels, lift pits, and sub-structures.",
+    "brand": "Fosroc",
+    "topCategory": "Home Paint",
+    "subCategory": "Waterproofing",
+    "price": "₹ 7455.00",
+    "sizes": [
+      1
+    ],
+    "sizePrices": {
+      "1": 7455
+    },
+    "unit": "Roll",
+    "properties": [
+      "Flame-free cold self-adhesive application ensures rapid installation",
+      "Cross-laminated HDPE carrier film offers extreme puncture resistance",
+      "Provides a uniform, watertight & vapour-tight basement envelope",
+      "Ideal for retaining walls, lift pits, subways & podium decks"
+    ],
+    "popular": false,
+    "isAuthorised": true,
+    "rating": 4.8,
+    "reviews": 51,
+    "image": "https://dhawanassociates.co.in/wp-content/uploads/2026/07/da-prod-fosroc-proofex-3000.jpg",
+    "slug": "fosroc-proofex-3000-self-adhesive-waterproofing-membrane"
+  },
+  {
+    "id": 10114,
+    "name": "Fosroc Proofex Engage Pre-Applied Mechanical Bond Basement Waterproofing Membrane",
+    "seoTitle": "Fosroc Proofex Engage Pre-Applied Basement Membrane | Buy",
+    "seoDescription": "Shop Fosroc Proofex Engage pre-applied HDPE mechanical-bond waterproofing membrane for deep basements, raft foundations & blind-side concrete pours.",
+    "seoKeywords": "Fosroc Proofex Engage, pre-applied HDPE waterproofing membrane, raft foundation waterproofing",
+    "description": "Fosroc Proofex Engage is a unique patented pre-applied waterproofing membrane system with a cell mesh surface that mechanically locks into poured wet concrete, eliminating lateral water migration under raft slabs and blind-side basement walls.",
+    "brand": "Fosroc",
+    "topCategory": "Home Paint",
+    "subCategory": "Waterproofing",
+    "price": "₹ 18860.00",
+    "sizes": [
+      1
+    ],
+    "sizePrices": {
+      "1": 18860
+    },
+    "unit": "Roll",
+    "properties": [
+      "Mechanical cell-mesh bond locks directly into poured fresh concrete",
+      "Prevents lateral water migration even if the membrane is damaged",
+      "Zero priming or torching needed on blinding concrete",
+      "Engineered for deep basements, metro stations & raft foundations"
+    ],
+    "popular": false,
+    "isAuthorised": true,
+    "rating": 4.9,
+    "reviews": 39,
+    "image": "https://dhawanassociates.co.in/wp-content/uploads/2026/07/da-prod-fosroc-proofex-engage.jpg",
+    "slug": "fosroc-proofex-engage-pre-applied-basement-membrane"
+  },
+  {
+    "id": 10115,
+    "name": "Fosroc Supercast SW20 Hydrophilic Swellable Waterstop Strip for Construction Joints",
+    "seoTitle": "Fosroc Supercast SW20 Hydrophilic Swellable Waterstop | Buy",
+    "seoDescription": "Buy Fosroc Supercast SW20 hydrophilic elastomeric swellable waterstop (20mm x 10mm) to seal concrete construction joints in basements & water tanks.",
+    "seoKeywords": "Fosroc Supercast SW20, hydrophilic swellable waterstop, concrete construction joint waterbar",
+    "description": "Fosroc Supercast SW20 is a controlled-expansion hydrophilic elastomeric strip that swells up to 300% upon contact with water to create a watertight compression seal inside concrete construction joints, pipe penetrations, and underground water-retaining walls.",
+    "brand": "Fosroc",
+    "topCategory": "Home Paint",
+    "subCategory": "Waterproofing",
+    "price": "₹ 2525.00",
+    "sizes": [
+      1
+    ],
+    "sizePrices": {
+      "1": 2525
+    },
+    "unit": "Roll",
+    "properties": [
+      "Delayed controlled swelling prevents premature expansion during pour",
+      "Seals construction joints against high hydrostatic water pressure",
+      "Simple adhesive bonding onto existing concrete — no split formwork",
+      "Standard 20 mm x 10 mm profile in 5-metre contractor rolls"
+    ],
+    "popular": false,
+    "isAuthorised": true,
+    "rating": 4.8,
+    "reviews": 73,
+    "image": "https://5.imimg.com/data5/SELLER/Default/2024/1/375206607/XQ/LD/EQ/25481597/fosroc-supercast-sw20-1000x1000.jpg",
+    "slug": "fosroc-supercast-sw20-hydrophilic-swellable-waterstop"
+  },
+  {
+    "id": 10116,
+    "name": "Fosroc Conplast WL Integral Liquid Waterproofing Admixture for Concrete & Plaster",
+    "seoTitle": "Fosroc Conplast WL Integral Waterproofing Liquid | Coimbatore",
+    "seoDescription": "Buy genuine Fosroc Conplast WL integral waterproofing compound for concrete & cement plaster (IS 2645). Stops dampness & increases workability. Best price!",
+    "seoKeywords": "Fosroc Conplast WL, Conplast WL 20L price, integral waterproofing liquid concrete admixture Coimbatore",
+    "description": "Fosroc Conplast WL is India’s trusted IS:2645 certified integral liquid waterproofing admixture for concrete and cement-sand plaster. Just 200 ml per 50 kg bag of cement reduces capillary pores, minimizes shrinkage cracks, and enhances concrete durability.",
+    "brand": "Fosroc",
+    "topCategory": "Home Paint",
+    "subCategory": "Waterproofing",
+    "price": "₹ 200.00",
+    "sizes": [
+      1,
+      5,
+      20,
+      200
+    ],
+    "sizePrices": {
+      "1": 200,
+      "5": 920,
+      "20": 3375,
+      "200": 30330
+    },
+    "unit": "L",
+    "properties": [
+      "IS 2645 certified integral waterproofing liquid for concrete & mortar",
+      "Low dosage of 200 ml per 50 kg cement bag for economical protection",
+      "Improves concrete workability, cohesiveness & compressive strength",
+      "Chloride-free formula protects steel reinforcement from corrosion"
+    ],
+    "popular": true,
+    "isAuthorised": true,
+    "rating": 4.9,
+    "reviews": 278,
+    "image": "https://5.imimg.com/data5/QG/XW/XY/SELLER-1774309/fosroc-conplast-wl-1000x1000.png",
+    "slug": "fosroc-conplast-wl-integral-waterproofing-admixture"
+  },
+  {
+    "id": 10117,
+    "name": "Fosroc Conplast WL Xtra High Performance Integral Waterproofing Concrete Admixture",
+    "seoTitle": "Fosroc Conplast WL Xtra Integral Waterproofing Liquid | Buy",
+    "seoDescription": "Shop Fosroc Conplast WL Xtra advanced integral waterproofing compound for slabs, beams, basements & exterior plaster. Low 125 ml/bag dosage. Buy online!",
+    "seoKeywords": "Fosroc Conplast WL Xtra, Conplast WL Xtra 20L price, integral waterproofing compound Coimbatore",
+    "description": "Fosroc Conplast WL Xtra is an upgraded high-efficiency integral waterproofing admixture offering superior water reduction and permeability control at an ultra-economical dosage of 125 ml per 50 kg cement bag for slabs, columns, water tanks, and plaster.",
+    "brand": "Fosroc",
+    "topCategory": "Home Paint",
+    "subCategory": "Waterproofing",
+    "price": "₹ 225.00",
+    "sizes": [
+      1,
+      5,
+      20
+    ],
+    "sizePrices": {
+      "1": 225,
+      "5": 1030,
+      "20": 3800
+    },
+    "unit": "L",
+    "properties": [
+      "High-efficiency integral waterproofing at 125–200 ml per bag of cement",
+      "Dramatically lowers concrete permeability & prevents dampness",
+      "Enhances cohesive mortar workability and reduces plaster rebound",
+      "Zero added chlorides — fully safe for reinforced RCC structures"
+    ],
+    "popular": true,
+    "isAuthorised": true,
+    "rating": 4.9,
+    "reviews": 145,
+    "image": "https://5.imimg.com/data5/SELLER/Default/2025/9/547378522/JF/NK/JS/29232216/fosroc-conplast-wl-xtra-20ltr-1000x1000.png",
+    "slug": "fosroc-conplast-wl-xtra-integral-waterproofing-admixture"
+  },
+  {
+    "id": 10118,
+    "name": "Fosroc Conplast SP430 Sulphonated Naphthalene High Range Superplasticiser",
+    "seoTitle": "Fosroc Conplast SP430 Concrete Superplasticiser | Coimbatore",
+    "seoDescription": "Buy Fosroc Conplast SP430 SNF-based high-range water reducing superplasticiser for high-strength pumpable concrete & dense rebar pours at wholesale prices.",
+    "seoKeywords": "Fosroc Conplast SP430, concrete superplasticiser price, SNF water reducer admixture Coimbatore",
+    "description": "Fosroc Conplast SP430 is a chloride-free sulphonated naphthalene polymer superplasticiser engineered to produce high-workability flowing concrete or achieve up to 25% water reduction for early and ultimate high-strength concrete.",
+    "brand": "Fosroc",
+    "topCategory": "Industrial",
+    "subCategory": "Industrial Paint and Coatings",
+    "price": "₹ 865.00",
+    "sizes": [
+      5,
+      20,
+      200
+    ],
+    "sizePrices": {
+      "5": 865,
+      "20": 3120,
+      "200": 27400
+    },
+    "unit": "L",
+    "properties": [
+      "High-range water reducer achieves up to 25% water reduction",
+      "Produces free-flowing, self-compacting concrete in congested rebar",
+      "Accelerates early strength gain for faster formwork stripping",
+      "Complies with IS 9103 & ASTM C494 Type F/G standards"
+    ],
+    "popular": true,
+    "isAuthorised": true,
+    "rating": 4.9,
+    "reviews": 164,
+    "image": "https://dhawanassociates.co.in/wp-content/uploads/2026/07/da-prod-fosroc-conplast-sp430.jpg",
+    "slug": "fosroc-conplast-sp430-concrete-superplasticiser"
+  },
+  {
+    "id": 10119,
+    "name": "Fosroc Conplast RP264 Retarding Water Reducing Concrete Plasticiser Admixture",
+    "seoTitle": "Fosroc Conplast RP264 Retarding Concrete Plasticiser | Buy",
+    "seoDescription": "Order Fosroc Conplast RP264 retarding plasticiser admixture for hot-weather concreting, long RMC transit times & mass concrete pours without cold joints.",
+    "seoKeywords": "Fosroc Conplast RP264, concrete retarder plasticiser, hot weather concreting admixture Coimbatore",
+    "description": "Fosroc Conplast RP264 is a lignosulphonate-based retarding water-reducing admixture specially formulated to maintain slump retention and prevent cold joints during hot-weather concreting, large foundation pours, and long-distance ready-mix transit.",
+    "brand": "Fosroc",
+    "topCategory": "Industrial",
+    "subCategory": "Industrial Paint and Coatings",
+    "price": "₹ 2525.00",
+    "sizes": [
+      20,
+      200
+    ],
+    "sizePrices": {
+      "20": 2525,
+      "200": 22685
+    },
+    "unit": "L",
+    "properties": [
+      "Controlled setting retardation prevents cold joints in hot climates",
+      "Improves pumpability & workability retention in RMC concrete",
+      "Reduces water-cement ratio for denser, stronger concrete finishes",
+      "Complies with IS 9103 and ASTM C494 Type D"
+    ],
+    "popular": false,
+    "isAuthorised": true,
+    "rating": 4.8,
+    "reviews": 72,
+    "image": "https://dhawanassociates.co.in/wp-content/uploads/2026/07/da-prod-fosroc-conplast-rp264.jpg",
+    "slug": "fosroc-conplast-rp264-retarding-concrete-plasticiser"
+  },
+  {
+    "id": 10120,
+    "name": "Fosroc Conplast P211 Water Reducing Plasticising Concrete Admixture",
+    "seoTitle": "Fosroc Conplast P211 Water Reducing Concrete Plasticiser",
+    "seoDescription": "Buy Fosroc Conplast P211 general-purpose water-reducing concrete plasticiser for improved workability, better surface finish & higher compressive strength.",
+    "seoKeywords": "Fosroc Conplast P211, concrete plasticiser admixture, water reducing admixture Coimbatore",
+    "description": "Fosroc Conplast P211 is a versatile chloride-free concrete plasticiser that disperses cement particles to improve workability, eliminate honeycombing, and boost 28-day compressive strength across general RCC construction and precast units.",
+    "brand": "Fosroc",
+    "topCategory": "Industrial",
+    "subCategory": "Industrial Paint and Coatings",
+    "price": "₹ 2360.00",
+    "sizes": [
+      20,
+      200
+    ],
+    "sizePrices": {
+      "20": 2360,
+      "200": 21030
+    },
+    "unit": "L",
+    "properties": [
+      "Enhances workability and eliminates honeycombing in RCC pours",
+      "Enables 8–10% water reduction for higher ultimate strength",
+      "Delivers smooth, fair-faced concrete architectural finishes",
+      "Chloride-free & compatible with OPC, PPC and GGBS cements"
+    ],
+    "popular": false,
+    "isAuthorised": true,
+    "rating": 4.7,
+    "reviews": 58,
+    "image": "https://dhawanassociates.co.in/wp-content/uploads/2026/07/da-prod-fosroc-conplast-p211.jpg",
+    "slug": "fosroc-conplast-p211-water-reducing-concrete-plasticiser"
+  },
+  {
+    "id": 10121,
+    "name": "Fosroc Conplast Crystalline Integral Self-Healing Waterproofing Powder Admixture",
+    "seoTitle": "Fosroc Conplast Crystalline Waterproofing Powder | Buy Online",
+    "seoDescription": "Shop Fosroc Conplast Crystalline integral waterproofing powder admixture for basements, swimming pools, STPs & water tanks. Self-heals hairline concrete cracks.",
+    "seoKeywords": "Fosroc Conplast Crystalline, crystalline waterproofing admixture powder, self healing concrete admixture",
+    "description": "Fosroc Conplast Crystalline is a dry-powder integral crystalline waterproofing admixture added directly into the concrete batching mix. Active chemicals react with moisture to grow permanent insoluble crystals inside pores and self-heal micro-cracks up to 0.4 mm.",
+    "brand": "Fosroc",
+    "topCategory": "Home Paint",
+    "subCategory": "Waterproofing",
+    "price": "₹ 7135.00",
+    "sizes": [
+      20
+    ],
+    "sizePrices": {
+      "20": 7135
+    },
+    "unit": "kg",
+    "properties": [
+      "Permanent integral crystalline waterproofing throughout full concrete depth",
+      "Self-heals static micro-cracks up to 0.4 mm whenever water enters",
+      "Resists high hydrostatic pressure & aggressive groundwater chemicals",
+      "Eliminates external membrane damage risk in basements & STPs"
+    ],
+    "popular": false,
+    "isAuthorised": true,
+    "rating": 4.9,
+    "reviews": 84,
+    "image": "https://5.imimg.com/data5/SELLER/Default/2026/2/582158492/AK/UG/UB/16494856/conplast-crystalline-1000x1000.jpg",
+    "slug": "fosroc-conplast-crystalline-integral-waterproofing-powder"
+  },
+  {
+    "id": 10122,
+    "name": "Fosroc Conplast UW Anti-Washout Underwater Concreting Admixture Powder",
+    "seoTitle": "Fosroc Conplast UW Underwater Concreting Admixture | Buy",
+    "seoDescription": "Buy Fosroc Conplast UW anti-washout concrete admixture for marine jetties, bridge piers, cofferdams & tremie underwater concrete placements in Coimbatore.",
+    "seoKeywords": "Fosroc Conplast UW, anti-washout underwater concrete admixture, marine concreting chemical",
+    "description": "Fosroc Conplast UW is a specially formulated powder admixture that imparts high thixotropic cohesiveness to fresh concrete, preventing cement washout and segregation during underwater marine, jetty, pile, and bridge pier pours.",
+    "brand": "Fosroc",
+    "topCategory": "Industrial",
+    "subCategory": "Industrial Paint and Coatings",
+    "price": "₹ 12490.00",
+    "sizes": [
+      20
+    ],
+    "sizePrices": {
+      "20": 12490
+    },
+    "unit": "kg",
+    "properties": [
+      "Prevents cement washout and turbidity during underwater placement",
+      "Eliminates bleeding & aggregate segregation in tremie pours",
+      "Produces dense, self-levelling concrete with strong underwater bond",
+      "Ideal for marine piers, jetties, cofferdams & canal linings"
+    ],
+    "popular": false,
+    "isAuthorised": true,
+    "rating": 4.8,
+    "reviews": 31,
+    "image": "https://dhawanassociates.co.in/wp-content/uploads/2026/07/da-prod-fosroc-conplast-uw.jpg",
+    "slug": "fosroc-conplast-uw-underwater-concrete-admixture"
+  },
+  {
+    "id": 10123,
+    "name": "Fosroc Auramix 300 Polycarboxylate Ether PCE High Performance Superplasticiser",
+    "seoTitle": "Fosroc Auramix 300 PCE Concrete Superplasticiser | Coimbatore",
+    "seoDescription": "Order Fosroc Auramix 300 new-generation PCE superplasticiser for high-grade M30–M60 RMC concrete, long slump retention & superior pumpability.",
+    "seoKeywords": "Fosroc Auramix 300, PCE concrete admixture price, polycarboxylate superplasticiser Coimbatore",
+    "description": "Fosroc Auramix 300 is a unique third-generation polycarboxylate ether (PCE) superplasticiser combining high water reduction with extended slump retention for high-performance ready-mix concrete, high-rise pumping, and architectural concrete.",
+    "brand": "Fosroc",
+    "topCategory": "Industrial",
+    "subCategory": "Industrial Paint and Coatings",
+    "price": "₹ 4140.00",
+    "sizes": [
+      20,
+      200
+    ],
+    "sizePrices": {
+      "20": 4140,
+      "200": 37595
+    },
+    "unit": "L",
+    "properties": [
+      "Next-gen PCE technology delivers 30%+ water reduction",
+      "Superior slump retention for long-haul ready-mix concrete",
+      "High cohesiveness prevents bleeding & segregation in high-rise pumping",
+      "Ideal for M30 to M60 high-grade structural concrete mixes"
+    ],
+    "popular": true,
+    "isAuthorised": true,
+    "rating": 4.9,
+    "reviews": 118,
+    "image": "https://dhawanassociates.co.in/wp-content/uploads/2026/07/da-prod-fosroc-auramix-300.jpg",
+    "slug": "fosroc-auramix-300-pce-superplasticiser-admixture"
+  },
+  {
+    "id": 10124,
+    "name": "Fosroc Auramix 400 High Range Water Reducing PCE Admixture for High Strength Concrete",
+    "seoTitle": "Fosroc Auramix 400 High Strength PCE Admixture | Buy Online",
+    "seoDescription": "Buy Fosroc Auramix 400 advanced PCE superplasticiser for self-compacting concrete (SCC), precast elements & ultra-high-strength structural concrete.",
+    "seoKeywords": "Fosroc Auramix 400, high strength concrete PCE admixture, self compacting concrete admixture",
+    "description": "Fosroc Auramix 400 is a high-performance retarding PCE superplasticiser engineered for self-compacting concrete (SCC), high-strength M50–M80 structural pours, and heavy-duty bridge girders requiring extended workability and low water-cement ratios.",
+    "brand": "Fosroc",
+    "topCategory": "Industrial",
+    "subCategory": "Industrial Paint and Coatings",
+    "price": "₹ 4650.00",
+    "sizes": [
+      20,
+      200
+    ],
+    "sizePrices": {
+      "20": 4650,
+      "200": 42310
+    },
+    "unit": "L",
+    "properties": [
+      "Ultra-high water reduction for low w/c high-durability concrete",
+      "Engineered for self-compacting concrete (SCC) & M50+ grades",
+      "Outstanding early and 28-day compressive strength performance",
+      "Compatible with fly ash, GGBS, microsilica & blended cements"
+    ],
+    "popular": false,
+    "isAuthorised": true,
+    "rating": 4.9,
+    "reviews": 92,
+    "image": "https://dhawanassociates.co.in/wp-content/uploads/2026/07/da-prod-fosroc-auramix-400.jpg",
+    "slug": "fosroc-auramix-400-high-range-pce-superplasticiser"
+  },
+  {
+    "id": 10125,
+    "name": "Fosroc Cebex 100 Plasticising Expanding Grout Admixture for Post-Tensioning Ducts",
+    "seoTitle": "Fosroc Cebex 100 Expanding Grout Admixture | Rainbow Paints",
+    "seoDescription": "Buy Fosroc Cebex 100 expanding plasticising grout admixture (225g pouch) for cement grouting, post-tensioning cable ducts, rock bolts & pressure grouting.",
+    "seoKeywords": "Fosroc Cebex 100, Cebex 100 225g price, expanding grout admixture, PT duct grouting chemical",
+    "description": "Fosroc Cebex 100 is a ready-to-use powder admixture added to neat Portland cement grouts to impart gaseous expansion in the plastic state, compensating for shrinkage and settlement in post-tensioned bridge ducts, machine beds, and void grouting.",
+    "brand": "Fosroc",
+    "topCategory": "Industrial",
+    "subCategory": "Industrial Paint and Coatings",
+    "price": "₹ 85.00",
+    "sizes": [
+      0.225,
+      22.5
+    ],
+    "sizePrices": {
+      "0.225": 85,
+      "22.5": 7455
+    },
+    "unit": "kg",
+    "properties": [
+      "Positive gaseous expansion eliminates plastic shrinkage & settlement",
+      "One 225 g pouch doses directly per 50 kg bag of Portland cement",
+      "High fluidity allows easy low-pressure pumping in narrow PT ducts",
+      "Chloride-free & iron-free — zero staining or tendon corrosion"
+    ],
+    "popular": true,
+    "isAuthorised": true,
+    "rating": 4.9,
+    "reviews": 151,
+    "image": "https://dhawanassociates.co.in/wp-content/uploads/2026/07/da-prod-fosroc-cebex-100.jpg",
+    "slug": "fosroc-cebex-100-expanding-grout-admixture"
+  },
+  {
+    "id": 10126,
+    "name": "Fosroc Nitobond SBR Latex Polymer Bonding Agent & Waterproofing Mortar Modifier",
+    "seoTitle": "Fosroc Nitobond SBR Latex Bonding Agent | Best Price Coimbatore",
+    "seoDescription": "Buy genuine Fosroc Nitobond SBR Latex polymer bonding agent & mortar modifier for concrete repair, terrace screeds & bathroom waterproofing at wholesale rates.",
+    "seoKeywords": "Fosroc Nitobond SBR, Nitobond SBR Latex 20L price, SBR waterproofing bonding agent Coimbatore",
+    "description": "Fosroc Nitobond SBR (Latex) is a versatile modified styrene-butadiene rubber emulsion used as a high-strength bonding agent for old-to-new concrete, waterproof cementitious repair mortar modifier, and flexible waterproof slurry coat.",
+    "brand": "Fosroc",
+    "topCategory": "Home Paint",
+    "subCategory": "Waterproofing",
+    "price": "₹ 370.00",
+    "sizes": [
+      1,
+      5,
+      20
+    ],
+    "sizePrices": {
+      "1": 370,
+      "5": 1710,
+      "20": 6310
+    },
+    "unit": "L",
+    "properties": [
+      "High-bond SBR latex joins old concrete to fresh repair mortar",
+      "Dramatically improves flexural, tensile & waterproof properties of screed",
+      "Prevents shrinkage cracking in thin-section concrete repairs & plasters",
+      "Ideal for sunken toilet waterproofing, terrace screeds & spall repair"
+    ],
+    "popular": true,
+    "isAuthorised": true,
+    "rating": 4.9,
+    "reviews": 243,
+    "image": "https://5.imimg.com/data5/SELLER/Default/2025/8/535255049/DH/OH/XI/16494856/nitobond-sbr-latex-1000x1000.jpeg",
+    "slug": "fosroc-nitobond-sbr-latex-bonding-agent-waterproofing"
+  },
+  {
+    "id": 10127,
+    "name": "Fosroc Nitobond AR Acrylic Emulsion Concrete Bonding Agent & Cement Primer",
+    "seoTitle": "Fosroc Nitobond AR Acrylic Bonding Agent & Primer | Buy Online",
+    "seoDescription": "Shop Fosroc Nitobond AR single-component acrylic emulsion bonding agent & primer for Renderoc cementitious concrete repair mortars & plastering in Coimbatore.",
+    "seoKeywords": "Fosroc Nitobond AR, acrylic bonding agent concrete, Renderoc repair mortar primer Coimbatore",
+    "description": "Fosroc Nitobond AR is a single-component, ready-to-use acrylic emulsion bonding agent specifically formulated as a primer for Fosroc Renderoc repair mortars and as a cement modifier for durable interior and exterior repair plasters.",
+    "brand": "Fosroc",
+    "topCategory": "Home Paint",
+    "subCategory": "Primers",
+    "price": "₹ 365.00",
+    "sizes": [
+      1,
+      5,
+      20
+    ],
+    "sizePrices": {
+      "1": 365,
+      "5": 1680,
+      "20": 6220
+    },
+    "unit": "L",
+    "properties": [
+      "Recommended primer for Fosroc Renderoc cementitious repair mortars",
+      "Single-pack ready-to-use acrylic emulsion — just brush on",
+      "Provides strong structural adhesion with extended open time",
+      "UV-stable non-yellowing acrylic polymer for exterior masonry"
+    ],
+    "popular": false,
+    "isAuthorised": true,
+    "rating": 4.8,
+    "reviews": 97,
+    "image": "https://dhawanassociates.co.in/wp-content/uploads/2026/07/da-prod-fosroc-nitobond-ar.jpg",
+    "slug": "fosroc-nitobond-ar-acrylic-bonding-agent-primer"
+  },
+  {
+    "id": 10128,
+    "name": "Fosroc Nitobond EP Slow-Setting Epoxy Resin Structural Concrete Bonding Agent",
+    "seoTitle": "Fosroc Nitobond EP Epoxy Bonding Agent (Old to New Concrete)",
+    "seoDescription": "Buy Fosroc Nitobond EP 2-part solvent-free epoxy bonding agent for bonding fresh wet concrete to hardened old concrete with 6-hour open time. Wholesale price!",
+    "seoKeywords": "Fosroc Nitobond EP, Nitobond EP price, old to new concrete epoxy bonding agent Coimbatore",
+    "description": "Fosroc Nitobond EP is a two-component, solvent-free epoxy resin bonding agent designed to structurally bond fresh wet concrete or mortar to hardened existing concrete. Features an extended 6-hour overlay time and exceeds concrete tensile strength.",
+    "brand": "Fosroc",
+    "topCategory": "Industrial",
+    "subCategory": "Epoxy Paint",
+    "price": "₹ 1225.00",
+    "sizes": [
+      1,
+      4
+    ],
+    "sizePrices": {
+      "1": 1225,
+      "4": 4525
+    },
+    "unit": "L",
+    "properties": [
+      "Two-part solvent-free epoxy bonds fresh wet concrete to old concrete",
+      "Extended 6-hour open overlay time ideal for large structural pours",
+      "Achieves bond strength higher than the tensile strength of concrete",
+      "Moisture-tolerant & complies with ASTM C881 Type II Grade 2"
+    ],
+    "popular": true,
+    "isAuthorised": true,
+    "rating": 4.9,
+    "reviews": 168,
+    "image": "https://5.imimg.com/data5/SELLER/Default/2026/2/581779787/ZY/JY/RV/16494856/nitobond-ep-1000x1000.jpeg",
+    "slug": "fosroc-nitobond-ep-epoxy-concrete-bonding-agent"
+  },
+  {
+    "id": 10129,
+    "name": "Fosroc Nitozinc Primer Two-Component Zinc-Rich Epoxy Rebar Anti-Corrosion Primer",
+    "seoTitle": "Fosroc Nitozinc Primer Zinc-Rich Rebar Anti-Corrosion Primer",
+    "seoDescription": "Order Fosroc Nitozinc Primer two-pack zinc-rich epoxy anti-corrosion coating for exposed steel reinforcement bars during structural concrete repairs.",
+    "seoKeywords": "Fosroc Nitozinc Primer, zinc rich epoxy rebar primer, steel reinforcement anti corrosion coating",
+    "description": "Fosroc Nitozinc Primer is a two-component zinc-rich epoxy primer that actively protects exposed steel reinforcement bars against electrochemical corrosion in structural concrete rehabilitation prior to applying Renderoc repair mortars.",
+    "brand": "Fosroc",
+    "topCategory": "Home Paint",
+    "subCategory": "Primers",
+    "price": "₹ 2140.00",
+    "sizes": [
+      1,
+      4
+    ],
+    "sizePrices": {
+      "1": 2140,
+      "4": 7965
+    },
+    "unit": "L",
+    "properties": [
+      "Active sacrificial galvanic zinc protection halts rebar rusting",
+      "Fast-drying two-component epoxy compatible with all Renderoc mortars",
+      "Prevents incipient anode corrosion around repaired concrete zones",
+      "Essential primer for coastal & chloride-damaged RCC structures"
+    ],
+    "popular": false,
+    "isAuthorised": true,
+    "rating": 4.9,
+    "reviews": 88,
+    "image": "https://dhawanassociates.co.in/wp-content/uploads/2026/07/da-prod-fosroc-nitozinc-primer.jpg",
+    "slug": "fosroc-nitozinc-primer-zinc-rich-rebar-coating"
+  },
+  {
+    "id": 10130,
+    "name": "Fosroc Nitoprime 25 Two-Component Solvent-Free Epoxy Concrete Floor Primer",
+    "seoTitle": "Fosroc Nitoprime 25 Epoxy Floor Primer | Rainbow Paints",
+    "seoDescription": "Buy Fosroc Nitoprime 25 low-viscosity epoxy primer for Nitoflor industrial epoxy floor coatings, self-levelling screeds & Nitocote protective tank linings.",
+    "seoKeywords": "Fosroc Nitoprime 25, epoxy floor primer price, concrete primer for Nitoflor epoxy Coimbatore",
+    "description": "Fosroc Nitoprime 25 is a two-component, low-viscosity epoxy resin primer that deeply penetrates and seals porous concrete substrates, providing an impenetrable adhesion bridge for Nitoflor epoxy floorings and Nitocote protective coatings.",
+    "brand": "Fosroc",
+    "topCategory": "Industrial",
+    "subCategory": "Epoxy Paint",
+    "price": "₹ 4395.00",
+    "sizes": [
+      4,
+      20
+    ],
+    "sizePrices": {
+      "4": 4395,
+      "20": 20265
+    },
+    "unit": "L",
+    "properties": [
+      "Deep-penetrating epoxy sealer locks dust & primes porous concrete",
+      "Maximizes bond strength of Nitoflor FC140, FC150 & SL2050 floors",
+      "Minimizes pinholing and air outgassing in self-levelling toppings",
+      "Easy brush, squeegee, or short-pile roller application"
+    ],
+    "popular": false,
+    "isAuthorised": true,
+    "rating": 4.8,
+    "reviews": 79,
+    "image": "https://dhawanassociates.co.in/wp-content/uploads/2026/07/da-prod-fosroc-nitoprime-25.jpg",
+    "slug": "fosroc-nitoprime-25-epoxy-concrete-floor-primer"
+  },
+  {
+    "id": 10131,
+    "name": "Fosroc Nitoprime 31 High-Penetration Epoxy Primer for Dense & Damp Concrete",
+    "seoTitle": "Fosroc Nitoprime 31 Moisture Tolerant Epoxy Primer | Buy Online",
+    "seoDescription": "Shop Fosroc Nitoprime 31 moisture-tolerant two-pack epoxy resin primer for heavy-duty industrial concrete floors, epoxy screeds & chemical tank coatings.",
+    "seoKeywords": "Fosroc Nitoprime 31, moisture tolerant epoxy primer, industrial floor primer Coimbatore",
+    "description": "Fosroc Nitoprime 31 is a specialist two-component epoxy resin primer designed for high-build industrial floors and slightly damp concrete substrates where maximum interfacial adhesion under heavy forklift and thermal loads is critical.",
+    "brand": "Fosroc",
+    "topCategory": "Industrial",
+    "subCategory": "Epoxy Paint",
+    "price": "₹ 4905.00",
+    "sizes": [
+      4
+    ],
+    "sizePrices": {
+      "4": 4905
+    },
+    "unit": "L",
+    "properties": [
+      "High-adhesion epoxy primer for dense & slightly damp concrete floors",
+      "Ideal under Nitoflor TF5000 heavy-duty trowelled epoxy screeds",
+      "Resistant to industrial oils, alkalis & thermal cycling",
+      "Low-odour two-component formula ensures clean factory application"
+    ],
+    "popular": false,
+    "isAuthorised": true,
+    "rating": 4.8,
+    "reviews": 46,
+    "image": "https://dhawanassociates.co.in/wp-content/uploads/2026/07/da-prod-fosroc-nitoprime-31.jpg",
+    "slug": "fosroc-nitoprime-31-epoxy-primer-industrial-floors"
+  },
+  {
+    "id": 10132,
+    "name": "Fosroc Galvafroid Single-Pack Cold Galvanising Zinc-Rich Steel Protective Coating",
+    "seoTitle": "Fosroc Galvafroid Cold Galvanising Zinc Coating | Buy Online",
+    "seoDescription": "Buy Fosroc Galvafroid cold-galvanising zinc-rich protective paint for structural steel, welded joints, damaged galvanised surfaces & coastal iron structures.",
+    "seoKeywords": "Fosroc Galvafroid, cold galvanising zinc paint, anti rust structural steel primer Coimbatore",
+    "description": "Fosroc Galvafroid is a cold-applied zinc-rich paint containing over 92% metallic zinc in the dry film, providing true galvanic cathodic rust protection equivalent to hot-dip galvanising for structural steelwork, weld seams, and coastal metal structures.",
+    "brand": "Fosroc",
+    "topCategory": "Industrial",
+    "subCategory": "Industrial Paint and Coatings",
+    "price": "₹ 2410.00",
+    "sizes": [
+      1,
+      4
+    ],
+    "sizePrices": {
+      "1": 2410,
+      "4": 9110
+    },
+    "unit": "L",
+    "properties": [
+      "Over 92% pure metallic zinc in dry film gives true cathodic protection",
+      "Repairs damaged hot-dip galvanising & protects fresh weld seams",
+      "Touch-dry in 30 minutes for rapid fabrication yard turnaround",
+      "Stops sub-film rust creep even if the coating is mechanically scratched"
+    ],
+    "popular": false,
+    "isAuthorised": true,
+    "rating": 4.9,
+    "reviews": 67,
+    "image": "https://dhawanassociates.co.in/wp-content/uploads/2026/07/da-prod-fosroc-galvafroid.jpg",
+    "slug": "fosroc-galvafroid-cold-galvanising-zinc-coating"
+  },
+  {
+    "id": 10133,
+    "name": "Fosroc Conbextra GP2 High-Strength Non-Shrink Cementitious Precision Grout",
+    "seoTitle": "Fosroc Conbextra GP2 Non-Shrink Grout 25kg | Best Price",
+    "seoDescription": "Buy genuine Fosroc Conbextra GP2 free-flow high-strength non-shrink precision grout (25kg bag) for machine baseplates, columns & bridge bearings in Coimbatore.",
+    "seoKeywords": "Fosroc Conbextra GP2, Conbextra GP2 25kg price, non shrink cementitious grout Coimbatore",
+    "description": "Fosroc Conbextra GP2 is India’s benchmark high-strength, free-flow, non-shrink cementitious precision grout (65 MPa compressive strength) used under heavy machinery baseplates, steel stanchions, crane rails, and precast concrete joints.",
+    "brand": "Fosroc",
+    "topCategory": "Industrial",
+    "subCategory": "Industrial Paint and Coatings",
+    "price": "₹ 650.00",
+    "sizes": [
+      25
+    ],
+    "sizePrices": {
+      "25": 650
+    },
+    "unit": "kg",
+    "properties": [
+      "High early & ultimate compressive strength exceeding 65 MPa at 28 days",
+      "Dual gaseous expansion compensates for shrinkage in plastic state",
+      "Free-flow consistency fills intricate voids from 10 mm to 100 mm gap",
+      "Chloride-free & iron-free formula eliminates rust staining"
+    ],
+    "popular": true,
+    "isAuthorised": true,
+    "rating": 4.9,
+    "reviews": 265,
+    "image": "https://5.imimg.com/data5/SELLER/Default/2025/8/535250719/FB/EK/VR/16494856/fosroc-conbextra-gp2-1000x1000.jpeg",
+    "slug": "fosroc-conbextra-gp2-non-shrink-precision-grout"
+  },
+  {
+    "id": 10134,
+    "name": "Fosroc Conbextra GP1 General Purpose Non-Shrink Cementitious Free-Flow Grout",
+    "seoTitle": "Fosroc Conbextra GP1 Non-Shrink Cement Grout 25kg | Buy Online",
+    "seoDescription": "Order Fosroc Conbextra GP1 general-purpose non-shrink cementitious grout (25kg) for anchor pockets, column bases, precast panels & void filling in Coimbatore.",
+    "seoKeywords": "Fosroc Conbextra GP1, Conbextra GP1 25kg price, general purpose non shrink grout Coimbatore",
+    "description": "Fosroc Conbextra GP1 is a pre-packed, ready-to-use general-purpose non-shrink cementitious grout offering controlled positive expansion and 50+ MPa compressive strength for stanchion baseplates, anchor bolt pockets, and precast cavity filling.",
+    "brand": "Fosroc",
+    "topCategory": "Industrial",
+    "subCategory": "Industrial Paint and Coatings",
+    "price": "₹ 550.00",
+    "sizes": [
+      25
+    ],
+    "sizePrices": {
+      "25": 550
+    },
+    "unit": "kg",
+    "properties": [
+      "Economical general-purpose non-shrink precision cement grout",
+      "Achieves over 50 MPa 28-day compressive strength with zero bleed",
+      "Ready to use on site — simply mix with measured clean water",
+      "Ideal for baseplates, precast joints & anchor pockets (10–75 mm)"
+    ],
+    "popular": false,
+    "isAuthorised": true,
+    "rating": 4.8,
+    "reviews": 114,
+    "image": "https://dhawanassociates.co.in/wp-content/uploads/2026/07/da-prod-fosroc-conbextra-gp1.jpg",
+    "slug": "fosroc-conbextra-gp1-general-purpose-non-shrink-grout"
+  },
+  {
+    "id": 10135,
+    "name": "Fosroc Conbextra HF High-Flow Non-Shrink Precision Grout for Narrow Gaps",
+    "seoTitle": "Fosroc Conbextra HF High-Flow Non-Shrink Grout 25kg | Buy",
+    "seoDescription": "Buy Fosroc Conbextra HF high-flow non-shrink cementitious grout for long-pour machine baseplates, bridge bearings & narrow 10mm clearances at wholesale price.",
+    "seoKeywords": "Fosroc Conbextra HF, high flow non shrink grout, bridge bearing grout Coimbatore",
+    "description": "Fosroc Conbextra HF is a high-flow, non-shrink cementitious precision grout engineered for long pour distances and narrow clearances under turbines, compressors, bridge bearings, and heavy industrial baseplates without segregation.",
+    "brand": "Fosroc",
+    "topCategory": "Industrial",
+    "subCategory": "Industrial Paint and Coatings",
+    "price": "₹ 880.00",
+    "sizes": [
+      25
+    ],
+    "sizePrices": {
+      "25": 880
+    },
+    "unit": "kg",
+    "properties": [
+      "Ultra-high fluidity flows long distances under complex baseplates",
+      "High early strength (>28 MPa in 24 hrs) & >70 MPa at 28 days",
+      "Dual expansion system guarantees full bearing area contact",
+      "Zero metallic iron content prevents rust expansion and staining"
+    ],
+    "popular": false,
+    "isAuthorised": true,
+    "rating": 4.9,
+    "reviews": 78,
+    "image": "https://dhawanassociates.co.in/wp-content/uploads/2026/07/da-prod-fosroc-conbextra-hf.jpg",
+    "slug": "fosroc-conbextra-hf-high-flow-non-shrink-grout"
+  },
+  {
+    "id": 10136,
+    "name": "Fosroc Conbextra UW Anti-Washout Underwater Non-Shrink Cementitious Grout",
+    "seoTitle": "Fosroc Conbextra UW Underwater Non-Shrink Grout 25kg | Buy",
+    "seoDescription": "Shop Fosroc Conbextra UW anti-washout non-shrink cementitious grout for marine piles, underwater bridge piers, tidal zones & submerged foundation repairs.",
+    "seoKeywords": "Fosroc Conbextra UW, underwater non shrink grout, marine pile repair grout Coimbatore",
+    "description": "Fosroc Conbextra UW is a specialist underwater non-shrink cementitious grout formulated with anti-washout polymers so it can be pumped directly into submerged marine structures, bridge piers, and tidal foundation cavities without losing strength.",
+    "brand": "Fosroc",
+    "topCategory": "Industrial",
+    "subCategory": "Industrial Paint and Coatings",
+    "price": "₹ 2270.00",
+    "sizes": [
+      25
+    ],
+    "sizePrices": {
+      "25": 2270
+    },
+    "unit": "kg",
+    "properties": [
+      "Specially formulated anti-washout grout displaces water cleanly",
+      "Achieves high compressive strength even when placed underwater",
+      "Non-shrink positive expansion locks tightly around marine piles",
+      "Resists seawater sulphate & chloride attack in tidal environments"
+    ],
+    "popular": false,
+    "isAuthorised": true,
+    "rating": 4.8,
+    "reviews": 42,
+    "image": "https://dhawanassociates.co.in/wp-content/uploads/2026/07/da-prod-fosroc-conbextra-uw.jpg",
+    "slug": "fosroc-conbextra-uw-underwater-non-shrink-grout"
+  },
+  {
+    "id": 10137,
+    "name": "Fosroc Conbextra EP10 Low-Viscosity High-Strength Epoxy Resin Precision Grout",
+    "seoTitle": "Fosroc Conbextra EP10 Epoxy Precision Grout | Rainbow Paints",
+    "seoDescription": "Buy Fosroc Conbextra EP10 solvent-free low-viscosity epoxy resin grout for dynamic machinery, crane rails, anchor bolts & narrow 0.25mm–10mm structural gaps.",
+    "seoKeywords": "Fosroc Conbextra EP10, epoxy resin grout price, dynamic machinery baseplate grout Coimbatore",
+    "description": "Fosroc Conbextra EP10 is a two-component, solvent-free low-viscosity epoxy resin grout delivering rapid 90+ MPa compressive strength and extreme dynamic vibration resistance for crane rails, reciprocating compressors, and high-load anchor bolts.",
+    "brand": "Fosroc",
+    "topCategory": "Industrial",
+    "subCategory": "Epoxy Paint",
+    "price": "₹ 2445.00",
+    "sizes": [
+      1.5,
+      6
+    ],
+    "sizePrices": {
+      "6": 9240,
+      "1.5": 2445
+    },
+    "unit": "L",
+    "properties": [
+      "Ultra-high 90+ MPa compressive strength resists heavy dynamic loads",
+      "Low viscosity effortlessly penetrates tight 0.25 mm to 10 mm gaps",
+      "Rapid strength gain enables fast machinery commissioning",
+      "Impervious to industrial oils, lubricants, acids & aggressive alkalis"
+    ],
+    "popular": false,
+    "isAuthorised": true,
+    "rating": 4.9,
+    "reviews": 86,
+    "image": "https://dhawanassociates.co.in/wp-content/uploads/2026/07/da-prod-fosroc-conbextra-ep10.jpg",
+    "slug": "fosroc-conbextra-ep10-low-viscosity-epoxy-grout"
+  },
+  {
+    "id": 10138,
+    "name": "Fosroc Conbextra HES Rapid Early-Strength Non-Shrink Cementitious Grout",
+    "seoTitle": "Fosroc Conbextra HES Rapid Strength Non-Shrink Grout 25kg",
+    "seoDescription": "Order Fosroc Conbextra HES rapid early-strength non-shrink grout (25kg) for fast-track highway bearings, runway repairs & urgent industrial machinery grouting.",
+    "seoKeywords": "Fosroc Conbextra HES, rapid hardening non shrink grout, fast track baseplate grout",
+    "description": "Fosroc Conbextra HES is a rapid early-strength non-shrink cementitious precision grout formulated for time-critical installations where machinery or traffic loads must be restored within hours of grouting.",
+    "brand": "Fosroc",
+    "topCategory": "Industrial",
+    "subCategory": "Industrial Paint and Coatings",
+    "price": "₹ 1375.00",
+    "sizes": [
+      25
+    ],
+    "sizePrices": {
+      "25": 1375
+    },
+    "unit": "kg",
+    "properties": [
+      "Ultra-rapid early strength gain allows quick return to service",
+      "Non-shrink free-flow consistency fills precision baseplate voids",
+      "High 28-day strength with excellent vibration & impact resistance",
+      "Pre-blended factory quality — only add measured clean water"
+    ],
+    "popular": false,
+    "isAuthorised": true,
+    "rating": 4.8,
+    "reviews": 53,
+    "image": "https://dhawanassociates.co.in/wp-content/uploads/2026/07/da-prod-fosroc-conbextra-hes.jpg",
+    "slug": "fosroc-conbextra-hes-rapid-strength-non-shrink-grout"
+  },
+  {
+    "id": 10139,
+    "name": "Fosroc Lokfix E77 Heavy-Duty Pure Epoxy Chemical Rebar & Stud Anchor Cartridge",
+    "seoTitle": "Fosroc Lokfix E77 Pure Epoxy Chemical Anchor 585ml | Buy",
+    "seoDescription": "Buy Fosroc Lokfix E77 heavy-duty pure epoxy chemical anchor cartridge for post-installed rebar dowels, cracked concrete & seismic structural anchoring.",
+    "seoKeywords": "Fosroc Lokfix E77, Lokfix E55S epoxy rebar anchor, chemical anchor bolt resin Coimbatore",
+    "description": "Fosroc Lokfix E77 is a high-performance, two-component pure epoxy anchoring resin supplied in coaxial cartridges for heavy structural rebar dowelling, threaded anchor rods, and diamond-cored holes in cracked and uncracked concrete.",
+    "brand": "Fosroc",
+    "topCategory": "Industrial",
+    "subCategory": "Epoxy Paint",
+    "price": "₹ 1760.00",
+    "sizes": [
+      0.6
+    ],
+    "sizePrices": {
+      "0.6": 1760
+    },
+    "unit": "L",
+    "properties": [
+      "Pure epoxy resin certified for heavy structural rebar & stud anchoring",
+      "Zero shrinkage allows close edge distances & deep embedment",
+      "Suitable for dry, damp & flooded concrete drill holes",
+      "Dispenses cleanly with standard dual-cartridge applicator gun"
+    ],
+    "popular": true,
+    "isAuthorised": true,
+    "rating": 4.9,
+    "reviews": 132,
+    "image": "https://dhawanassociates.co.in/wp-content/uploads/2026/07/da-prod-fosroc-lokfix-e77.jpg",
+    "slug": "fosroc-lokfix-e77-pure-epoxy-chemical-rebar-anchor"
+  },
+  {
+    "id": 10140,
+    "name": "Fosroc Lokfix S/FS Fast-Setting Polyester Resin Chemical Anchoring Grout",
+    "seoTitle": "Fosroc Lokfix S/FS Fast-Setting Polyester Anchor Grout | Buy",
+    "seoDescription": "Shop Fosroc Lokfix S/FS two-component polyester resin anchoring grout for rapid installation of starter bars, railings, crash barriers & machinery bolts.",
+    "seoKeywords": "Fosroc Lokfix S, Fosroc Lokfix FS, polyester resin anchor grout, rebar fixing chemical Coimbatore",
+    "description": "Fosroc Lokfix S / FS is a high-strength, two-component polyester resin anchoring grout that cures rapidly to lock steel bolts, starter bars, safety railings, and heavy fixtures permanently into concrete, rock, and solid brickwork.",
+    "brand": "Fosroc",
+    "topCategory": "Industrial",
+    "subCategory": "Industrial Paint and Coatings",
+    "price": "₹ 525.00",
+    "sizes": [
+      0.5,
+      2.5
+    ],
+    "sizePrices": {
+      "0.5": 525,
+      "2.5": 2270
+    },
+    "unit": "L",
+    "properties": [
+      "Rapid curing achieves full anchor load capacity within hours",
+      "Vibration-resistant & corrosion-proof encapsulation of steel bolts",
+      "High pull-out strength in concrete, rock & masonry substrates",
+      "Available in Pourable (P) and Thixotropic (S) grades for walls/ceilings"
+    ],
+    "popular": true,
+    "isAuthorised": true,
+    "rating": 4.8,
+    "reviews": 149,
+    "image": "https://dhawanassociates.co.in/wp-content/uploads/2026/07/da-prod-fosroc-lokfix-s-fs.jpg",
+    "slug": "fosroc-lokfix-s-fs-polyester-resin-anchor-grout"
+  },
+  {
+    "id": 10141,
+    "name": "Fosroc Lokfix P Pourable High-Strength Polyester Resin Bolt Anchoring Grout",
+    "seoTitle": "Fosroc Lokfix P Pourable Polyester Anchor Grout | Coimbatore",
+    "seoDescription": "Buy Fosroc Lokfix P pourable polyester resin chemical grout for vertical downward anchor bolts, baseplate hold-down bolts & machinery foundations.",
+    "seoKeywords": "Fosroc Lokfix P, pourable polyester anchor grout, machine bolt fixing resin Coimbatore",
+    "description": "Fosroc Lokfix P is a free-flowing pourable grade of two-component polyester resin grout specifically designed for vertical downward anchor bolt pockets, industrial hold-down bolts, and rapid rebar grouting.",
+    "brand": "Fosroc",
+    "topCategory": "Industrial",
+    "subCategory": "Industrial Paint and Coatings",
+    "price": "₹ 505.00",
+    "sizes": [
+      0.5,
+      2.5
+    ],
+    "sizePrices": {
+      "0.5": 505,
+      "2.5": 2190
+    },
+    "unit": "L",
+    "properties": [
+      "Free-flowing pourable grade fills vertical bolt pockets effortlessly",
+      "Rapid load-bearing cure minimizes industrial shutdown time",
+      "Impervious to moisture, groundwater & corrosive site chemicals",
+      "Pre-proportioned resin & catalyst pack eliminates mixing errors"
+    ],
+    "popular": false,
+    "isAuthorised": true,
+    "rating": 4.8,
+    "reviews": 83,
+    "image": "https://dhawanassociates.co.in/wp-content/uploads/2026/07/da-prod-fosroc-lokfix.jpg",
+    "slug": "fosroc-lokfix-p-pourable-polyester-anchor-grout"
+  },
+  {
+    "id": 10142,
+    "name": "Fosroc Renderoc RG Free-Flowing Shrinkage-Compensated Structural Micro-Concrete",
+    "seoTitle": "Fosroc Renderoc RG Structural Micro-Concrete 25kg | Buy Online",
+    "seoDescription": "Buy genuine Fosroc Renderoc RG free-flowing shrinkage-compensated micro-concrete (25kg) for RCC column jacketing, beam rehabilitation & honeycombed concrete.",
+    "seoKeywords": "Fosroc Renderoc RG, Renderoc RG 25kg price, micro concrete column jacketing Coimbatore",
+    "description": "Fosroc Renderoc RG is a pre-bagged, dual shrinkage-compensated, free-flowing micro-concrete requiring only clean water on site. Engineered for large-volume structural repairs, RCC column jacketing, soffit rebuilding, and congested rebar zones.",
+    "brand": "Fosroc",
+    "topCategory": "Industrial",
+    "subCategory": "Industrial Paint and Coatings",
+    "price": "₹ 760.00",
+    "sizes": [
+      25
+    ],
+    "sizePrices": {
+      "25": 760
+    },
+    "unit": "kg",
+    "properties": [
+      "Free-flowing micro-concrete fills congested rebar without vibration",
+      "Dual expansion compensates for shrinkage in plastic & hardened states",
+      "High structural compressive strength (>50 MPa) & low permeability",
+      "Ideal for RCC column jacketing, beam repairs & bridge piers"
+    ],
+    "popular": true,
+    "isAuthorised": true,
+    "rating": 4.9,
+    "reviews": 218,
+    "image": "https://dhawanassociates.co.in/wp-content/uploads/2026/07/da-prod-fosroc-renderoc-rg.jpg",
+    "slug": "fosroc-renderoc-rg-structural-micro-concrete"
+  },
+  {
+    "id": 10143,
+    "name": "Fosroc Renderoc HS High-Strength Polymer Modified Structural Repair Mortar",
+    "seoTitle": "Fosroc Renderoc HS Structural Concrete Repair Mortar 25kg",
+    "seoDescription": "Order Fosroc Renderoc HS high-strength polymer-modified cementitious concrete repair mortar (25kg) for overhead beams, columns, slabs & marine concrete.",
+    "seoKeywords": "Fosroc Renderoc HS, Renderoc HS Xtra 25kg price, polymer modified repair mortar Coimbatore",
+    "description": "Fosroc Renderoc HS is a single-component, fibre-reinforced, polymer-modified structural repair mortar offering high compressive strength (>55 MPa), low permeability, and excellent overhead build for distressed RCC columns, beams, and coastal structures.",
+    "brand": "Fosroc",
+    "topCategory": "Industrial",
+    "subCategory": "Industrial Paint and Coatings",
+    "price": "₹ 1505.00",
+    "sizes": [
+      25
+    ],
+    "sizePrices": {
+      "25": 1505
+    },
+    "unit": "kg",
+    "properties": [
+      "High-strength (>55 MPa) polymer-modified structural repair mortar",
+      "Fibre-reinforced low-sag formula for vertical & overhead repairs",
+      "Extremely low permeability blocks CO2 & chloride-induced rebar rust",
+      "Pre-bagged ready-to-mix quality — just add clean water"
+    ],
+    "popular": false,
+    "isAuthorised": true,
+    "rating": 4.9,
+    "reviews": 105,
+    "image": "https://dhawanassociates.co.in/wp-content/uploads/2026/07/da-prod-fosroc-renderoc-hs.jpg",
+    "slug": "fosroc-renderoc-hs-structural-concrete-repair-mortar"
+  },
+  {
+    "id": 10144,
+    "name": "Fosroc Renderoc HB High-Build Lightweight Overhead Concrete Repair Mortar",
+    "seoTitle": "Fosroc Renderoc HB High-Build Overhead Repair Mortar 25kg",
+    "seoDescription": "Buy Fosroc Renderoc HB lightweight high-build cementitious repair mortar for thick overhead ceiling slabs, vertical walls & spalled concrete without formwork.",
+    "seoKeywords": "Fosroc Renderoc HB, overhead concrete repair mortar, spalled ceiling repair compound Coimbatore",
+    "description": "Fosroc Renderoc HB is a lightweight, polymer-modified, high-build repair mortar that can be hand-applied up to 75 mm vertically and 50 mm overhead in a single pass without sagging or formwork—ideal for ceiling soffits and spalled balconies.",
+    "brand": "Fosroc",
+    "topCategory": "Home Paint",
+    "subCategory": "Waterproofing",
+    "price": "₹ 1810.00",
+    "sizes": [
+      25
+    ],
+    "sizePrices": {
+      "25": 1810
+    },
+    "unit": "kg",
+    "properties": [
+      "Lightweight high-build formula applies up to 50 mm overhead without sag",
+      "Shrinkage-compensated polymer-modified mortar prevents debonding",
+      "Low alkaline permeability protects repaired reinforcement steel",
+      "Eliminates expensive shuttering for ceiling & facade spall repairs"
+    ],
+    "popular": false,
+    "isAuthorised": true,
+    "rating": 4.8,
+    "reviews": 84,
+    "image": "https://dhawanassociates.co.in/wp-content/uploads/2026/07/da-prod-fosroc-renderoc-hb.jpg",
+    "slug": "fosroc-renderoc-hb-high-build-overhead-repair-mortar"
+  },
+  {
+    "id": 10145,
+    "name": "Fosroc Renderoc S2 Fibre-Reinforced Structural Concrete Reinstatement Mortar",
+    "seoTitle": "Fosroc Renderoc S2 Polymer Modified Repair Mortar 25kg | Buy",
+    "seoDescription": "Shop Fosroc Renderoc S2 shrinkage-compensated fibre-reinforced polymer modified repair mortar (25kg) for RCC columns, beams, water tanks & chajjas.",
+    "seoKeywords": "Fosroc Renderoc S2, Renderoc S2 25kg price, polymer modified repair mortar Coimbatore",
+    "description": "Fosroc Renderoc S2 is a widely specified, single-component polymer-modified cementitious reinstatement mortar reinforced with synthetic fibres. Delivers strong structural bonding, high abrasion resistance, and low shrinkage for general RCC repair.",
+    "brand": "Fosroc",
+    "topCategory": "Home Paint",
+    "subCategory": "Waterproofing",
+    "price": "₹ 1095.00",
+    "sizes": [
+      25
+    ],
+    "sizePrices": {
+      "25": 1095
+    },
+    "unit": "kg",
+    "properties": [
+      "Polymer-modified & fibre-reinforced for crack-free RCC reinstatement",
+      "Applies easily up to 40 mm vertical and 25 mm overhead per layer",
+      "Low water permeability resists dampness and carbonation attack",
+      "Ideal for damaged columns, balconies, chajjas & industrial slabs"
+    ],
+    "popular": true,
+    "isAuthorised": true,
+    "rating": 4.9,
+    "reviews": 172,
+    "image": "https://5.imimg.com/data5/SELLER/Default/2025/2/486846454/WH/UT/EC/16494856/renderoc-s2-concrete-reinstatement-mortar-1000x1000.jpg",
+    "slug": "fosroc-renderoc-s2-concrete-reinstatement-mortar"
+  },
+  {
+    "id": 10146,
+    "name": "Fosroc Renderoc FC Polymer-Modified Cementitious Fairing Coat & Surface Leveller",
+    "seoTitle": "Fosroc Renderoc FC Cementitious Fairing Coat 25kg | Buy Online",
+    "seoDescription": "Buy Fosroc Renderoc FC polymer-modified fairing coat (25kg) to fill blowholes, honeycombing & surface imperfections up to 3mm before Dekguard protective paint.",
+    "seoKeywords": "Fosroc Renderoc FC, cementitious fairing coat, concrete blowhole filler Coimbatore",
+    "description": "Fosroc Renderoc FC is a fine-grade, polymer-modified cementitious fairing coat engineered to level concrete surfaces and fill blowholes, pinholes, and shuttering marks from feather-edge up to 3 mm prior to decorative or anti-carbonation coatings.",
+    "brand": "Fosroc",
+    "topCategory": "Home Paint",
+    "subCategory": "Primers",
+    "price": "₹ 1465.00",
+    "sizes": [
+      25
+    ],
+    "sizePrices": {
+      "25": 1465
+    },
+    "unit": "kg",
+    "properties": [
+      "Fills concrete blowholes & honeycombing from feather-edge to 3 mm",
+      "Creates a smooth, pinhole-free base for Dekguard & exterior paints",
+      "Excellent adhesion to concrete with zero priming required",
+      "Resists weather exposure, mild thermal shock & shrinkage cracking"
+    ],
+    "popular": false,
+    "isAuthorised": true,
+    "rating": 4.8,
+    "reviews": 69,
+    "image": "https://dhawanassociates.co.in/wp-content/uploads/2026/07/da-prod-fosroc-renderoc-fc.jpg",
+    "slug": "fosroc-renderoc-fc-cementitious-fairing-coat"
+  },
+  {
+    "id": 10147,
+    "name": "Fosroc Renderoc Plug Rapid-Setting Water-Stopping Cementitious Leak Plug Mortar",
+    "seoTitle": "Fosroc Renderoc Plug Rapid Water-Stop Mortar | Coimbatore",
+    "seoDescription": "Buy Fosroc Renderoc Plug rapid-setting waterproofing mortar to stop active running water leaks in basements, sumps, water tanks & tunnels within 1–2 minutes.",
+    "seoKeywords": "Fosroc Renderoc Plug, active water leak plug mortar, rapid setting waterproof cement Coimbatore",
+    "description": "Fosroc Renderoc Plug is an ultra-rapid-setting hydraulic cementitious powder that sets within 1 to 2 minutes even under flowing water pressure, instantly plugging active leaks and gushing cracks in basements, underground sumps, and water tanks.",
+    "brand": "Fosroc",
+    "topCategory": "Home Paint",
+    "subCategory": "Waterproofing",
+    "price": "₹ 185.00",
+    "sizes": [
+      1,
+      5,
+      25
+    ],
+    "sizePrices": {
+      "1": 185,
+      "5": 790,
+      "25": 3160
+    },
+    "unit": "kg",
+    "properties": [
+      "Stops active running water leaks in just 1 to 2 minutes",
+      "Expands slightly on setting to form a tight permanent watertight plug",
+      "Chloride-free & safe for potable water tanks and basements",
+      "Just hand-mix with clean water and press firmly into active leak"
+    ],
+    "popular": true,
+    "isAuthorised": true,
+    "rating": 4.9,
+    "reviews": 194,
+    "image": "https://dhawanassociates.co.in/wp-content/uploads/2026/07/da-prod-fosroc-renderoc-plug.jpg",
+    "slug": "fosroc-renderoc-plug-rapid-water-stopping-mortar"
+  },
+  {
+    "id": 10148,
+    "name": "Fosroc Renderoc GP General Purpose Polymer-Modified Concrete Patching Mortar",
+    "seoTitle": "Fosroc Renderoc GP General Concrete Repair Mortar 25kg | Buy",
+    "seoDescription": "Order Fosroc Renderoc GP economical polymer-modified cementitious repair mortar (25kg) for general masonry patching, plaster repair & concrete edges.",
+    "seoKeywords": "Fosroc Renderoc GP, general purpose concrete repair mortar, masonry patching compound",
+    "description": "Fosroc Renderoc GP is a cost-effective, ready-to-use polymer-modified cementitious repair mortar formulated for everyday concrete and masonry patching, honeycombing repairs, and smoothing damaged edges on residential and commercial sites.",
+    "brand": "Fosroc",
+    "topCategory": "Home Paint",
+    "subCategory": "Waterproofing",
+    "price": "₹ 840.00",
+    "sizes": [
+      25
+    ],
+    "sizePrices": {
+      "25": 840
+    },
+    "unit": "kg",
+    "properties": [
+      "Economical ready-to-use polymer-modified patching mortar",
+      "Low shrinkage & strong adhesion to concrete and brickwork",
+      "Smooth trowelable consistency ideal for corners, edges & pockets",
+      "Single-component factory blend ensures uniform site strength"
+    ],
+    "popular": false,
+    "isAuthorised": true,
+    "rating": 4.7,
+    "reviews": 71,
+    "image": "https://dhawanassociates.co.in/wp-content/uploads/2026/07/da-prod-fosroc-renderoc-gp.jpg",
+    "slug": "fosroc-renderoc-gp-general-concrete-repair-mortar"
+  },
+  {
+    "id": 10149,
+    "name": "Fosroc Nitomortar S Heavy-Duty Three-Component Epoxy Resin Structural Repair Mortar",
+    "seoTitle": "Fosroc Nitomortar S Heavy-Duty Epoxy Repair Mortar | Buy Online",
+    "seoDescription": "Buy Fosroc Nitomortar S high-strength 3-part epoxy repair mortar for industrial floor nosings, expansion joint arrises & chemical-exposed concrete.",
+    "seoKeywords": "Fosroc Nitomortar S, epoxy concrete repair mortar, industrial floor joint repair Coimbatore",
+    "description": "Fosroc Nitomortar S is a dense, abrasion- and chemical-resistant three-component epoxy resin mortar achieving >65 MPa compressive strength for repairing broken warehouse floor joints, stair nosings, crane plinths, and acid-eroded concrete.",
+    "brand": "Fosroc",
+    "topCategory": "Industrial",
+    "subCategory": "Epoxy Paint",
+    "price": "₹ 2525.00",
+    "sizes": [
+      5,
+      20
+    ],
+    "sizePrices": {
+      "5": 2525,
+      "20": 9495
+    },
+    "unit": "kg",
+    "properties": [
+      "High early & ultimate compressive strength (>65 MPa) under heavy traffic",
+      "Impervious to industrial oils, solvents, acids & aggressive salts",
+      "High abrasion & impact resistance for warehouse floor joint arrises",
+      "Zero shrinkage cure ensures a permanent monolithic structural bond"
+    ],
+    "popular": false,
+    "isAuthorised": true,
+    "rating": 4.9,
+    "reviews": 66,
+    "image": "https://dhawanassociates.co.in/wp-content/uploads/2026/07/da-prod-fosroc-nitomortar-s.jpg",
+    "slug": "fosroc-nitomortar-s-epoxy-structural-repair-mortar"
+  },
+  {
+    "id": 10150,
+    "name": "Fosroc Patchroc GP Rapid-Hardening High-Strength Concrete Floor & Road Patch Mortar",
+    "seoTitle": "Fosroc Patchroc GP Rapid Concrete Floor Patch Mortar 25kg",
+    "seoDescription": "Shop Fosroc Patchroc GP rapid-hardening cementitious floor & road repair mortar (25kg). Accepts foot & forklift traffic within 2–4 hours. Buy online!",
+    "seoKeywords": "Fosroc Patchroc GP, rapid concrete floor repair mortar, industrial warehouse pothole patch",
+    "description": "Fosroc Patchroc GP is a fast-setting, high-strength cementitious floor and pavement patching mortar that allows rapid repair of potholes, spalled warehouse slabs, loading bays, and concrete roads with minimal operational downtime.",
+    "brand": "Fosroc",
+    "topCategory": "Industrial",
+    "subCategory": "Industrial Paint and Coatings",
+    "price": "₹ 1505.00",
+    "sizes": [
+      25
+    ],
+    "sizePrices": {
+      "25": 1505
+    },
+    "unit": "kg",
+    "properties": [
+      "Rapid strength gain accepts foot & vehicular traffic within hours",
+      "High abrasion resistance for factory floors, docks & concrete roads",
+      "Shrinkage-compensated formula bonds tightly from 10 mm to 50 mm",
+      "Chloride-free pre-packed dry mortar — just add clean water"
+    ],
+    "popular": false,
+    "isAuthorised": true,
+    "rating": 4.8,
+    "reviews": 59,
+    "image": "https://dhawanassociates.co.in/wp-content/uploads/2026/07/da-prod-fosroc-patchroc-gp.jpg",
+    "slug": "fosroc-patchroc-gp-rapid-concrete-floor-patch-mortar"
+  },
+  {
+    "id": 10151,
+    "name": "Fosroc Nitotile GP Standard Cementitious Ceramic Floor & Wall Tile Adhesive",
+    "seoTitle": "Fosroc Nitotile GP Ceramic Tile Adhesive 20kg | Best Price",
+    "seoDescription": "Buy Fosroc Nitotile GP polymer-modified ceramic tile adhesive (20kg bag) for interior floor & wall ceramic tiles. Ready-to-mix, non-slip & strong bond.",
+    "seoKeywords": "Fosroc Nitotile GP, Nitotile GP 20kg price, ceramic tile adhesive Coimbatore",
+    "description": "Fosroc Nitotile GP is a high-quality, polymer-modified cementitious tile adhesive (IS 15477 Type 1) engineered for fixing interior ceramic floor and wall tiles over concrete and cement plaster with zero tile soaking required.",
+    "brand": "Fosroc",
+    "topCategory": "Home Paint",
+    "subCategory": "Tile Adhesives",
+    "price": "₹ 505.00",
+    "sizes": [
+      20
+    ],
+    "sizePrices": {
+      "20": 505
+    },
+    "unit": "kg",
+    "properties": [
+      "IS 15477 Type 1 polymer-modified adhesive for ceramic floor & wall tiles",
+      "Eliminates pre-soaking of tiles & prevents hollow tile sound",
+      "Non-slip thixotropic paste with extended open working time",
+      "Ready-to-use dry grey powder — just mix with clean water"
+    ],
+    "popular": true,
+    "isAuthorised": true,
+    "rating": 4.8,
+    "reviews": 162,
+    "image": "https://dhawanassociates.co.in/wp-content/uploads/2026/07/da-prod-fosroc-nitotile-gp.jpg",
+    "slug": "fosroc-nitotile-gp-ceramic-tile-adhesive"
+  },
+  {
+    "id": 10152,
+    "name": "Fosroc Nitotile GPX High Polymer Modified Vitrified & Interior Wall Tile Adhesive",
+    "seoTitle": "Fosroc Nitotile GPX Vitrified Tile Adhesive 20kg | Coimbatore",
+    "seoDescription": "Shop Fosroc Nitotile GPX high-polymer modified vitrified & ceramic tile adhesive (20kg) for wall cladding, bathroom wet areas & tile-on-tile fixing.",
+    "seoKeywords": "Fosroc Nitotile GPX, Nitotile GPX 20kg price, vitrified tile adhesive Coimbatore",
+    "description": "Fosroc Nitotile GPX is a superior polymer-modified cementitious adhesive (IS 15477 Type 2) specially formulated for fixing low-porosity vitrified tiles, porcelain tiles, and glass mosaics on interior walls, floors, and bathroom wet areas.",
+    "brand": "Fosroc",
+    "topCategory": "Home Paint",
+    "subCategory": "Tile Adhesives",
+    "price": "₹ 715.00",
+    "sizes": [
+      20
+    ],
+    "sizePrices": {
+      "20": 715
+    },
+    "unit": "kg",
+    "properties": [
+      "IS 15477 Type 2 high-bond adhesive for vitrified & porcelain tiles",
+      "Zero vertical slip formula secures large wall tiles cleanly",
+      "Water-resistant bond ideal for bathrooms, kitchens & wet zones",
+      "Suitable for tile-on-tile renovation over sound existing floors"
+    ],
+    "popular": true,
+    "isAuthorised": true,
+    "rating": 4.9,
+    "reviews": 184,
+    "image": "https://dhawanassociates.co.in/wp-content/uploads/2026/07/da-prod-fosroc-nitotile-gpx.jpg",
+    "slug": "fosroc-nitotile-gpx-vitrified-tile-adhesive"
+  },
+  {
+    "id": 10153,
+    "name": "Fosroc Nitotile GTA Heavy-Duty Granite, Marble & Large Format Stone Tile Adhesive",
+    "seoTitle": "Fosroc Nitotile GTA Granite & Stone Tile Adhesive 20kg | Buy",
+    "seoDescription": "Buy Fosroc Nitotile GTA high-strength flexible adhesive (20kg) for heavy granite, natural marble, large-format vitrified slabs & exterior facade cladding.",
+    "seoKeywords": "Fosroc Nitotile GTA, granite marble tile adhesive 20kg, heavy stone adhesive Coimbatore",
+    "description": "Fosroc Nitotile GTA is a heavy-duty, highly polymer-modified flexible adhesive (IS 15477 Type 3) crafted for permanent fixing of heavy granite, natural marble, large-format vitrified slabs, and external facade stone cladding.",
+    "brand": "Fosroc",
+    "topCategory": "Home Paint",
+    "subCategory": "Tile Adhesives",
+    "price": "₹ 945.00",
+    "sizes": [
+      20
+    ],
+    "sizePrices": {
+      "20": 945
+    },
+    "unit": "kg",
+    "properties": [
+      "IS 15477 Type 3 high-strength adhesive for granite, marble & heavy stone",
+      "Superior sag resistance holds heavy vertical cladding stones firmly",
+      "Accommodates thermal expansion on exterior walls & sunlit terraces",
+      "High tensile adhesion prevents hollowing under heavy foot traffic"
+    ],
+    "popular": true,
+    "isAuthorised": true,
+    "rating": 4.9,
+    "reviews": 147,
+    "image": "https://5.imimg.com/data5/SELLER/Default/2023/7/324482096/HL/KR/BV/16494856/fosroc-nitotile-gta-tile-adhesive-500x500.webp",
+    "slug": "fosroc-nitotile-gta-granite-marble-stone-adhesive"
+  },
+  {
+    "id": 10154,
+    "name": "Fosroc Nitotile MPA Multipurpose Polymer-Modified Tile & Submerged Pool Adhesive",
+    "seoTitle": "Fosroc Nitotile MPA Multipurpose & Pool Tile Adhesive 20kg",
+    "seoDescription": "Order Fosroc Nitotile MPA high-polymer multipurpose tile adhesive (20kg) for swimming pools, submerged water bodies, large vitrified tiles & tile-on-tile.",
+    "seoKeywords": "Fosroc Nitotile MPA, swimming pool tile adhesive, waterproof tile fixing mortar Coimbatore",
+    "description": "Fosroc Nitotile MPA is a premium multipurpose, water-resistant polymer-modified adhesive ideal for permanently fixing vitrified tiles, glass mosaic tiles, and stone in submerged swimming pools, spas, and heavy-duty commercial floors.",
+    "brand": "Fosroc",
+    "topCategory": "Home Paint",
+    "subCategory": "Tile Adhesives",
+    "price": "₹ 865.00",
+    "sizes": [
+      20
+    ],
+    "sizePrices": {
+      "20": 865
+    },
+    "unit": "kg",
+    "properties": [
+      "Submerged water-resistant bond ideal for swimming pools & spas",
+      "High shear strength for tile-on-tile renovations & commercial floors",
+      "Non-shrink polymer formula prevents efflorescence & tile popping",
+      "Extended open time ensures easy tile alignment on large areas"
+    ],
+    "popular": false,
+    "isAuthorised": true,
+    "rating": 4.8,
+    "reviews": 93,
+    "image": "https://dhawanassociates.co.in/wp-content/uploads/2026/07/da-prod-fosroc-nitotile-xs.jpg",
+    "slug": "fosroc-nitotile-mpa-multipurpose-pool-tile-adhesive"
+  },
+  {
+    "id": 10155,
+    "name": "Fosroc Nitotile Grout Water-Resistant Polymer-Modified Cementitious Tile Joint Grout",
+    "seoTitle": "Fosroc Nitotile Grout Polymer Tile Joint Filler | Buy Online",
+    "seoDescription": "Buy Fosroc Nitotile Grout non-shrink polymer-modified cementitious tile joint grout (1kg / 10kg) for bathroom, kitchen & floor tile joints up to 6mm wide.",
+    "seoKeywords": "Fosroc Nitotile Grout, tile joint filler powder, waterproof bathroom tile grout Coimbatore",
+    "description": "Fosroc Nitotile Grout is a fine, non-shrink, water-resistant cementitious tile joint filler formulated to seal ceramic, vitrified, and stone tile joints up to 6 mm wide without cracking, powdering, or fungal staining.",
+    "brand": "Fosroc",
+    "topCategory": "Home Paint",
+    "subCategory": "Tile Adhesives",
+    "price": "₹ 145.00",
+    "sizes": [
+      1,
+      10
+    ],
+    "sizePrices": {
+      "1": 145,
+      "10": 1250
+    },
+    "unit": "kg",
+    "properties": [
+      "Non-shrink, crack-free tile joint grout for 1 mm to 6 mm widths",
+      "Water-repellent & anti-fungal finish ideal for wet bathrooms",
+      "Smooth fine texture wipes clean easily without scratching glaze",
+      "Available in White, Ivory, Grey & designer architectural shades"
+    ],
+    "popular": false,
+    "isAuthorised": true,
+    "rating": 4.8,
+    "reviews": 118,
+    "image": "https://dhawanassociates.co.in/wp-content/uploads/2026/07/da-prod-fosroc-nitotile-grout.jpg",
+    "slug": "fosroc-nitotile-grout-cementitious-tile-joint-filler"
+  },
+  {
+    "id": 10156,
+    "name": "Fosroc Nitotile EPW Grout Water-Washable Stain-Free Epoxy Tile Joint Grout",
+    "seoTitle": "Fosroc Nitotile EPW Water-Washable Epoxy Tile Grout | Buy",
+    "seoDescription": "Shop Fosroc Nitotile EPW Grout 3-component stain-free, waterproof, anti-bacterial epoxy tile grout for bathrooms, kitchens, hospitals & swimming pools.",
+    "seoKeywords": "Fosroc Nitotile EPW Grout, epoxy tile grout 1kg 5kg price, stain free waterproof grout Coimbatore",
+    "description": "Fosroc Nitotile EPW Grout is a three-component, water-washable, 100% waterproof and stain-proof epoxy tile joint grout engineered for residential bathrooms, modular kitchens, hospitals, commercial kitchens, and swimming pools.",
+    "brand": "Fosroc",
+    "topCategory": "Home Paint",
+    "subCategory": "Tile Adhesives",
+    "price": "₹ 715.00",
+    "sizes": [
+      1,
+      5
+    ],
+    "sizePrices": {
+      "1": 715,
+      "5": 3250
+    },
+    "unit": "kg",
+    "properties": [
+      "100% waterproof, stain-free & anti-bacterial epoxy tile joint filler",
+      "Easy water-washable cleanup leaves zero haze on vitrified tiles",
+      "Resists bathroom cleaners, cooking oils, mild acids & black mould",
+      "Permanent colour stability with high mechanical abrasion strength"
+    ],
+    "popular": true,
+    "isAuthorised": true,
+    "rating": 4.9,
+    "reviews": 176,
+    "image": "https://dhawanassociates.co.in/wp-content/uploads/2026/07/da-prod-fosroc-nitotile-epw-grout.jpg",
+    "slug": "fosroc-nitotile-epw-water-washable-epoxy-tile-grout"
+  },
+  {
+    "id": 10157,
+    "name": "Fosroc Nitotile Epoxy Grout Industrial Chemical-Resistant Tile Jointing Grout",
+    "seoTitle": "Fosroc Nitotile Epoxy Grout Chemical Resistant Tile Grout",
+    "seoDescription": "Order Fosroc Nitotile Epoxy Grout heavy-duty chemical-resistant epoxy tile grout for dairies, pharma plants, battery rooms, food factories & labs.",
+    "seoKeywords": "Fosroc Nitotile Epoxy Grout, chemical resistant industrial tile grout, acid proof tile grout",
+    "description": "Fosroc Nitotile Epoxy Grout is an industrial-grade, solvent-free epoxy resin tile jointing grout delivering exceptional resistance against organic acids, alkalis, hot washdowns, and heavy chemical spills in food factories, dairies, and laboratories.",
+    "brand": "Fosroc",
+    "topCategory": "Industrial",
+    "subCategory": "Epoxy Paint",
+    "price": "₹ 4015.00",
+    "sizes": [
+      5
+    ],
+    "sizePrices": {
+      "5": 4015
+    },
+    "unit": "kg",
+    "properties": [
+      "Heavy-duty resistance to acids, alkalis, fats & industrial solvents",
+      "Impervious hygienic surface inhibits bacterial & fungal growth",
+      "Withstands high-pressure hot water washdowns in food & pharma units",
+      "High compressive and flexural strength prevents joint cracking"
+    ],
+    "popular": false,
+    "isAuthorised": true,
+    "rating": 4.9,
+    "reviews": 64,
+    "image": "https://dhawanassociates.co.in/wp-content/uploads/2026/07/da-prod-fosroc-nitotile-epoxy-grout.jpg",
+    "slug": "fosroc-nitotile-epoxy-grout-industrial-chemical-resistant"
+  },
+  {
+    "id": 10158,
+    "name": "Fosroc Thioflex 600 Two-Part Heavy-Duty Polysulphide Expansion Joint Sealant",
+    "seoTitle": "Fosroc Thioflex 600 Polysulphide Expansion Joint Sealant | Buy",
+    "seoDescription": "Buy Fosroc Thioflex 600 two-part polysulphide expansion joint sealant (4L) for concrete roads, basements, water tanks, bridges & terrace expansion joints.",
+    "seoKeywords": "Fosroc Thioflex 600, Thioflex 600 4L price, polysulphide expansion joint sealant Coimbatore",
+    "description": "Fosroc Thioflex 600 is a world-renowned, two-part polysulphide elastomeric joint sealant engineered for high-movement structural expansion joints in concrete buildings, terraces, water-retaining structures, basements, and highways.",
+    "brand": "Fosroc",
+    "topCategory": "Home Paint",
+    "subCategory": "Waterproofing",
+    "price": "₹ 3120.00",
+    "sizes": [
+      4
+    ],
+    "sizePrices": {
+      "4": 3120
+    },
+    "unit": "L",
+    "properties": [
+      "Accommodates ±25% continuous cyclic expansion joint movement",
+      "Forms a tough, rubber-like waterproof seal resisting UV & fuels",
+      "Available in Gun Grade (vertical) and Pouring Grade (horizontal)",
+      "Complies with BS 4254 & IS 12118 for structural expansion joints"
+    ],
+    "popular": true,
+    "isAuthorised": true,
+    "rating": 4.9,
+    "reviews": 164,
+    "image": "https://dhawanassociates.co.in/wp-content/uploads/2026/07/da-prod-fosroc-thioflex-600.png",
+    "slug": "fosroc-thioflex-600-polysulphide-expansion-joint-sealant"
+  },
+  {
+    "id": 10159,
+    "name": "Fosroc Nitoseal PU40 Single-Component Polyurethane Elastomeric Joint Sealant",
+    "seoTitle": "Fosroc Nitoseal PU40 Polyurethane Joint Sealant 600ml | Buy",
+    "seoDescription": "Shop Fosroc Nitoseal PU40 single-component polyurethane elastomeric joint sealant (600ml sausage) for precast panels, facade joints & concrete floors.",
+    "seoKeywords": "Fosroc Nitoseal PU40, Nitoseal PU40 600ml price, polyurethane construction sealant Coimbatore",
+    "description": "Fosroc Nitoseal PU40 is a ready-to-use, moisture-curing polyurethane elastomeric joint sealant delivering ±25% movement accommodation, excellent tear resistance, and paintability for precast wall panels, perimeter frames, and saw-cut floor joints.",
+    "brand": "Fosroc",
+    "topCategory": "Home Paint",
+    "subCategory": "Waterproofing",
+    "price": "₹ 585.00",
+    "sizes": [
+      0.6
+    ],
+    "sizePrices": {
+      "0.6": 585
+    },
+    "unit": "L",
+    "properties": [
+      "Ready-to-use 600 ml sausage requires zero on-site mixing",
+      "High elastic recovery accommodates ±25% thermal joint movement",
+      "Non-sag formulation adheres cleanly to concrete, brick, metal & glass",
+      "UV-resistant, weatherproof & over-paintable with exterior emulsions"
+    ],
+    "popular": true,
+    "isAuthorised": true,
+    "rating": 4.9,
+    "reviews": 158,
+    "image": "https://dhawanassociates.co.in/wp-content/uploads/2026/07/da-prod-fosroc-nitoseal-pu40.jpg",
+    "slug": "fosroc-nitoseal-pu40-polyurethane-joint-sealant"
+  },
+  {
+    "id": 10160,
+    "name": "Fosroc Nitoseal MS600 Immersion-Grade MS Polymer Elastomeric Joint Sealant",
+    "seoTitle": "Fosroc Nitoseal MS600 MS Polymer Waterproof Joint Sealant",
+    "seoDescription": "Buy Fosroc Nitoseal MS600 isocyanate-free MS polymer sealant (600ml) for potable water tanks, swimming pools, basements & damp concrete joints.",
+    "seoKeywords": "Fosroc Nitoseal MS600, MS polymer waterproof sealant, swimming pool joint sealant Coimbatore",
+    "description": "Fosroc Nitoseal MS600 is an advanced, isocyanate-free, single-component MS polymer elastomeric sealant formulated for permanent water-immersion joints in drinking water reservoirs, swimming pools, sewage plants, and damp facade joints.",
+    "brand": "Fosroc",
+    "topCategory": "Home Paint",
+    "subCategory": "Waterproofing",
+    "price": "₹ 790.00",
+    "sizes": [
+      0.6
+    ],
+    "sizePrices": {
+      "0.6": 790
+    },
+    "unit": "L",
+    "properties": [
+      "Continuous water-immersion grade for water tanks & swimming pools",
+      "Zero bubble formation even on damp substrates in humid climates",
+      "Isocyanate-free, solvent-free & eco-friendly low-VOC formula",
+      "High UV stability & ±25% elastomeric movement capability"
+    ],
+    "popular": false,
+    "isAuthorised": true,
+    "rating": 4.9,
+    "reviews": 74,
+    "image": "https://dhawanassociates.co.in/wp-content/uploads/2026/07/da-prod-fosroc-nitoseal-ms600.jpg",
+    "slug": "fosroc-nitoseal-ms600-ms-polymer-waterproof-sealant"
+  },
+  {
+    "id": 10161,
+    "name": "Fosroc Colpor 200PF Pitch-Free Jet-Fuel & Oil Resistant Pavement Joint Sealant",
+    "seoTitle": "Fosroc Colpor 200PF Fuel-Resistant Pavement Joint Sealant",
+    "seoDescription": "Order Fosroc Colpor 200PF pitch-free polyurethane fuel- and oil-resistant cold-pour sealant (5L) for airport aprons, petrol stations & factory floors.",
+    "seoKeywords": "Fosroc Colpor 200PF, fuel resistant joint sealant, petrol bunk concrete joint sealant",
+    "description": "Fosroc Colpor 200PF is a cold-applied, pitch-free two-part polyurethane elastomer designed to seal horizontal concrete pavement joints exposed to petrol, diesel, aviation jet fuel, hydraulic oils, and heavy vehicular traffic.",
+    "brand": "Fosroc",
+    "topCategory": "Industrial",
+    "subCategory": "Industrial Paint and Coatings",
+    "price": "₹ 4650.00",
+    "sizes": [
+      5
+    ],
+    "sizePrices": {
+      "5": 4650
+    },
+    "unit": "L",
+    "properties": [
+      "Resistant to petrol, diesel, aviation fuel & industrial hydraulic oils",
+      "Cold-applied self-levelling pour fills pavement joints rapidly",
+      "Pitch-free, non-toxic elastomer with ±25% movement capacity",
+      "Ideal for fuel stations, airport runways, workshops & loading docks"
+    ],
+    "popular": false,
+    "isAuthorised": true,
+    "rating": 4.8,
+    "reviews": 41,
+    "image": "https://dhawanassociates.co.in/wp-content/uploads/2026/07/da-prod-fosroc-colpor-200pf.jpg",
+    "slug": "fosroc-colpor-200pf-fuel-resistant-pavement-sealant"
+  },
+  {
+    "id": 10162,
+    "name": "Fosroc Nitofill LV Ultra-Low-Viscosity Epoxy Structural Crack Injection Resin",
+    "seoTitle": "Fosroc Nitofill LV Epoxy Structural Crack Injection Resin | Buy",
+    "seoDescription": "Buy Fosroc Nitofill LV ultra-low-viscosity two-part epoxy resin (1L) for high-pressure structural injection of hairline concrete cracks (0.1mm–10mm).",
+    "seoKeywords": "Fosroc Nitofill LV, epoxy crack injection resin, structural concrete crack grouting Coimbatore",
+    "description": "Fosroc Nitofill LV is an ultra-low-viscosity, two-component solvent-free epoxy resin engineered for pressure injection into fine structural cracks (0.1 mm to 10 mm) in RCC slabs, beams, columns, and bridges to restore monolithic structural integrity.",
+    "brand": "Fosroc",
+    "topCategory": "Industrial",
+    "subCategory": "Epoxy Paint",
+    "price": "₹ 1885.00",
+    "sizes": [
+      1
+    ],
+    "sizePrices": {
+      "1": 1885
+    },
+    "unit": "L",
+    "properties": [
+      "Ultra-low viscosity penetrates hairline cracks down to 0.1 mm",
+      "Restores monolithic structural strength (>80 MPa compressive)",
+      "Zero-shrinkage solvent-free cure bonds permanently inside dry/damp cracks",
+      "Blocks water ingress and stops rebar corrosion inside concrete"
+    ],
+    "popular": false,
+    "isAuthorised": true,
+    "rating": 4.9,
+    "reviews": 88,
+    "image": "https://dhawanassociates.co.in/wp-content/uploads/2026/07/da-prod-fosroc-nitofill-lv.jpg",
+    "slug": "fosroc-nitofill-lv-epoxy-crack-injection-resin"
+  },
+  {
+    "id": 10163,
+    "name": "Fosroc Nitoflor FC140 Two-Component Gloss Industrial Epoxy Floor Coating",
+    "seoTitle": "Fosroc Nitoflor FC140 Industrial Epoxy Floor Coating | Buy",
+    "seoDescription": "Buy Fosroc Nitoflor FC140 hard-wearing gloss epoxy resin floor coating (4L) for factories, warehouses, workshops, parking decks & cleanrooms in Coimbatore.",
+    "seoKeywords": "Fosroc Nitoflor FC140, Nitoflor FC140 4L price, industrial epoxy floor paint Coimbatore",
+    "description": "Fosroc Nitoflor FC140 is a two-component, high-gloss epoxy resin floor coating engineered to deliver a dust-free, oil-proof, easily cleaned protective floor finish for light-to-medium duty warehouses, workshops, auto garages, and production units.",
+    "brand": "Fosroc",
+    "topCategory": "Industrial",
+    "subCategory": "Epoxy Paint",
+    "price": "₹ 3630.00",
+    "sizes": [
+      4,
+      20
+    ],
+    "sizePrices": {
+      "4": 3630,
+      "20": 17075
+    },
+    "unit": "L",
+    "properties": [
+      "Hard-wearing glossy epoxy floor finish resists oils, fuel & abrasion",
+      "Eliminates concrete floor dusting in warehouses & workshops",
+      "Hygienic seamless surface cleans effortlessly with industrial scrubbers",
+      "Available in Industrial Grey, Green, Terracotta & safety shades"
+    ],
+    "popular": true,
+    "isAuthorised": true,
+    "rating": 4.9,
+    "reviews": 138,
+    "image": "https://dhawanassociates.co.in/wp-content/uploads/2026/07/da-prod-fosroc-nitoflor-fc140.jpg",
+    "slug": "fosroc-nitoflor-fc140-industrial-epoxy-floor-coating"
+  },
+  {
+    "id": 10164,
+    "name": "Fosroc Nitoflor FC150 Solvent-Free High-Build Heavy-Duty Epoxy Floor Coating",
+    "seoTitle": "Fosroc Nitoflor FC150 Solvent-Free High-Build Epoxy Floor",
+    "seoDescription": "Shop Fosroc Nitoflor FC150 solvent-free high-build epoxy floor coating (200–400 micron) for pharma plants, food factories, auto plants & heavy warehouses.",
+    "seoKeywords": "Fosroc Nitoflor FC150, solvent free high build epoxy floor coating, industrial epoxy Coimbatore",
+    "description": "Fosroc Nitoflor FC150 is a 100%-solids, solvent-free high-build epoxy resin floor coating applied at 200–400 microns DFT. Delivers superior chemical, abrasion, and forklift wear resistance in pharmaceutical, food processing, and engineering facilities.",
+    "brand": "Fosroc",
+    "topCategory": "Industrial",
+    "subCategory": "Epoxy Paint",
+    "price": "₹ 4650.00",
+    "sizes": [
+      4.5,
+      20
+    ],
+    "sizePrices": {
+      "20": 19625,
+      "4.5": 4650
+    },
+    "unit": "L",
+    "properties": [
+      "100% solids solvent-free high-build epoxy (200–400 micron DFT)",
+      "Low odour formula safe for enclosed food, pharma & cleanroom floors",
+      "Withstands heavy forklift traffic, oils, alkalis & mild acids",
+      "Seamless hygienic finish with optional anti-slip aggregate broadcast"
+    ],
+    "popular": true,
+    "isAuthorised": true,
+    "rating": 4.9,
+    "reviews": 121,
+    "image": "https://dhawanassociates.co.in/wp-content/uploads/2026/07/da-prod-fosroc-nitoflor-fc150.jpg",
+    "slug": "fosroc-nitoflor-fc150-solvent-free-high-build-epoxy"
+  },
+  {
+    "id": 10165,
+    "name": "Fosroc Nitoflor SL2050 Self-Levelling Seamless Industrial Epoxy Floor Topping",
+    "seoTitle": "Fosroc Nitoflor SL2050 Self-Levelling Epoxy Floor Topping",
+    "seoDescription": "Order Fosroc Nitoflor SL2050 2mm self-levelling seamless epoxy resin floor topping for pharmaceutical cleanrooms, electronics factories, hospitals & labs.",
+    "seoKeywords": "Fosroc Nitoflor SL2050, self levelling epoxy flooring 2mm, cleanroom epoxy floor Coimbatore",
+    "description": "Fosroc Nitoflor SL2050 is a three-component, solvent-free self-levelling epoxy floor topping applied at 1.5–2.0 mm thickness to produce a mirror-smooth, jointless, anti-bacterial, high-strength floor for cleanrooms, hospitals, and precision manufacturing plants.",
+    "brand": "Fosroc",
+    "topCategory": "Industrial",
+    "subCategory": "Epoxy Paint",
+    "price": "₹ 15040.00",
+    "sizes": [
+      15
+    ],
+    "sizePrices": {
+      "15": 15040
+    },
+    "unit": "L",
+    "properties": [
+      "Seamless mirror-smooth 2 mm self-levelling industrial epoxy topping",
+      "Ultra-hygienic, dust-free & impervious to chemicals and bacteria",
+      "High compressive (>60 MPa) & abrasion resistance for heavy rolling loads",
+      "Ideal for pharma cleanrooms, electronics assembly, labs & hospitals"
+    ],
+    "popular": false,
+    "isAuthorised": true,
+    "rating": 4.9,
+    "reviews": 87,
+    "image": "https://dhawanassociates.co.in/wp-content/uploads/2026/07/da-prod-fosroc-nitoflor-sl2050.jpg",
+    "slug": "fosroc-nitoflor-sl2050-self-levelling-epoxy-floor"
+  },
+  {
+    "id": 10166,
+    "name": "Fosroc Nitoflor Hardtop Non-Metallic Dry-Shake Abrasion-Resistant Floor Hardener",
+    "seoTitle": "Fosroc Nitoflor Hardtop Non-Metallic Floor Hardener 25kg",
+    "seoDescription": "Buy Fosroc Nitoflor Hardtop non-metallic dry-shake concrete floor hardener (25kg) for industrial warehouses, logistics hubs, factories & parking slabs.",
+    "seoKeywords": "Fosroc Nitoflor Hardtop, Nitoflor Hardtop 25kg price, concrete floor hardener Coimbatore",
+    "description": "Fosroc Nitoflor Hardtop is a pre-blended, non-metallic quartz-aggregate dry-shake floor hardener broadcast onto freshly laid wet concrete slabs and power-trowelled to create an ultra-dense, dust-free, non-rusting industrial floor surface.",
+    "brand": "Fosroc",
+    "topCategory": "Industrial",
+    "subCategory": "Industrial Paint and Coatings",
+    "price": "₹ 565.00",
+    "sizes": [
+      25
+    ],
+    "sizePrices": {
+      "25": 565
+    },
+    "unit": "kg",
+    "properties": [
+      "Increases concrete floor abrasion resistance by over 200%",
+      "Non-metallic graded aggregates never rust in wet or coastal areas",
+      "Monolithically bonds into wet concrete during power-trowelling",
+      "Ideal for warehouses, textile mills, factories & basement parking"
+    ],
+    "popular": true,
+    "isAuthorised": true,
+    "rating": 4.9,
+    "reviews": 154,
+    "image": "https://dhawanassociates.co.in/wp-content/uploads/2026/07/da-prod-fosroc-nitoflor-hardtop.jpg",
+    "slug": "fosroc-nitoflor-hardtop-non-metallic-floor-hardener"
+  },
+  {
+    "id": 10167,
+    "name": "Fosroc Nitoflor Lithurin Silicate Liquid Concrete Floor Hardener & Dustproofer",
+    "seoTitle": "Fosroc Nitoflor Lithurin Concrete Floor Densifier | Buy Online",
+    "seoDescription": "Shop Fosroc Nitoflor Lithurin penetrating liquid silicate floor hardener & dustproofer (20L) to densify & seal existing industrial concrete warehouse floors.",
+    "seoKeywords": "Fosroc Nitoflor Lithurin, concrete floor densifier liquid, warehouse dustproofer Coimbatore",
+    "description": "Fosroc Nitoflor Lithurin is a penetrating silicate liquid concrete densifier and dustproofer that chemically reacts with free lime inside cured concrete slabs to harden the surface, stop concrete dusting, and boost oil and abrasion resistance.",
+    "brand": "Fosroc",
+    "topCategory": "Industrial",
+    "subCategory": "Industrial Paint and Coatings",
+    "price": "₹ 4905.00",
+    "sizes": [
+      20
+    ],
+    "sizePrices": {
+      "20": 4905
+    },
+    "unit": "L",
+    "properties": [
+      "Chemically densifies cured concrete floors & permanently stops dusting",
+      "No surface peeling or flaking — penetrates deep into concrete pores",
+      "Easy mop or spray application on new or existing warehouse floors",
+      "Improves surface sheen and resistance to forklift tyre marks"
+    ],
+    "popular": false,
+    "isAuthorised": true,
+    "rating": 4.8,
+    "reviews": 68,
+    "image": "https://dhawanassociates.co.in/wp-content/uploads/2026/07/da-prod-fosroc-nitoflor-lithurin.jpg",
+    "slug": "fosroc-nitoflor-lithurin-concrete-floor-densifier"
+  },
+  {
+    "id": 10168,
+    "name": "Fosroc Nitocote EP405 Food-Grade Solvent-Free Epoxy Potable Water Tank Coating",
+    "seoTitle": "Fosroc Nitocote EP405 Food-Grade Epoxy Tank Coating | Buy",
+    "seoDescription": "Buy Fosroc Nitocote EP405 solvent-free food-grade epoxy protective coating for drinking water tanks, RO plants, grain silos, breweries & sewage tanks.",
+    "seoKeywords": "Fosroc Nitocote EP405, food grade epoxy water tank coating, potable water epoxy paint Coimbatore",
+    "description": "Fosroc Nitocote EP405 is a high-build, solvent-free two-component epoxy protective lining certified safe for potable drinking water and food contact. Provides a glossy, hygienic, chemical-resistant barrier inside concrete and steel water tanks.",
+    "brand": "Fosroc",
+    "topCategory": "Industrial",
+    "subCategory": "Epoxy Paint",
+    "price": "₹ 5070.00",
+    "sizes": [
+      4
+    ],
+    "sizePrices": {
+      "4": 5070
+    },
+    "unit": "L",
+    "properties": [
+      "Certified non-toxic & safe for potable drinking water & food contact",
+      "Solvent-free high-build epoxy safe for enclosed tank application",
+      "Glossy white hygienic finish inhibits algae & bacterial growth",
+      "Resists aggressive water chemicals, mild acids & sewage gases"
+    ],
+    "popular": false,
+    "isAuthorised": true,
+    "rating": 4.9,
+    "reviews": 95,
+    "image": "https://dhawanassociates.co.in/wp-content/uploads/2026/07/da-prod-fosroc-nitocote-ep405.jpg",
+    "slug": "fosroc-nitocote-ep405-food-grade-epoxy-tank-coating"
+  },
+  {
+    "id": 10169,
+    "name": "Fosroc Dekguard S Anti-Carbonation Elastomeric Exterior Concrete Protective Coating",
+    "seoTitle": "Fosroc Dekguard S Anti-Carbonation Concrete Coating | Buy",
+    "seoDescription": "Shop Fosroc Dekguard S high-performance aliphatic acrylate anti-carbonation coating (20L) to shield bridges, flyovers & coastal buildings from CO2 & chlorides.",
+    "seoKeywords": "Fosroc Dekguard S, anti carbonation coating price, bridge concrete protective paint Coimbatore",
+    "description": "Fosroc Dekguard S is an aliphatic acrylate, breathable anti-carbonation protective coating engineered to stop carbon dioxide, chloride ions, and rainwater ingress into structural concrete bridges, flyovers, chimneys, and coastal buildings.",
+    "brand": "Fosroc",
+    "topCategory": "Home Paint",
+    "subCategory": "Exterior Paint",
+    "price": "₹ 11025.00",
+    "sizes": [
+      20
+    ],
+    "sizePrices": {
+      "20": 11025
+    },
+    "unit": "L",
+    "properties": [
+      "Superior CO2 diffusion barrier prevents reinforcement carbonation",
+      "Allows internal concrete moisture vapour to breathe out freely",
+      "Exceptional UV & dirt-pickup resistance for 10+ years durability",
+      "Specified for bridges, flyovers, stadiums & coastal concrete facades"
+    ],
+    "popular": false,
+    "isAuthorised": true,
+    "rating": 4.9,
+    "reviews": 77,
+    "image": "https://dhawanassociates.co.in/wp-content/uploads/2026/07/da-prod-fosroc-dekguard-s.jpg",
+    "slug": "fosroc-dekguard-s-anti-carbonation-concrete-coating"
+  },
+  {
+    "id": 10170,
+    "name": "Fosroc Reebol Emulsion Water-Based Shuttering Mould Release Agent for Concrete",
+    "seoTitle": "Fosroc Reebol Emulsion Shuttering Oil Release Agent | Buy",
+    "seoDescription": "Buy Fosroc Reebol Emulsion concentrated shuttering mould release agent (20L / 200L) for stain-free fair-faced concrete & easy plywood/steel formwork stripping.",
+    "seoKeywords": "Fosroc Reebol Emulsion, Reebol shuttering oil 20L price, concrete mould release agent Coimbatore",
+    "description": "Fosroc Reebol Emulsion is a water-dilutable chemical shuttering release agent that reacts gently with concrete alkalis to form a non-staining slip barrier, ensuring effortless plywood or steel formwork stripping and blowhole-free architectural concrete.",
+    "brand": "Fosroc",
+    "topCategory": "Industrial",
+    "subCategory": "Industrial Paint and Coatings",
+    "price": "₹ 3760.00",
+    "sizes": [
+      20,
+      200
+    ],
+    "sizePrices": {
+      "20": 3760,
+      "200": 33770
+    },
+    "unit": "L",
+    "properties": [
+      "Concentrate dilutes 1:5 with water for ultra-economical coverage",
+      "Produces stain-free, blowhole-free fair-faced concrete finishes",
+      "Extends life of plywood & steel shuttering and prevents rusting",
+      "Leaves zero oily residue — fully safe for subsequent plaster or paint"
+    ],
+    "popular": true,
+    "isAuthorised": true,
+    "rating": 4.8,
+    "reviews": 134,
+    "image": "https://dhawanassociates.co.in/wp-content/uploads/2026/07/da-prod-fosroc-reebol-emulsion.jpg",
+    "slug": "fosroc-reebol-emulsion-shuttering-mould-release-agent"
+  },
+  {
+    "id": 10171,
+    "name": "Fosroc Concure WB Water-Based Wax Emulsion Concrete Curing Compound",
+    "seoTitle": "Fosroc Concure WB Water-Based Concrete Curing Compound | Buy",
+    "seoDescription": "Order Fosroc Concure WB spray-applied water-based concrete curing compound (20L / 200L) to eliminate water ponding & prevent plastic shrinkage cracks.",
+    "seoKeywords": "Fosroc Concure WB, concrete curing compound 20L price, highway slab curing chemical Coimbatore",
+    "description": "Fosroc Concure WB is a ready-to-use water-based wax emulsion curing compound sprayed onto freshly cast concrete slabs, concrete roads, bridge decks, and columns to lock in hydration moisture and achieve maximum concrete strength without water ponding.",
+    "brand": "Fosroc",
+    "topCategory": "Industrial",
+    "subCategory": "Industrial Paint and Coatings",
+    "price": "₹ 3120.00",
+    "sizes": [
+      20,
+      200
+    ],
+    "sizePrices": {
+      "20": 3120,
+      "200": 27780
+    },
+    "unit": "L",
+    "properties": [
+      "Forms a moisture-retaining film with >75% curing efficiency (ASTM C309)",
+      "Eliminates costly water ponding, hessian cloth & manual curing",
+      "Prevents rapid surface drying and plastic shrinkage cracking",
+      "Non-flammable, low-VOC water-based emulsion for slabs & highways"
+    ],
+    "popular": false,
+    "isAuthorised": true,
+    "rating": 4.8,
+    "reviews": 91,
+    "image": "https://dhawanassociates.co.in/wp-content/uploads/2026/07/da-prod-fosroc-concure-wb.jpg",
+    "slug": "fosroc-concure-wb-concrete-curing-compound"
   }
 ];
 

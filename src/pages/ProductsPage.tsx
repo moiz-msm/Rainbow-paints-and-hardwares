@@ -112,6 +112,9 @@ export default function ProductsPage() {
       if (initialBrand === 'Dr. Fixit') {
         return 'Dr. Fixit Waterproofing in Coimbatore – Roof, Terrace & Wall | Rainbow';
       }
+      if (initialBrand === 'Fosroc') {
+        return 'Fosroc Construction Chemicals & Waterproofing in Coimbatore | Rainbow';
+      }
       if (initialBrand === 'Birla White') {
         return 'Birla White Cement & WallCare Putty in Coimbatore | Rainbow Paints';
       }
@@ -181,6 +184,9 @@ export default function ProductsPage() {
       }
       if (initialBrand === 'Dr. Fixit') {
         return 'Authorised Dr. Fixit dealer in Coimbatore. Complete terrace waterproofing, LW+, Crack-X, damp-proof coatings & sealants with direct expert technical advice!';
+      }
+      if (initialBrand === 'Fosroc') {
+        return 'Authorised Fosroc dealer in Coimbatore. Buy Brushbond waterproofing, Conplast WL, Nitobond SBR, Conbextra GP2, Renderoc, Nitotile & Nitoflor epoxy coatings!';
       }
       if (initialBrand === 'Birla White') {
         return 'Authorised Birla White dealer in Coimbatore. Buy WallCare Putty, White Cement & Levelplast at direct wholesale rates with prompt same-day local dispatch!';

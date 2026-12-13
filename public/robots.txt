@@ -1,3 +1,165 @@
+# Rainbow Paints & Hardwares — Targeted Crawler & Bot Policy
+# Preserves Google, Bing, and AI search engines while controlling bulk scrapers.
+
+# --- Primary Search Engines (Full Public Indexing) ---
+User-agent: Googlebot
+Allow: /
+Disallow: /api/
+Disallow: /checkout
+Disallow: /payment
+Disallow: /order-success
+Disallow: /my-orders
+Disallow: /order/
+Disallow: /admin
+Disallow: /account
+Disallow: /account-dashboard
+Disallow: /settings
+Disallow: /track-order
+
+User-agent: Googlebot-Image
+Allow: /
+Disallow: /api/
+Disallow: /admin
+
+User-agent: Bingbot
+Allow: /
+Disallow: /api/
+Disallow: /checkout
+Disallow: /payment
+Disallow: /order-success
+Disallow: /my-orders
+Disallow: /order/
+Disallow: /admin
+Disallow: /account
+Disallow: /account-dashboard
+Disallow: /settings
+Disallow: /track-order
+
+# --- Useful AI Search Crawlers (Distinct from Model-Training Scrapers) ---
+User-agent: OAI-SearchBot
+Allow: /
+Disallow: /api/
+Disallow: /checkout
+Disallow: /payment
+Disallow: /order-success
+Disallow: /my-orders
+Disallow: /order/
+Disallow: /admin
+Disallow: /account
+Disallow: /account-dashboard
+Disallow: /settings
+Disallow: /track-order
+
+User-agent: ChatGPT-User
+Allow: /
+Disallow: /api/
+Disallow: /checkout
+Disallow: /payment
+Disallow: /admin
+Disallow: /account
+Disallow: /my-orders
+Disallow: /order/
+
+User-agent: PerplexityBot
+Allow: /
+Disallow: /api/
+Disallow: /checkout
+Disallow: /payment
+Disallow: /admin
+Disallow: /account
+Disallow: /my-orders
+Disallow: /order/
+
+User-agent: Claude-SearchBot
+Allow: /
+Disallow: /api/
+Disallow: /checkout
+Disallow: /payment
+Disallow: /admin
+Disallow: /account
+Disallow: /my-orders
+Disallow: /order/
+
+User-agent: Meta-ExternalFetcher
+Allow: /
+Disallow: /api/
+Disallow: /checkout
+Disallow: /payment
+Disallow: /admin
+Disallow: /account
+Disallow: /my-orders
+Disallow: /order/
+
+# --- Controlled-Rate Crawlers (Allowed at Reduced Pace) ---
+User-agent: ShapBot
+Crawl-delay: 15
+Allow: /
+Disallow: /api/
+Disallow: /checkout
+Disallow: /payment
+Disallow: /order-success
+Disallow: /my-orders
+Disallow: /order/
+Disallow: /admin
+Disallow: /account
+Disallow: /account-dashboard
+Disallow: /settings
+Disallow: /track-order
+
+# --- Disallowed Bulk AI Model-Training & Aggressive Scrapers ---
+# GPTBot is blocked for training while OAI-SearchBot remains open for search above.
+User-agent: GPTBot
+Disallow: /
+
+User-agent: Bytespider
+Disallow: /
+
+User-agent: CCBot
+Disallow: /
+
+User-agent: Meta-ExternalAgent
+Disallow: /
+
+User-agent: ClaudeBot
+Disallow: /
+
+User-agent: PetalBot
+Disallow: /
+
+User-agent: MJ12bot
+Disallow: /
+
+User-agent: DotBot
+Disallow: /
+
+User-agent: BLEXBot
+Disallow: /
+
+User-agent: Omgilibot
+Disallow: /
+
+User-agent: DataForSeoBot
+Disallow: /
+
+User-agent: AhrefsBot
+Disallow: /
+
+User-agent: SemrushBot
+Disallow: /
+
+# --- Default Policy for All Other Crawlers ---
 User-agent: *
 Allow: /
+Disallow: /api/
+Disallow: /checkout
+Disallow: /payment
+Disallow: /order-success
+Disallow: /my-orders
+Disallow: /order/
+Disallow: /admin
+Disallow: /account
+Disallow: /account-dashboard
+Disallow: /settings
+Disallow: /track-order
+
 Sitemap: https://www.rainbowpaint.in/sitemap.xml

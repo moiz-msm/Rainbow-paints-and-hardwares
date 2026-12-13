@@ -1,5 +1,5 @@
 import React, { useMemo } from 'react';
-import { useParams, Link, Navigate } from 'react-router-dom';
+import { useParams, Link } from 'react-router-dom';
 import Markdown from 'react-markdown';
 import rehypeRaw from 'rehype-raw';
 import { ArrowLeft, Calendar, Bookmark, Tag } from 'lucide-react';
@@ -7,6 +7,7 @@ import { blogPosts } from '../data/blogPosts';
 import SEO from '../components/SEO';
 import LuxuryBackground from '../components/LuxuryBackground';
 import InformationalBlogTemplate from '../components/InformationalBlogTemplate';
+import NotFoundPage from './NotFoundPage';
 
 export default function BlogPostPage() {
   const { slug } = useParams<{ slug: string }>();
@@ -21,7 +22,7 @@ export default function BlogPostPage() {
   }, [post]);
 
   if (!post) {
-    return <Navigate to="/blog" replace />;
+    return <NotFoundPage />;
   }
 
   const postUrl = `https://www.rainbowpaint.in/blog/${post.slug}`;

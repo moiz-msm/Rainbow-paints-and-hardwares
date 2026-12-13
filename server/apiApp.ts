@@ -4,6 +4,7 @@ import * as fs from "fs";
 import compression from "compression";
 import { GoogleGenAI, Type, ThinkingLevel } from "@google/genai";
 import { Resend } from "resend";
+import { apiSecurityMiddleware } from "./botProtection.js";
 
 const CACHE_FILE = process.env.VERCEL === "1" 
   ? path.join('/tmp', '.ai-cache.json')
@@ -46,7 +47,11 @@ function getAI(): GoogleGenAI {
 }
 
 export const app = express();
+app.disable("x-powered-by");
 app.use(compression());
+// Run bot enforcement, fast-path unknown-route 404 rejection, and surgical rate limiting
+// BEFORE parsing large JSON/URL-encoded request bodies.
+app.use("/api", apiSecurityMiddleware);
 app.use(express.json({ limit: '10mb' }));
 app.use(express.urlencoded({ limit: '10mb', extended: true }));
 
@@ -1028,6 +1033,7 @@ Please output a valid JSON object matching this structure exactly:
 
   // Fetch email logs for our newly added Admin log viewer
   app.get("/api/logs/emails", (req, res) => {
+    res.setHeader("Cache-Control", "private, no-store");
     res.json({ emails: emailLogs });
   });
 
@@ -1626,6 +1632,7 @@ RULES FOR EXCLUSIONS (CRITICAL — automatically exclude non-paintable areas):
 
   
   app.get("/api/news", async (req, res) => {
+    res.setHeader("Cache-Control", "public, max-age=1800, s-maxage=3600, stale-while-revalidate=86400");
     try {
       const cacheKey = "industry_news_cache";
       const cached = getCached(cacheKey);
@@ -1690,12 +1697,18 @@ RULES FOR EXCLUSIONS (CRITICAL — automatically exclude non-paintable areas):
   });
 
   // Catch-all JSON 404 handler for any unmatched /api or /api/* route.
-  // Prevents undefined API endpoints (e.g. /api/blog, /api/demo) from falling through to index.html.
+  // Prevents undefined API endpoints (e.g. /api/blog, /api/demo, /api/generate) from falling through to index.html.
   app.use("/api", (req, res) => {
+    const isRead = req.method === "GET" || req.method === "HEAD";
+    res.setHeader("X-Robots-Tag", "noindex, nofollow");
+    res.setHeader(
+      "Cache-Control",
+      isRead ? "public, max-age=300, s-maxage=600, stale-while-revalidate=3600" : "no-store"
+    );
     res.status(404).json({
       error: "API route not found",
       method: req.method,
-      path: req.originalUrl.split("?")[0],
+      path: req.originalUrl.split("?")[0].slice(0, 120),
     });
   });
 

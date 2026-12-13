@@ -2,11 +2,14 @@ import express from "express";
 import path from "path";
 import * as fs from "fs";
 import { app } from "./server/apiApp.js";
+import { pageBotProtectionMiddleware } from "./server/botProtection.js";
 
 export { app };
 
 import { mockProducts, brands, topCategories, subCategories } from "./src/data";
-import { getProductSeoData } from "./src/utils/productSeo";
+import { blogPosts } from "./src/data/blogPosts";
+import { getProductSeoData, getBrandedProductName } from "./src/utils/productSeo";
+import { formatPackSizeLabel } from "./src/utils/unitFormat";
 import { HD_PACKSHOT_IMAGES, upgradeCdnImageUrl } from "./src/constants/hdPackshotImages";
 import { getOptimizedImageUrl, generateSrcSet } from "./src/utils/imageUtils";
 import {
@@ -38,6 +41,10 @@ try {
   
   async function startDevServer() {
   const PORT = 3000;
+  const validBlogSlugs = new Set(blogPosts.map((p) => p.slug));
+
+  // Enforce targeted bot controls (allow Googlebot/OAI-SearchBot, throttle ShapBot, block GPTBot/training scrapers)
+  app.use(pageBotProtectionMiddleware);
   
   // Vite middleware for development
   if (process.env.NODE_ENV !== "production") {
@@ -145,6 +152,10 @@ try {
             'dr-fixit': {
               title: 'Dr. Fixit Waterproofing in Coimbatore – Roof, Terrace & Wall | Rainbow',
               desc: 'Authorised Dr. Fixit dealer in Coimbatore. Complete terrace waterproofing, LW+, Crack-X, damp-proof coatings & sealants with direct expert technical advice!'
+            },
+            'fosroc': {
+              title: 'Fosroc Construction Chemicals & Waterproofing in Coimbatore | Rainbow',
+              desc: 'Authorised Fosroc dealer in Coimbatore. Buy Brushbond waterproofing, Conplast WL, Nitobond SBR, Conbextra GP2, Renderoc, Nitotile & Nitoflor epoxy coatings!'
             },
             'birla-white': {
               title: 'Birla White Cement & WallCare Putty in Coimbatore | Rainbow Paints',
@@ -282,6 +293,20 @@ try {
           title = 'Painting Tips, Colour Guides & Waterproofing Blog | Rainbow Paints';
           desc = 'Read expert home painting guides, Coimbatore painting cost breakdowns, terrace waterproofing advice, and industrial coating tips from Rainbow Paints.';
           html = html.replace(/<link\s+rel="preload"\s+as="image"[^>]*>/i, '');
+        } else if (cleanPath.startsWith('/blog/')) {
+          const blogSlug = decodeURIComponent(cleanPath.slice('/blog/'.length)).split('/')[0];
+          const matchedPost = blogPosts.find((p) => p.slug === blogSlug);
+          if (!matchedPost || !validBlogSlugs.has(blogSlug)) {
+            res.setHeader('X-Robots-Tag', 'noindex, nofollow');
+            html = html.replace(/<meta\s+name="robots"\s+content="[^"]*"/i, '<meta name="robots" content="noindex, nofollow"');
+            html = html.replace(/<title>.*?<\/title>/g, '<title>404 - Page Not Found | Rainbow Paints</title>');
+            html = html.replace(/<link\s+rel="preload"\s+as="image"[^>]*>/i, '');
+            return res.status(404).send(html);
+          }
+          title = `${matchedPost.seoTitle || matchedPost.title} | Rainbow Paints`;
+          desc = matchedPost.excerpt;
+          canonicalUrl = `https://www.rainbowpaint.in/blog/${matchedPost.slug}`;
+          html = html.replace(/<link\s+rel="preload"\s+as="image"[^>]*>/i, '');
         } else if (cleanPath === '/painting-services') {
           title = 'Professional House Painting Services in Coimbatore | Rainbow Paints';
           desc = 'Book expert interior, exterior, texture design, waterproofing, wood polish & industrial floor painting services in Coimbatore with genuine Asian Paints & Berger materials.';
@@ -321,14 +346,13 @@ try {
               return isNaN(n) ? 0 : n;
             };
             const firstSize = (product.sizes && product.sizes[0]) || 1;
-            const unitSym = product.unit === 'kg' ? 'kg' : product.unit === 'pcs' ? 'pcs' : 'L';
             const startPrice =
               (product.sizePrices && product.sizePrices[firstSize]) ||
               product.basePrice ||
               parseP(product.price) ||
               850;
             const seoData = getProductSeoData(product, {
-              sizeLabel: firstSize < 1 && unitSym === 'L' ? `${Math.round(firstSize * 1000)}ml` : `${firstSize}${unitSym}`,
+              sizeLabel: formatPackSizeLabel(firstSize, product.unit),
               price: startPrice,
             });
             title = seoData.title;
@@ -379,7 +403,7 @@ try {
               ssrSchemas.push({
                 "@context": "https://schema.org",
                 "@type": "HowTo",
-                "name": `How to Apply ${product.brand} ${product.name}`,
+                "name": `How to Apply ${getBrandedProductName(product.name, product.brand)}`,
                 "description": seoData.richContent.applicationSteps.subtitle,
                 "image": img,
                 "step": seoData.richContent.applicationSteps.steps.map((step, idx) => ({

@@ -7,6 +7,7 @@ import {
   getWaterBasedPrimerBadgeLabel,
   getWaterBasedWallPrimerRole,
 } from './primerSeo';
+import { formatPackSizeLabel } from './unitFormat';
 
 export interface SeoProductInput {
   id?: string | number;
@@ -42,9 +43,11 @@ export interface GeneratedProductSeo {
 
 const BRAND_LEAD_ALIASES: Record<string, string[]> = {
   'asian paints': ['asian paints'],
+  'ppg asian paints': ['ppg asian paints', 'ppg'],
   'berger paints': ['berger', 'berger paints'],
   'mrf vapocure': ['mrf', 'mrf vapocure'],
   'dr. fixit': ['dr. fixit', 'dr fixit'],
+  'fosroc': ['fosroc'],
   'birla white': ['birla white', 'birla'],
   'fevicol': ['fevicol'],
   'sheenlac': ['sheenlac'],
@@ -53,6 +56,8 @@ const BRAND_LEAD_ALIASES: Record<string, string[]> = {
   'bawa': ['bawa'],
   'jaya': ['jaya'],
   'gorila': ['gorila'],
+  'astral gem': ['astral gem', 'astral'],
+  'duco': ['duco'],
   'local': [],
 };
 
@@ -458,10 +463,9 @@ export function buildProductAdditionalProperties(product: SeoProductInput): { na
     props.push({ name: 'Brand', value: product.brand });
   }
 
-  const unitLabel = product.unit === 'kg' ? 'kg' : product.unit === 'pcs' ? 'pcs' : 'L';
   if (product.sizes && product.sizes.length > 0) {
     const formattedSizes = product.sizes
-      .map((s) => (s < 1 && unitLabel === 'L' ? `${Math.round(s * 1000)}ml` : `${s}${unitLabel}`))
+      .map((s) => formatPackSizeLabel(s, product.unit))
       .join(', ');
     props.push({ name: 'Available Pack Sizes', value: formattedSizes });
   }

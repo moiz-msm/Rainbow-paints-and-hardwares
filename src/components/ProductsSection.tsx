@@ -26,6 +26,7 @@ import { mockProducts, subCategories, brands, brandDetails, categoryImages } fro
 import ResponsiveImage from "./ResponsiveImage";
 import { HD_PACKSHOT_IMAGES, upgradeCdnImageUrl } from "../constants/hdPackshotImages";
 import { getWaterBasedWallPrimerConfig } from "../utils/primerSeo";
+import { formatPackSizeLabel, normalizeProductUnit } from "../utils/unitFormat";
 import {
   applyStandardEnamelIndustrialShades,
   STANDARD_ENAMEL_INDUSTRIAL_SHADES,
@@ -479,7 +480,7 @@ const AddToCartModal = ({
                       : "bg-white border-zinc-200 text-zinc-600 hover:border-gold/50 hover:text-gold"
                   }`}
                 >
-                  {size < 1 ? `${size * 1000}ml` : `${size}${product.unit || 'L'}`}
+                  {formatPackSizeLabel(size, product.unit)}
                 </button>
               ))}
             </div>
@@ -489,7 +490,7 @@ const AddToCartModal = ({
             <div className="flex justify-between items-end mb-4 bg-zinc-50 rounded-xl p-3 border border-zinc-100">
               <div>
                 <p className="text-[10px] text-gold font-bold uppercase">
-                  {selectedSize < 1 ? `${selectedSize * 1000}ml pack` : `${selectedSize}${product.unit || 'L'} pack`} {quantity > 1 ? `x ${quantity}` : ""}
+                  {formatPackSizeLabel(selectedSize, product.unit)} pack {quantity > 1 ? `x ${quantity}` : ""}
                 </p>
                 <p className="text-xl font-bold text-zinc-900 leading-none mt-1.5 mb-0.5">
                   ₹{totalPrice.toLocaleString()}
@@ -499,8 +500,8 @@ const AddToCartModal = ({
                 </p>
                 {selectedSize > 1 && (
                   <p className="text-[10px] text-zinc-600 mt-1.5 uppercase tracking-wider">
-                    ₹{Math.round(totalPrice / selectedSize).toLocaleString()} /
-                    {product.unit === 'kg' ? ' Kg' : ' Liter'}
+                    ₹{Math.round(totalPrice / selectedSize).toLocaleString()} /{" "}
+                    {normalizeProductUnit(product.unit).unitName}
                   </p>
                 )}
               </div>

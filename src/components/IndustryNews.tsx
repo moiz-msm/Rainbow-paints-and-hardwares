@@ -16,6 +16,23 @@ export default function IndustryNews() {
   const [error, setError] = useState<string | null>(null);
 
   useEffect(() => {
+    const CACHE_KEY = 'rp_industry_news_v1';
+    const CACHE_TTL_MS = 30 * 60 * 1000;
+
+    try {
+      const raw = sessionStorage.getItem(CACHE_KEY);
+      if (raw) {
+        const parsed = JSON.parse(raw);
+        if (parsed && Array.isArray(parsed.data) && Date.now() - parsed.ts < CACHE_TTL_MS) {
+          setNews(parsed.data);
+          setLoading(false);
+          return;
+        }
+      }
+    } catch {
+      // Ignore storage access errors
+    }
+
     const fetchNews = async () => {
       try {
         const response = await fetch('/api/news');
@@ -24,6 +41,11 @@ export default function IndustryNews() {
         }
         const data = await response.json();
         setNews(data);
+        try {
+          sessionStorage.setItem(CACHE_KEY, JSON.stringify({ ts: Date.now(), data }));
+        } catch {
+          // Ignore storage quota errors
+        }
       } catch (err: any) {
         setError(err.message || 'Could not load news');
       } finally {

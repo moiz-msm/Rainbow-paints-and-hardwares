@@ -3,7 +3,8 @@ import path from 'path';
 import { mockProducts, brands, topCategories, subCategories } from './src/data';
 import { blogPosts } from './src/data/blogPosts';
 import { getRichProductContent } from './src/data/richProductContent';
-import { getProductSeoData } from './src/utils/productSeo';
+import { getProductSeoData, getBrandedProductName } from './src/utils/productSeo';
+import { formatPackSizeLabel, formatPackSkuSuffix, isWeightUnit } from './src/utils/unitFormat';
 import { buildWaterBasedPrimerHeroSummary, getWaterBasedWallPrimerRole } from './src/utils/primerSeo';
 import { HD_PACKSHOT_IMAGES, upgradeCdnImageUrl } from './src/constants/hdPackshotImages';
 import { getOptimizedImageUrl, generateSrcSet } from './src/utils/imageUtils';
@@ -106,11 +107,11 @@ mockProducts.forEach((product: any) => {
   };
   const basePrice = product.basePrice || parsePrice(product.price) || 850;
   const sizes = product.sizes || [1, 4, 10, 20];
-  const unitSymbol = product.unit === 'kg' ? 'kg' : product.unit === 'pcs' ? 'pcs' : 'L';
+  const isWeight = isWeightUnit(product.unit);
   const firstSize = sizes[0] || 1;
   const startingPrice = (product.sizePrices && product.sizePrices[firstSize]) || basePrice;
   const startingPack = {
-    sizeLabel: firstSize < 1 && unitSymbol === 'L' ? `${Math.round(firstSize * 1000)}ml` : `${firstSize}${unitSymbol}`,
+    sizeLabel: formatPackSizeLabel(firstSize, product.unit),
     price: startingPrice,
   };
 
@@ -203,7 +204,7 @@ mockProducts.forEach((product: any) => {
 
   const variationOffers = sizes.map((sizeVal: number) => {
     let sizeDiscount = 1;
-    if (product.unit === 'kg') {
+    if (isWeight) {
       if (sizeVal === 5) sizeDiscount = 0.94;
       if (sizeVal === 20) sizeDiscount = 0.53;
       if (sizeVal === 25) sizeDiscount = 0.8;
@@ -217,12 +218,13 @@ mockProducts.forEach((product: any) => {
     const vPrice = product.sizePrices && product.sizePrices[sizeVal]
       ? product.sizePrices[sizeVal]
       : Math.round(basePrice * sizeVal * sizeDiscount);
-    const sizeLabel = sizeVal < 1 && unitSymbol === 'L' ? `${Math.round(sizeVal * 1000)}ml` : `${sizeVal}${unitSymbol}`;
+    const sizeLabel = formatPackSizeLabel(sizeVal, product.unit);
+    const skuSuffix = formatPackSkuSuffix(sizeVal, product.unit);
     return {
       "@type": "Offer",
       "name": `${product.name} - ${sizeLabel} Pack`,
-      "sku": `RP-PG-${product.id || slug}_rp-${product.id || slug}-${String(sizeVal).toLowerCase()}${unitSymbol.toLowerCase()}`,
-      "mpn": `MPN-${product.id || slug}-${sizeVal}${unitSymbol}`,
+      "sku": `RP-PG-${product.id || slug}_rp-${product.id || slug}-${skuSuffix}`,
+      "mpn": `MPN-${product.id || slug}-${skuSuffix}`,
       "price": String(vPrice),
       "priceCurrency": "INR",
       "priceValidUntil": "2027-12-31",
@@ -306,7 +308,7 @@ mockProducts.forEach((product: any) => {
     schemas.push({
       "@context": "https://schema.org",
       "@type": "HowTo",
-      "name": `How to Apply ${product.brand} ${product.name}`,
+      "name": `How to Apply ${getBrandedProductName(product.name, product.brand)}`,
       "description": richContent.applicationSteps.subtitle,
       "image": img,
       "step": richContent.applicationSteps.steps.map((step, idx) => ({
@@ -451,6 +453,10 @@ const brandSeoMap: Record<string, { title: string; desc: string }> = {
   'dr-fixit': {
     title: 'Dr. Fixit Waterproofing in Coimbatore – Roof, Terrace & Wall | Rainbow',
     desc: 'Authorised Dr. Fixit dealer in Coimbatore. Complete terrace waterproofing, LW+, Crack-X, damp-proof coatings & sealants with direct expert technical advice!'
+  },
+  'fosroc': {
+    title: 'Fosroc Construction Chemicals & Waterproofing in Coimbatore | Rainbow',
+    desc: 'Authorised Fosroc dealer in Coimbatore. Buy Brushbond waterproofing, Conplast WL, Nitobond SBR, Conbextra GP2, Renderoc, Nitotile & Nitoflor epoxy coatings!'
   },
   'birla-white': {
     title: 'Birla White Cement & WallCare Putty in Coimbatore | Rainbow Paints',

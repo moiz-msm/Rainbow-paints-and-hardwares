@@ -19,6 +19,7 @@ import ProductImageGallery from '../components/ProductImageGallery';
 import RichProductShowcase from '../components/RichProductShowcase';
 import { getRichProductContent } from '../data/richProductContent';
 import { getProductSeoData } from '../utils/productSeo';
+import { formatPackSizeLabel, formatPackSkuSuffix, isWeightUnit, normalizeProductUnit } from '../utils/unitFormat';
 import { getOptimizedImageUrl, generateSrcSet } from '../utils/imageUtils';
 import {
   buildWaterBasedPrimerHeroSummary,
@@ -1896,8 +1897,9 @@ const PRODUCT_FACTUAL_SPECS: Record<string, any> = {
     const productUrl = `https://www.rainbowpaint.in/p/${productSlug}`;
 
     const sizes = targetProduct.sizes || SIZES;
-    const unitSymbol = targetProduct.unit === 'kg' ? 'kg' : 'L';
-    const unitCode = targetProduct.unit === 'kg' ? 'KGM' : 'LTR';
+    const isTargetWeight = isWeightUnit(targetProduct.unit);
+    const unitInfo = normalizeProductUnit(targetProduct.unit);
+    const unitCode = unitInfo.schemaUnitCode;
 
     const sellerObj = {
       "@type": ["LocalBusiness", "PaintStore", "Organization"],
@@ -1954,7 +1956,7 @@ const PRODUCT_FACTUAL_SPECS: Record<string, any> = {
     // Calculate variant offer schemas for every size
     const variationOffers = sizes.map((sizeVal: number) => {
       let sizeDiscount = 1;
-      if (targetProduct.unit === 'kg') {
+      if (isTargetWeight) {
         if (sizeVal === 5) sizeDiscount = 0.94;
         if (sizeVal === 20) sizeDiscount = 0.53;
         if (sizeVal === 25) sizeDiscount = 0.8;
@@ -1968,11 +1970,13 @@ const PRODUCT_FACTUAL_SPECS: Record<string, any> = {
       const vPrice = (targetProduct as any)?.sizePrices && (targetProduct as any).sizePrices[sizeVal]
         ? (targetProduct as any).sizePrices[sizeVal]
         : Math.round(basePrice * sizeVal * sizeDiscount);
+      const sizeLabel = formatPackSizeLabel(sizeVal, targetProduct.unit);
+      const skuSuffix = formatPackSkuSuffix(sizeVal, targetProduct.unit);
       return {
         "@type": "Offer",
-        "name": `${targetProduct.name} - ${sizeVal}${unitSymbol} Pack`,
-        "sku": `RP-PG-${targetProduct.id || targetProduct.slug || targetProduct.name.replace(/\s+/g, '-').toLowerCase()}_rp-${targetProduct.id || targetProduct.slug || targetProduct.name.replace(/\s+/g, '-').toLowerCase()}-${String(sizeVal).toLowerCase()}${unitSymbol.toLowerCase()}`,
-        "mpn": `MPN-${targetProduct.id || targetProduct.slug || targetProduct.name.replace(/\s+/g, '-').toLowerCase()}-${sizeVal}${unitSymbol}`,
+        "name": `${targetProduct.name} - ${sizeLabel} Pack`,
+        "sku": `RP-PG-${targetProduct.id || targetProduct.slug || targetProduct.name.replace(/\s+/g, '-').toLowerCase()}_rp-${targetProduct.id || targetProduct.slug || targetProduct.name.replace(/\s+/g, '-').toLowerCase()}-${skuSuffix}`,
+        "mpn": `MPN-${targetProduct.id || targetProduct.slug || targetProduct.name.replace(/\s+/g, '-').toLowerCase()}-${skuSuffix}`,
         "price": String(vPrice),
         "priceCurrency": "INR",
         "priceValidUntil": "2027-12-31",
@@ -2072,12 +2076,12 @@ const PRODUCT_FACTUAL_SPECS: Record<string, any> = {
 
   const startingPackInfo = useMemo(() => {
     const firstSize = productSizes[0] || 1;
-    const sizeLabel = firstSize < 1 ? `${firstSize * 1000}ml` : `${firstSize}${product?.unit === 'kg' ? 'kg' : 'L'}`;
+    const sizeLabel = formatPackSizeLabel(firstSize, product?.unit);
     if ((product as any)?.sizePrices && (product as any).sizePrices[firstSize]) {
       return { sizeLabel, price: (product as any).sizePrices[firstSize] };
     }
     let factor = 1;
-    if (product?.unit === 'kg') {
+    if (isWeightUnit(product?.unit)) {
       if (firstSize === 5) factor = 0.94;
       if (firstSize === 20) factor = 0.53;
       if (firstSize === 25) factor = 0.8;
@@ -2801,16 +2805,14 @@ const PRODUCT_FACTUAL_SPECS: Record<string, any> = {
                     }`}
                   >
                     <span className="block text-sm sm:text-base font-serif font-semibold">
-                      {size < 1 
-                        ? `${size * 1000}ml` 
-                        : `${size}${product.unit || 'L'}`}
+                      {formatPackSizeLabel(size, product.unit)}
                     </span>
                     <span className="block text-[9px] font-sans opacity-70 mt-0.5">
                       ₹{(
                         (product as any)?.sizePrices && (product as any).sizePrices[size]
                           ? (product as any).sizePrices[size]
                           : Math.round(basePrice * size * (
-                              product?.unit === 'kg' 
+                              isWeightUnit(product?.unit)
                                 ? (size === 5 ? 0.94 : size === 20 ? 0.53 : size === 25 ? 0.8 : size === 40 ? 0.472 : size === 50 ? 0.628 : 1)
                                 : (size === 4 ? 0.96 : size === 10 ? 0.92 : size === 20 ? 0.88 : 1)
                             ))

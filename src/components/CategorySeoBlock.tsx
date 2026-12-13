@@ -21,7 +21,7 @@ export default function CategorySeoBlock({ category }: CategorySeoBlockProps) {
           Authorized Dealer for <span className="text-gold">Top Paint Brands</span>
         </h3>
         <p className="mb-4">
-          We stock 100% genuine, unadulterated products from industry leaders like <strong>Asian Paints, Berger Paints, Dr. Fixit, and MRF Vapocure</strong>. By bypassing middlemen, we guarantee that you get authentic paints, primers, putty, and texture finishes directly from the manufacturer's warehouse to your doorstep.
+          We stock 100% genuine, unadulterated products from industry leaders like <strong>Asian Paints, Berger Paints, Dr. Fixit, <Link to="/brands/fosroc" className="text-[#1A365D] underline decoration-gold/60 hover:text-gold">Fosroc</Link>, and MRF Vapocure</strong>. By bypassing middlemen, we guarantee that you get authentic paints, primers, putty, construction chemicals, and texture finishes directly from the manufacturer's warehouse to your doorstep.
         </p>
         <ul className="list-disc pl-5 space-y-2 mb-6">
           <li><strong>Home Wall Paints:</strong> Washable <Link to="/c/interior-paint" className="text-[#1A365D] underline decoration-gold/60 hover:text-gold">interior luxury emulsions</Link> and ultra-durable <Link to="/c/exterior-paint" className="text-[#1A365D] underline decoration-gold/60 hover:text-gold">exterior weather-proof coatings</Link>.</li>
@@ -40,7 +40,8 @@ export default function CategorySeoBlock({ category }: CategorySeoBlockProps) {
         <p className="mb-4">
           Protect factory structures, CNC machinery, storage tanks, steel sheds, and concrete shop floors with genuine <strong>industrial paint and coatings</strong> at wholesale dealer prices. As a leading industrial coating supplier in Coimbatore, Rainbow Paints &amp; Hardwares stocks authorized two-pack systems from{' '}
           <Link to="/brands/berger-paints" className="text-[#1A365D] underline decoration-gold/60 hover:text-gold">Berger Paints (Protecton &amp; Epilux)</Link>,{' '}
-          <Link to="/brands/mrf-vapocure" className="text-[#1A365D] underline decoration-gold/60 hover:text-gold">MRF Vapocure (MetalCoat &amp; Durothane)</Link>, and{' '}
+          <Link to="/brands/mrf-vapocure" className="text-[#1A365D] underline decoration-gold/60 hover:text-gold">MRF Vapocure (MetalCoat &amp; Durothane)</Link>,{' '}
+          <Link to="/brands/fosroc" className="text-[#1A365D] underline decoration-gold/60 hover:text-gold">Fosroc (Nitoflor, Conbextra &amp; Renderoc)</Link>, and{' '}
           <Link to="/brands/asian-paints" className="text-[#1A365D] underline decoration-gold/60 hover:text-gold">Asian Paints</Link>.
         </p>
         <h3 className="text-xl font-serif font-medium text-[#1A365D] mt-8 mb-4">
@@ -136,7 +137,7 @@ export default function CategorySeoBlock({ category }: CategorySeoBlockProps) {
           Trusted <span className="text-gold">Waterproofing Brands</span>
         </h3>
         <p className="mb-4">
-          We stock proven solutions from industry leaders like <strong>Dr. Fixit, Asian Paints SmartCare, and Berger Home Shield</strong>. From crack fillers and damp proofing base coats to elastomeric exterior coatings, find exactly what you need for a long-lasting, water-resistant seal.
+          We stock proven solutions from industry leaders like <strong>Dr. Fixit, <Link to="/brands/fosroc" className="text-[#1A365D] underline decoration-gold/60 hover:text-gold">Fosroc (Brushbond, Conplast &amp; Nitobond)</Link>, Asian Paints SmartCare, and Berger Home Shield</strong>. From crack fillers, non-shrink grouts, and damp proofing base coats to elastomeric exterior coatings, find exactly what you need for a long-lasting, water-resistant seal.
         </p>
         <ul className="list-disc pl-5 space-y-2 mb-6">
           <li><strong>Roof & Terrace Waterproofing:</strong> High-build elastomeric coatings to prevent roof leaks and reduce interior temperatures.</li>
