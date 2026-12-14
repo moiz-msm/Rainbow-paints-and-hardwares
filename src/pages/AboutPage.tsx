@@ -12,7 +12,7 @@ export default function AboutPage() {
       "foundingDate": "2001",
       "description": "Trusted destination for paints, coatings, hardware, and expert painting solutions in Coimbatore since 2001.",
       "url": "https://www.rainbowpaint.in",
-      "logo": "/mascot.webp"
+      "logo": "https://www.rainbowpaint.in/favicon-192x192.png"
     }
   };
 

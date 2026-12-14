@@ -40,7 +40,7 @@ export const KNOWN_API_ROUTES: ReadonlyMap<string, ReadonlySet<string>> = new Ma
 // Search engines & useful AI search crawlers (distinct from training scrapers).
 // Checked BEFORE blocked bots so e.g. OAI-SearchBot is never confused with GPTBot.
 const ALLOWED_SEARCH_BOTS: ReadonlyArray<{ name: string; pattern: RegExp }> = [
-  { name: "Googlebot", pattern: /\bGooglebot\b|Google-InspectionTool|GoogleOther|AdsBot-Google|Storebot-Google/i },
+  { name: "Googlebot", pattern: /\bGooglebot(?:-Image|-News|-Video)?\b|Google Favicon|Google-InspectionTool|GoogleOther|AdsBot-Google|Storebot-Google/i },
   { name: "Bingbot", pattern: /\bBingbot\b|BingPreview|msnbot/i },
   { name: "OAI-SearchBot", pattern: /\bOAI-SearchBot\b/i },
   { name: "ChatGPT-User", pattern: /\bChatGPT-User\b/i },
