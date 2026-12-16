@@ -35,12 +35,13 @@ export const KNOWN_API_ROUTES: ReadonlyMap<string, ReadonlySet<string>> = new Ma
   ["/api/transaction/verify", new Set(["POST"])],
   ["/api/transaction/status-update", new Set(["POST"])],
   ["/api/news", new Set(["GET"])],
+  ["/api/health", new Set(["GET"])],
 ]);
 
 // Search engines & useful AI search crawlers (distinct from training scrapers).
 // Checked BEFORE blocked bots so e.g. OAI-SearchBot is never confused with GPTBot.
 const ALLOWED_SEARCH_BOTS: ReadonlyArray<{ name: string; pattern: RegExp }> = [
-  { name: "Googlebot", pattern: /\bGooglebot(?:-Image|-News|-Video)?\b|Google Favicon|Google-InspectionTool|GoogleOther|AdsBot-Google|Storebot-Google/i },
+  { name: "Googlebot", pattern: /\bGooglebot\b|Googlebot-Image|Google Favicon|Google-InspectionTool|GoogleOther|AdsBot-Google|Storebot-Google/i },
   { name: "Bingbot", pattern: /\bBingbot\b|BingPreview|msnbot/i },
   { name: "OAI-SearchBot", pattern: /\bOAI-SearchBot\b/i },
   { name: "ChatGPT-User", pattern: /\bChatGPT-User\b/i },
@@ -110,9 +111,9 @@ export function normalizeApiPath(rawUrl: string): string {
 }
 
 export function getClientIp(req: IncomingMessage): string {
-  const vercelForwarded = req.headers["x-vercel-forwarded-for"];
-  if (typeof vercelForwarded === "string" && vercelForwarded.trim().length > 0) {
-    return vercelForwarded.split(",")[0].trim();
+  const cfConnectingIp = req.headers["cf-connecting-ip"];
+  if (typeof cfConnectingIp === "string" && cfConnectingIp.trim().length > 0) {
+    return cfConnectingIp.trim();
   }
   const realIp = req.headers["x-real-ip"];
   if (typeof realIp === "string" && realIp.trim().length > 0) {
@@ -466,14 +467,15 @@ export function pageBotProtectionMiddleware(
 ) {
   const pathOnly = (req.path || "/").toLowerCase();
 
-  // Always let robots.txt, sitemap.xml, feed.xml, and static assets pass through cleanly
+  // Always let robots.txt, sitemap.xml, feed.xml, manifests, and static assets pass through cleanly
   if (
     pathOnly === "/robots.txt" ||
     pathOnly === "/sitemap.xml" ||
     pathOnly === "/feed.xml" ||
+    pathOnly === "/site.webmanifest" ||
     pathOnly.startsWith("/api") ||
     pathOnly.startsWith("/assets/") ||
-    /\.(js|css|webp|avif|png|jpg|jpeg|svg|ico|woff2?|ttf)$/i.test(pathOnly)
+    /\.(js|css|webp|avif|png|jpg|jpeg|svg|ico|woff2?|ttf|webmanifest)$/i.test(pathOnly)
   ) {
     return next();
   }
