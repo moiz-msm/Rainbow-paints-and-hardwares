@@ -1,27 +1,20 @@
-import "dotenv/config";
 import express from "express";
 import path from "path";
-import os from "os";
 import * as fs from "fs";
 import compression from "compression";
 import { GoogleGenAI, Type, ThinkingLevel } from "@google/genai";
 import { Resend } from "resend";
 import { apiSecurityMiddleware } from "./botProtection.js";
 
-const PRIMARY_CACHE_FILE = path.join(process.env.CACHE_DIR || process.cwd(), ".ai-cache.json");
-const TMP_CACHE_FILE = path.join(os.tmpdir(), ".ai-cache.json");
-let activeCacheFile = fs.existsSync(PRIMARY_CACHE_FILE)
-  ? PRIMARY_CACHE_FILE
-  : fs.existsSync(TMP_CACHE_FILE)
-    ? TMP_CACHE_FILE
-    : PRIMARY_CACHE_FILE;
-
+const CACHE_FILE = process.env.VERCEL === "1" 
+  ? path.join('/tmp', '.ai-cache.json')
+  : path.join(process.cwd(), '.ai-cache.json');
 let aiCache: Record<string, any> = {};
 try {
-  if (fs.existsSync(activeCacheFile)) {
-    aiCache = JSON.parse(fs.readFileSync(activeCacheFile, "utf-8"));
+  if (fs.existsSync(CACHE_FILE)) {
+    aiCache = JSON.parse(fs.readFileSync(CACHE_FILE, 'utf-8'));
   }
-} catch {
+} catch (e) {
   console.log("No existing AI cache found, starting fresh.");
 }
 
@@ -31,18 +24,10 @@ function getCached(key: string) {
 
 function setCacheItem(key: string, value: any) {
   aiCache[key] = value;
-  const serialized = JSON.stringify(aiCache, null, 2);
   try {
-    fs.writeFileSync(activeCacheFile, serialized);
-  } catch {
-    if (activeCacheFile !== TMP_CACHE_FILE) {
-      activeCacheFile = TMP_CACHE_FILE;
-      try {
-        fs.writeFileSync(activeCacheFile, serialized);
-      } catch (err) {
-        console.error("Failed to write to AI cache:", err);
-      }
-    }
+    fs.writeFileSync(CACHE_FILE, JSON.stringify(aiCache, null, 2));
+  } catch (e) {
+    console.error("Failed to write to AI cache:", e);
   }
 }
 
@@ -63,18 +48,12 @@ function getAI(): GoogleGenAI {
 
 export const app = express();
 app.disable("x-powered-by");
-app.set("trust proxy", 1);
 app.use(compression());
 // Run bot enforcement, fast-path unknown-route 404 rejection, and surgical rate limiting
 // BEFORE parsing large JSON/URL-encoded request bodies.
 app.use("/api", apiSecurityMiddleware);
 app.use(express.json({ limit: '10mb' }));
 app.use(express.urlencoded({ limit: '10mb', extended: true }));
-
-  app.get("/api/health", (_req, res) => {
-    res.setHeader("Cache-Control", "no-store");
-    res.json({ status: "ok", timestamp: new Date().toISOString() });
-  });
 
   // API routes
   app.post("/api/chat", async (req, res) => {
@@ -1476,7 +1455,7 @@ RULES FOR EXCLUSIONS (CRITICAL — automatically exclude non-paintable areas):
       const isValid = signature.startsWith("rp_sign_token_");
 
       if (isValid) {
-        const APP_URL = process.env.APP_URL || 'https://www.rainbowpaint.in';
+        const APP_URL = process.env.APP_URL || 'https://rainbowpaints.com';
 
         const itemsListHtml = orderDetails?.items?.map((it: any) => `
           <tr>
@@ -1615,7 +1594,7 @@ RULES FOR EXCLUSIONS (CRITICAL — automatically exclude non-paintable areas):
       const { orderId, status, customerEmail, customerName } = req.body;
       if (!orderId || !status || !customerEmail) return res.status(400).json({ error: "Missing required fields" });
 
-      const APP_URL = process.env.APP_URL || 'https://www.rainbowpaint.in';
+      const APP_URL = process.env.APP_URL || 'https://rainbowpaints.com';
       let subject = '';
       let msg = '';
       if (status === 'OUT_FOR_DELIVERY') {

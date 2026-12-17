@@ -1,0 +1,80 @@
+{
+  "chat_[{\"role\":\"user\",\"parts\":[{\"text\":\"Hi\"}]}]": "Hello! I'm your Rainbow Paints mascot—Coimbatore's trusted distributor for Asian Paints, Berger, Dr. Fixit, and MRF since 2001. \n\nType **Products** to browse, **Calculator** to estimate quantities, or **Visualizer** to test colors!",
+  "consultant_Interior_641009_500_December": "* **1. Architectural Specification & Rationale:** **Asian Paints Royale Luxury Emulsion** is prescribed for this 500 sq ft interior surface in Peelamedu, Coimbatore (641009). Although December marks the tail-end of the Northeast Monsoon transition, indoor relative humidity can still fluctuate. Royale features advanced Teflon™ surface protector and anti-fungal properties, ensuring high scrub resistance, a plush low-sheen finish, and superior breathability to withstand localized moisture variations without blistering.\n* **2. Precise Dilution Protocol:** Maintain a strict volumetric ratio of **400 ml of potable water to 1 Litre of Royale Luxury Emulsion** (a 40:25 or 4:2.5 ratio). Mix thoroughly using a low-speed mechanical stirrer for 3-5 minutes to achieve a smooth, homogenous viscosity. Strain the mixture through a fine nylon mesh prior to application to eliminate particulate agglomeration and guarantee an ultra-smooth roller finish.\n* **3. Curing & Environmental Parameters:** Apply within Coimbatore’s optimal December ambient temperature range of **20°C to 28°C** and relative humidity below 75%. Allow a mandatory **4-hour recoat interval** between the first and second coats. Maintain adequate cross-ventilation; avoid forced heating or direct draft drying to prevent rapid surface skinning that leads to micro-cracking and premature gloss reduction.",
+  "palette_#D4AF37_back,left_living": {
+    "monochromatic": {
+      "name": "Gilded Opulence",
+      "desc": "A sophisticated monochromatic scheme utilizing deep ochre and luminous gold tones for a rich, layered interior.",
+      "colors": {
+        "back": "#D4AF37",
+        "left": "#997A15"
+      }
+    },
+    "complementary": {
+      "name": "Imperial Gold & Indigo",
+      "desc": "A striking contrast of opulent metallic gold against a deep, dramatic indigo blue.",
+      "colors": {
+        "back": "#D4AF37",
+        "left": "#1B2A4A"
+      }
+    },
+    "triadic": {
+      "name": "Sunset Solstice",
+      "desc": "A vibrant and balanced triadic palette combining radiant gold with rich teal and terracotta.",
+      "colors": {
+        "back": "#D4AF37",
+        "left": "#3795D4"
+      }
+    },
+    "analogous": {
+      "name": "Autumnal Harmony",
+      "desc": "A warm and inviting analogous blend of golden yellow and rich amber-orange hues.",
+      "colors": {
+        "back": "#D4AF37",
+        "left": "#D47A37"
+      }
+    }
+  },
+  "chat_[{\"role\":\"user\",\"parts\":[{\"text\":\"Best exterior paint?\"}]}]": "For ultimate exterior protection against Coimbatore's weather, I recommend Asian Paints Apex Ultima or Berger WeatherCoat Long Life. Use our 'Products' section to explore them or the 'Calculator' to estimate your needs!",
+  "consultant_Exterior_641012_1000_December": "### **LUXURY ARCHITECTURAL PAINTING PRESCRIPTION**\n\n*   **Pinnacle Exterior Paint System:** **Asian Paints Apex Ultima Protek** is specified for your 1000 sq ft exterior in Pincode 641012. December in Coimbatore experiences retreating northeast monsoon showers, high baseline humidity, and overnight moisture condensation. Ultima Protek features revolutionary **Lamination Technology** and active silicones that create an impenetrable waterproof shield, offering superior resistance against algal growth, dampness, and efflorescence specific to South Indian micro-climates.\n*   **Precision Dilution Matrix:** For optimal film build, brush/roller application requires a strict dilution ratio of **maximum 40% clean water to 60% paint** (500 ml of water per 1 liter of paint) for the first coat, and **35% dilution** for the final topcoat. Stir meticulously using a mechanical stirrer for 5 minutes to ensure uniform pigment dispersion and eliminate micro-bubbles.\n*   **Thermal & Curing Parameters:** Apply during Coimbatore’s ambient December daytime temperatures of **24°C to 29°C**, maintaining a relative humidity below 75% and avoiding application past 4:00 PM to prevent dew entrapment. Allow a strict **6 to 8-hour recoating window** between coats; this controlled curing rate prevents thermal stress, eliminates surface micro-cracking, and locks in long-term color vibrancy against UV fade.",
+  "chat_[{\"role\":\"user\",\"parts\":[{\"text\":\"Best primer for interior walls?\"}]}]": "For interior walls, Asian Paints Tractor Interior Wall Primer or Berger Home Shield Interior Primer provides the best base and smoothness. Use our 'Products' section to explore more or try the 'Calculator' to estimate your needs!",
+  "consultant_undefined_undefined_undefined_December": "### **LUXURY ARCHITECTURAL PAINTING PRESCRIPTION**\n**Location:** Coimbatore (641012) | **Season:** December (Post-Monsoon Transition) | **Area:** 1000 sq. ft. (Exterior / Interior)\n\n*   **1. Recommended Paint System & Rationale**\n    *   **Exterior:** *Asian Paints Apex Ultima Protek* (utilizing CSL technology to combat residual post-monsoon dampness and high UV resistance). \n    *   **Interior:** *Asian Paints Royale Luxury Emulsion* (delivering a rich, low-VOC velvet finish with superior anti-fungal properties tailored for December’s lingering humidity).\n    *   *Why:* December in Coimbatore brings morning mist and falling temperatures; these formulations offer superior elastomeric film elongation to bridge hairline cracks and prevent moisture entrapment.\n\n*   **2. Precise Dilution Ratios (Volume to Volume)**\n    *   **Primer Coat:** Mix 1 part Exterior/Interior Primer with **1 part clean potable water (1:1 ratio)** to ensure deep substrate penetration on 1000 sq. ft. of masonry.\n    *   **Top Coats (1st & 2nd Coats):** Dilute with a maximum of **10% to 15% water** (approx. 400-500 ml of water per 4L tin). *Strictly avoid over-dilution*, as December's lower ambient evaporation rates can cause sagging or binder migration if mixed beyond 15%.\n\n*   **3. Climatic Curing & Application Protocol**\n    *   **Thermal Window:** Apply strictly between **10:00 AM and 4:00 PM** when Coimbatore surface temperatures stabilize between 24°C and 29°C, avoiding early morning dew condensation.\n    *   **Drying Intervals:** Maintain a strict **4 to 6-hour recoating window** between the primer and two topcoats. \n    *   **Fading & Cracking Prevention:** Ensure the relative humidity (RH) is below 75% during application. Complete curing takes 7–14 days; avoid washing the walls during this window to prevent surfactant leaching and permanent gloss unevenness.",
+  "palette_#F5F0E6_walls,ceiling,trim_interior": {
+    "monochromatic": {
+      "name": "Alabaster Harmony",
+      "desc": "A serene tonal progression of warm off-white creating a seamless, light-filled interior.",
+      "colors": {
+        "walls": "#F5F0E6",
+        "ceiling": "#FCFBF7",
+        "trim": "#E3D9CC"
+      }
+    },
+    "complementary": {
+      "name": "Warm Linen & Sage",
+      "desc": "A balanced interplay between the warm base and a muted, earthy green opposite.",
+      "colors": {
+        "walls": "#F5F0E6",
+        "ceiling": "#FAF7F2",
+        "trim": "#E4E8E1"
+      }
+    },
+    "triadic": {
+      "name": "Soft Horizon",
+      "desc": "A delicate three-hue balance utilizing gentle terracotta and muted blue undertones.",
+      "colors": {
+        "walls": "#F5F0E6",
+        "ceiling": "#FFFFFF",
+        "trim": "#F4EBE6"
+      }
+    },
+    "analogous": {
+      "name": "Golden Meadow",
+      "desc": "A gentle, sun-kissed palette combining neighboring creamy and soft wheat hues.",
+      "colors": {
+        "walls": "#F5F0E6",
+        "ceiling": "#FAF6EE",
+        "trim": "#EFE6D5"
+      }
+    }
+  }
+}

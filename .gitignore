@@ -4,7 +4,4 @@ coverage/
 *.log
 .env*
 !.env.example
-dist/
 build/
-.ai-cache.json
-
