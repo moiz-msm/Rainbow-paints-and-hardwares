@@ -5,7 +5,7 @@
   "type": "module",
   "scripts": {
     "dev": "tsx server.ts",
-    "build": "tsx generate_seo.ts && vite build && tsx post_build.ts && esbuild server.ts --bundle --platform=node --format=cjs --packages=external --sourcemap --outfile=build/server.cjs",
+    "build": "tsx generate_seo.ts && vite build && tsx post_build.ts && esbuild server.ts --bundle --platform=node --format=cjs --packages=external --define:__PROD_BUNDLE__=true --sourcemap --outfile=build/server.cjs",
     "start": "node build/server.cjs",
     "clean": "rm -rf dist build server.js",
     "lint": "tsc --noEmit"

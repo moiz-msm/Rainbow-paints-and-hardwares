@@ -5,6 +5,14 @@ import * as fs from "fs";
 import { app } from "./server/apiApp.js";
 import { handleNotFoundPageRequest, pageBotProtectionMiddleware } from "./server/botProtection.js";
 
+declare const __PROD_BUNDLE__: boolean | undefined;
+const IS_PROD_BUNDLE = typeof __PROD_BUNDLE__ !== "undefined" && __PROD_BUNDLE__ === true;
+
+// Ensure dotenv (loaded above) runs before evaluating or defaulting NODE_ENV
+if (IS_PROD_BUNDLE && (!process.env.NODE_ENV || !process.env.NODE_ENV.trim())) {
+  process.env.NODE_ENV = "production";
+}
+
 export { app };
 
 import { mockProducts } from "./src/data";
@@ -173,7 +181,12 @@ function getCacheHeaderForPage(cleanPath: string): string {
 function registerProductionRoutes(distPath: string) {
   const validBlogSlugs = new Set(blogPosts.map((p) => p.slug));
   const distIndexPath = path.join(distPath, "index.html");
-  const baseIndexHtml = fs.existsSync(distIndexPath) ? fs.readFileSync(distIndexPath, "utf-8") : "";
+  if (!fs.existsSync(distIndexPath)) {
+    throw new Error(
+      `Production startup failed: missing "${distIndexPath}". Run "npm run build" before starting the server.`
+    );
+  }
+  const baseIndexHtml = fs.readFileSync(distIndexPath, "utf-8");
 
   // Handle legacy category redirects with genuine HTTP 301 BEFORE static pre-rendered files
   app.get("/c/:catSlug", (req, res, next) => {
@@ -631,7 +644,7 @@ function listenServer() {
   }
 }
 
-async function bootServer() {
+function applyBaseMiddleware() {
   // Security & crawler headers applied across both dev and production responses
   app.use((_req, res, next) => {
     res.setHeader("X-Content-Type-Options", "nosniff");
@@ -641,35 +654,37 @@ async function bootServer() {
 
   // Enforce targeted bot controls (allow Googlebot/Google Favicon/OAI-SearchBot, throttle ShapBot, block GPTBot/training scrapers)
   app.use(pageBotProtectionMiddleware);
+}
 
-  if (process.env.NODE_ENV === "production") {
+const normalizedNodeEnv = (process.env.NODE_ENV || "").trim().toLowerCase();
+
+if (normalizedNodeEnv !== "test") {
+  applyBaseMiddleware();
+
+  if ((typeof __PROD_BUNDLE__ !== "undefined" && __PROD_BUNDLE__ === true) || normalizedNodeEnv === "production") {
     const distPath = path.join(process.cwd(), "dist");
     registerProductionRoutes(distPath);
     if (process.env.NO_LISTEN !== "1") {
       listenServer();
     }
-    return;
+  } else {
+    (async () => {
+      const vitePackage = "vite";
+      const { createServer: createViteServer } = await import(vitePackage);
+      const vite = await createViteServer({
+        server: { middlewareMode: true },
+        appType: "spa",
+      });
+      app.use(vite.middlewares);
+
+      if (process.env.NO_LISTEN !== "1") {
+        listenServer();
+      }
+    })().catch((err) => {
+      console.error("Failed to start development server:", err);
+      process.exit(1);
+    });
   }
-
-  // Vite middleware for local/AI Studio development
-  const vitePackage = "vite";
-  const { createServer: createViteServer } = await import(vitePackage);
-  const vite = await createViteServer({
-    server: { middlewareMode: true },
-    appType: "spa",
-  });
-  app.use(vite.middlewares);
-
-  if (process.env.NO_LISTEN !== "1") {
-    listenServer();
-  }
-}
-
-if (process.env.NODE_ENV !== "test") {
-  bootServer().catch((err) => {
-    console.error("Failed to start server:", err);
-    process.exit(1);
-  });
 }
 
 export default app;
