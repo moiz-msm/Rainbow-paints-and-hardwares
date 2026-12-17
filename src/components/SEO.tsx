@@ -97,6 +97,12 @@ export default function SEO({
   productCurrency = "INR",
   productAvailability = "InStock",
 }: SEOProps) {
+  React.useEffect(() => {
+    document
+      .querySelectorAll('script[type="application/ld+json"][data-static-seo="true"]')
+      .forEach((el) => el.remove());
+  }, []);
+
   const absoluteImage = image?.startsWith("http")
     ? image
     : `https://www.rainbowpaint.in${image?.startsWith("/") ? "" : "/"}${image}`;

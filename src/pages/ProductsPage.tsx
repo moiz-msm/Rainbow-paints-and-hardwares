@@ -561,18 +561,7 @@ export default function ProductsPage() {
       "itemListElement": topProducts.map((p: any, idx) => ({
         "@type": "ListItem",
         "position": idx + 1,
-        "item": {
-          "@type": "Product",
-          "name": p.name,
-          "image": p.image ? (p.image.startsWith('http') ? p.image : `https://www.rainbowpaint.in${p.image.startsWith('/') ? '' : '/'}${p.image}`) : undefined,
-          "url": `https://www.rainbowpaint.in/p/${p.slug || p.name.replace(/\s+/g, '-').toLowerCase()}`,
-          "offers": {
-            "@type": "Offer",
-            "priceCurrency": "INR",
-            "price": String(p.basePrice || (p.sizes && p.sizes[0] ? p.sizes[0] * 850 : 850)),
-            "availability": "https://schema.org/InStock"
-          }
-        }
+        "url": `https://www.rainbowpaint.in/p/${p.slug || p.name.replace(/\s+/g, '-').toLowerCase()}`
       }))
     };
   }, [initialCategory, initialBrand, seoTitle, pageDescription]);

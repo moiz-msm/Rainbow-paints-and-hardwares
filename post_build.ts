@@ -86,7 +86,7 @@ function generateHtml(
   if (schemaJson) {
     const schemaList = Array.isArray(schemaJson) ? schemaJson.filter(Boolean) : [schemaJson];
     const schemaScripts = schemaList
-      .map((s) => `<script type="application/ld+json">${JSON.stringify(s)}</script>`)
+      .map((s) => `<script type="application/ld+json" data-static-seo="true">${JSON.stringify(s)}</script>`)
       .join('\n');
     html = html.replace('</head>', `${schemaScripts}\n</head>`);
   }
@@ -378,27 +378,7 @@ Object.keys(subCategories).forEach(cat => {
         "itemListElement": topProducts.map((p: any, idx: number) => ({
           "@type": "ListItem",
           "position": idx + 1,
-          "item": {
-            "@type": "Product",
-            "name": p.name,
-            "image": p.image ? (() => {
-              const norm = upgradeCdnImageUrl(p.image);
-              return norm.startsWith('http') ? norm : `https://www.rainbowpaint.in${norm.startsWith('/') ? '' : '/'}${norm}`;
-            })() : undefined,
-            "url": `https://www.rainbowpaint.in/p/${p.slug || p.name.replace(/\s+/g, '-').toLowerCase()}`,
-            "offers": {
-              "@type": "Offer",
-              "priceCurrency": "INR",
-              "price": String((() => {
-                const firstSz = p.sizes && p.sizes.length ? p.sizes[0] : 1;
-                if (p.sizePrices && p.sizePrices[firstSz]) return p.sizePrices[firstSz];
-                const parsed = typeof p.price === 'string' ? parseFloat(p.price.replace(/[^0-9.]/g, '')) : Number(p.price);
-                if (Number.isFinite(parsed) && parsed > 0) return Math.round(parsed);
-                return p.basePrice || 850;
-              })()),
-              "availability": "https://schema.org/InStock"
-            }
-          }
+          "url": `https://www.rainbowpaint.in/p/${p.slug || p.name.replace(/\s+/g, '-').toLowerCase()}`
         }))
       };
     }
@@ -520,27 +500,7 @@ brands.filter(b => b !== "All Brands").forEach(brand => {
       "itemListElement": topProducts.map((p: any, idx: number) => ({
         "@type": "ListItem",
         "position": idx + 1,
-        "item": {
-          "@type": "Product",
-          "name": p.name,
-          "image": p.image ? (() => {
-            const norm = upgradeCdnImageUrl(p.image);
-            return norm.startsWith('http') ? norm : `https://www.rainbowpaint.in${norm.startsWith('/') ? '' : '/'}${norm}`;
-          })() : undefined,
-          "url": `https://www.rainbowpaint.in/p/${p.slug || p.name.replace(/\s+/g, '-').toLowerCase()}`,
-          "offers": {
-            "@type": "Offer",
-            "priceCurrency": "INR",
-            "price": String((() => {
-              const firstSz = p.sizes && p.sizes.length ? p.sizes[0] : 1;
-              if (p.sizePrices && p.sizePrices[firstSz]) return p.sizePrices[firstSz];
-              const parsed = typeof p.price === 'string' ? parseFloat(p.price.replace(/[^0-9.]/g, '')) : Number(p.price);
-              if (Number.isFinite(parsed) && parsed > 0) return Math.round(parsed);
-              return p.basePrice || 850;
-            })()),
-            "availability": "https://schema.org/InStock"
-          }
-        }
+        "url": `https://www.rainbowpaint.in/p/${p.slug || p.name.replace(/\s+/g, '-').toLowerCase()}`
       }))
     };
   }

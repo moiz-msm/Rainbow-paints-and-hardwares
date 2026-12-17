@@ -1180,38 +1180,7 @@ export function getTextureServiceSeoData(locationSlug?: string) {
       image,
       description,
       provider: {
-        '@type': ['LocalBusiness', 'HomeAndConstructionBusiness', 'PaintStore'],
         '@id': `${SITE_ORIGIN}/#organization`,
-        name: 'Rainbow Paints & Hardwares',
-        image: `${SITE_ORIGIN}/store-front.webp`,
-        telephone: '+918072442930',
-        priceRange: '₹₹',
-        address: {
-          '@type': 'PostalAddress',
-          streetAddress: '54 Cox Street, Kattoor',
-          addressLocality: 'Coimbatore',
-          addressRegion: 'Tamil Nadu',
-          postalCode: '641009',
-          addressCountry: 'IN',
-        },
-        geo: {
-          '@type': 'GeoCoordinates',
-          latitude: 11.0168,
-          longitude: 76.9558,
-        },
-        openingHoursSpecification: [
-          {
-            '@type': 'OpeningHoursSpecification',
-            dayOfWeek: ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'],
-            opens: '08:30',
-            closes: '20:30',
-          },
-        ],
-        aggregateRating: {
-          '@type': 'AggregateRating',
-          ratingValue: '4.8',
-          reviewCount: '284',
-        },
       },
       areaServed: [
         { '@type': 'Place', name: loc.locationName },
