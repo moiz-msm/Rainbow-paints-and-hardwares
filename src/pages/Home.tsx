@@ -80,7 +80,7 @@ export default function Home() {
     },
     description:
       "Top paint shop in Coimbatore. Buy paint online with best pricing, doorstep delivery across Coimbatore, and 4000+ color shades.",
-    logo: "/mascot.webp",
+    logo: "https://www.rainbowpaint.in/favicon-192x192.png",
     sameAs: [
       "https://maps.google.com/?q=Rainbow+Paints+and+Hardwares+54+Cox+Street+Kattoor+Coimbatore",
       "https://www.instagram.com/rainbow_paint_and_hardwares",
